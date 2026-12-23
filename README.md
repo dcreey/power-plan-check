@@ -10,7 +10,7 @@ An open database of electricity plans' real terms, plus a static website that pr
 
 - **Texas:** reads every English plan on [Power to Choose](https://www.powertochoose.org/) (944 in December 2026) and each plan's Electricity Facts Label (EFL). It extracts the base charge, energy charge (tiers, time of use), bill credits and their usage thresholds, minimum-usage fees and delivery charges. A reading is kept only if it reproduces the three average prices the EFL itself states, at 500, 1,000 and 2,000 kWh. 87% of all plans (96% of the labels that could be downloaded and read as text) pass that check.
 - Every plan is priced with the same current delivery charges, from the PUCT's monthly report. About 250 EFLs still show older Oncor or TNMP delivery charges, so their advertised prices are too low by 0.1¢ (Oncor) or 1.57¢ (TNMP) per kWh.
-- **Other states:** utilities' default supply rates ("price to compare") for Massachusetts, Pennsylvania, Ohio, Illinois and Potomac Edison in Maryland, each from an official source with its period. Massachusetts supplier offers come from the state's energyswitchma.gov.
+- **Other states:** utilities' default supply rates ("price to compare") for Massachusetts, Pennsylvania, Ohio, Illinois and Potomac Edison in Maryland, each from an official source with its period. Supplier offers: Massachusetts from the state's energyswitchma.gov, and Ohio (all six utilities, about 830 offers) from PUCO's Apples to Apples charts. Illinois offers aren't collected: the Illinois Commerce Commission's offer server asks automated tools not to read it (see DECISIONS.md).
 - **The website** takes a delivery area and 12 monthly kWh numbers (or a typical year). It ranks plans by what the year would cost and flags the traps: missed bill credits, short terms, variable rates, autopay-only credits, and offers above the price to compare. "Ask Claude", "Ask ChatGPT" and "Copy for any AI" buttons send the numbers and plan terms to your own AI chat.
 
 ## Run it
@@ -22,6 +22,7 @@ node tools/fetch.js          # Power to Choose CSV and every EFL, politely, cach
 node tools/fetch.js --retry  # try failed downloads again, more slowly
 node tools/fetch-tdu.js      # current delivery charges from the PUCT's monthly reports
 node tools/fetch-ma.js       # Massachusetts basic service and offers (energyswitchma.gov)
+node tools/fetch-oh.js       # Ohio prices to compare and offers (PUCO Apples to Apples charts)
 node tools/build-data.js     # parse, check, and write data/
 npm test                     # parser and cost-math tests, including checks on the committed data
 sh build.sh                  # site into dist/
@@ -40,7 +41,7 @@ python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932
 | `data/texas-plans.json` | Every Texas plan: Power to Choose's facts, the terms read from its EFL, the check, and flags |
 | `data/parse-report.json` | Counts and every failure, with its reason and host |
 | `data/tdu.json`, `data/tdu-puct.json` | Delivery charges: today's (PUCT) and every value seen on EFLs |
-| `data/default-rates.json`, `data/ma-offers.json` | Other states |
+| `data/default-rates.json`, `data/ma-offers.json`, `data/oh-offers.json` | Other states: default rates, Massachusetts and Ohio offers |
 | `site/` | The website: plain HTML, CSS and JavaScript, no outside scripts |
 | `test/` | `node:test` tests; `test/fixtures/` holds the price sections of real EFLs |
 

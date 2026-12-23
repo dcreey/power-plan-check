@@ -6,4 +6,5 @@ rm -rf dist
 mkdir -p dist/data
 cp site/index.html site/app.js site/style.css llms.txt robots.txt _headers dist/
 cp lib/cost.js dist/cost.js
-cp data/texas-plans.json data/default-rates.json data/ma-offers.json data/parse-report.json data/tdu.json data/tdu-puct.json dist/data/
+cp lib/offers.js dist/offers.js
+cp data/texas-plans.json data/default-rates.json data/ma-offers.json data/oh-offers.json data/parse-report.json data/tdu.json data/tdu-puct.json dist/data/

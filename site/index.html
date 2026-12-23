@@ -68,7 +68,7 @@
 
 <h2 id="use-data">Use the data</h2>
 <div class="ways">
-  <div class="way"><h3>The files</h3><p><a href="data/texas-plans.json">texas-plans.json</a>: every Texas plan on Power to Choose with the terms read from its facts label and whether they reproduce the label's own prices. <a href="data/default-rates.json">default-rates.json</a>: utilities' standard rates in other states. <a href="data/ma-offers.json">ma-offers.json</a>: Massachusetts offers. <a href="data/parse-report.json">parse-report.json</a>: what couldn't be read, and why.</p></div>
+  <div class="way"><h3>The files</h3><p><a href="data/texas-plans.json">texas-plans.json</a>: every Texas plan on Power to Choose with the terms read from its facts label and whether they reproduce the label's own prices. <a href="data/default-rates.json">default-rates.json</a>: utilities' standard rates in other states. <a href="data/ma-offers.json">ma-offers.json</a> and <a href="data/oh-offers.json">oh-offers.json</a>: Massachusetts and Ohio offers. <a href="data/parse-report.json">parse-report.json</a>: what couldn't be read, and why.</p></div>
   <div class="way"><h3>Point an AI at it</h3><p>Assistants that read web pages can use the data directly:</p><span class="code" id="pointer">Read https://usefulailab.org/projects/power-plan-check and the data in this site's llms.txt. My monthly kWh are: … I live in the Oncor area. Which plan costs least for me?</span></div>
 </div>
 
@@ -86,6 +86,7 @@
 <footer><div class="wrap">No ads, no tracking, no affiliate links. Open source: <a href="https://github.com/dcreey/power-plan-check">code and data</a> (MIT). A <a href="https://usefulailab.org">Useful AI Lab</a> project.</div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="cost.js"></script>
+<script src="offers.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

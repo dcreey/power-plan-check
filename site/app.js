@@ -1,6 +1,6 @@
 // Power Plan Check: prices every plan against the household's 12 months of usage, in the browser.
 // Uses cost.js (PPCCost) for the math, the same code the data build and tests use.
-/* global PPCCost */
+/* global PPCCost, PPCOffers */
 (function () {
   'use strict';
   const C = PPCCost;
@@ -179,13 +179,66 @@
     const iso = date.toISOString().slice(0, 10);
     return (util.periods || []).find((p) => (!p.from || p.from <= iso) && (!p.to || p.to >= iso)) || null;
   }
+  // Ohio's supplier offers, ranked by what each would cost per kWh at this household's usage over the months its
+  // price is known, fees included, and compared with the price to compare for the same months.
+  function ohioOffers(oh, months, rates, latest) {
+    const O = PPCOffers;
+    const rows = oh.offers.map((x) => ({ x, c: O.compare(x, months, rates, latest) }));
+    const priced = rows.filter((r) => r.c).sort((a, b) => a.c.cents - b.c.cents);
+    const unpriced = rows.filter((r) => !r.c);
+    const above = priced.filter((r) => r.c.above).length;
+    const changing = priced.filter((r) => r.c.changesAfter).length;
+    const anyLatest = priced.some((r) => !r.c.allPosted);
+    let h = `<h3>${priced.length} supplier offers</h3><p class="note">From PUCO's <a href="${esc(oh.source)}" rel="noopener noreferrer" target="_blank">Apples to Apples chart</a> (checked ${esc(state.ohFetched || '')}). Each offer is priced at your usage for the months its price is known, with its monthly fee, and compared with the price to compare for the same months${anyLatest ? '; where no price to compare is posted yet, with the latest posted one, which will change' : ''}. Rewards and rebates aren't counted.</p>`;
+    h += `<p><b>${above}</b> of ${priced.length} cost more than the price to compare at your usage. <b>${changing}</b> have a price that lasts less than a year: a short term, an introductory rate, or a variable rate.</p>`;
+    // A price that lasts a month can't be ranked against one that lasts a year, so they're listed apart.
+    const yearLong = priced.filter((r) => !r.c.changesAfter);
+    const short = priced.filter((r) => r.c.changesAfter);
+    h += `<h4>Fixed for a year or more (${yearLong.length})</h4>` + offerTable(yearLong);
+    h += `<details class="unpriced"><summary><b>Prices that last less than a year (${short.length})</b>: compared only over the months they last</summary>${offerTable(short)}</details>`;
+    if (unpriced.length) h += `<details class="unpriced"><summary>${unpriced.length} offer(s) couldn't be priced</summary><ul>${unpriced.map((r) => `<li>${esc(r.x.supplier)}: ${esc(r.x.unpriced || 'no price listed')}${r.x.details ? ` <span class="note">(${esc(r.x.details)})</span>` : ''}</li>`).join('')}</ul></details>`;
+    state.lastOhio = [...yearLong, ...short];
+    return h;
+  }
+  function offerTable(list) {
+    let h = `<table class="plans"><thead><tr><th>#</th><th>Supplier</th><th class="n">Listed</th><th class="n">For you</th><th class="n">Price to compare</th><th>Price lasts</th><th>Watch out</th></tr></thead><tbody>`;
+    list.forEach((r, i) => {
+      const x = r.x, c = r.c, f = [];
+      if (c.above) f.push(`<span class="flag bad">More than the price to compare${c.diff != null ? ` (+${money2(c.diff)} over ${c.months} mo.)` : ''}</span>`);
+      if (x.rateType === 'variable' && x.introMonths) f.push(`<span class="flag bad">Introductory: becomes a variable price after ${x.introMonths} month${x.introMonths > 1 ? 's' : ''}</span>`);
+      else if (x.rateType === 'variable') f.push('<span class="flag warn">Variable: can change every month</span>');
+      else if (c.changesAfter) f.push(`<span class="flag warn">Fixed for only ${c.changesAfter} month${c.changesAfter > 1 ? 's' : ''}</span>`);
+      if (x.monthlyFee) f.push(`<span class="flag warn">$${x.monthlyFee}/month fee</span>`);
+      if (x.flat) f.push(`<span class="flag warn">$${x.flat.amount} a month covers up to ${x.flat.upTo} kWh</span>`);
+      if (x.cancelFee) f.push(`<span class="flag warn">$${x.cancelFee}${x.cancelFeePerMonthLeft ? ' per month left' : ''} to cancel</span>`);
+      if (x.gasBundle) f.push('<span class="flag warn">Only if you also buy gas from them</span>');
+      if (x.newCustomerOnly) f.push('<span class="flag info">New customers only</span>');
+      if (x.promo) f.push('<span class="flag info">Promotion (not counted)</span>');
+      const notes = [x.details, x.introDetails && `Introductory price: ${x.introDetails}`, x.cancelDetails && `Cancelling: ${x.cancelDetails}`, x.promo && `Promotion: ${x.promo}`].filter(Boolean);
+      h += `<tr><td class="n">${i + 1}</td><td><details><summary><b>${esc(x.supplier)}</b>${x.renewablePct ? ` <span class="note">${x.renewablePct}% renewable</span>` : ''}</summary>${notes.map((t) => `<p class="note">${esc(t)}</p>`).join('')}${x.terms ? `<p class="note"><a href="${esc(x.terms)}" rel="noopener noreferrer" target="_blank">Supplier's terms of service</a></p>` : ''}</details></td>
+        <td class="n">${x.cents}¢</td><td class="n">${c.cents.toFixed(2)}¢</td><td class="n">${c.ptcCents == null ? '?' : c.ptcCents.toFixed(2) + '¢'}${c.allPosted ? '' : '<br><span class="note">latest posted</span>'}</td><td>${x.rateType === 'variable' ? (x.introMonths ? `${x.introMonths} mo., then variable` : 'variable') : x.termMonths >= 1 ? `${x.termMonths} mo. fixed` : 'month to month'}</td><td>${f.join(' ')}</td></tr>`;
+    });
+    return h + '</tbody></table>';
+  }
+
   async function renderOther(months, st) {
     const d = await getJson('default-rates.json');
     const s = d.states.find((x) => x.state === st);
     const util = s.utilities.find((u) => u.key === $('#area').value);
     let html = '';
+    state.lastOhio = null;
     if (s.losses) html += `<p class="callout">${esc(s.losses.text)} <a href="${esc(s.losses.source)}" rel="noopener noreferrer" target="_blank">${esc(s.losses.by)}</a></p>`;
     if (!util) { $('#results').innerHTML = html + `<p>${esc(s.note || 'Not collected yet.')}</p>`; return; }
+    // Ohio: the chart pages state the current price to compare; add it when the hand-entered table lacks that period,
+    // so newly posted rates reach the site with the weekly refresh.
+    let oh = null;
+    if (st === 'OH') {
+      const ohd = await getJson('oh-offers.json');
+      state.ohFetched = ohd.fetched;
+      oh = ohd.utilities.find((x) => x.utility === util.key) || null;
+      const p = oh && oh.priceToCompare;
+      if (p && !(util.periods || []).some((q) => q.from === p.from && q.to === p.to)) util.periods = [...(util.periods || []), { from: p.from, to: p.to, cents: p.cents }];
+    }
     const rates = monthDates.map((dt) => rateFor(util, dt));
     const known = rates.map((r) => !!r);
     const ptcCost = months.map((k, i) => (rates[i] ? C.supplyCost(rates[i], k) : null));
@@ -226,7 +279,11 @@
         }
         html += '</tbody></table>';
       }
-    } else {
+    } else if (st === 'OH' && oh) {
+      html += ohioOffers(oh, months, rates, latest);
+    }
+    if (st === 'IL') html += `<p class="note">Illinois supplier offers are listed on <a href="https://plugin.illinois.gov/your-available-choices/offers-begin.html" rel="noopener noreferrer" target="_blank">Plug In Illinois</a>. They aren't collected here: the server that provides them (icc.illinois.gov) asks automated tools not to read it. Enter an offer below to compare it.</p>`;
+    if (st !== 'MA') {
       html += `<div class="offer"><p>Got an offer from a supplier? Enter it to compare with the standard rate at your usage.</p>
         <label>Price (¢ per kWh) <input id="offerC" type="number" step="0.001" min="0" max="100" value="${esc(state.offerC || '')}"></label>
         <label>Monthly fee ($) <input id="offerF" type="number" step="0.01" min="0" max="100" value="${esc(state.offerF || '')}"></label>
@@ -289,8 +346,9 @@
     }
     if (state.lastOther) {
       const { s, util, rates, ptcTotal, knownN, latest, rateText, periodText } = state.lastOther;
-      if (!knownN) return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its latest posted ${s.term.toLowerCase()} (supply only) is ${latest ? rateText(latest) + ', for ' + periodText(latest) : 'not collected'}; the price for the coming months isn't posted yet. ${s.losses ? s.losses.text : ''}\n\n${q}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
-      return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its ${s.term.toLowerCase()} (supply only): ${rates.map((r, i) => `${MONTHS[monthDates[i].getMonth()]}: ${r ? (r.tiers ? r.tiers.map((t) => `${t.cents}¢ ${t.from}-${t.to || ''} kWh`).join(', ') : r.cents + '¢') : 'not published yet'}`).join('; ')}. That's about ${money(ptcTotal)} for supply over the ${knownN} known months. ${s.losses ? s.losses.text : ''}\n\n${q}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
+      const offers = st === 'OH' && state.lastOhio ? `\n\nThe lowest-priced supplier offers for my usage, from PUCO's Apples to Apples chart (${state.ohFetched}), priced over the months each price is known, monthly fees included, rewards not counted:\n${state.lastOhio.slice(0, 8).map((r) => `- ${r.x.supplier}: ${r.x.cents}¢/kWh listed, ${r.c.cents.toFixed(2)}¢ for me; ${r.x.rateType}${r.x.introMonths ? `, introductory for ${r.x.introMonths} month(s)` : ''}; term ${r.x.termMonths || 0} months; monthly fee $${r.x.monthlyFee || 0}; cancel fee $${r.x.cancelFee || 0}${r.x.cancelFeePerMonthLeft ? ' per month left' : ''}${r.x.details ? `; "${r.x.details.slice(0, 200)}"` : ''}`).join('\n')}` : '';
+      if (!knownN) return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its latest posted ${s.term.toLowerCase()} (supply only) is ${latest ? rateText(latest) + ', for ' + periodText(latest) : 'not collected'}; the price for the coming months isn't posted yet. ${s.losses ? s.losses.text : ''}\n\n${q}${offers}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
+      return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its ${s.term.toLowerCase()} (supply only): ${rates.map((r, i) => `${MONTHS[monthDates[i].getMonth()]}: ${r ? (r.tiers ? r.tiers.map((t) => `${t.cents}¢ ${t.from}-${t.to || ''} kWh`).join(', ') : r.cents + '¢') : 'not published yet'}`).join('; ')}. That's about ${money(ptcTotal)} for supply over the ${knownN} known months. ${s.losses ? s.losses.text : ''}\n\n${q}${offers}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
     }
     return `My home's electricity use (kWh) by month: ${usage}.\n\n${q}`;
   }

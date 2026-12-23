@@ -1,5 +1,5 @@
 # Weekly data refresh (free GitHub Actions minutes, no paid services): downloads the Power to Choose list,
-# new EFLs, the PUCT delivery charges and the Massachusetts offers, rebuilds data/, runs the tests, and proposes
+# new EFLs, the PUCT delivery charges and the Massachusetts and Ohio offers, rebuilds data/, runs the tests, and proposes
 # the result as a pull request. Nothing reaches the site until a person checks a sample and merges it.
 name: Weekly data
 on:
@@ -33,6 +33,7 @@ jobs:
           node tools/fetch.js --retry
           node tools/fetch-tdu.js
           node tools/fetch-ma.js
+          node tools/fetch-oh.js --refresh
           node tools/build-data.js
           npm test
       - name: Propose a pull request

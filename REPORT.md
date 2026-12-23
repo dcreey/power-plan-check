@@ -2,7 +2,7 @@
 
 ## Summary
 
-The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states. 24 tests pass.
+The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states, including every residential supplier offer in Ohio (827). 30 tests pass.
 
 The headline finding, reproduced with the real data: for a household that uses a little under 1,000 kWh in most months, **the plan Power to Choose shows as cheapest costs about $376 more a year than the best plan for that household, and ranks 82nd of 93**. In every Texas delivery area, 7 to 10 of the 10 plans advertised cheapest depend on a bill credit at 1,000 kWh.
 
@@ -28,21 +28,30 @@ The headline finding, reproduced with the real data: for a household that uses a
 - **Default-rate table** (`data/default-rates.json`), from official sources only, each with its period:
   - Massachusetts: 5 utilities, current and next period, plus 136 supplier offers from energyswitchma.gov.
   - Pennsylvania: 11 utilities, from December 1, 2026.
-  - Ohio: 6 utilities.
+  - Ohio: 6 utilities, plus 827 supplier offers from PUCO's Apples to Apples charts (below).
   - Illinois: 2 utilities, including Ameren's tiers.
   - Maryland: Potomac Edison only.
 
   Months with no published rate show as unknown and aren't guessed.
+- **Ohio supplier offers** (`tools/fetch-oh.js`, `lib/ohio.js`, `data/oh-offers.json`): all six utilities' residential charts, 827 offers, read from the plain pages (six loads, 3 seconds apart). Each offer keeps its rate, fixed or variable, term, introductory months, monthly fee, cancellation fee (and whether it's per month left), new-customers-only, gas-bundle-only, promotion text, the supplier's own details and its terms-of-service link. Each page's count of records matches the rows read, and its stated price to compare matches `default-rates.json`.
+  - Priced: 822 of 827. Not priced: Santanna's bills tiered by usage, with no per-kWh price (5, one per utility).
+  - Introductory or variable: 33 offers have an introductory price, and 65 are variable. "Fixed rate … for two months then defaults to a variable rate" is read from the details where the chart's introductory column says No.
+  - Fees: 145 have a monthly fee, up to $45.32 (SFE's $1.49 daily charge). 4 Choice's flat $31–$124 a month covers usage up to a limit, and is priced that way.
+  - Promotions are shown, not subtracted: 162 offers, such as reward dollars and rebates.
+  - Household A, priced per kWh against each utility's latest posted price to compare: **536 of 822 priced offers cost more**. Among the 549 whose price lasts a year, 395 cost more. By utility: AEP Ohio 129 of 144, Duke 127 of 154, AES Ohio 100 of 119, Ohio Edison 81 of 148, Illuminating 53 of 131, Toledo Edison 46 of 131.
+- **Illinois offers aren't collected.** Plug In Illinois serves them from icc.illinois.gov, whose robots.txt disallows every automated agent. The site links to Plug In Illinois and keeps the offer calculator (DECISIONS.md 26).
 - **Website** (`site/`, plain HTML/CSS/JS, strict CSP, no outside scripts):
   - Takes a delivery area and 12 months of usage (or a typical year), kept in the browser and shareable via `#` links.
   - Ranks plans by year cost, shows each month's bill, and compares against "the plans that look cheapest on Power to Choose".
   - Flags missed bill credits ("misses its $125 credit in 8 of 12 months"), short terms, variable rates, time of use, autopay-only credits, and labels with old delivery charges.
   - Lists unpriced plans with a bill-credit warning derived from their advertised prices.
-  - Outside Texas: shows the price to compare month by month, ranks Massachusetts offers against it, and has an offer calculator elsewhere.
+  - Outside Texas: shows the price to compare month by month, ranks Massachusetts and Ohio offers against it, and has an offer calculator elsewhere.
+  - Ohio: offers whose price lasts a year are ranked first; shorter, introductory and variable prices are listed apart, compared only over the months they last. Flags: more than the price to compare (with the dollar difference when every month compared has a posted price), introductory then variable, variable, fixed for only N months, monthly fee, flat bill, cancellation fee (per month left), only if you also buy gas from the supplier (Santanna's lowest prices), new customers only, and promotion not counted. Each offer opens to show the supplier's details and its terms of service.
   - Ask Claude / Ask ChatGPT / Copy for any AI, as in Card Benefits.
   - When none of the next 12 months has a posted rate (Ohio: most periods end December 31, 2026), it shows the latest posted price and its period, and compares offers per kWh only, with no dollar totals.
-  - Checked in the browser for Texas (Oncor, CenterPoint), Massachusetts, Pennsylvania, Ohio, Illinois (Ameren's tiers) and Maryland, with no console errors. Screenshots: `docs/screenshots/`.
-- **Tests** (`npm test`, 24 passing):
+  - Checked in the browser for Texas (Oncor, CenterPoint), Massachusetts, Pennsylvania, Ohio (Ohio Edison, Duke's flat bills and SFE's fee checked by hand, AES Ohio with posted months), Illinois (Ameren's tiers, ComEd with the Plug In Illinois note) and Maryland, with no console errors. Screenshots: `docs/screenshots/`.
+- **Tests** (`npm test`, 30 passing):
+  - Ohio: a trimmed real chart (8 offers covering each odd case, including a gas-bundle-only offer), introductory months from words, months known, fees, flat bills, no-dollar comparisons when no price to compare is posted, and, on the committed data, every utility read and its price to compare agreeing with the table.
   - 8 real EFL layouts.
   - Thresholds, tiers, dates, averages-row quirks.
   - PUCT report parsing.
@@ -53,12 +62,19 @@ The headline finding, reproduced with the real data: for a household that uses a
 - **Household rankings on the real data** (`node tools/market-report.js`, which the weekly PR also posts with 15 random plans to check by hand). Household A uses just under 1,000 kWh in 8 months; household B is always above 1,000. In every area, the plan advertised cheapest ranks 58th to 83rd for household A and costs $376–$596 a year more than the best plan for it. For household B, a bill-credit plan is the cheapest in 5 of 6 areas. In other words the ranking does what it should: credit plans win only for households that reliably reach the threshold.
 - **Repo:** MIT LICENSE, CLAUDE.md with the lab-rules block (identical to `docs/lab-rules.md`), `.gitignore` (covers `.env`), CI, the Security caller, a weekly data workflow that proposes a PR, and Dependabot. actionlint, zizmor and shellcheck pass locally.
 
+## Size of what the site serves
+
+`dist/` after `sh build.sh` (December 23, 2026): **15 files, 1.45 MB, about 160 KB gzipped.** The biggest are `texas-plans.json` (910 KB, 85 KB gzipped) and `oh-offers.json` (391 KB, 47 KB gzipped). A visitor downloads only the page and the chosen state's file, so one visit is at most about 100 KB compressed.
+
+If every choice state were added (about 57 utility areas in 16 states, roughly 100–150 offers each, at Ohio's ~470 bytes per offer with full details), the offer files would total about 3–4 MB (0.4–0.5 MB gzipped), and `dist/` about 5 MB in roughly 30 files. A visit would still load one state's file, under 100 KB compressed for any state but Texas.
+
 ## What doesn't work yet
 
 - **13% of Texas plans aren't priced.** That's 91 the parser couldn't get (download failures and JavaScript pages) and 19 it couldn't match. The site lists them and warns about the likely bill credits. Express Energy, TriEagle and Veteran need a headless browser. Amigo and Tara need their hosts to come back (try again later).
 - **Time-of-use plans use the EFL's assumed share** (for example 35% at night), not the household's. Interval data from Smart Meter Texas would fix this; there is no importer yet.
 - **No ZIP lookup:** you pick your delivery company. No public ZIP-to-area table was found.
-- **Ohio's supplier offers aren't collected,** though each Apples to Apples page has them in HTML. No offers are collected for Pennsylvania, Illinois or Maryland.
+- **No offers are collected for Illinois** (robots.txt, above), **Pennsylvania or Maryland.**
+- **Ohio prices after the known months are unknown,** so a year can't be totaled for most offers. Until January's prices to compare are posted, all but AES Ohio's are compared with the rate that ends December 31, 2026. Ohio's electric-heating price to compare and its government aggregation programs aren't included.
 - **Maryland is partial** (BGE, Pepco, Delmarva and SMECO are missing). Connecticut, New Jersey, New York, New Hampshire, Maine, Rhode Island, Delaware and DC aren't collected.
 - **Cancellation fees "per month remaining"** (Rhythm, BKV: $20 per month) aren't in the CSV's `CancelFee` and aren't parsed, so those plans show no fee.
 - **Taxes, city underground charges and one-time fees** (other than ones the EFL spreads into its averages) aren't included.
@@ -78,14 +94,16 @@ The headline finding, reproduced with the real data: for a household that uses a
    - Ameren's components not adding up.
 5. **The loss figures:** the Massachusetts AG's $87.4M (mass.gov blocks automated reading, so the report itself wasn't read) and the ICC report behind CUB's $206M.
 6. **Wording on the site:** "not financial advice", how traps are described, and the fairness of "Looks cheapest on Power to Choose" next to named providers.
-7. **Terms of use:** none were found for Power to Choose or energyswitchma.gov. A quick note to PUCT and DOER before publishing would be prudent.
+7. **Terms of use:** none were found for Power to Choose, energyswitchma.gov or energychoice.ohio.gov. A quick note to PUCT, DOER and PUCO before publishing would be prudent.
+8. **Illinois:** ask the ICC (Office of Retail Market Development) whether the Plug In Illinois offers can be read automatically, or for an export. Until then they aren't collected.
+9. **Ohio offers:** spot-check a few against the chart (the weekly PR lists 5 at random), especially introductory months read from words and the flat-bill offers.
 
 ## Next steps
 
 1. Owner: create `github.com/dcreey/power-plan-check`, push, and change `status` in the site's `projects.js` from idea when ready.
 2. Read Smart Meter Texas interval CSV / Green Button XML in the browser: real monthly totals in one step, and real time-of-use shares.
 3. Headless-browser fetch for the three JavaScript EFL hosts; parse cancellation fees per month remaining.
-4. Ohio offers from the Apples to Apples HTML; Massachusetts town aggregation by ZIP.
+4. Massachusetts town aggregation by ZIP; Ohio government aggregation; Illinois offers if the ICC allows it.
 5. Missing Maryland utilities and Connecticut once PURA approves January rates; then New Jersey and New York.
 6. The weekly PR already lists 15 random plans to check (the project page promises people check a sample each refresh). Make that check part of merging.
 7. Replace the typical-year shapes with ERCOT's published residential load profiles.

@@ -42,7 +42,7 @@
     { "key": "toledo-edison", "name": "Toledo Edison", "periods": [ { "from": "2026-10-01", "to": "2026-12-31", "cents": 11.26 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=3&RateCode=1" },
     { "key": "aep-ohio", "name": "AEP Ohio (Ohio Power)", "periods": [ { "from": "2026-10-01", "to": "2026-12-31", "cents": 10.19 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=2&RateCode=1" }
    ],
-   "note": "PUCO's Apples to Apples charts, read December 22, 2026. Several periods end December 31, 2026; the January rates weren't posted yet. The charts also list every supplier offer (not collected yet)."
+   "note": "PUCO's Apples to Apples charts, read December 22, 2026. Several periods end December 31, 2026; the January rates weren't posted yet. The supplier offers below come from the same charts, which are read again every week."
   },
   {
    "state": "IL", "name": "Illinois", "term": "Price to compare",
