@@ -78,6 +78,16 @@ button.small { padding: 3px 8px; font-size: 12px; }
 .price { font-size: 19px; }
 ul.alts { margin: 4px 0; padding-left: 18px; }
 ul.alts li { margin: 3px 0; }
+button.pick { font: 600 12px var(--sans); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--accent); background: var(--paper); color: var(--accent); cursor: pointer; white-space: nowrap; }
+button.pick.on { background: var(--accent); color: var(--paper); }
+tr.sel td { background: var(--soft); }
+.verdict { font-size: 17px; margin: 6px 0; }
+.verdict.switch b { color: var(--good, var(--accent)); }
+.verdict.stay b, .verdict.other b { color: var(--ink); }
+.verdict.only-if b { color: var(--warn); }
+ul.why { margin: 4px 0; padding-left: 18px; }
+ul.why li { margin: 3px 0; }
+details.why-more summary { color: var(--accent); font-size: 14px; padding: 4px 0; }
 .card.offer .row { gap: 6px 12px; }
 .card.offer input[type=number] { width: 7em; }
 .card.offer input[type=text] { font: 15px var(--sans); padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }

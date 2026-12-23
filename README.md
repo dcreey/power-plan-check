@@ -38,6 +38,7 @@ python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932
 | --- | --- |
 | `lib/efl.js` | EFL parser: finds every price, classifies it, and resolves the reading against the EFL's own averages |
 | `lib/cost.js` | Cost math, shared by the build, the tests and the website |
+| `lib/verdict.js`, `lib/urlstate.js` | The "Should I switch?" verdict for the selected offer, and the choices kept in the address; shared by the website and the tests |
 | `lib/aicopy.js` | The Copy for AI text and the Ask links (size cap, personal-data toggle, link-length rule), shared by the website and the tests |
 | `tools/` | Fetchers and the data build |
 | `data/texas-plans.json` | Every Texas plan: Power to Choose's facts, the terms read from its EFL, the check, and flags |
