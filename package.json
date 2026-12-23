@@ -6,7 +6,7 @@
   "scripts": {
     "fetch": "node tools/fetch.js",
     "build-data": "node tools/build-data.js",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "check": "node --check tools/*.js lib/*.js site/*.js"
   },
   "engines": {

@@ -1,0 +1,12 @@
+                      Oncor Electric Delivery Company LLC - PUCT Monthly Report
+                                           As of December 1, 2026
+              Class                           Charges                        Unit            Current Charge
+                                   Customer Charge              per Customer per Month      $           1.48
+          Residential              Metering Charge              per Customer per Month      $           2.58
+                                   Volumetric Charges           per kWh                     $      0.069700
+Average Residential Customer Bill (500 kWh)                     Per Month                   $          38.91
+Average Residential Customer Bill (1,000 kWh)                   Per Month                   $          73.76
+Average Residential Customer Bill (2,000 kWh)                   Per Month                   $         143.46
+                                   Customer Charge              per Customer per Month      $           2.34
+      Secondary <= 10 kW           Metering Charge              per Customer per Month      $           4.36
+                                   Volumetric Charges           per kWh                     $      0.054449
