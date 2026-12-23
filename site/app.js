@@ -62,6 +62,42 @@
       src: [['Maryland PSC: electric choice', 'https://www.psc.state.md.us/electricchoice/']],
     },
   };
+  // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
+  // short goes in the "Should I switch?" card, text in the FAQ.
+  const OFTEN = {
+    TX: {
+      short: 'No rule limits how often you can switch, and you have 3 business days to cancel a new plan.',
+      text: 'No rule limits how often you can switch. You can ask for a specific switch date, and you can cancel a new plan without a fee within 3 business days of getting its terms (not when you move in). A provider can put a hold on switching while you\'re on a deferred payment plan, until the amount owed is paid.',
+      src: [['16 TAC §25.474', 'https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-474'], ['16 TAC §25.480', 'https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-480']],
+    },
+    MA: {
+      short: 'No rule limits how often you can switch; you have 3 days to cancel a new contract.',
+      text: 'No rule limits how often you can switch, and there\'s no minimum stay on basic service. You can cancel a new supplier contract without charge until midnight on the third day after its written confirmation arrives.',
+      src: [['M.G.L. c. 164 §1F(8)', 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter164/Section1F']],
+    },
+    OH: {
+      short: 'No rule limits how often you can switch, but each switch waits for a meter reading.',
+      text: 'No rule limits how often you can switch, and there\'s no penalty for going back to the standard price when a contract ends. A switch starts at a meter reading: at Ohio Edison, for example, the request must reach the delivery company at least 12 days before it. You have 7 days from the postmark on the delivery company\'s letter to cancel a switch.',
+      src: [['Ohio Adm. Code 4901:1-10-29', 'https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-10-29'], ['Ohio Edison supplier tariff', 'https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/OE-Supplier-Tariff-Master-FINAL.pdf']],
+    },
+    IL: {
+      short: 'Suppliers can\'t charge a cancellation fee.',
+      ameren: 'If you go back to Ameren Illinois\'s standard price, pick a supplier within about two months or you stay on it for a year.',
+      text: 'You can leave a supplier at any time without a fee, and you have 10 days after the delivery company\'s letter to cancel a new switch. <b>Ameren Illinois:</b> if you go back to its standard price and don\'t choose a supplier by the meter reading at the end of the second full billing month, you must stay on it for 12 months in a row; and if you leave its hourly-price plan, you can\'t rejoin it for 12 months. A supplier can\'t sign up a household that got LIHEAP help in the last 12 months or is on PIPP, except through a town program or a savings-guarantee plan the ICC approved.',
+      src: [['83 Ill. Adm. Code 412.210', 'https://www.ilga.gov/commission/jcar/admincode/083/083004120C02100R.html'], ['412.220', 'https://www.ilga.gov/commission/jcar/admincode/083/083004120C02200R.html'], ['Ameren Rider BGS', 'https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf'], ['Rider RTP', 'https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf'], ['220 ILCS 5/16-115E', 'https://www.ilga.gov/Documents/legislation/ilcs/documents/022000050K16-115E.htm']],
+    },
+    PA: {
+      short: 'No rule limits how often you can switch; a switch takes up to 3 business days.',
+      text: 'No rule limits how often you can switch. The delivery company makes the change within 3 business days of getting the supplier\'s request.',
+      src: [['52 Pa. Code §57.174', 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter57/s57.174.html&d=reduce']],
+    },
+    MD: {
+      short: 'Contracts signed or renewed since 2025 have no cancellation fee; a switch takes up to 3 business days.',
+      text: 'A switch takes effect within 3 business days, but the delivery company needn\'t handle more than 2 sign-ups and 2 cancellations per billing cycle. Supplier contracts signed or renewed from January 1, 2025 can\'t charge a cancellation fee.',
+      src: [['COMAR 20.53.04.02', 'https://www.law.cornell.edu/regulations/maryland/COMAR-20-53-04-02'], ['2024 Laws of Maryland Ch. 537', 'https://mgaleg.maryland.gov/2024RS/Chapters_noln/CH_537_sb0001e.pdf']],
+    },
+  };
+  const oftenHtml = (st) => OFTEN[st] ? `${OFTEN[st].text} <span class="note">Sources: ${OFTEN[st].src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</span>` : '';
   // On average, switchers pay more (the states that measure it).
   const LOSSES = {
     MA: 'Massachusetts households on suppliers lost a net $87.4 million from July 2024 to June 2025 compared with basic service, the Attorney General found.',
@@ -212,9 +248,9 @@
     return `<div class="card switch">${kicker('Should I switch?')}<p>${switchText(st, extra)}</p></div>`;
   }
   function switchText(st, extra) {
-    if (st === 'TX') return 'In most of Texas you must pick a supplier (a retail electric provider); there\'s no utility price to fall back on. So the question is which plan, and when. On a fixed contract, leaving early usually costs its cancellation fee: check your end date (on your bill) and switch near it. If you do nothing when it ends, you move to a month-to-month price that\'s usually higher.';
+    if (st === 'TX') return 'In most of Texas you must pick a supplier (a retail electric provider); there\'s no utility price to fall back on. So the question is which plan, and when. On a fixed contract, leaving early usually costs its cancellation fee: check your end date (on your bill) and switch near it. If you do nothing when it ends, you move to a month-to-month price that\'s usually higher. ' + OFTEN.TX.short;
     const agg = { MA: ' Your town may also run a town program (municipal aggregation); compare its price the same way.', OH: ' Your community may run a government aggregation program; compare its price the same way.', IL: ' Your town may run a municipal aggregation program; compare its rate with the calculator.' }[st] || '';
-    return `You can keep the utility's standard price or buy from a supplier, and on average people who switch pay more. Switching makes sense only when a <b>fixed</b> price is below the price to compare for the <b>whole term</b>, with no or a low cancellation fee, and you check again before it ends: many offers then renew at a higher variable price.${agg} <span class="note">${LOSSES[st] || 'Massachusetts and Illinois, which measure it, find switchers pay more on average.'}${extra ? ' ' + extra : ''}</span>`;
+    return `You can keep the utility's standard price or buy from a supplier, and on average people who switch pay more. Switching makes sense only when a <b>fixed</b> price is below the price to compare for the <b>whole term</b>, with no or a low cancellation fee, and you check again before it ends: many offers then renew at a higher variable price.${agg}${OFTEN[st] ? ' ' + OFTEN[st].short : ''}${view.area === 'ameren-il' ? ' ' + OFTEN.IL.ameren : ''} <span class="note">${LOSSES[st] || 'Massachusetts and Illinois, which measure it, find switchers pay more on average.'}${extra ? ' ' + extra : ''}</span>`;
   }
   const plain = (h) => String(h).replace(/<[^>]+>/g, '');
 
@@ -618,6 +654,7 @@
     $('#listSummary').textContent = r.listSummary;
     $('#listBox').hidden = !r.list;
     $('#faqSwitch').innerHTML = switchText(st);
+    $('#faqOften').innerHTML = oftenHtml(st);
     if (r.afterRender) r.afterRender();
     last = r.makeModel;
     refreshAsk();

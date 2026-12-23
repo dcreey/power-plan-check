@@ -22,3 +22,4 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 - Taxes, one-time fees and city underground charges are not included.
 - The page's address keeps the choices (`?st=TX&area=oncor`, filters `short`, `variable`, `prepaid`, `tou`, `all`, question `q`, calculator `offer`, `fee`, `supplier`), never usage. Its Copy for AI button copies the current view as plain text with sources.
 - Some areas have no supplier choice: Texas city utilities and most co-ops (and El Paso Electric, Entergy Texas, SWEPCO, Xcel), Massachusetts municipal light plants, Ohio co-ops, city systems and PIPP Plus households, Illinois city utilities and co-ops.
+- How often a household can switch, and what can stop it (cancellation windows, Maryland's two sign-ups per billing cycle, Ameren Illinois's 12-month stay, Texas switch-holds, Illinois LIHEAP/PIPP), is in the page's FAQ per state, from the rules listed in SOURCES.md.

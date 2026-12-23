@@ -51,4 +51,4 @@
 36. **Areas without choice** are an extra "Not listed: …" option in the delivery-company list, per state, with the reason and its source (SOURCES.md). No offers are shown there. No ZIP lookup (DECISIONS 11).
 37. **One pair of words:** "delivery company" (can't be changed) and "supplier" (can be; in Texas "retail electric provider" is given once in brackets).
 38. **"How to use this site"** is open on a first visit and closed after; the only thing stored for it is that the visit happened (`ppc:help`).
-
+39. **How often you can switch** (December 23, 2026, the owner's request). One short line per state in "Should I switch?" and a FAQ entry, "How often can I switch?", with its sources. Only rules, statutes and tariffs read for this (SOURCES.md, "How often you can switch") are used; the AI research in `docs/switching-limits.md` is a lead list, not a source. Things it reports that couldn't be read at the source are left out (listed in SOURCES.md).

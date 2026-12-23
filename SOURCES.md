@@ -39,6 +39,26 @@ Every source is public and needs no account. Downloads are cached (`cache/`, not
 | Illinois Power Agency, [customer electric choice](https://ipa.illinois.gov/electricity-procurement/customer-electric-choice.html) | Choice is open to ComEd, Ameren Illinois and MidAmerican customers. |
 | [16 TAC §25.475](https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-475) | No cancellation fee in Texas when a customer moves and gives a forwarding address (FAQ). |
 
+## How often you can switch (cited on the site, read December 23, 2026)
+
+Leads from `docs/switching-limits.md` (an AI agent's research). Only what was read in the source itself is used; "no rule limits how often" means none of these rules sets a limit.
+
+| Source | Used for |
+| --- | --- |
+| [16 TAC §25.474](https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-474) | Texas: a switch can be asked for on a specific date (self-selected switch); 3 federal business days to rescind after getting the terms of service, not for move-ins. |
+| [16 TAC §25.480](https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-480) | Texas: a provider may put a switch-hold on during a deferred payment plan; removed after the deferred balance is paid. |
+| [M.G.L. c. 164 §1F](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter164/Section1F) (8)(a)(ix) | Massachusetts: rescind until midnight on the third day after receiving the written confirmation. |
+| [Ohio Adm. Code 4901:1-10-29](https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-10-29) | Ohio: 7 days from the postmark on the utility's notice to rescind (G(1)(c)); no costs or penalties for returning to the standard offer when a contract ends (I(1)). |
+| [Ohio Edison supplier tariff](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/OE-Supplier-Tariff-Master-FINAL.pdf) | Ohio: a switch is effective on the next meter read date if received at least 12 calendar days before it. |
+| 83 Ill. Adm. Code [412.210](https://www.ilga.gov/commission/jcar/admincode/083/083004120C02100R.html), [412.220](https://www.ilga.gov/commission/jcar/admincode/083/083004120C02200R.html) | Illinois: 10 calendar days after the utility's enrollment notice to rescind; residential customers may end a supplier contract at any time without termination fees. |
+| Ameren Illinois [Rider BGS](https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf) (Sheet 22.002) and [Rider RTP](https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf) (Sheet 27) | A customer returning to BGS who doesn't choose a supplier or RTP by the meter read at the end of the second full billing month stays on BGS for 12 consecutive months; a DS-1 customer leaving RTP can't rejoin it for 12 months. |
+| [220 ILCS 5/16-115E](https://www.ilga.gov/Documents/legislation/ilcs/documents/022000050K16-115E.htm) | Illinois: suppliers can't enroll customers with LIHEAP in the past 12 months or on PIPP, except government aggregation or an ICC-approved savings guarantee plan. |
+| [52 Pa. Code §57.174](https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter57/s57.174.html&d=reduce) | Pennsylvania: the utility makes the change within 3 business days of the enrollment transaction. |
+| [COMAR 20.53.04.02](https://www.law.cornell.edu/regulations/maryland/COMAR-20-53-04-02) | Maryland: enrollments and drops effective within 3 business days (B); the utility needn't process more than two enrollments and two drops per customer per bill cycle (E). |
+| [2024 Laws of Maryland Ch. 537](https://mgaleg.maryland.gov/2024RS/Chapters_noln/CH_537_sb0001e.pdf) (SB 1), §7-510(d)(2) and Section 7 | Maryland: residential suppliers may not charge a cancellation or early termination fee, for agreements entered into or renewed on or after January 1, 2025. A 2026 law (HB 1532) changing contract terms wasn't read. |
+
+Not used, because the source couldn't be read or doesn't say it: Texas switches in 1–4 business days (ERCOT protocols, not read); ComEd's 18-day notice and its hourly-plan (Rate BESH) 12-month lockout and Ameren's 10-day-plus-2 notice (tariffs not found); Massachusetts switching at the next meter read with 2 business days' notice (not in 220 CMR 11.04–11.05); Ohio's one switch per billing month; Maryland's "Do Not Transfer" list.
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.
