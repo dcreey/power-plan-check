@@ -17,20 +17,20 @@
   {
    "state": "PA", "name": "Pennsylvania", "term": "Price to compare",
    "utilities": [
-    { "key": "citizens", "name": "Citizens' Electric", "periods": [ { "from": "2026-12-01", "to": null, "cents": 14.783 } ] },
-    { "key": "duquesne", "name": "Duquesne Light", "periods": [ { "from": "2026-12-01", "to": null, "cents": 14.56 } ] },
-    { "key": "met-ed", "name": "Met-Ed", "periods": [ { "from": "2026-12-01", "to": null, "cents": 14.442 } ] },
-    { "key": "penelec", "name": "Penelec", "periods": [ { "from": "2026-12-01", "to": null, "cents": 13.564 } ] },
-    { "key": "penn-power", "name": "Penn Power", "periods": [ { "from": "2026-12-01", "to": null, "cents": 13.893 } ] },
-    { "key": "peco", "name": "PECO", "periods": [ { "from": "2026-12-01", "to": null, "cents": 12.965 } ] },
-    { "key": "pike", "name": "Pike County Light & Power", "periods": [ { "from": "2026-12-01", "to": null, "cents": 14.63 } ] },
-    { "key": "ppl", "name": "PPL Electric", "periods": [ { "from": "2026-12-01", "to": null, "cents": 14.428 } ] },
-    { "key": "ugi", "name": "UGI Electric", "periods": [ { "from": "2026-12-01", "to": null, "cents": 12.4 } ] },
-    { "key": "wellsboro", "name": "Wellsboro Electric", "periods": [ { "from": "2026-12-01", "to": null, "cents": 13.898 } ] },
-    { "key": "west-penn", "name": "West Penn Power", "periods": [ { "from": "2026-12-01", "to": null, "cents": 12.386 } ] }
+    { "key": "citizens", "name": "Citizens' Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.783 } ] },
+    { "key": "duquesne", "name": "Duquesne Light", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.56 } ] },
+    { "key": "met-ed", "name": "Met-Ed", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.442 } ] },
+    { "key": "penelec", "name": "Penelec", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 13.564 } ] },
+    { "key": "penn-power", "name": "Penn Power", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 13.893 } ] },
+    { "key": "peco", "name": "PECO", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 12.965 } ] },
+    { "key": "pike", "name": "Pike County Light & Power", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.63 } ] },
+    { "key": "ppl", "name": "PPL Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.428 } ] },
+    { "key": "ugi", "name": "UGI Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 12.4 } ] },
+    { "key": "wellsboro", "name": "Wellsboro Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 13.898 } ] },
+    { "key": "west-penn", "name": "West Penn Power", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 12.386 } ] }
    ],
    "source": "https://www.puc.pa.gov/press-release/2026/consumer-reminder-december-1-electric-price-changes-puc-urges-customers-to-review-bills-and-assistance-options",
-   "note": "PA PUC, November 30, 2026. Rates usually change again on June 1 (some utilities quarterly); the end date isn't stated, so treat months after May 2027 as unknown."
+   "note": "PA PUC, November 30, 2026. Default service prices change on June 1 and December 1 (a few utilities more often), so months from June 2027 are shown as unknown."
   },
   {
    "state": "OH", "name": "Ohio", "term": "Price to compare (standard service offer)",

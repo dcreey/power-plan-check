@@ -163,6 +163,9 @@
     });
     html += '</tbody></table>';
     if (!o.all && shown.length > 25) html += `<button type="button" class="ghost" id="showAll">Show all ${shown.length}</button>`;
+    // The plans that look cheapest on Power to Choose (sorted by the 1,000 kWh price), and what they'd cost you.
+    const lure = ad.slice(0, 5);
+    html += `<h3>The plans that look cheapest on Power to Choose</h3><p class="note">Power to Choose sorts by the price at exactly 1,000 kWh. Here's what those plans would cost you.</p><table class="plans"><thead><tr><th>Plan</th><th class="n">Advertised</th><th class="n">Your year</th><th class="n">Rank for you</th><th>Why</th></tr></thead><tbody>${lure.map((x) => `<tr><td><b>${esc(x.p.rep)}</b> · ${esc(x.p.product)}</td><td class="n">${x.p.csvCents[1]}¢</td><td class="n">${money(x.total)}</td><td class="n">#${shown.indexOf(x) + 1}</td><td>${flagsHtml(x) || '<span class="note">Simple pricing</span>'}</td></tr>`).join('')}</tbody></table>`;
     if (unpriced.length) {
       const dips = unpriced.filter((p) => p.csvDip >= 2);
       html += `<details class="unpriced"><summary>${unpriced.length} plans in this area couldn't be priced${dips.length ? `, ${dips.length} of them with signs of a bill credit at 1,000 kWh` : ''}</summary><p class="note">Their facts label couldn't be downloaded or read, or the terms read from it didn't reproduce its own prices. They're left out rather than guessed.</p><ul>${unpriced.map((p) => `<li>${esc(p.rep)} · ${esc(p.product)}: advertised ${p.csvCents.join('¢ / ')}¢ at 500 / 1,000 / 2,000 kWh${p.csvDip >= 2 ? ' <span class="flag bad">1,000 kWh price far below the others: likely a bill credit</span>' : ''} · <a href="${esc(p.efl)}" rel="noopener noreferrer" target="_blank">facts label</a> <span class="note">(${esc(p.parseError)})</span></li>`).join('')}</ul></details>`;
@@ -301,12 +304,29 @@
   $('#results').addEventListener('click', (e) => { if (e.target.id === 'showAll') { state.opts.all = true; render(); } });
   $('#state').addEventListener('change', async () => { state.area = null; await setupArea(); save(); render(); });
   $('#area').addEventListener('change', () => { areaNote(); save(); render(); });
-  $('#months').addEventListener('input', () => { save(); clearTimeout(state.t); state.t = setTimeout(render, 250); });
+  $('#months').addEventListener('input', () => { $('#annual').value = readMonths().reduce((a, b) => a + b, 0); save(); clearTimeout(state.t); state.t = setTimeout(render, 250); });
   $('#fillTypical').addEventListener('click', fillTypical);
+  // A link can carry the numbers after "#" (never sent to the server): #TX/oncor/960,900,... (Jan..Dec).
+  function fromHash() {
+    const m = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (m.length < 3 || ![...$('#state').options].some((o) => o.value === m[0])) return false;
+    const months = m[2].split(',').map((x) => Math.max(0, Math.round(+x || 0)));
+    if (months.length !== 12) return false;
+    $('#state').value = m[0];
+    state.area = m[1];
+    state.months = months;
+    return true;
+  }
   (async () => {
+    fromHash();
     await setupArea();
-    if (state.months && state.months.some((x) => x > 0)) writeMonths(state.months);
+    if (state.months && state.months.some((x) => x > 0)) { writeMonths(state.months); $('#annual').value = state.months.reduce((a, b) => a + b, 0); }
     else fillTypical();
     render();
   })();
+  window.addEventListener('hashchange', async () => { if (fromHash()) { await setupArea(); writeMonths(state.months); save(); render(); } });
+  $('#copyLink').addEventListener('click', async () => {
+    const url = location.href.split('#')[0] + '#' + [$('#state').value, $('#area').value, readMonths().join(',')].join('/');
+    try { await navigator.clipboard.writeText(url); toast('Link copied. Your numbers are in the part after #, which stays in the browser.'); } catch { location.hash = url.split('#')[1]; toast('The link is in the address bar.'); }
+  });
 })();

@@ -62,3 +62,4 @@ footer { border-top: 1px solid var(--line); margin-top: 50px; padding: 18px 0 40
 #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 #toast.on { opacity: 1; }
 @media (max-width: 700px) { h1 { font-size: 30px; } .plans th:nth-child(5), .plans td:nth-child(5) { display: none; } }
+button.small { padding: 3px 8px; font-size: 12px; }
