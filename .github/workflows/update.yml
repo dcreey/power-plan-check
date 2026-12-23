@@ -34,6 +34,7 @@ jobs:
           node tools/fetch-tdu.js
           node tools/fetch-ma.js
           node tools/fetch-oh.js --refresh || echo "::warning::Ohio fetch failed; keeping last week's Ohio data"
+          node tools/fetch-il.js --refresh || echo "::warning::Illinois price-to-compare history fetch failed; keeping last week's"
           node tools/build-data.js
           npm test
       - name: Propose a pull request

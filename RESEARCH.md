@@ -44,3 +44,76 @@
 - **Maryland:** Potomac Edison 12.433¢ through May 31, 2027 (FirstEnergy). BGE, Pepco, Delmarva and SMECO weren't collected.
 - **Connecticut:** January 1, 2027 standard service rates were filed (reported as Eversource 14.929¢ and UI 15.65¢) but not approved when checked. EnergizeCT blocks automated access.
 - Secondary "rate" sites (electricityrates.com, fedratecalc, and similar) often disagree with official numbers or with each other. Only official sources are used.
+
+## Illinois alternatives
+
+Plug In Illinois's offer list is served from icc.illinois.gov, whose robots.txt is `User-agent: *` / `Disallow: /` (checked December 23, 2026; only the ICC's own Elastic and Siteimprove crawlers are allowed). Here is what else was checked, and what can be used.
+
+1. **Other ICC sources.**
+   - Everything on icc.illinois.gov is covered by that robots.txt, every path and not just `/plugin/`. That includes:
+     - Plug In Illinois's municipal aggregation list (`/plugin/MunicipalAggrigationList`)
+     - its list of suppliers (`/plugin/suppliers`)
+     - the monthly Complaint Scorecards and the switching statistics (`/downloads/public/`)
+     - e-Docket
+   - None of these were read.
+   - **The ORMD 2026 annual report (Section 20-110) can be used.** The ICC files it with the General Assembly, and ilga.gov publishes it ([PDF](https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7101RSGAEmail15943RSGAAttachORMD%20Section%2020-110%20Report%202026.pdf)). ilga.gov's robots.txt allows `/Documents/`, with a 10-second crawl delay. This is the legislature publishing a public report, not a way around the ICC's rule. It covers June 2025 to May 2026:
+     - 1.14 million residential customers were on supplier service in May 2026: 19.1% of ComEd's customers and 39.9% of Ameren's.
+     - Residential supplier customers paid $6.46 million a month more than ComEd's price to compare including the adjustment, and $10.73 million more than Ameren's. That is about $206 million a year, which confirms the Citizens Utility Board's figure. Per kWh, that's 1.28¢ more in ComEd's area and 3.05¢ more in Ameren's (1.82¢ and 2.43¢ without the adjustment).
+     - Offers posted on Plug In Illinois in May 2026: 48 for ComEd and 15 for Ameren. The average fixed offer was 11.94¢. Posting is voluntary, and suppliers must honor the prices they post.
+     - The average aggregation rate was 8.66¢ in ComEd's area and 11.962¢ in Ameren's, excluding green programs and those that match the price to compare. 443 programs were active.
+     - Rates suppliers actually charged ranged from 2.2¢ to 38¢. Fees ranged from $0.25 a day to $9.99 a month, and flat bills from $19.99 to $273 a month.
+     - Per-supplier annual rate reports are "available upon request" (footnote 16).
+   - The ORMD's ComEd price including the adjustment for May 2026 (17.826¢, Table 18) matches Plug In Illinois's history (9.660 + 8.166). The tests check this.
+2. **Plug In Illinois's own host (plugin.illinois.gov)** allows all agents. Its **historical prices to compare** cover ComEd and Ameren every month since January 2017, with each month's Purchased Electricity Adjustment (PEA), and come as PDF and Excel. The PDF is now read weekly (`tools/fetch-il.js`).
+   - Over 2026, ComEd's adjustment averaged **+1.03¢** (from -1.55¢ to +8.17¢ in May). Ameren's averaged -0.17¢. The earlier note that ComEd's adjustment would "average near zero" was wrong and has been corrected.
+3. **Citizens Utility Board.**
+   - Its robots.txt allows reading, but its pages say "All Rights Reserved" and no reuse terms were found, so its facts are cited and linked, never copied.
+   - Its August 26, 2026 review of the state's aggregation list found 434 active, priced programs:
+     - Ameren: 245 of 259 priced above Ameren's rate.
+     - ComEd: 6 of 175 above, 89 below, 70 matching ComEd's price and 10 nearly equal.
+   - It publishes no data file, and it gives the $2.3 billion lost since 2015.
+4. **Illinois Attorney General.** illinoisattorneygeneral.gov has no robots.txt (404), and no terms-of-use page was found. Its press releases give a citable list of actions against suppliers and their marketing vendors:
+   - Rushmore Energy, June 4, 2026: $500,000, no marketing until December 15, 2029.
+   - Clearview Electric, September 8, 2025: $8.4 million, permanent ban.
+   - Direct Energy Services, April 17, 2025: $12 million, 12-month ban.
+   - Spark Energy, January 16, 2025: lawsuit, pending.
+   - Palmco Power IL (Indra Energy), December 18, 2024: $3.5 million, 18-month ban.
+   - Teleperformance, a vendor, September 23, 2024: $10 million, no supplier marketing through July 31, 2026.
+   - Residents Energy, October 2, 2023: lawsuit, pending.
+   - The April 2025 release also lists eight suppliers settled with earlier, without dates or amounts.
+
+   These are stored in `data/il-enforcement.json` with each release's URL.
+5. **ComEd and Ameren.**
+   - Their prices to compare are already used.
+   - comed.com is a JavaScript application; its robots.txt request returns the app page.
+   - ameren.com's robots.txt allows reading.
+   - Neither was found to publish its own list of suppliers serving its area, nor any per-supplier customer counts or prices. Those are in the ORMD report only as totals.
+6. **Suppliers' own sites.** Robots.txt was checked for 10 large suppliers:
+   - Inspire Clean Energy disallows everything.
+   - Ambit disallows `/rates-and-plans/illinois`.
+   - Verde disallows its utility pages.
+   - CleanChoice returned 403.
+   - Constellation, IGS, Just Energy and XOOM allow most paths.
+
+   Most show prices only after a ZIP code is entered (a form), their terms weren't reviewed, and, unlike Plug In Illinois postings, those prices carry no duty to honor them. **Not recommended.**
+7. **Illinois Power Agency and aggregation.**
+   - ipa.illinois.gov allows reading, but it publishes no per-town rates; the IPA's aggregation role is procurement guidance.
+   - Per-town rates are on each town's or broker's own pages (for example Good Energy notices for Clinton and Alton), scattered and often out of date, or in the ICC's list, which is blocked.
+   - Third-party copies of the ICC list (electricchoice.com and similar) aren't used, because they're built from the blocked list and have their own terms.
+8. **Asking the ICC.** A draft request is in `docs/illinois-request.md`, for the owner to send. It asks for:
+   - permission or a feed for the offer, aggregation and supplier lists
+   - the complaint scorecards
+   - the per-supplier annual rate reports
+
+   The strongest ask is the rate reports, which the report says are available on request.
+
+**Recommendation:** for each Illinois household, combine:
+
+- the utility's price to compare for the months ahead
+- **what utility customers actually paid over the last 12 months**, adjustment included, priced at the household's own usage
+- the ICC's finding that supplier customers paid more on average
+- the statewide aggregation figures, with a link to the state's list so people can find their town's rate
+- the calculator, which takes any offer or town rate and compares it both ways
+- the Attorney General's actions, matched to a supplier name the user types
+
+Build nothing that reads icc.illinois.gov, and send the ICC request. Everything above is built except the request, which is the owner's to send.

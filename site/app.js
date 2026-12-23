@@ -221,6 +221,42 @@
     return h + '</tbody></table>';
   }
 
+  // ---------- Illinois ----------
+  // The past 12 months of the utility's price to compare with each month's adjustment (what utility customers
+  // actually paid), statewide figures on suppliers and town aggregation, and the Attorney General's actions.
+  // Plug In Illinois's offer and aggregation lists are served from icc.illinois.gov, which asks automated tools
+  // not to read it, so they're linked rather than shown.
+  const fmtMonth = (m) => `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
+  async function illinoisContext(util, s) {
+    const [hist, enf] = await Promise.all([getJson(s.historyFile), getJson(s.enforcementFile)]);
+    const rows = hist[util.key === 'comed' ? 'comed' : 'ameren'];
+    const byCal = readMonths();
+    const past = PPCOffers.pastCompare(rows, byCal, { cents: 0 }, 12);
+    const last = rows.slice(-12);
+    let h = `<h3>What ${esc(util.name)}'s customers actually paid, ${fmtMonth(past.from)} to ${fmtMonth(past.to)}</h3>
+      <p class="note">The price to compare plus each month's Purchased Electricity Adjustment, which the utility sets after the fact (a charge when positive, a credit when negative). From Plug In Illinois's <a href="${esc(hist.source)}" rel="noopener noreferrer" target="_blank">historical prices to compare</a>.</p>
+      <table class="mini"><tr><th></th>${last.map((r) => `<th>${MONTHS[+r.month.slice(5, 7) - 1]}</th>`).join('')}</tr>
+      <tr><td>Price</td>${last.map((r) => `<td>${r.cents}${r.above800 != null ? `/${r.above800}` : ''}</td>`).join('')}</tr>
+      <tr><td>Adj.</td>${last.map((r) => `<td>${r.pea > 0 ? '+' : ''}${r.pea}</td>`).join('')}</tr></table>
+      <p>At your usage, supply from ${esc(util.name)} over those 12 months would have cost about <b>${money(past.utility)}</b> (${past.kwh ? ((past.utility * 100) / past.kwh).toFixed(2) : '0'}¢ per kWh, adjustment included).${util.key === 'ameren-il' ? ' Ameren\'s rate above 800 kWh applies October to May.' : ''}</p>`;
+    if (s.aggregation) h += `<h3>Town programs (municipal aggregation)</h3><p>${esc(s.aggregation.text)} ${s.aggregation.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.by)}</a>`).join(' · ')}</p><p class="note">Your town's current rate is on <a href="${esc(s.aggregation.list)}" rel="noopener noreferrer" target="_blank">Plug In Illinois's list of aggregation communities</a>; enter it below to compare.</p>`;
+    h += `<h3>Supplier offers</h3><p class="note">Suppliers post offers on <a href="https://plugin.illinois.gov/your-available-choices/offers-begin.html" rel="noopener noreferrer" target="_blank">Plug In Illinois</a> and must honor those prices. They aren't collected here: the server that provides them (icc.illinois.gov) asks automated tools not to read it. Enter one below.</p>`;
+    const banText = (a) => (a.banUntil === 'permanent' ? 'Permanent ban on marketing in Illinois.' : a.banUntil ? `${a.ban} (to ${a.banUntil}).` : a.ban ? `${a.ban}${a.banEndedAbout ? `, which ended about ${a.banEndedAbout}` : ''}.` : '');
+    h += `<details class="unpriced"><summary><b>Illinois Attorney General actions against suppliers</b> (${enf.actions.length}, checked ${esc(enf.checked)})</summary><p class="note">${esc(enf.about)}</p><ul>${enf.actions.map((a) => `<li><b>${esc(a.name)}</b>${a.dba ? ` (${esc(a.dba)})` : ''}, ${esc(a.role)}: ${a.type === 'lawsuit' ? `sued ${esc(a.date)}, pending as of ${esc(enf.checked)}` : `${esc(a.type)} ${esc(a.date)}${a.amount ? `, $${(a.amount / 1e6).toLocaleString('en-US')} million` : ''}`}. ${esc(a.summary)} ${esc(banText(a))} <a href="${esc(a.source)}" rel="noopener noreferrer" target="_blank">Release</a></li>`).join('')}</ul><p class="note">${esc(enf.earlierSettled.text)} ${enf.earlierSettled.names.map(esc).join(', ')}. ${esc(enf.total.text)}</p></details>`;
+    return { html: h, rows, byCal, enf, util };
+  }
+  function illinoisOffer(il, c, f, supplier) {
+    const pastEl = $('#offerPast'), warnEl = $('#offerWarn');
+    if (c) {
+      const p = PPCOffers.pastCompare(il.rows, il.byCal, { cents: c, monthlyFee: f }, 12);
+      pastEl.innerHTML = `Over the last 12 months (${fmtMonth(p.from)} to ${fmtMonth(p.to)}), at your usage, this price would have cost <b>${money(p.offer)}</b> vs <b>${money(p.utility)}</b> on ${esc(il.util.name)}'s rate with its adjustments: <b>${money(Math.abs(p.diff))} ${p.diff > 0 ? 'more' : 'less'}</b>. The past doesn't set future prices, but it shows how the offer compares with what utility customers really paid.`;
+    } else pastEl.textContent = '';
+    const hits = PPCOffers.matchActions(supplier, il.enf);
+    warnEl.innerHTML = hits.length ? hits.map((x) => (x.kind === 'action'
+      ? `<span class="flag bad">Illinois Attorney General: ${x.a.type === 'lawsuit' ? 'lawsuit (allegations, pending) against' : esc(x.a.type) + ' with'} ${esc(x.a.name)}, ${esc(x.a.date)}</span> <a href="${esc(x.a.source)}" rel="noopener noreferrer" target="_blank">read it</a>`
+      : `<span class="flag warn">Illinois Attorney General lists ${esc(x.name)} among suppliers it settled with earlier</span> <a href="${esc(il.enf.earlierSettled.source)}" rel="noopener noreferrer" target="_blank">source</a>`)).join('<br>') + `<br><span class="note">${esc(il.enf.matchNote)}</span>` : '';
+  }
+
   async function renderOther(months, st) {
     const d = await getJson('default-rates.json');
     const s = d.states.find((x) => x.state === st);
@@ -282,19 +318,26 @@
     } else if (st === 'OH' && oh) {
       html += ohioOffers(oh, months, rates, latest);
     }
-    if (st === 'IL') html += `<p class="note">Illinois supplier offers are listed on <a href="https://plugin.illinois.gov/your-available-choices/offers-begin.html" rel="noopener noreferrer" target="_blank">Plug In Illinois</a>. They aren't collected here: the server that provides them (icc.illinois.gov) asks automated tools not to read it. Enter an offer below to compare it.</p>`;
+    let il = null;
+    if (st === 'IL') {
+      il = await illinoisContext(util, s);
+      html += il.html;
+    }
     if (st !== 'MA') {
-      html += `<div class="offer"><p>Got an offer from a supplier? Enter it to compare with the standard rate at your usage.</p>
+      html += `<div class="offer"><p>${st === 'IL' ? 'Got an offer from a supplier, or want to check your town\'s aggregation rate? Enter it to compare with the utility\'s rate at your usage.' : 'Got an offer from a supplier? Enter it to compare with the standard rate at your usage.'}</p>
         <label>Price (¢ per kWh) <input id="offerC" type="number" step="0.001" min="0" max="100" value="${esc(state.offerC || '')}"></label>
         <label>Monthly fee ($) <input id="offerF" type="number" step="0.01" min="0" max="100" value="${esc(state.offerF || '')}"></label>
-        <p id="offerOut"></p></div>`;
+        ${st === 'IL' ? `<label>Supplier (optional) <input id="offerS" type="text" maxlength="80" autocomplete="off" value="${esc(state.offerS || '')}"></label>` : ''}
+        <p id="offerOut"></p><p id="offerPast"></p><p id="offerWarn"></p></div>`;
     }
     $('#results').innerHTML = html;
     const oc = $('#offerC');
     if (oc) {
       const upd = () => {
         state.offerC = $('#offerC').value; state.offerF = $('#offerF').value;
+        if ($('#offerS')) state.offerS = $('#offerS').value;
         const c = +state.offerC, f = +state.offerF || 0;
+        if (il) illinoisOffer(il, c, f, state.offerS || '');
         if (!c) { $('#offerOut').textContent = ''; return; }
         if (!knownN) {
           if (latestCents == null) { $('#offerOut').textContent = ''; return; }
@@ -308,6 +351,7 @@
       };
       $('#offerC').addEventListener('input', upd);
       $('#offerF').addEventListener('input', upd);
+      if ($('#offerS')) $('#offerS').addEventListener('input', upd);
       upd();
     }
     state.lastOther = { s, util, rates, ptcTotal, knownN, latest, rateText, periodText };

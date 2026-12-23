@@ -12,6 +12,8 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 - [Default rates](data/default-rates.json): utilities' standard supply rates ("price to compare") in Massachusetts, Pennsylvania, Ohio, Illinois and Maryland, with source and period.
 - [Massachusetts offers](data/ma-offers.json): supplier offers per utility from energyswitchma.gov, with basic service rates.
 - [Ohio offers](data/oh-offers.json): every residential supplier offer per utility from PUCO's Apples to Apples charts (rate, fixed or variable, term, introductory months, monthly fee, cancellation fee, promotions), with each chart's price to compare.
+- [Illinois price history](data/il-ptc-history.json): ComEd and Ameren price to compare and monthly Purchased Electricity Adjustment since January 2017, from Plug In Illinois.
+- [Illinois Attorney General actions](data/il-enforcement.json): settlements, consent judgments and pending lawsuits against electricity suppliers, each with its press release.
 - [Parse report](data/parse-report.json): how many EFLs were read, and every failure with its reason.
 
 ## Notes

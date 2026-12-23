@@ -3,67 +3,416 @@
  "collected": "2026-12-22",
  "states": [
   {
-   "state": "MA", "name": "Massachusetts", "term": "Basic service",
-   "losses": { "text": "Residential customers who switched to competitive supply paid $87.4 million more than basic service from July 2024 to June 2025, and $738.7 million more over ten years.", "source": "https://www.mass.gov/news/new-report-massachusetts-residents-lost-over-738-million-through-competitive-electric-supply-contracts-over-the-last-decade", "by": "Massachusetts Attorney General" },
+   "state": "MA",
+   "name": "Massachusetts",
+   "term": "Basic service",
+   "losses": {
+    "text": "Residential customers who switched to competitive supply paid $87.4 million more than basic service from July 2024 to June 2025, and $738.7 million more over ten years.",
+    "source": "https://www.mass.gov/news/new-report-massachusetts-residents-lost-over-738-million-through-competitive-electric-supply-contracts-over-the-last-decade",
+    "by": "Massachusetts Attorney General"
+   },
    "offersFile": "ma-offers.json",
    "utilities": [
-    { "key": "eversource-east", "name": "Eversource (Eastern MA, formerly NSTAR)", "periods": [ { "from": "2026-08-01", "to": "2027-01-31", "cents": 17.323 }, { "from": "2027-02-01", "to": "2027-07-31", "cents": 15.576 } ], "source": "https://www.energyswitchma.gov/" },
-    { "key": "eversource-west", "name": "Eversource (Western MA, formerly WMECo)", "periods": [ { "from": "2026-08-01", "to": "2027-01-31", "cents": 15.934 }, { "from": "2027-02-01", "to": "2027-07-31", "cents": 14.854 } ], "source": "https://www.energyswitchma.gov/" },
-    { "key": "national-grid", "name": "National Grid", "periods": [ { "from": "2026-08-01", "to": "2027-01-31", "cents": 17.185 }, { "from": "2027-02-01", "to": "2027-07-31", "cents": 16.077 } ], "source": "https://www.energyswitchma.gov/", "note": "Fixed basic service option, as energyswitchma.gov lists it. National Grid also offers a monthly variable option." },
-    { "key": "national-grid-nantucket", "name": "National Grid (Nantucket)", "periods": [ { "from": "2026-08-01", "to": "2027-01-31", "cents": 17.185 }, { "from": "2027-02-01", "to": "2027-07-31", "cents": 16.077 } ], "source": "https://www.energyswitchma.gov/" },
-    { "key": "unitil", "name": "Unitil (Fitchburg Gas & Electric)", "periods": [ { "from": "2026-08-01", "to": "2027-01-31", "cents": 18.921 }, { "from": "2027-02-01", "to": "2027-07-31", "cents": 14.464 } ], "source": "https://www.energyswitchma.gov/" }
+    {
+     "key": "eversource-east",
+     "name": "Eversource (Eastern MA, formerly NSTAR)",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 17.323
+      },
+      {
+       "from": "2027-02-01",
+       "to": "2027-07-31",
+       "cents": 15.576
+      }
+     ],
+     "source": "https://www.energyswitchma.gov/"
+    },
+    {
+     "key": "eversource-west",
+     "name": "Eversource (Western MA, formerly WMECo)",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 15.934
+      },
+      {
+       "from": "2027-02-01",
+       "to": "2027-07-31",
+       "cents": 14.854
+      }
+     ],
+     "source": "https://www.energyswitchma.gov/"
+    },
+    {
+     "key": "national-grid",
+     "name": "National Grid",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 17.185
+      },
+      {
+       "from": "2027-02-01",
+       "to": "2027-07-31",
+       "cents": 16.077
+      }
+     ],
+     "source": "https://www.energyswitchma.gov/",
+     "note": "Fixed basic service option, as energyswitchma.gov lists it. National Grid also offers a monthly variable option."
+    },
+    {
+     "key": "national-grid-nantucket",
+     "name": "National Grid (Nantucket)",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 17.185
+      },
+      {
+       "from": "2027-02-01",
+       "to": "2027-07-31",
+       "cents": 16.077
+      }
+     ],
+     "source": "https://www.energyswitchma.gov/"
+    },
+    {
+     "key": "unitil",
+     "name": "Unitil (Fitchburg Gas & Electric)",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 18.921
+      },
+      {
+       "from": "2027-02-01",
+       "to": "2027-07-31",
+       "cents": 14.464
+      }
+     ],
+     "source": "https://www.energyswitchma.gov/"
+    }
    ]
   },
   {
-   "state": "PA", "name": "Pennsylvania", "term": "Price to compare",
+   "state": "PA",
+   "name": "Pennsylvania",
+   "term": "Price to compare",
    "utilities": [
-    { "key": "citizens", "name": "Citizens' Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.783 } ] },
-    { "key": "duquesne", "name": "Duquesne Light", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.56 } ] },
-    { "key": "met-ed", "name": "Met-Ed", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.442 } ] },
-    { "key": "penelec", "name": "Penelec", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 13.564 } ] },
-    { "key": "penn-power", "name": "Penn Power", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 13.893 } ] },
-    { "key": "peco", "name": "PECO", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 12.965 } ] },
-    { "key": "pike", "name": "Pike County Light & Power", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.63 } ] },
-    { "key": "ppl", "name": "PPL Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 14.428 } ] },
-    { "key": "ugi", "name": "UGI Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 12.4 } ] },
-    { "key": "wellsboro", "name": "Wellsboro Electric", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 13.898 } ] },
-    { "key": "west-penn", "name": "West Penn Power", "periods": [ { "from": "2026-12-01", "to": "2027-05-31", "cents": 12.386 } ] }
+    {
+     "key": "citizens",
+     "name": "Citizens' Electric",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 14.783
+      }
+     ]
+    },
+    {
+     "key": "duquesne",
+     "name": "Duquesne Light",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 14.56
+      }
+     ]
+    },
+    {
+     "key": "met-ed",
+     "name": "Met-Ed",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 14.442
+      }
+     ]
+    },
+    {
+     "key": "penelec",
+     "name": "Penelec",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 13.564
+      }
+     ]
+    },
+    {
+     "key": "penn-power",
+     "name": "Penn Power",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 13.893
+      }
+     ]
+    },
+    {
+     "key": "peco",
+     "name": "PECO",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 12.965
+      }
+     ]
+    },
+    {
+     "key": "pike",
+     "name": "Pike County Light & Power",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 14.63
+      }
+     ]
+    },
+    {
+     "key": "ppl",
+     "name": "PPL Electric",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 14.428
+      }
+     ]
+    },
+    {
+     "key": "ugi",
+     "name": "UGI Electric",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 12.4
+      }
+     ]
+    },
+    {
+     "key": "wellsboro",
+     "name": "Wellsboro Electric",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 13.898
+      }
+     ]
+    },
+    {
+     "key": "west-penn",
+     "name": "West Penn Power",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 12.386
+      }
+     ]
+    }
    ],
    "source": "https://www.puc.pa.gov/press-release/2026/consumer-reminder-december-1-electric-price-changes-puc-urges-customers-to-review-bills-and-assistance-options",
    "note": "PA PUC, November 30, 2026. Default service prices change on June 1 and December 1 (a few utilities more often), so months from June 2027 are shown as unknown."
   },
   {
-   "state": "OH", "name": "Ohio", "term": "Price to compare (standard service offer)",
+   "state": "OH",
+   "name": "Ohio",
+   "term": "Price to compare (standard service offer)",
    "utilities": [
-    { "key": "aes-ohio", "name": "AES Ohio", "periods": [ { "from": "2026-06-01", "to": "2027-05-31", "cents": 10.86 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=9&RateCode=1" },
-    { "key": "duke-ohio", "name": "Duke Energy Ohio", "periods": [ { "from": "2026-12-01", "to": "2026-12-31", "cents": 10.49 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=4&RateCode=1" },
-    { "key": "ohio-edison", "name": "Ohio Edison", "periods": [ { "from": "2026-10-01", "to": "2026-12-31", "cents": 11.07 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=7&RateCode=1" },
-    { "key": "illuminating", "name": "The Illuminating Company", "periods": [ { "from": "2026-10-01", "to": "2026-12-31", "cents": 11.24 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=6&RateCode=1" },
-    { "key": "toledo-edison", "name": "Toledo Edison", "periods": [ { "from": "2026-10-01", "to": "2026-12-31", "cents": 11.26 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=3&RateCode=1" },
-    { "key": "aep-ohio", "name": "AEP Ohio (Ohio Power)", "periods": [ { "from": "2026-10-01", "to": "2026-12-31", "cents": 10.19 } ], "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=2&RateCode=1" }
+    {
+     "key": "aes-ohio",
+     "name": "AES Ohio",
+     "periods": [
+      {
+       "from": "2026-06-01",
+       "to": "2027-05-31",
+       "cents": 10.86
+      }
+     ],
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=9&RateCode=1"
+    },
+    {
+     "key": "duke-ohio",
+     "name": "Duke Energy Ohio",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2026-12-31",
+       "cents": 10.49
+      }
+     ],
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=4&RateCode=1"
+    },
+    {
+     "key": "ohio-edison",
+     "name": "Ohio Edison",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2026-12-31",
+       "cents": 11.07
+      }
+     ],
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=7&RateCode=1"
+    },
+    {
+     "key": "illuminating",
+     "name": "The Illuminating Company",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2026-12-31",
+       "cents": 11.24
+      }
+     ],
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=6&RateCode=1"
+    },
+    {
+     "key": "toledo-edison",
+     "name": "Toledo Edison",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2026-12-31",
+       "cents": 11.26
+      }
+     ],
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=3&RateCode=1"
+    },
+    {
+     "key": "aep-ohio",
+     "name": "AEP Ohio (Ohio Power)",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2026-12-31",
+       "cents": 10.19
+      }
+     ],
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=2&RateCode=1"
+    }
    ],
    "note": "PUCO's Apples to Apples charts, read December 22, 2026. Several periods end December 31, 2026; the January rates weren't posted yet. The supplier offers below come from the same charts, which are read again every week."
   },
   {
-   "state": "IL", "name": "Illinois", "term": "Price to compare",
-   "losses": { "text": "ComEd and Ameren residential customers with alternative suppliers paid more than $206 million more than the utilities' rates over the last year, and more than $2.3 billion since 2015 (Citizens Utility Board's reading of the Illinois Commerce Commission's annual report).", "source": "https://www.citizensutilityboard.org/blog/2026/08/10/cub-review-of-state-data-comed-ameren-residential-customers-have-lost-more-than-2-3-billion-to-alternative-power-suppliers-over-last-decade/", "by": "Citizens Utility Board" },
+   "state": "IL",
+   "name": "Illinois",
+   "term": "Price to compare",
+   "losses": {
+    "text": "From June 2025 to May 2026, residential customers of alternative suppliers paid about $17.2 million a month more than the utilities' price to compare including the monthly adjustment ($6.46 million in ComEd's area, $10.73 million in Ameren's), about $206 million for the year: 1.28¢ per kWh more in ComEd's area and 3.05¢ more in Ameren's (Illinois Commerce Commission, Office of Retail Market Development, 2026 annual report). The Citizens Utility Board puts the total since 2015 at more than $2.3 billion.",
+    "source": "https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7101RSGAEmail15943RSGAAttachORMD%20Section%2020-110%20Report%202026.pdf",
+    "by": "ICC 2026 annual report (via ilga.gov)"
+   },
    "utilities": [
-    { "key": "comed", "name": "ComEd", "periods": [ { "from": "2026-10-01", "to": "2027-05-31", "cents": 10.103 } ], "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html", "note": "Supply 8.413¢ + transmission 1.69¢. Excludes the monthly purchased electricity adjustment, expected to average near zero." },
-    { "key": "ameren-il", "name": "Ameren Illinois", "periods": [ { "from": "2026-10-01", "to": "2027-05-31", "tiers": [ { "from": 0, "to": 800, "cents": 10.441 }, { "from": 800, "to": null, "cents": 8.262 } ] } ], "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-ameren-illinois.html", "note": "Non-summer rate, tiered by monthly use. The page's components don't add up to its totals; the totals are used." }
-   ]
+    {
+     "key": "comed",
+     "name": "ComEd",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2027-05-31",
+       "cents": 10.103
+      }
+     ],
+     "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html",
+     "note": "Supply 8.413¢ + transmission 1.69¢. ComEd also adds or credits a Purchased Electricity Adjustment each month, set after the fact; it averaged +1.03¢ over 2026 (from -1.55¢ to +8.17¢). It isn't included in future months."
+    },
+    {
+     "key": "ameren-il",
+     "name": "Ameren Illinois",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2027-05-31",
+       "tiers": [
+        {
+         "from": 0,
+         "to": 800,
+         "cents": 10.441
+        },
+        {
+         "from": 800,
+         "to": null,
+         "cents": 8.262
+        }
+       ]
+      }
+     ],
+     "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-ameren-illinois.html",
+     "note": "Non-summer rate, tiered by monthly use. The page's components don't add up to its totals; the totals are used. Ameren's monthly Purchased Electricity Adjustment averaged -0.17¢ over 2026; it isn't included in future months."
+    }
+   ],
+   "historyFile": "il-ptc-history.json",
+   "enforcementFile": "il-enforcement.json",
+   "aggregation": {
+    "text": "Many Illinois towns buy electricity for their residents (municipal aggregation). From June 2025 to May 2026 the average aggregation rate was 8.66¢ per kWh in ComEd's area and 11.962¢ in Ameren's, not counting green programs or ones that match the utility's price (ICC 2026 annual report). On August 26, 2026, the Citizens Utility Board counted 245 of 259 active Ameren-area programs priced above Ameren's rate, while in ComEd's area 6 of 175 were above, 89 below and 70 matched ComEd's price.",
+    "sources": [
+     {
+      "by": "ICC 2026 annual report",
+      "url": "https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7101RSGAEmail15943RSGAAttachORMD%20Section%2020-110%20Report%202026.pdf"
+     },
+     {
+      "by": "Citizens Utility Board, August 26, 2026",
+      "url": "https://www.citizensutilityboard.org/blog/2026/08/26/cub-analysis-dont-assume-your-towns-municipal-aggregation-deal-will-save-you-money/"
+     }
+    ],
+    "list": "https://plugin.illinois.gov/municipal-aggregation/municipal-aggregation-list.html"
+   }
   },
   {
-   "state": "MD", "name": "Maryland", "term": "Standard offer service",
+   "state": "MD",
+   "name": "Maryland",
+   "term": "Standard offer service",
    "utilities": [
-    { "key": "potomac-edison-md", "name": "Potomac Edison", "periods": [ { "from": null, "to": "2027-05-31", "cents": 12.433 } ], "source": "https://www.firstenergycorp.com/customer_choice/maryland.html", "note": "The utility's current SOS price; the price from June 2027 is set in January 2027." }
+    {
+     "key": "potomac-edison-md",
+     "name": "Potomac Edison",
+     "periods": [
+      {
+       "from": null,
+       "to": "2027-05-31",
+       "cents": 12.433
+      }
+     ],
+     "source": "https://www.firstenergycorp.com/customer_choice/maryland.html",
+     "note": "The utility's current SOS price; the price from June 2027 is set in January 2027."
+    }
    ],
    "note": "BGE, Pepco, Delmarva and SMECO not collected yet: their standard offer rates are on each utility's site and the Office of People's Counsel's rate pages."
   },
   {
-   "state": "CT", "name": "Connecticut", "term": "Standard service",
+   "state": "CT",
+   "name": "Connecticut",
+   "term": "Standard service",
    "utilities": [],
    "note": "Not collected. Eversource and United Illuminating filed new standard service rates for January 1, 2027 that PURA had not approved when checked (December 22, 2026). Connecticut's comparison site, EnergizeCT, blocks automated access."
   }
  ],
- "notCollected": ["New Jersey", "New York", "New Hampshire", "Maine", "Rhode Island", "Delaware", "District of Columbia", "Michigan (limited choice)"]
+ "notCollected": [
+  "New Jersey",
+  "New York",
+  "New Hampshire",
+  "Maine",
+  "Rhode Island",
+  "Delaware",
+  "District of Columbia",
+  "Michigan (limited choice)"
+ ]
 }

@@ -1,0 +1,36 @@
+                  Historical Prices-to-Compare
+               Updated through December 2026| Prices in cents per kWh
+
+                                    ComEd
+Month      Residential Non-Space Heat                                   PEA
+Dec-26                 10.103                                            -0.542
+Nov-26                 10.103                                             3.758
+Oct-26                 10.103                                            -1.551
+Sep-26                 10.400                                            -0.087
+Aug-26                 10.399                                            -0.142
+  Jul-26               10.399                                             0.247
+ Jun-26                10.399                                             0.230
+May-26                  9.660                                             8.166
+Apr-26                  9.660                                             1.159
+Mar-26                  9.660                                            -0.151
+Feb-26                  9.660                                             0.889
+ Jan-26                 9.660                                             0.357
+Dec-25                  9.689                                            -0.849
+Nov-25                  9.689                                            -1.721
+Oct-25                  9.689                                            -1.469
+                           Ameren Illinois
+Month      Residential Non-Space Heat   Usage above 800 kWh   PEA
+Dec-26                10.441                     8.262          0.494
+Nov-26                10.441                     8.262          0.262
+Oct-26                10.441                     8.262         -0.028
+Sep-26                11.326                                   -0.200
+Aug-26                11.326                                   -0.144
+  Jul-26              11.326                                   -0.095
+ Jun-26               11.326                                   -0.055
+May-26                 8.769                     7.850          0.139
+Apr-26                 8.769                     7.850         -0.880
+Mar-26                 8.769                     7.850         -0.579
+Feb-26                 8.769                     7.850         -0.519
+ Jan-26                8.769                     7.850         -0.456
+Dec-25                 8.402                     7.483         -4.996
+Nov-25                 8.402                     7.483          0.276

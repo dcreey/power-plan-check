@@ -1,0 +1,152 @@
+{
+ "about": "Illinois Attorney General actions against alternative retail electric suppliers (ARES) and their marketing vendors, from the Attorney General's own press releases. Only what each release states is recorded. Settlements and consent judgments resolve allegations; a lawsuit is allegations not yet decided. These are Illinois cases about the named Illinois companies; they say nothing about affiliates in other states.",
+ "checked": "2026-12-23",
+ "actions": [
+  {
+   "name": "Rushmore Energy",
+   "role": "supplier",
+   "type": "settlement",
+   "date": "2026-06-04",
+   "amount": 500000,
+   "ban": "No marketing in Illinois until December 15, 2029, or until all payments under the agreement are made",
+   "banUntil": "2029-12-15",
+   "summary": "The Attorney General alleged Rushmore deceptively enrolled consumers, at times at rates nearly double the utility's default rate.",
+   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-settlement-with-alternative-retail-electric-supplier-rushmore-energy-over-deceptive-and-unfair-business-practices",
+   "match": [
+    "rushmore"
+   ]
+  },
+  {
+   "name": "Clearview Electric Inc.",
+   "dba": "Clearview Energy",
+   "role": "supplier",
+   "type": "settlement",
+   "date": "2025-09-08",
+   "amount": 8400000,
+   "ban": "Permanently barred from marketing and selling electricity and gas in Illinois",
+   "banUntil": "permanent",
+   "summary": "The Attorney General alleged Clearview enrolled consumers without authorization, often at considerably higher rates than the utility.",
+   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-84-million-settlement-with-alternative-retail-electric-supplier-over-deceptive-and-unfair-business-practices",
+   "match": [
+    "clearview"
+   ]
+  },
+  {
+   "name": "Direct Energy Services LLC",
+   "dba": "Direct Energy",
+   "role": "supplier",
+   "type": "consent judgment",
+   "date": "2025-04-17",
+   "amount": 12000000,
+   "ban": "Stop marketing and enrolling customers in Illinois for 12 months",
+   "banUntil": null,
+   "banEndedAbout": "2026-04",
+   "summary": "The Attorney General alleged Direct Energy deceptively enrolled consumers, at times at rates more than 230% above the utility's default rate.",
+   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-12-million-settlement-with-alternative-retail-electric-supplier-over-deceptive-and-unfair-business-practices-4-17-25",
+   "match": [
+    "direct energy"
+   ]
+  },
+  {
+   "name": "Spark Energy LLC and Spark Energy Gas",
+   "role": "supplier",
+   "type": "lawsuit",
+   "date": "2025-01-16",
+   "amount": null,
+   "ban": null,
+   "banUntil": null,
+   "summary": "Lawsuit alleging Spark enrolled consumers without consent, raised rates by more than 20% without notice, and misrepresented savings and affiliations. No resolution found when checked.",
+   "source": "https://www.illinoisattorneygeneral.gov/news/story/attorney-general-raoul-sues-alternative-retail-electric-supplier-for-deceptive-and-unfair-business-practices",
+   "match": [
+    "spark energy"
+   ]
+  },
+  {
+   "name": "Palmco Power IL",
+   "dba": "Indra Energy",
+   "role": "supplier",
+   "type": "settlement",
+   "date": "2024-12-18",
+   "amount": 3500000,
+   "ban": "Stop marketing to and enrolling customers in Illinois for 18 months",
+   "banUntil": null,
+   "banEndedAbout": "2026-06",
+   "summary": "The Attorney General alleged Indra enrolled customers without permission and claimed affiliations with ComEd or Ameren.",
+   "source": "https://www.illinoisattorneygeneral.gov/news/story/attorney-general-raoul-reaches-35-million-settlement-with-alternative-retail-electric-supplier-over-alleged-deceptive-and-unfair-business-practices121824",
+   "match": [
+    "palmco",
+    "indra"
+   ]
+  },
+  {
+   "name": "Teleperformance Colombia SAS, TPUSA Inc. and Teleperformance SE",
+   "role": "marketing vendor (for Rushmore Energy, Indra Energy and Mega Energy of Illinois, per the release)",
+   "type": "settlement",
+   "date": "2024-09-23",
+   "amount": 10000000,
+   "ban": "No marketing on behalf of any ARES in Illinois through July 31, 2026",
+   "banUntil": "2026-07-31",
+   "summary": "The Attorney General alleged deceptive marketing on behalf of suppliers.",
+   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-reaches-10-million-settlement-agreement-with-alternative-retail-electric-supplier-vendor-over-alleged-deceptive-marketing-practices"
+  },
+  {
+   "name": "Residents Energy LLC",
+   "role": "supplier",
+   "type": "lawsuit",
+   "date": "2023-10-02",
+   "amount": null,
+   "ban": null,
+   "banUntil": null,
+   "summary": "Lawsuit alleging agents promised savings, quoted a first-month introductory rate as the price, and switched some consumers without consent. No resolution found when checked.",
+   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-sues-alternative-retail-electric-supplier-for-deceptive-and-unfair-marketing-practices",
+   "match": [
+    "residents energy"
+   ]
+  }
+ ],
+ "earlierSettled": {
+  "names": [
+   "Liberty Power Holdings LLC",
+   "Major Energy Electric Services LLC",
+   "Eligo Energy IL LLC",
+   "Realgy LLC",
+   "Atlantic Energy MD LLC",
+   "IDT Energy, Inc.",
+   "Sperian Energy Corp.",
+   "Mega Energy of Illinois"
+  ],
+  "text": "The Attorney General's April 17, 2025 release lists these as suppliers it previously settled with; it gives no dates or amounts.",
+  "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-12-million-settlement-with-alternative-retail-electric-supplier-over-deceptive-and-unfair-business-practices-4-17-25",
+  "match": {
+   "Liberty Power Holdings LLC": [
+    "liberty power"
+   ],
+   "Major Energy Electric Services LLC": [
+    "major energy"
+   ],
+   "Eligo Energy IL LLC": [
+    "eligo"
+   ],
+   "Realgy LLC": [
+    "realgy"
+   ],
+   "Atlantic Energy MD LLC": [
+    "atlantic energy"
+   ],
+   "IDT Energy, Inc.": [
+    "idt energy"
+   ],
+   "Sperian Energy Corp.": [
+    "sperian"
+   ],
+   "Mega Energy of Illinois": [
+    "mega energy"
+   ]
+  }
+ },
+ "total": {
+  "text": "The Attorney General's office says it has recovered more than $25 million through litigation over ARES practices since Attorney General Raoul took office (June 4, 2026).",
+  "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-settlement-with-alternative-retail-electric-supplier-rushmore-energy-over-deceptive-and-unfair-business-practices"
+ },
+ "matchNote": "Matching a name typed on this site to these cases is by words in the name only; check the release."
+}

@@ -2,7 +2,7 @@
 
 ## Summary
 
-The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states, including every residential supplier offer in Ohio (827). 30 tests pass.
+The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states, including every residential supplier offer in Ohio (827). Illinois, whose offer list may not be read automatically, gets what utility customers actually paid over the last year, the ICC's own figures, and the Attorney General's actions against suppliers. 36 tests pass.
 
 The headline finding, reproduced with the real data: for a household that uses a little under 1,000 kWh in most months, **the plan Power to Choose shows as cheapest costs about $376 more a year than the best plan for that household, and ranks 82nd of 93**. In every Texas delivery area, 7 to 10 of the 10 plans advertised cheapest depend on a bill credit at 1,000 kWh.
 
@@ -39,7 +39,14 @@ The headline finding, reproduced with the real data: for a household that uses a
   - Fees: 145 have a monthly fee, up to $45.32 (SFE's $1.49 daily charge). 4 Choice's flat $31–$124 a month covers usage up to a limit, and is priced that way.
   - Promotions are shown, not subtracted: 162 offers, such as reward dollars and rebates.
   - Household A, priced per kWh against each utility's latest posted price to compare: **536 of 822 priced offers cost more**. Among the 549 whose price lasts a year, 395 cost more. By utility: AEP Ohio 129 of 144, Duke 127 of 154, AES Ohio 100 of 119, Ohio Edison 81 of 148, Illuminating 53 of 131, Toledo Edison 46 of 131.
-- **Illinois offers aren't collected.** Plug In Illinois serves them from icc.illinois.gov, whose robots.txt disallows every automated agent. The site links to Plug In Illinois and keeps the offer calculator (DECISIONS.md 26).
+- **Illinois, without the offer list.** Plug In Illinois's offers, aggregation list, supplier list and complaint scorecards are all served from icc.illinois.gov, whose robots.txt disallows every automated agent, so none are read (RESEARCH.md, "Illinois alternatives"). The site gives Illinois households:
+  - **What utility customers actually paid over the last 12 months**, priced at their own usage. This is the price to compare plus each month's adjustment, from Plug In Illinois's history (`tools/fetch-il.js`, every month since January 2017). At the test usage, ComEd supply cost $1,060 (10.93¢ per kWh) and Ameren $967.
+  - ComEd's adjustment averaged +1.03¢ in 2026, so the earlier "near zero" note was wrong and is fixed.
+  - **The ICC's own figures** (2026 annual report, from ilga.gov): supplier customers paid about $206 million more in a year, 1.28¢ per kWh more in ComEd's area and 3.05¢ in Ameren's. This confirms CUB's $206 million.
+  - **Statewide aggregation figures:** ICC averages of 8.66¢ and 11.962¢. CUB's August 2026 counts: 245 of 259 Ameren-area programs above Ameren's rate, but only 6 of 175 in ComEd's area. There's a link to the state's list for a town's own rate.
+  - **A calculator for any offer or town rate,** compared both with the months ahead and with the last 12 months actually paid. An optional supplier name is checked against Attorney General actions.
+  - **Illinois Attorney General actions** (`data/il-enforcement.json`): 7 actions from 2023 to 2026, plus 8 earlier settlements, each with its release. Lawsuits are worded as allegations.
+  - **A drafted request to the ICC** (`docs/illinois-request.md`, not sent) for permission or a feed, the complaint scorecards, and the per-supplier rate reports the ICC says are available on request.
 - **Website** (`site/`, plain HTML/CSS/JS, strict CSP, no outside scripts):
   - Takes a delivery area and 12 months of usage (or a typical year), kept in the browser and shareable via `#` links.
   - Ranks plans by year cost, shows each month's bill, and compares against "the plans that look cheapest on Power to Choose".
@@ -49,8 +56,16 @@ The headline finding, reproduced with the real data: for a household that uses a
   - Ohio: offers whose price lasts a year are ranked first; shorter, introductory and variable prices are listed apart, compared only over the months they last. Flags: more than the price to compare (with the dollar difference when every month compared has a posted price), introductory then variable, variable, fixed for only N months, monthly fee, flat bill, cancellation fee (per month left), only if you also buy gas from the supplier (Santanna's lowest prices), new customers only, and promotion not counted. Each offer opens to show the supplier's details and its terms of service.
   - Ask Claude / Ask ChatGPT / Copy for any AI, as in Card Benefits.
   - When none of the next 12 months has a posted rate (Ohio: most periods end December 31, 2026), it shows the latest posted price and its period, and compares offers per kWh only, with no dollar totals.
+  - Illinois: checked in the browser for ComEd and Ameren, including the past-year table, the aggregation and Attorney General sections, an 11.49¢ offer, and supplier-name matches (Clearview, Spark). Screenshot: `docs/screenshots/illinois.png`.
   - Checked in the browser for Texas (Oncor, CenterPoint), Massachusetts, Pennsylvania, Ohio (Ohio Edison, Duke's flat bills and SFE's fee checked by hand, AES Ohio with posted months), Illinois (Ameren's tiers, ComEd with the Plug In Illinois note) and Maryland, with no console errors. Screenshots: `docs/screenshots/`.
-- **Tests** (`npm test`, 30 passing):
+- **Tests** (`npm test`, 36 passing):
+  - Illinois:
+    - the price-history parser, including Ameren's two tiers
+    - ComEd's May 2026 price with its adjustment (17.826¢), matching the ICC report's Table 18
+    - the history agreeing with `default-rates.json`
+    - the past-year math
+    - the Attorney General data: primary-source URLs, dates, types, and lawsuits worded as allegations
+    - supplier-name matching on whole words only
   - Ohio: a trimmed real chart (8 offers covering each odd case, including a gas-bundle-only offer), introductory months from words, months known, fees, flat bills, no-dollar comparisons when no price to compare is posted, and, on the committed data, every utility read and its price to compare agreeing with the table.
   - 8 real EFL layouts.
   - Thresholds, tiers, dates, averages-row quirks.
@@ -73,7 +88,7 @@ If every choice state were added (about 57 utility areas in 16 states, roughly 1
 - **13% of Texas plans aren't priced.** That's 91 the parser couldn't get (download failures and JavaScript pages) and 19 it couldn't match. The site lists them and warns about the likely bill credits. Express Energy, TriEagle and Veteran need a headless browser. Amigo and Tara need their hosts to come back (try again later).
 - **Time-of-use plans use the EFL's assumed share** (for example 35% at night), not the household's. Interval data from Smart Meter Texas would fix this; there is no importer yet.
 - **No ZIP lookup:** you pick your delivery company. No public ZIP-to-area table was found.
-- **No offers are collected for Illinois** (robots.txt, above), **Pennsylvania or Maryland.**
+- **No offers are collected for Illinois** (robots.txt, above), **Pennsylvania or Maryland.** Illinois towns' own aggregation rates aren't shown either; only statewide figures and a link.
 - **Ohio prices after the known months are unknown,** so a year can't be totaled for most offers. Until January's prices to compare are posted, all but AES Ohio's are compared with the rate that ends December 31, 2026. Ohio's electric-heating price to compare and its government aggregation programs aren't included.
 - **Maryland is partial** (BGE, Pepco, Delmarva and SMECO are missing). Connecticut, New Jersey, New York, New Hampshire, Maine, Rhode Island, Delaware and DC aren't collected.
 - **Cancellation fees "per month remaining"** (Rhythm, BKV: $20 per month) aren't in the CSV's `CancelFee` and aren't parsed, so those plans show no fee.
@@ -92,10 +107,13 @@ If every choice state were added (about 57 utility areas in 16 states, roughly 1
    - National Grid fixed vs variable basic service.
    - ComEd's purchased electricity adjustment.
    - Ameren's components not adding up.
-5. **The loss figures:** the Massachusetts AG's $87.4M (mass.gov blocks automated reading, so the report itself wasn't read) and the ICC report behind CUB's $206M.
+5. **The loss figures:** the Massachusetts AG's $87.4M (mass.gov blocks automated reading, so the report itself wasn't read). The Illinois $206M is now checked against the ICC report itself ($6.46M + $10.73M a month).
 6. **Wording on the site:** "not financial advice", how traps are described, and the fairness of "Looks cheapest on Power to Choose" next to named providers.
 7. **Terms of use:** none were found for Power to Choose, energyswitchma.gov or energychoice.ohio.gov. A quick note to PUCT, DOER and PUCO before publishing would be prudent.
-8. **Illinois:** ask the ICC (Office of Retail Market Development) whether the Plug In Illinois offers can be read automatically, or for an export. Until then they aren't collected.
+8. **Illinois:**
+   - Review and send `docs/illinois-request.md` to the ICC's Office of Retail Market Development.
+   - Check `data/il-enforcement.json` against the releases, especially whether the Spark and Residents lawsuits have since been resolved.
+   - Check the wording of the Attorney General section on the site.
 9. **Ohio offers:** spot-check a few against the chart (the weekly PR lists 5 at random), especially introductory months read from words and the flat-bill offers.
 
 ## Next steps

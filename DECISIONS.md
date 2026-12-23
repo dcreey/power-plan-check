@@ -25,4 +25,22 @@
 23. **Ohio's "monthly fee" column is used as listed,** after checking the two odd values: SFE's $45.32 is its $1.49 daily charge; 4 Choice's $31–$124 is a flat monthly charge covering usage up to a limit (250–1,000 kWh), read from the offer details and priced as such. Santanna lists no per-kWh price, only "as low as $84 per month, tiered by usage", so it's left unpriced.
 24. **Rewards, rebates and gift cards in Ohio offers aren't subtracted** from the price; they're shown as "Promotion (not counted)", with the text. Their value depends on conditions the chart doesn't give.
 25. **Ohio's price to compare:** each chart states the current one in a sentence; it's read and stored with the offers. The site adds it when `default-rates.json` has no entry for that period, so a newly posted rate (January) reaches the site with the weekly refresh; a test fails if the chart and the table disagree for the same period. When no price to compare is posted for a month the offer covers, the comparison uses the latest posted one, per kWh, labeled "latest posted", with no dollar total.
-26. **Illinois offers aren't collected.** Plug In Illinois shows them in an iframe from icc.illinois.gov, whose robots.txt disallows all automated agents. The lab's rule is to respect each site's terms (as with Connecticut's EnergizeCT), so there's no fetcher, nothing in the weekly workflow, and no reading it through a browser instead. The site links to Plug In Illinois and keeps the offer calculator. A person could ask the ICC for an export or for permission.
+26. **Illinois offers aren't collected** (see 27 for what's shown instead). Plug In Illinois shows them in an iframe from icc.illinois.gov, whose robots.txt disallows all automated agents. The lab's rule is to respect each site's terms (as with Connecticut's EnergizeCT), so there's no fetcher, nothing in the weekly workflow, and no reading it through a browser instead. The site links to Plug In Illinois and keeps the offer calculator. A person could ask the ICC for an export or for permission.
+27. **Illinois help without the offer list:**
+    - the price to compare for the months ahead
+    - what utility customers actually paid over the last 12 months (price plus the monthly adjustment, from Plug In Illinois's history), priced at the household's usage
+    - the ICC's statewide figures on supplier customers and aggregation
+    - the calculator, which also takes a town's aggregation rate and compares it both ways
+    - Attorney General actions
+    - links to the state's lists
+    - a drafted request to the ICC (`docs/illinois-request.md`, not sent)
+
+    Nothing reads icc.illinois.gov: the municipal aggregation list, supplier list, complaint scorecards and e-Docket are all on it. **So the brief's "aggregation rates" are met with statewide figures and the calculator, not per-town rates.**
+28. **The ORMD annual report is read from ilga.gov,** where the ICC files it with the General Assembly and the legislature publishes it. That's a separate public publisher whose robots.txt allows it, not a way around the ICC's rule. Its figures are hand-entered (it's annual) and cited.
+29. **The Purchased Electricity Adjustment is shown as history only,** never added to future months, because it's set after the fact. ComEd's averaged +1.03¢ in 2026, so the past-year comparison includes it: that's what utility customers actually paid.
+30. **Attorney General actions:**
+    - **What's recorded:** only what each release states. Ban end dates are given only where the release names one; for the 12- and 18-month bans the end is shown as "about" a month.
+    - **Wording:** lawsuits are worded as allegations and "pending as of" the check date. Settlements are called settlements, not findings.
+    - **Name matching:** a name the user types matches on whole words only, with a note to check the release.
+    - **Ohio:** these Illinois cases aren't applied to Ohio offers. Companies with similar names there are different legal entities, and matching them needs a person.
+31. **CUB's facts are cited, not copied** (its site says "All Rights Reserved"). Suppliers' own sites aren't read. Third-party copies of the ICC's lists aren't used.
