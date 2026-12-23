@@ -1,0 +1,13 @@
+# Weekly update pull requests for the pinned actions. There are no npm dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: tuesday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

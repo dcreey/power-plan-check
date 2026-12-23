@@ -7,7 +7,7 @@
     "fetch": "node tools/fetch.js",
     "build-data": "node tools/build-data.js",
     "test": "node --test test/*.test.js",
-    "check": "node --check tools/*.js lib/*.js site/*.js"
+    "check": "for f in tools/*.js lib/*.js site/*.js test/*.js; do node --check \"$f\" || exit 1; done"
   },
   "engines": {
     "node": ">=22"

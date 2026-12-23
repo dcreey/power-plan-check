@@ -1,0 +1,50 @@
+# Weekly data refresh (free GitHub Actions minutes, no paid services): downloads the Power to Choose list,
+# new EFLs, the PUCT delivery charges and the Massachusetts offers, rebuilds data/, runs the tests, and proposes
+# the result as a pull request. Nothing reaches the site until a person checks a sample and merges it.
+name: Weekly data
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # zizmor: ignore[artipacked] the last step pushes a branch with this checkout
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pdftotext (poppler-utils, from Ubuntu's archive)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Fetch and build
+        run: |
+          node tools/fetch.js --refresh
+          node tools/fetch.js --retry
+          node tools/fetch-tdu.js
+          node tools/fetch-ma.js
+          node tools/build-data.js
+          npm test
+      - name: Propose a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/; then echo "No changes"; exit 0; fi
+          branch="data/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/
+          git commit -m "Weekly data $(date -u +%Y-%m-%d)"
+          git push origin "$branch"
+          gh pr create --title "Weekly data $(date -u +%Y-%m-%d)" --body "Refreshed plan data. Before merging, check a sample of plans against their facts labels (see data/parse-report.json for the counts)."
