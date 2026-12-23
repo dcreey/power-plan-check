@@ -30,3 +30,12 @@ jobs:
         run: git ls-files '*.json' | xargs -I{} node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' {}
       - name: Build
         run: sh build.sh && test -f dist/index.html && test -f dist/data/texas-plans.json
+
+  phone:
+    permissions:
+      contents: 'read'
+    uses: 'dcreey/useful-ai-lab/.github/workflows/lab-site-checks.yml@7d1fd44073e969cd131110309c99fb083c4270c6' # v1.1.0
+    with:
+      build: 'sh build.sh'
+      folder: 'dist'
+      pages: '/ /?st=MA /?st=OH /?st=IL /?st=PA /?st=MD'
