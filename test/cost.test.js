@@ -102,3 +102,20 @@ test('real data: every priced plan reproduces its own label', { skip: !fs.exists
   // A share, not a count, so a week when a big provider's host is down doesn't fail the build.
   assert.ok(n / d.plans.length > 0.5, `only ${n} of ${d.plans.length} plans priced`);
 });
+
+test('Texas delivery part of a year: Oncor charges at 1,000 kWh a month', () => {
+  const months = Array(12).fill(1000);
+  near(C.deliveryCost(ONCOR_EFL, months), 12 * (4.06 + 68.673));
+  // The delivery part is the same for every plan, and part of each plan's year cost.
+  assert.ok(C.yearCost(flat, months, ONCOR_EFL).total > C.deliveryCost(ONCOR_EFL, months));
+});
+
+test('Rough bill split: all-in average minus supply is delivery, taxes and fees', () => {
+  const s = C.billSplit(21.31, 12, 10000);
+  near(s.otherCents, 9.31);
+  near(s.share, 9.31 / 21.31, 1e-9);
+  near(s.supply, 1200);
+  near(s.other, 931);
+  assert.equal(C.billSplit(15, 16, 10000), null);
+  assert.equal(C.billSplit(null, 12, 10000), null);
+});

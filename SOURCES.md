@@ -59,6 +59,19 @@ Leads from `docs/switching-limits.md` (an AI agent's research). Only what was re
 
 Not used, because the source couldn't be read or doesn't say it: Texas switches in 1–4 business days (ERCOT protocols, not read); ComEd's 18-day notice and its hourly-plan (Rate BESH) 12-month lockout and Ameren's 10-day-plus-2 notice (tariffs not found); Massachusetts switching at the next meter read with 2 business days' notice (not in 220 CMR 11.04–11.05); Ohio's one switch per billing month; Maryland's "Do Not Transfer" list.
 
+## Why switchers pay more, and what's on the bill (cited on the site, read December 23, 2026)
+
+| Source | Used for |
+| --- | --- |
+| Massachusetts Attorney General, [March 31, 2026 press release](https://www.mass.gov/news/new-report-massachusetts-residents-lost-over-738-million-through-competitive-electric-supply-contracts-over-the-last-decade) | $87.4 million net loss July 2024–June 2025; $738.7 million over ten years; low-income $286 vs $181 a year; suppliers 10–30% above basic service caused over 51% of losses. Read in a browser (mass.gov refuses automated requests). The full report (mass.gov/doc/2026-competitive-supply-report) couldn't be read as text, so its other figures (share of households paying more) aren't used. |
+| ICC Office of Retail Market Development, [2026 annual report](https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7101RSGAEmail15943RSGAAttachORMD%20Section%2020-110%20Report%202026.pdf) | ComEd: suppliers' customers paid 1.27¢/kWh more than the price with its adjustment (June 2025–May 2026), $80 more at 500 kWh a month, $1,038,085,588 more over 15 years (Table 21); Ameren: 3.05¢ more, mostly aggregation; variable rates from 2.2¢ to 38¢; separate fees $0.25 a day to $9.99 a month. |
+| Maryland Office of People's Counsel, [Consumer information on retail suppliers](https://opc.maryland.gov/Portals/0/Files/Publications/Consumer-Learning/Consumer%20information%20on%20retail%20suppliers%20FY24.pdf) (September 2023) | The standard offer is set through competitive auctions; supplier prices aren't regulated; door-to-door and phone sales warnings. |
+| Ameren Illinois [Rider BGS](https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf) | The monthly Purchased Electricity Adjustment aligns supply costs with billings (passed on at cost). |
+| [2024 Laws of Maryland Ch. 537](https://mgaleg.maryland.gov/2024RS/Chapters_noln/CH_537_sb0001e.pdf) | Automatic renewal only with notice 90 and 30 days before; no variable rates except seasonal (twice a year) and time-of-use. |
+| EIA Electric Power Monthly, [Table 5.6.B](https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b), and its [technical notes](https://www.eia.gov/electricity/monthly/pdf/technotes.pdf) | Residential average price, all in, January–October 2026 (preliminary): TX 16.03¢, MA 30.33¢, OH 18.91¢, IL 19.28¢, PA 21.31¢, MD 21.40¢. The notes say revenue includes all charges and the utility's taxes, and power marketers' sales are surveyed. The table page refuses curl; read with a fetch tool twice, same figures. |
+
+Not used: Connecticut, Pennsylvania and Ohio agency figures on switchers' losses (none read); Maryland OPC's 2018 figures (too old; the report wasn't read). Typical supply/delivery splits from utilities' sample bills weren't collected: the site's split is the EIA average minus the supply price, labeled rough.
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.

@@ -103,6 +103,17 @@
     MA: 'Massachusetts households on suppliers lost a net $87.4 million from July 2024 to June 2025 compared with basic service, the Attorney General found.',
     IL: 'Illinois households on suppliers paid about $206 million more than the utilities\' price in a year (June 2025 to May 2026), the ICC found.',
   };
+  // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
+  // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40 } };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland' };
+  // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
+  function billHtml(st, supplyCents, kwh) {
+    const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
+    const a = ALL_IN.cents[st], x = C.billSplit(a, supplyCents, kwh);
+    if (!x) return head;
+    return `${head} Roughly: ${STATE_NAMES[st]} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, ${ext(ALL_IN.src, 'EIA')}), so a month at your usage is about ${money((x.supply + x.other) / 12)}: ${money(x.supply / 12)} supply + about ${money(x.other / 12)} delivery, taxes and fees (${Math.round(x.share * 100)}% of the bill).`;
+  }
   const QUESTIONS = {
     best: 'Which option is best for my usage? Explain the trade-offs, and anything in the terms I should watch out for.',
     switch: 'Should I switch at all, or stay where I am? Use the price to compare where there is one, and consider how long offers last and what they renew at.',
@@ -316,9 +327,11 @@
     const best = shown[0], adBest = ad[0];
     if (best) {
       const p = best.p, f = txFlags(best);
+      const dlv = p.terms.tduIncluded ? null : C.deliveryCost(tdu, months);
+      const txSplit = dlv ? `Of that, ${money(dlv)} is ${esc(areaName)}'s delivery charges, the same whichever plan you pick, and ${money(best.total - dlv)} is the plan's own price. Taxes are on top.` : '';
       ans += `<div class="side"><div class="card best">${kicker(`Best for you in the ${esc(areaName)} area`)}<p class="big"><b>${esc(p.rep)}</b> · ${esc(p.product)}</p>
         <p><b class="price">${money(best.total)}</b> a year · ${best.avg.toFixed(1)}¢ per kWh all in · ${txTerm(p)} · ${txCancel(p)}${p.renewablePct ? ` · ${p.renewablePct}% renewable` : ''}</p>
-        ${f.length ? `<p>${flagHtml(f)}</p>` : ''}<p class="note">${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Sign up with ' + esc(p.rep)) : ''} · delivery and its charges included, taxes not</p></div>${switchHtml('TX')}</div>`;
+        ${f.length ? `<p>${flagHtml(f)}</p>` : ''}<p class="note">${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Sign up with ' + esc(p.rep)) : ''} · delivery and its charges included, taxes not</p>${txSplit ? `<p class="note">${txSplit}</p>` : ''}</div>${switchHtml('TX')}</div>`;
       const alts = pickAlts(shown, txTraits);
       ans += `<div class="side"><div class="card">${kicker('Other good options')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.p.rep)} · ${esc(a.x.p.product)}, ${money(a.x.total)} a year <span class="note">(+${money(a.x.total - best.total)}; ${txTerm(a.x.p)}, ${txCancel(a.x.p)})</span></li>`).join('')}</ul>
         ${adBest && adBest.p.id !== best.p.id ? `<p class="note"><b>Careful:</b> the plan that looks cheapest on Power to Choose, ${esc(adBest.p.rep)} · ${esc(adBest.p.product)} (${adBest.p.csvCents[1]}¢ at exactly 1,000 kWh), would cost you ${money(adBest.total)} a year: <b>${money(adBest.total - best.total)} more</b>.</p>` : ''}</div></div>`;
@@ -354,6 +367,7 @@
           `${shown.length} plans priced (filters: ${filterText}); ${unpriced.length} more in this area couldn't be priced and are left out.`,
           'Texas has no utility price to compare: in areas open to choice everyone picks a supplier (retail electric provider). The delivery company stays the same either way.',
           `Delivery charges, the same for every plan and included in the costs: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${tdu.source}${tdu.asOf ? ', ' + tdu.asOf : ''}).`,
+          best && !best.p.terms.tduIncluded ? { mine: true, text: `At my usage delivery is ${A.dollars(C.deliveryCost(tdu, months))} of the best plan's ${A.dollars(best.total)} a year.` } : '',
           adBest && best && adBest.p.id !== best.p.id ? `The plan that looks cheapest on Power to Choose (sorted at exactly 1,000 kWh): ${adBest.p.rep} "${adBest.p.product}", advertised ${adBest.p.csvCents[1]}¢; it ranks #${shown.indexOf(adBest) + 1} of ${shown.length} for my usage.` : '',
           adBest && best && adBest.p.id !== best.p.id ? { mine: true, text: `At my usage it would cost ${A.dollars(adBest.total)} a year, ${A.dollars(adBest.total - best.total)} more than the best plan.` } : '',
         ] },
@@ -515,7 +529,7 @@
         rows: offers.slice(0, 25).map((o, i) => [i + 1, o.x.supplier, o.x.cents, o.x.structure, o.x.term, o.x.earlyTermination || 'none', o.x.monthlyFee ? '$' + o.x.monthlyFee : 'none', o.x.autoRenew ? 'yes' : 'no', o.x.newCustomerOnly ? 'yes' : 'no', o.x.renewablePct || 0, A.dollars(o.cost), (o.diff > 0 ? '+' : '') + A.dollars(o.diff)]),
         total: offers.length, noun: 'offers' } });
       sources.push(`supplier offers: energyswitchma.gov (Massachusetts DOER), checked ${ma.fetched}`);
-      model = { intro: `Electricity supply options in Massachusetts for ${util.name} customers: supplier offers compared with the utility's basic service at my usage, from Power Plan Check.`, caveats: ['Supply only; delivery charges are the same either way.', 'Basic service changes every February and August; months without a posted price are left out of the comparison.', 'Town programs (municipal aggregation) vary by town and aren\'t included.'] };
+      model = { intro: `Electricity supply options in Massachusetts for ${util.name} customers: supplier offers compared with the utility's basic service at my usage, from Power Plan Check.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', 'Basic service changes every February and August; months without a posted price are left out of the comparison.', 'Town programs (municipal aggregation) vary by town and aren\'t included.'] };
     } else if (st === 'OH' && oh) {
       const rows = oh.offers.map((x) => ({ x, c: O.compare(x, months, rates, latest) }));
       const priced = rows.filter((r) => r.c).sort((a, b) => a.c.cents - b.c.cents);
@@ -543,7 +557,7 @@
       modelBlocks.push({ heading: 'Offers whose price lasts a year or more, cheapest for my usage first', lines: [`${priced.length} offers priced, ${unpriced.length} couldn't be priced.`, { mine: true, text: `${above} of ${priced.length} cost more than the price to compare at my usage.` }, !knownN ? 'No price to compare is posted for the months ahead, so offers are compared with the latest posted one per kWh.' : ''], table: { cols: OH_COLS, rows: yearLong.slice(0, 25).map(ohRow), total: yearLong.length, noun: 'year-long offers' } });
       modelBlocks.push({ heading: 'Prices that last less than a year (short terms, introductory or variable), compared only over the months they last', table: { cols: OH_COLS, rows: short.slice(0, 10).map(ohRow), total: short.length, noun: 'short offers' } });
       sources.push(`supplier offers: PUCO Apples to Apples chart, checked ${ohFetched}, ${oh.source}`);
-      model = { intro: `Electricity supply options in Ohio for ${util.name} customers: every residential supplier offer on PUCO's Apples to Apples chart, compared with the utility's price to compare at my usage, from Power Plan Check.`, caveats: ['Supply only; delivery charges are the same either way.', 'An offer is priced only for the months its price is known; offers that change within a year aren\'t ranked against year-long ones.', 'Rewards and rebates aren\'t subtracted. Households on PIPP Plus can\'t choose a supplier.'] };
+      model = { intro: `Electricity supply options in Ohio for ${util.name} customers: every residential supplier offer on PUCO's Apples to Apples chart, compared with the utility's price to compare at my usage, from Power Plan Check.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', 'An offer is priced only for the months its price is known; offers that change within a year aren\'t ranked against year-long ones.', 'Rewards and rebates aren\'t subtracted. Households on PIPP Plus can\'t choose a supplier.'] };
     }
 
     let il = null;
@@ -555,11 +569,11 @@
       if (s.aggregation) modelBlocks.push({ heading: 'Town programs (municipal aggregation)', lines: [s.aggregation.text, `Each town's rate: ${s.aggregation.list}`] });
       modelBlocks.push({ heading: `Illinois Attorney General actions against suppliers (checked ${il.enf.checked})`, lines: il.enf.actions.map((a) => `- ${il.actionText(a)} ${a.source}`).concat([`${il.enf.earlierSettled.text} ${il.enf.earlierSettled.names.join(', ')}.`]) });
       sources.push(`price history: Plug In Illinois, ${il.hist.source}`, 'Attorney General actions: each release, linked');
-      model = { intro: `Electricity supply in Illinois for ${util.name} customers: the utility's price to compare, what its customers actually paid over the last year, and a check of an offer, from Power Plan Check. Supplier offers aren't included: icc.illinois.gov, which serves them, asks automated tools not to read it.`, caveats: ['Supply only; delivery charges are the same either way.', 'The monthly adjustment is set after the fact, so it isn\'t added to future months.', 'Lawsuits are allegations, pending as of the check date.', LOSSES.IL] };
+      model = { intro: `Electricity supply in Illinois for ${util.name} customers: the utility's price to compare, what its customers actually paid over the last year, and a check of an offer, from Power Plan Check. Supplier offers aren't included: icc.illinois.gov, which serves them, asks automated tools not to read it.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', 'The monthly adjustment is set after the fact, so it isn\'t added to future months.', 'Lawsuits are allegations, pending as of the check date.', LOSSES.IL] };
     }
     if (st === 'PA' || st === 'MD') {
       best = `<div class="card best">${kicker('Best for you: the utility\'s price, unless an offer beats it')}<p>${ptcSummary}</p><p class="note">Supplier offers aren't collected for ${esc(s.name)} yet. Got one? Enter it in the calculator.</p></div>`;
-      model = { intro: `Electricity supply in ${s.name} for ${util.name} customers: the utility's ${term}, and a check of an offer, from Power Plan Check. Supplier offers aren't collected for this state.`, caveats: ['Supply only; delivery charges are the same either way.', 'Months without a posted price are left out of the comparison.'] };
+      model = { intro: `Electricity supply in ${s.name} for ${util.name} customers: the utility's ${term}, and a check of an offer, from Power Plan Check. Supplier offers aren't collected for this state.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', 'Months without a posted price are left out of the comparison.'] };
     }
     if (!model) model = { intro: `Electricity supply in ${s.name} for ${util.name} customers, from Power Plan Check.`, caveats: [] };
     // The calculator: in the answer for states without an offer list, in the list for Ohio.
@@ -601,6 +615,11 @@
     };
     if (st === 'OH') list += calc;
     else if (calc) side = calc + side;
+    const supplyC = ptcCentsKnown || latestCents;
+    const bill = billHtml(st, supplyC, u.kwh);
+    if (best) best = best.replace(/<\/div>$/, `<p class="note">${bill}</p></div>`);
+    modelBlocks.push({ heading: 'My whole bill (rough)', lines: [`${s.name} households paid ${ALL_IN.cents[st].toFixed(2)}¢ per kWh all in, ${ALL_IN.period} (EIA); the supply price is only part of that.`, { mine: true, text: plain(bill) }, 'A supplier sets only the supply price; delivery, taxes and fees are the same whoever supplies.'] });
+    sources.push(`average all-in price: EIA Electric Power Monthly Table 5.6.B, ${ALL_IN.period}, ${ALL_IN.src}`);
     const answer = `<div class="side">${best}${switchHtml(st, extraSwitch)}</div><div class="side">${side}</div>`;
     const makeModel = () => {
       const cr = calcResult();
