@@ -65,7 +65,7 @@ function octopus(html) {
     const a = s.averagePrices;
     const averages = { values: [a['500_kwh'], a['1000_kwh'], a['2000_kwh']].map(parseFloat), decimals: [2, 2, 2] };
     const complex = r.discountedRates || r.ioDiscountedRates || (r.penaltyRates && parseFloat(r.penaltyRates)) || r.usageDiscountAmount || s.productDetails.basedOnTimeOfUse;
-    return { plan, averages, complex: !!complex };
+    return { plan, averages, complex: !!complex, date: (JSON.parse(m[1]).props.pageProps.eflSnapshot.activeFrom || '').slice(0, 10) || null };
   } catch {
     return null;
   }
@@ -106,21 +106,44 @@ function main() {
   });
 
   // Delivery charges per area: the most common pair among EFLs that parsed with their own TDU numbers.
+  // EFLs are often weeks old and delivery charges change (usually March and September, sometimes in between),
+  // so the most common value can be out of date. Use the value on the most recently dated EFLs; among values
+  // seen on that newest date, the most common. Every value seen is kept for checking.
   const tduVotes = {};
-  for (const w of work) if (w.res && w.res.ok && /TDU from EFL|Octopus/.test(w.res.notes.join()) && w.res.plan.tdu.perKwh > 0) {
-    (tduVotes[w.tdu] ||= []).push(`${w.res.plan.tdu.monthly}|${w.res.plan.tdu.perKwh}`);
+  for (const w of work) if (w.res && w.res.ok && /TDU from EFL|Octopus/.test(w.res.notes.join()) && w.res.plan.tdu.perKwh > 0 && w.res.plan.tdu.monthly > 0) {
+    const date = (w.parsed && w.parsed.date) || (w.got.octopus && w.got.octopus.date) || null;
+    (tduVotes[w.tdu] ||= []).push({ pair: `${+w.res.plan.tdu.monthly.toFixed(2)}|${+w.res.plan.tdu.perKwh.toFixed(4)}`, date });
   }
   const tduTable = {};
   for (const [k, v] of Object.entries(tduVotes)) {
-    const [pair, n] = mode(v);
+    const byPair = {};
+    for (const x of v) {
+      const b = (byPair[x.pair] ||= { n: 0, newest: '' });
+      b.n++;
+      if (x.date && x.date > b.newest) b.newest = x.date;
+    }
+    const ranked = Object.entries(byPair).filter(([, b]) => b.n >= 3).sort((a, b) => (b[1].newest > a[1].newest ? 1 : b[1].newest < a[1].newest ? -1 : b[1].n - a[1].n));
+    const [pair, b] = ranked[0] || mode(v.map((x) => x.pair));
     const [monthly, perKwh] = pair.split('|').map(Number);
-    tduTable[k] = { monthly, perKwh, votes: n, of: v.length };
+    tduTable[k] = { monthly, perKwh, efls: b.n, newestEfl: b.newest, seen: Object.fromEntries(Object.entries(byPair).map(([p2, x]) => [p2, { efls: x.n, newest: x.newest }])) };
+  }
+
+  // The delivery charges every plan is priced with: the PUCT's current monthly report where there is one
+  // (tools/fetch-tdu.js), otherwise the value on the newest EFLs (Lubbock).
+  const eflTduTable = tduTable;
+  const puctFile = path.join(OUT, 'tdu-puct.json');
+  const puct = fs.existsSync(puctFile) ? JSON.parse(fs.readFileSync(puctFile, 'utf8')) : { tdu: {} };
+  const currentTdu = {};
+  for (const k of new Set([...Object.keys(eflTduTable), ...Object.keys(puct.tdu)])) {
+    const q = puct.tdu[k];
+    currentTdu[k] = q ? { monthly: q.monthly, perKwh: q.perKwh, source: 'PUCT monthly report', asOf: q.asOf } : { monthly: eflTduTable[k].monthly, perKwh: eflTduTable[k].perKwh, source: 'newest EFLs', asOf: eflTduTable[k].newestEfl };
   }
 
   // Pass 2: retry failures with the shared delivery charges (some EFLs don't print them).
   for (const w of work) {
-    if (w.parsed && w.parsed.components && !(w.res && w.res.ok) && tduTable[w.tdu]) {
-      const r2 = resolve(w.parsed, tduTable[w.tdu]);
+    if (w.parsed && w.parsed.components && !(w.res && w.res.ok) && (eflTduTable[w.tdu] || currentTdu[w.tdu])) {
+      let r2 = resolve(w.parsed, eflTduTable[w.tdu]);
+      if (!r2.ok && currentTdu[w.tdu]) r2 = resolve(w.parsed, currentTdu[w.tdu]);
       if (r2.ok) w.res = r2;
     }
   }
@@ -166,9 +189,12 @@ function main() {
       byHost[host].ok++;
       if (w.res.weak) counts.weak++; else if (w.res.direct) counts.direct++; else counts.resolved++;
       const { tdu, ...terms } = w.res.plan;
+      // Delivery bundled into the plan's own charges (EFL lists zero delivery and says it's included).
+      if (tdu && tdu.monthly === 0 && tdu.perKwh === 0 && w.got.text && /bundled|included in (?:the|your) (?:base|energy|monthly)|includes? (?:all )?(?:tdu|tdsp|delivery)/i.test(w.got.text)) terms.tduIncluded = true;
       p.terms = terms;
       p.eflTdu = tdu;
       p.eflCents = w.parsed.averages.values;
+      p.eflDate = w.parsed.date || (w.got.octopus && w.got.octopus.date) || null;
       p.check = { recomputed: w.res.got, notes: w.res.notes, direct: !!w.res.direct, weak: !!w.res.weak };
       // The EFL's averages against the CSV's: they should match, or the EFL is a different version.
       p.csvMatchesEfl = csvAvg.every((v, i) => Math.abs(v - p.eflCents[i]) <= 0.06);
@@ -189,7 +215,10 @@ function main() {
   // Flags on parsed plans.
   for (const p of plans) {
     if (!p.terms) continue;
-    const tdu = tduTable[p.tdu] || p.eflTdu;
+    const tdu = currentTdu[p.tdu] || p.eflTdu;
+    // How far the EFL's delivery charges are from today's, in cents per kWh at 1,000 kWh: a positive number
+    // means the EFL's advertised prices are that much too low.
+    if (p.eflTdu && !(p.check && p.check.weak)) p.tduGap1000 = +(((tdu.monthly - p.eflTdu.monthly) * 100 + (tdu.perKwh - p.eflTdu.perKwh) * 1000) / 1000).toFixed(3);
     const flags = [];
     const cr = p.terms.credits || [];
     if (cr.length) {
@@ -211,15 +240,17 @@ function main() {
   counts.withWeakShare = +((good + counts.weak) / counts.plans).toFixed(3);
   fs.mkdirSync(OUT, { recursive: true });
   const meta = { source: 'https://www.powertochoose.org/en-us/Plan/ExportToCsv', fetched: csvDate, built: new Date().toISOString().slice(0, 10) };
-  fs.writeFileSync(path.join(OUT, 'texas-plans.json'), JSON.stringify({ ...meta, tdu: tduTable, plans }));
-  fs.writeFileSync(path.join(OUT, 'tdu.json'), JSON.stringify({ ...meta, note: 'Most common delivery charges among EFLs that parsed with their own numbers. Check against the PUCT tariffs.', tdu: tduTable }, null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, 'texas-plans.json'), JSON.stringify({ ...meta, tdu: currentTdu, plans }));
+  fs.writeFileSync(path.join(OUT, 'tdu.json'), JSON.stringify({ ...meta, note: 'current: what every plan is priced with (PUCT monthly report; newest EFLs for Lubbock). onEfls: every delivery-charge pair seen on EFLs that parsed with their own numbers.', current: currentTdu, onEfls: eflTduTable }, null, 1) + '\n');
   const hosts = Object.entries(byHost).map(([h, v]) => ({ host: h, ...v, failed: v.plans - v.ok })).sort((a, b) => b.failed - a.failed);
   const reasons = {};
   for (const f of failures) reasons[f.error] = (reasons[f.error] || 0) + 1;
   fs.writeFileSync(path.join(OUT, 'parse-report.json'), JSON.stringify({ ...meta, counts, reasons, hosts, failures }, null, 1) + '\n');
   console.log(counts, reasons);
   console.log('worst hosts', hosts.slice(0, 15).map((h) => `${h.host} ${h.failed}/${h.plans}`).join('\n'));
-  console.log('tdu', tduTable);
+  console.log('tdu', currentTdu);
+  const gaps = plans.filter((p) => p.tduGap1000 != null);
+  console.log('EFLs with out-of-date delivery charges:', gaps.filter((p) => Math.abs(p.tduGap1000) >= 0.05).length, 'of', gaps.length);
 }
 
 if (require.main === module) main();

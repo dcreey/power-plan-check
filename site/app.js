@@ -144,7 +144,7 @@
       const best = shown[0], adBest = ad[0];
       html += `<div class="summary"><p><b>Cheapest for you:</b> ${esc(best.p.rep)} · ${esc(best.p.product)}, about <b>${money(best.total)}</b> a year (${best.avg.toFixed(1)}¢ per kWh, all in).</p>`;
       if (adBest.p.id !== best.p.id) html += `<p><b>Looks cheapest on Power to Choose</b> (at exactly 1,000 kWh): ${esc(adBest.p.rep)} · ${esc(adBest.p.product)}, advertised at ${adBest.p.csvCents[1]}¢. At your usage it would cost <b>${money(adBest.total)}</b> a year, <b>${money(adBest.total - best.total)} more</b>, and it ranks #${shown.indexOf(adBest) + 1} of ${shown.length} for you.</p>`;
-      html += `<p class="note">${shown.length} plans priced for ${esc(TX_AREAS.find((a) => a.key === area).name)} at ${kwh.toLocaleString()} kWh a year. Delivery charges for everyone: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh. Taxes not included. Plan list from Power to Choose, ${esc(d.fetched)}.</p></div>`;
+      html += `<p class="note">${shown.length} plans priced for ${esc(TX_AREAS.find((a) => a.key === area).name)} at ${kwh.toLocaleString()} kWh a year. Delivery charges for everyone: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${esc(tdu.source)}${tdu.asOf ? ', ' + esc(tdu.asOf) : ''}). Taxes not included. Plan list from Power to Choose, ${esc(d.fetched)}.</p></div>`;
     }
     html += `<div class="filters">
       <label><input type="checkbox" data-o="short" ${o.short ? 'checked' : ''}> Include terms under 12 months</label>
@@ -158,7 +158,7 @@
       html += `<tr><td class="n">${i + 1}</td><td><details><summary><b>${esc(p.rep)}</b> · ${esc(p.product)}<br><span class="note">${p.termMonths ? p.termMonths + ' months' : 'month to month'}${p.cancelFee && +p.cancelFee ? ' · $' + esc(p.cancelFee) + ' to cancel' : ''}${p.renewablePct ? ' · ' + p.renewablePct + '% renewable' : ''}</span></summary>
         <p class="note">${esc(termsText(p.terms))}. <a href="${esc(p.efl)}" rel="noopener noreferrer" target="_blank">Facts label</a>${p.enroll ? ` · <a href="${esc(p.enroll)}" rel="noopener noreferrer" target="_blank">Provider's sign-up page</a>` : ''}</p>
         <table class="mini"><tr>${months.map((_, j) => `<th>${MONTHS[monthDates[j].getMonth()]}</th>`).join('')}</tr><tr>${months.map((k) => `<td>${k}</td>`).join('')}</tr><tr>${x.per.map((c) => `<td>${money(c)}</td>`).join('')}</tr></table>
-        <p class="note">Checked: these terms give ${p.check.recomputed.join('¢, ')}¢ at 500, 1,000 and 2,000 kWh; the label says ${p.eflCents.join('¢, ')}¢.${p.csvMatchesEfl ? '' : ' The label differs from the price listed on Power to Choose, so one of them may be out of date.'}</p></details></td>
+        <p class="note">Checked: these terms give ${p.check.recomputed.join('¢, ')}¢ at 500, 1,000 and 2,000 kWh; the label says ${p.eflCents.join('¢, ')}¢.${p.csvMatchesEfl ? '' : ' The label differs from the price listed on Power to Choose, so one of them may be out of date.'}${p.tduGap1000 >= 0.05 ? ` This label uses older delivery charges than today's, so its advertised prices are about ${p.tduGap1000.toFixed(2)}¢ per kWh too low; it's priced here with today's.` : ''}${p.eflDate ? ` Label dated ${esc(p.eflDate)}.` : ''}</p></details></td>
         <td class="n">${money(x.total)}</td><td class="n">${x.avg.toFixed(1)}¢</td><td class="n">${p.csvCents[1]}¢ <span class="note">(#${adRank.get(p.id)})</span></td><td>${flagsHtml(x)}</td></tr>`;
     });
     html += '</tbody></table>';

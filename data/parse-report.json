@@ -4,14 +4,14 @@
  "built": "2026-12-23",
  "counts": {
   "plans": 944,
-  "direct": 759,
+  "direct": 773,
   "resolved": 49,
-  "weak": 26,
+  "weak": 12,
   "failed": 19,
   "fetchFailed": 56,
   "noText": 35,
-  "parsedShare": 0.856,
-  "parsedShareOfFetched": 0.947,
+  "parsedShare": 0.871,
+  "parsedShareOfFetched": 0.964,
   "withWeakShare": 0.883
  },
  "reasons": {

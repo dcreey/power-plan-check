@@ -1,0 +1,151 @@
+{
+ "source": "https://www.puc.texas.gov/industry/electric/rates/tdr.aspx",
+ "fetched": "2026-12-23",
+ "tdu": {
+  "oncor": {
+   "asOf": "December 1, 2026",
+   "monthly": 4.06,
+   "perKwh": 6.97,
+   "fitted": {
+    "monthly": 4.06,
+    "perKwh": 6.97
+   },
+   "listed": {
+    "customer": 1.48,
+    "metering": 2.58,
+    "perKwh": 6.97
+   },
+   "averageBills": [
+    [
+     500,
+     38.91
+    ],
+    [
+     1000,
+     73.76
+    ],
+    [
+     2000,
+     143.46
+    ]
+   ],
+   "source": "https://ftp.puc.texas.gov/public/puct-info/industry/electric/rates/tdr/tdu/Oncor_Rate_Report.pdf"
+  },
+  "centerpoint": {
+   "asOf": "12/1/2026",
+   "monthly": 4.9,
+   "perKwh": 6.5611,
+   "fitted": {
+    "monthly": 4.9,
+    "perKwh": 6.5607
+   },
+   "listed": {
+    "customer": 2.11,
+    "metering": 2.79,
+    "perKwh": 6.5611
+   },
+   "averageBills": [
+    [
+     500,
+     37.71
+    ],
+    [
+     1000,
+     70.51
+    ],
+    [
+     2000,
+     136.12
+    ]
+   ],
+   "source": "https://ftp.puc.texas.gov/public/puct-info/industry/electric/rates/tdr/tdu/CenterPoint_Rate_Report.pdf"
+  },
+  "tnmp": {
+   "asOf": "December 1, 2026",
+   "monthly": 7.56,
+   "perKwh": 9.34,
+   "fitted": {
+    "monthly": 7.56,
+    "perKwh": 9.34
+   },
+   "listed": {
+    "customer": 1.7,
+    "metering": 5.86,
+    "perKwh": 9.34
+   },
+   "averageBills": [
+    [
+     500,
+     54.26
+    ],
+    [
+     1000,
+     100.96
+    ],
+    [
+     2000,
+     194.36
+    ]
+   ],
+   "source": "https://ftp.puc.texas.gov/public/puct-info/industry/electric/rates/tdr/tdu/TNMP_Rate_Report.pdf"
+  },
+  "aep-central": {
+   "asOf": "December 1, 2026",
+   "monthly": 3.24,
+   "perKwh": 5.6906,
+   "fitted": {
+    "monthly": 3.24,
+    "perKwh": 5.6906
+   },
+   "listed": {
+    "customer": 1.27,
+    "metering": 1.97,
+    "perKwh": 5.7
+   },
+   "averageBills": [
+    [
+     500,
+     31.69
+    ],
+    [
+     1000,
+     60.15
+    ],
+    [
+     2000,
+     117.05
+    ]
+   ],
+   "source": "https://ftp.puc.texas.gov/public/puct-info/industry/electric/rates/tdr/tdu/AEP_Rate_Report.pdf"
+  },
+  "aep-north": {
+   "asOf": "December 1, 2026",
+   "monthly": 3.24,
+   "perKwh": 5.576,
+   "fitted": {
+    "monthly": 3.24,
+    "perKwh": 5.576
+   },
+   "listed": {
+    "customer": 1.27,
+    "metering": 1.97,
+    "perKwh": 5.6
+   },
+   "averageBills": [
+    [
+     500,
+     31.12
+    ],
+    [
+     1000,
+     59
+    ],
+    [
+     2000,
+     114.76
+    ]
+   ],
+   "source": "https://ftp.puc.texas.gov/public/puct-info/industry/electric/rates/tdr/tdu/AEP_Rate_Report.pdf"
+  }
+ }
+}

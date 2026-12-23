@@ -2,43 +2,149 @@
  "source": "https://www.powertochoose.org/en-us/Plan/ExportToCsv",
  "fetched": "2026-12-23",
  "built": "2026-12-23",
- "note": "Most common delivery charges among EFLs that parsed with their own numbers. Check against the PUCT tariffs.",
- "tdu": {
+ "note": "current: what every plan is priced with (PUCT monthly report; newest EFLs for Lubbock). onEfls: every delivery-charge pair seen on EFLs that parsed with their own numbers.",
+ "current": {
   "aep-central": {
    "monthly": 3.24,
-   "perKwh": 5.6898,
-   "votes": 110,
-   "of": 116
+   "perKwh": 5.6906,
+   "source": "PUCT monthly report",
+   "asOf": "December 1, 2026"
   },
   "aep-north": {
    "monthly": 3.24,
-   "perKwh": 5.5751,
-   "votes": 110,
-   "of": 116
+   "perKwh": 5.576,
+   "source": "PUCT monthly report",
+   "asOf": "December 1, 2026"
   },
   "centerpoint": {
    "monthly": 4.9,
    "perKwh": 6.5611,
-   "votes": 111,
-   "of": 120
+   "source": "PUCT monthly report",
+   "asOf": "12/1/2026"
   },
   "lubbock": {
    "monthly": 2.5,
    "perKwh": 6.008,
-   "votes": 67,
-   "of": 67
+   "source": "newest EFLs",
+   "asOf": "2026-12-22"
+  },
+  "oncor": {
+   "monthly": 4.06,
+   "perKwh": 6.97,
+   "source": "PUCT monthly report",
+   "asOf": "December 1, 2026"
+  },
+  "tnmp": {
+   "monthly": 7.56,
+   "perKwh": 9.34,
+   "source": "PUCT monthly report",
+   "asOf": "December 1, 2026"
+  }
+ },
+ "onEfls": {
+  "aep-central": {
+   "monthly": 3.24,
+   "perKwh": 5.6898,
+   "efls": 110,
+   "newestEfl": "2026-12-22",
+   "seen": {
+    "3.24|5.6898": {
+     "efls": 110,
+     "newest": "2026-12-22"
+    },
+    "3.24|5.7164": {
+     "efls": 4,
+     "newest": "2026-10-26"
+    },
+    "4.9|6.5611": {
+     "efls": 1,
+     "newest": "2026-12-01"
+    },
+    "3.24|5.7": {
+     "efls": 1,
+     "newest": "2026-10-29"
+    }
+   }
+  },
+  "aep-north": {
+   "monthly": 3.24,
+   "perKwh": 5.5751,
+   "efls": 110,
+   "newestEfl": "2026-12-22",
+   "seen": {
+    "3.24|5.5751": {
+     "efls": 110,
+     "newest": "2026-12-22"
+    },
+    "3.24|5.4422": {
+     "efls": 5,
+     "newest": "2026-10-26"
+    },
+    "3.24|5.6": {
+     "efls": 1,
+     "newest": "2026-10-29"
+    }
+   }
+  },
+  "centerpoint": {
+   "monthly": 4.9,
+   "perKwh": 6.5611,
+   "efls": 116,
+   "newestEfl": "2026-12-22",
+   "seen": {
+    "4.9|6.5611": {
+     "efls": 116,
+     "newest": "2026-12-22"
+    },
+    "4.9|6.5333": {
+     "efls": 4,
+     "newest": "2026-11-03"
+    }
+   }
+  },
+  "lubbock": {
+   "monthly": 2.5,
+   "perKwh": 6.008,
+   "efls": 67,
+   "newestEfl": "2026-12-22",
+   "seen": {
+    "2.5|6.008": {
+     "efls": 67,
+     "newest": "2026-12-22"
+    }
+   }
   },
   "oncor": {
    "monthly": 4.06,
    "perKwh": 6.8673,
-   "votes": 104,
-   "of": 120
+   "efls": 105,
+   "newestEfl": "2026-12-22",
+   "seen": {
+    "4.06|6.8673": {
+     "efls": 105,
+     "newest": "2026-12-22"
+    },
+    "4.06|6.97": {
+     "efls": 15,
+     "newest": "2026-12-22"
+    }
+   }
   },
   "tnmp": {
    "monthly": 7.56,
    "perKwh": 7.771,
-   "votes": 95,
-   "of": 115
+   "efls": 95,
+   "newestEfl": "2026-12-22",
+   "seen": {
+    "7.56|7.771": {
+     "efls": 95,
+     "newest": "2026-12-22"
+    },
+    "7.56|9.34": {
+     "efls": 20,
+     "newest": "2026-12-22"
+    }
+   }
   }
  }
 }
