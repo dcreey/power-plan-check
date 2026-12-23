@@ -106,13 +106,34 @@
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
   const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40 } };
+  const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
   const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
     const a = ALL_IN.cents[st], x = C.billSplit(a, supplyCents, kwh);
     if (!x) return head;
-    return `${head} Roughly: ${STATE_NAMES[st]} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, ${ext(ALL_IN.src, 'EIA')}), so a month at your usage is about ${money((x.supply + x.other) / 12)}: ${money(x.supply / 12)} supply + about ${money(x.other / 12)} delivery, taxes and fees (${Math.round(x.share * 100)}% of the bill).`;
+    return `${head} Roughly (this company's delivery charges aren't collected yet): ${STATE_NAMES[st]} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, ${ext(ALL_IN.src, 'EIA')}), so a month at your usage is about ${money((x.supply + x.other) / 12)}: ${money(x.supply / 12)} supply + about ${money(x.other / 12)} delivery, taxes and fees (${Math.round(x.share * 100)}% of the bill).`;
+  }
+  // Outside Texas, where data/delivery-rates.json has the delivery company: the whole bill at the person's usage, an
+  // average month over their 12 (supply at supplyCents + a monthly fee, delivery, statewide taxes). DECISIONS 43.
+  function fullBill(dr, st, key, supplyCents, months, fee) {
+    const co = dr && dr.companies[key];
+    if (!co || !(supplyCents > 0)) return null;
+    const taxes = dr.states[st] ? dr.states[st].taxes : [];
+    const t = months.reduce((a, k) => { const b = C.monthBill(co, k, taxes); return { d: a.d + b.delivery, x: a.x + b.taxes }; }, { d: 0, x: 0 });
+    const supply = months.reduce((a, k) => a + (k * supplyCents) / 100 + (fee || 0), 0);
+    return { co, supply: supply / 12, delivery: t.d / 12, taxes: t.x / 12, total: (supply + t.d + t.x) / 12 };
+  }
+  function fullBillText(b, st, name, dr) {
+    const s = dr.states[st] || {};
+    const parts = `${money(b.supply)} supply + ${money(b.delivery)} delivery${b.taxes ? ` + ${money(b.taxes)} state tax` : ''}`;
+    const gap = b.co.status === 'partial' ? ` Not included: ${b.co.missing}.` : '';
+    return { parts, gap, local: [s.taxNote, s.local].filter(Boolean).join(' ') };
+  }
+  function fullBillHtml(b, st, name, dr) {
+    const x = fullBillText(b, st, name, dr);
+    return `<b>Your whole bill, a month on average: about ${money(b.total)}</b> = ${x.parts}. Delivery: ${esc(name)}, ${esc(b.co.schedule)} (${ext(b.co.sources[0], 'tariff')}), <b>the same whoever you buy from</b>.${esc(x.gap)} ${esc(x.local)}`;
   }
   const QUESTIONS = {
     best: 'Which option is best for my usage? Explain the trade-offs, and anything in the terms I should watch out for.',
@@ -328,7 +349,7 @@
     if (best) {
       const p = best.p, f = txFlags(best);
       const dlv = p.terms.tduIncluded ? null : C.deliveryCost(tdu, months);
-      const txSplit = dlv ? `Of that, ${money(dlv)} is ${esc(areaName)}'s delivery charges, the same whichever plan you pick, and ${money(best.total - dlv)} is the plan's own price. Taxes are on top.` : '';
+      const txSplit = dlv ? `<b>A month on average: about ${money(best.total / 12)}</b> = ${money((best.total - dlv) / 12)} the plan's own price + ${money(dlv / 12)} ${esc(areaName)}'s delivery charges, <b>the same whichever plan you pick</b>. No state sales tax on a home's electricity (${ext(TX_TAX, 'Tax Code §151.317')}); city taxes and fees vary and aren't included.` : '';
       ans += `<div class="side"><div class="card best">${kicker(`Best for you in the ${esc(areaName)} area`)}<p class="big"><b>${esc(p.rep)}</b> · ${esc(p.product)}</p>
         <p><b class="price">${money(best.total)}</b> a year · ${best.avg.toFixed(1)}¢ per kWh all in · ${txTerm(p)} · ${txCancel(p)}${p.renewablePct ? ` · ${p.renewablePct}% renewable` : ''}</p>
         ${f.length ? `<p>${flagHtml(f)}</p>` : ''}<p class="note">${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Sign up with ' + esc(p.rep)) : ''} · delivery and its charges included, taxes not</p>${txSplit ? `<p class="note">${txSplit}</p>` : ''}</div>${switchHtml('TX')}</div>`;
@@ -367,7 +388,7 @@
           `${shown.length} plans priced (filters: ${filterText}); ${unpriced.length} more in this area couldn't be priced and are left out.`,
           'Texas has no utility price to compare: in areas open to choice everyone picks a supplier (retail electric provider). The delivery company stays the same either way.',
           `Delivery charges, the same for every plan and included in the costs: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${tdu.source}${tdu.asOf ? ', ' + tdu.asOf : ''}).`,
-          best && !best.p.terms.tduIncluded ? { mine: true, text: `At my usage delivery is ${A.dollars(C.deliveryCost(tdu, months))} of the best plan's ${A.dollars(best.total)} a year.` } : '',
+          best && !best.p.terms.tduIncluded ? { mine: true, text: `At my usage delivery is ${A.dollars(C.deliveryCost(tdu, months))} of the best plan's ${A.dollars(best.total)} a year: a month on average about ${A.dollars(best.total / 12)} = ${A.dollars((best.total - C.deliveryCost(tdu, months)) / 12)} the plan's own price + ${A.dollars(C.deliveryCost(tdu, months) / 12)} delivery. No state sales tax on a home's electricity (Texas Tax Code §151.317); city taxes and fees vary and aren't included.` } : '',
           adBest && best && adBest.p.id !== best.p.id ? `The plan that looks cheapest on Power to Choose (sorted at exactly 1,000 kWh): ${adBest.p.rep} "${adBest.p.product}", advertised ${adBest.p.csvCents[1]}¢; it ranks #${shown.indexOf(adBest) + 1} of ${shown.length} for my usage.` : '',
           adBest && best && adBest.p.id !== best.p.id ? { mine: true, text: `At my usage it would cost ${A.dollars(adBest.total)} a year, ${A.dollars(adBest.total - best.total)} more than the best plan.` } : '',
         ] },
@@ -454,6 +475,7 @@
 
   async function renderOther(u, st) {
     const d = await getJson('default-rates.json');
+    const dr = await getJson('delivery-rates.json');
     const s = d.states.find((x) => x.state === st);
     const util = s.utilities.find((x) => x.key === view.area);
     const months = u.months;
@@ -610,16 +632,28 @@
           ? `<span class="flag bad">Illinois Attorney General: ${x.a.type === 'lawsuit' ? 'lawsuit (allegations, pending) against' : esc(x.a.type) + ' with'} ${esc(x.a.name)}, ${esc(x.a.date)}</span> ${ext(x.a.source, 'read it')}`
           : `<span class="flag warn">Illinois Attorney General lists ${esc(x.name)} among suppliers it settled with earlier</span> ${ext(il.enf.earlierSettled.source, 'source')}`)).join('<br>') + `<br><span class="note">${esc(il.enf.matchNote)}</span>` : '';
       }
+      const ob = fullBill(dr, st, util.key, c, months, f);
+      if (ob && r.out) r.out += ` Your whole bill with this offer, a month on average: about ${money(ob.total)} (${fullBillText(ob, st, util.name, dr).parts}).`;
       r.lines = [`An offer I'm checking: ${c}¢ per kWh${f ? ` + $${f} a month` : ''}${il && view.offerS ? `, from "${view.offerS}"` : ''}.`, r.out ? { mine: true, text: r.out } : '', r.past ? { mine: true, text: r.past } : '', ...(r.hits || [])];
       return r;
     };
     if (st === 'OH') list += calc;
     else if (calc) side = calc + side;
     const supplyC = ptcCentsKnown || latestCents;
-    const bill = billHtml(st, supplyC, u.kwh);
-    if (best) best = best.replace(/<\/div>$/, `<p class="note">${bill}</p></div>`);
-    modelBlocks.push({ heading: 'My whole bill (rough)', lines: [`${s.name} households paid ${ALL_IN.cents[st].toFixed(2)}¢ per kWh all in, ${ALL_IN.period} (EIA); the supply price is only part of that.`, { mine: true, text: plain(bill) }, 'A supplier sets only the supply price; delivery, taxes and fees are the same whoever supplies.'] });
-    sources.push(`average all-in price: EIA Electric Power Monthly Table 5.6.B, ${ALL_IN.period}, ${ALL_IN.src}`);
+    const fb = fullBill(dr, st, util.key, supplyC, months);
+    if (fb) {
+      const x = fullBillText(fb, st, util.name, dr);
+      if (best) best = best.replace(/<\/div>$/, `<p class="note">${fullBillHtml(fb, st, util.name, dr)}</p></div>`);
+      const co = fb.co, items = [...co.fixed.map((i) => `${i.name}: $${+i.dollars.toFixed(3)} a month`), ...co.perKwh.map((i) => `${i.name}: ${+i.cents.toFixed(5)}¢ per kWh`), ...(co.pct || []).map((i) => `${i.name}: ${i.pct}% of ${i.of === 'base' ? 'the base distribution charges' : 'delivery'}`)];
+      modelBlocks.push({ heading: `My whole bill: supply + ${util.name}'s delivery + statewide taxes`, lines: [{ mine: true, text: `A month on average at my usage: about ${A.dollars(fb.total)} = ${x.parts}, with the ${term} as the supply price.` }, `${util.name}'s delivery charges (${co.schedule}, effective ${co.effective}), the same whoever supplies: ${items.join('; ')}.`, x.gap.trim(), x.local] });
+      sources.push(`${util.name} delivery charges: ${co.sources.join(' , ')}`);
+      if (dr.states[st] && dr.states[st].taxSrc) sources.push(`statewide tax: ${dr.states[st].taxSrc}`);
+    } else {
+      const bill = billHtml(st, supplyC, u.kwh);
+      if (best) best = best.replace(/<\/div>$/, `<p class="note">${bill}</p></div>`);
+      modelBlocks.push({ heading: 'My whole bill (rough: no delivery charges collected for this company yet)', lines: [`${s.name} households paid ${ALL_IN.cents[st].toFixed(2)}¢ per kWh all in, ${ALL_IN.period} (EIA); the supply price is only part of that.`, { mine: true, text: plain(bill) }, 'A supplier sets only the supply price; delivery, taxes and fees are the same whoever supplies.'] });
+      sources.push(`average all-in price: EIA Electric Power Monthly Table 5.6.B, ${ALL_IN.period}, ${ALL_IN.src}`);
+    }
     const answer = `<div class="side">${best}${switchHtml(st, extraSwitch)}</div><div class="side">${side}</div>`;
     const makeModel = () => {
       const cr = calcResult();

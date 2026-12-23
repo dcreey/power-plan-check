@@ -1,0 +1,1305 @@
+{
+ "about": "Delivery charges per delivery company for a home (residential rate), outside Texas. Each value was read in the tariff or rate summary named in sources (p is the text as printed there, checked by tools/check-delivery.js). base marks the charges the percentage riders with of: \"base\" apply to; of: \"all\" applies to all the company's delivery charges. status \"partial\": some charges weren't read (missing). Not here: ComEd, Ameren Illinois and the small Pennsylvania companies (the site uses its rough estimate for them). Texas delivery is in texas-plans.json. checked: when every value was last compared with its source; nextChange: the next scheduled change in the rate calendar (docs/delivery-costs.md section 3.3).",
+ "checked": "2026-12-23",
+ "states": {
+  "TX": {
+   "delivery": "data/texas-plans.json (tdu), from the PUCT reports in data/tdu-puct.json",
+   "taxes": [],
+   "taxNote": "No state sales tax on a home's electricity (Texas Tax Code §151.317).",
+   "taxSrc": "https://texas.public.law/statutes/tex._tax_code_section_151.317",
+   "local": "City sales taxes, city fees and the gross receipts charge passed through by retailers vary by city and aren't included."
+  },
+  "MA": {
+   "taxes": [],
+   "taxNote": "No sales tax on a home's electricity (M.G.L. c. 64H, §6(i)).",
+   "taxSrc": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section6",
+   "local": ""
+  },
+  "OH": {
+   "taxes": [
+    {
+     "name": "Ohio kilowatt-hour tax",
+     "tiers": [
+      {
+       "upTo": 2000,
+       "cents": 0.465
+      },
+      {
+       "upTo": 15000,
+       "cents": 0.419
+      },
+      {
+       "upTo": null,
+       "cents": 0.363
+      }
+     ],
+     "p": "$.00465"
+    }
+   ],
+   "taxNote": "State tax: Ohio's kilowatt-hour tax (Ohio Revised Code §5727.81), billed with delivery.",
+   "taxSrc": "https://codes.ohio.gov/ohio-revised-code/section-5727.81",
+   "local": ""
+  },
+  "PA": {
+   "taxes": [],
+   "taxNote": "No separate statewide tax line is added.",
+   "taxSrc": "",
+   "local": "Local taxes aren't included."
+  },
+  "MD": {
+   "taxes": [
+    {
+     "name": "Maryland franchise tax surcharge",
+     "cents": 0.062,
+     "p": "$0.00062",
+     "src": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/maryland/tariffs/PotomacEdisonRetailTariff.pdf"
+    }
+   ],
+   "taxNote": "State tax: Maryland's franchise tax surcharge, 0.062¢ per kWh.",
+   "taxSrc": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/maryland/tariffs/PotomacEdisonRetailTariff.pdf",
+   "local": "County energy taxes (Montgomery County, for example) vary and aren't included."
+  },
+  "IL": {
+   "taxes": [],
+   "taxNote": "",
+   "taxSrc": "",
+   "local": "City utility taxes vary and aren't included."
+  }
+ },
+ "companies": {
+  "eversource-east": {
+   "state": "MA",
+   "status": "full",
+   "schedule": "Rate R-1",
+   "effective": "2026-09-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.eversource.com/docs/default-source/rates-tariffs/ema-greater-boston-rates.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 10.0,
+     "p": "10.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 9.837,
+     "p": "0.09837",
+     "base": true
+    },
+    {
+     "name": "Revenue decoupling",
+     "cents": 0.539,
+     "p": "0.00539"
+    },
+    {
+     "name": "Distributed solar",
+     "cents": 0.583,
+     "p": "0.00583"
+    },
+    {
+     "name": "Net metering",
+     "cents": 0.625,
+     "p": "0.00625"
+    },
+    {
+     "name": "Pension and benefits",
+     "cents": 0.008,
+     "p": "0.00008"
+    },
+    {
+     "name": "Grid modernization (ESMP)",
+     "cents": 0.001,
+     "p": "0.00001"
+    },
+    {
+     "name": "Electric vehicles",
+     "cents": 0.104,
+     "p": "0.00104"
+    },
+    {
+     "name": "Transition (credit)",
+     "cents": -0.077,
+     "p": "0.00077"
+    },
+    {
+     "name": "Transmission",
+     "cents": 4.673,
+     "p": "0.04673"
+    },
+    {
+     "name": "Energy efficiency",
+     "cents": 2.292,
+     "p": "0.02292"
+    },
+    {
+     "name": "Renewable energy",
+     "cents": 0.05,
+     "p": "0.00050"
+    }
+   ]
+  },
+  "eversource-west": {
+   "state": "MA",
+   "status": "full",
+   "schedule": "Rate R-1",
+   "effective": "2026-09-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.eversource.com/docs/default-source/rates-tariffs/wma-rates.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 10.0,
+     "p": "10.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 9.837,
+     "p": "0.09837",
+     "base": true
+    },
+    {
+     "name": "Revenue decoupling",
+     "cents": 0.539,
+     "p": "0.00539"
+    },
+    {
+     "name": "Distributed solar",
+     "cents": 0.583,
+     "p": "0.00583"
+    },
+    {
+     "name": "Net metering",
+     "cents": 0.625,
+     "p": "0.00625"
+    },
+    {
+     "name": "Pension and benefits",
+     "cents": 0.008,
+     "p": "0.00008"
+    },
+    {
+     "name": "Grid modernization (ESMP)",
+     "cents": 0.001,
+     "p": "0.00001"
+    },
+    {
+     "name": "Electric vehicles",
+     "cents": 0.104,
+     "p": "0.00104"
+    },
+    {
+     "name": "Transition (credit)",
+     "cents": -0.077,
+     "p": "0.00077"
+    },
+    {
+     "name": "Transmission",
+     "cents": 4.673,
+     "p": "0.04673"
+    },
+    {
+     "name": "Energy efficiency",
+     "cents": 2.292,
+     "p": "0.02292"
+    },
+    {
+     "name": "Renewable energy",
+     "cents": 0.05,
+     "p": "0.00050"
+    }
+   ]
+  },
+  "national-grid": {
+   "state": "MA",
+   "status": "full",
+   "schedule": "Rate R-1",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.nationalgridus.com/media/pdfs/billing-payments/tariffs/mae/meco_delivery.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 10.0,
+     "p": "10.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Retail delivery price (distribution, transmission and all delivery riders)",
+     "cents": 22.829,
+     "p": "0.22829",
+     "base": true
+    }
+   ]
+  },
+  "national-grid-nantucket": {
+   "state": "MA",
+   "status": "full",
+   "schedule": "Rate R-1",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.nationalgridus.com/media/pdfs/billing-payments/tariffs/mae/nant_delivery.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 10.0,
+     "p": "10.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Retail delivery price (distribution, transmission, cable and all delivery riders)",
+     "cents": 23.178,
+     "p": "0.23178",
+     "base": true
+    }
+   ]
+  },
+  "unitil": {
+   "state": "MA",
+   "status": "full",
+   "schedule": "Rate R1",
+   "effective": "2026-11-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://unitil.com/sites/default/files/2024-01/MA-Residential-Electric-Rates.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 8.5,
+     "p": "8.50",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 16.771,
+     "p": "0.16771",
+     "base": true
+    },
+    {
+     "name": "Transmission",
+     "cents": 4.201,
+     "p": "0.04201"
+    },
+    {
+     "name": "Net metering",
+     "cents": 2.717,
+     "p": "0.02717"
+    },
+    {
+     "name": "Solar",
+     "cents": 1.437,
+     "p": "0.01437"
+    },
+    {
+     "name": "Energy efficiency",
+     "cents": 2.622,
+     "p": "0.02622"
+    },
+    {
+     "name": "Renewable energy",
+     "cents": 0.05,
+     "p": "0.00050"
+    }
+   ]
+  },
+  "ohio-edison": {
+   "state": "OH",
+   "status": "full",
+   "schedule": "Rate RS",
+   "effective": "2026-12-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/OE-2026-Electric-Service.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Service charge",
+     "dollars": 6.5,
+     "p": "6.50",
+     "base": true
+    },
+    {
+     "name": "Smart meter (Rider AMI)",
+     "dollars": 1.299,
+     "p": "1.299"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 4.0988,
+     "p": "4.0988",
+     "base": true
+    },
+    {
+     "name": "Transmission (Rider NMB)",
+     "cents": 2.8249,
+     "p": "2.8249"
+    },
+    {
+     "name": "Percentage of income payment plan (Rider PIPP)",
+     "cents": 0.46487,
+     "p": "0.46487"
+    },
+    {
+     "name": "Customer credit recovery (Rider CCR)",
+     "cents": 0.5904,
+     "p": "0.5904"
+    },
+    {
+     "name": "Energy efficiency (Rider DSE)",
+     "cents": 0.0874,
+     "p": "0.0874"
+    },
+    {
+     "name": "Phase-in recovery (Rider PIR)",
+     "cents": 0.0514,
+     "p": "0.0514"
+    },
+    {
+     "name": "Economic development (Rider EDR)",
+     "cents": 0.0291,
+     "p": "0.0291"
+    },
+    {
+     "name": "Economic development, automaker (Rider EDR)",
+     "cents": 0.0029,
+     "p": "0.0029"
+    },
+    {
+     "name": "Distribution uncollectible (Rider DUN)",
+     "cents": 0.0206,
+     "p": "0.0206"
+    },
+    {
+     "name": "Delta revenue recovery (Rider DRR)",
+     "cents": 0.0006,
+     "p": "0.0006"
+    },
+    {
+     "name": "PIPP uncollectible (Rider PUR)",
+     "cents": -0.0062,
+     "p": "0.0062"
+    },
+    {
+     "name": "Tax savings adjustment (Rider TSA)",
+     "cents": -0.1026,
+     "p": "0.1026"
+    }
+   ]
+  },
+  "illuminating": {
+   "state": "OH",
+   "status": "full",
+   "schedule": "Rate RS",
+   "effective": "2026-12-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/CEI-2026-Electric-Service.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Service charge",
+     "dollars": 6.5,
+     "p": "6.50",
+     "base": true
+    },
+    {
+     "name": "Smart meter (Rider AMI)",
+     "dollars": 0.882,
+     "p": "0.882"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 4.8397,
+     "p": "4.8397",
+     "base": true
+    },
+    {
+     "name": "Transmission (Rider NMB)",
+     "cents": 2.9134,
+     "p": "2.9134"
+    },
+    {
+     "name": "Percentage of income payment plan (Rider PIPP)",
+     "cents": 0.32567,
+     "p": "0.32567"
+    },
+    {
+     "name": "Customer credit recovery (Rider CCR)",
+     "cents": 0.2491,
+     "p": "0.2491"
+    },
+    {
+     "name": "Energy efficiency (Rider DSE)",
+     "cents": 0.0874,
+     "p": "0.0874"
+    },
+    {
+     "name": "Phase-in recovery (Rider PIR)",
+     "cents": 0.0445,
+     "p": "0.0445"
+    },
+    {
+     "name": "Economic development (Rider EDR)",
+     "cents": 0.0291,
+     "p": "0.0291"
+    },
+    {
+     "name": "Economic development, automaker (Rider EDR)",
+     "cents": 0.0029,
+     "p": "0.0029"
+    },
+    {
+     "name": "Distribution uncollectible (Rider DUN)",
+     "cents": 0.0283,
+     "p": "0.0283"
+    },
+    {
+     "name": "Delta revenue recovery (Rider DRR)",
+     "cents": 0.0006,
+     "p": "0.0006"
+    },
+    {
+     "name": "PIPP uncollectible (Rider PUR)",
+     "cents": -0.0134,
+     "p": "0.0134"
+    },
+    {
+     "name": "Tax savings adjustment (Rider TSA)",
+     "cents": -0.1054,
+     "p": "0.1054"
+    }
+   ]
+  },
+  "toledo-edison": {
+   "state": "OH",
+   "status": "full",
+   "schedule": "Rate RS",
+   "effective": "2026-12-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/TE-2026-Electric-Service.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Service charge",
+     "dollars": 6.5,
+     "p": "6.50",
+     "base": true
+    },
+    {
+     "name": "Smart meter (Rider AMI)",
+     "dollars": 1.764,
+     "p": "1.764"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 3.6046,
+     "p": "3.6046",
+     "base": true
+    },
+    {
+     "name": "Transmission (Rider NMB)",
+     "cents": 2.5117,
+     "p": "2.5117"
+    },
+    {
+     "name": "Percentage of income payment plan (Rider PIPP)",
+     "cents": 0.447,
+     "p": "0.44700"
+    },
+    {
+     "name": "Customer credit recovery (Rider CCR)",
+     "cents": 0.2838,
+     "p": "0.2838"
+    },
+    {
+     "name": "Energy efficiency (Rider DSE)",
+     "cents": 0.0874,
+     "p": "0.0874"
+    },
+    {
+     "name": "Phase-in recovery (Rider PIR)",
+     "cents": 0.0256,
+     "p": "0.0256"
+    },
+    {
+     "name": "Economic development (Rider EDR)",
+     "cents": 0.0291,
+     "p": "0.0291"
+    },
+    {
+     "name": "Economic development, automaker (Rider EDR)",
+     "cents": 0.0029,
+     "p": "0.0029"
+    },
+    {
+     "name": "Distribution uncollectible (Rider DUN)",
+     "cents": -0.0107,
+     "p": "0.0107"
+    },
+    {
+     "name": "Delta revenue recovery (Rider DRR)",
+     "cents": 0.0006,
+     "p": "0.0006"
+    },
+    {
+     "name": "PIPP uncollectible (Rider PUR)",
+     "cents": -0.006,
+     "p": "0.0060"
+    },
+    {
+     "name": "Tax savings adjustment (Rider TSA)",
+     "cents": -0.0831,
+     "p": "0.0831"
+    }
+   ]
+  },
+  "aep-ohio": {
+   "state": "OH",
+   "status": "full",
+   "schedule": "Schedule RS",
+   "effective": "2026-12-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/December_2026_Ohio_Power_Tariff_Book.pdf"
+   ],
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 13.5,
+     "p": "13.50",
+     "base": true
+    },
+    {
+     "name": "gridSMART rider",
+     "dollars": 1.26,
+     "p": "1.26"
+    },
+    {
+     "name": "Storm damage recovery rider",
+     "dollars": 0.48,
+     "p": "0.48"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 3.47738,
+     "p": "3.47738",
+     "base": true
+    },
+    {
+     "name": "Basic transmission cost rider",
+     "cents": 4.4118,
+     "p": "4.41180"
+    },
+    {
+     "name": "Percentage of income payment plan rider",
+     "cents": 0.63634,
+     "p": "0.63634"
+    },
+    {
+     "name": "Energy efficiency rider",
+     "cents": 0.04541,
+     "p": "0.0004541"
+    },
+    {
+     "name": "Tax savings credit rider",
+     "cents": -0.1906,
+     "p": "0.001906"
+    }
+   ],
+   "pct": [
+    {
+     "name": "Enhanced service reliability rider",
+     "pct": 5.72428,
+     "p": "5.72428%",
+     "of": "base"
+    },
+    {
+     "name": "Distribution investment rider",
+     "pct": 8.10747,
+     "p": "8.10747%",
+     "of": "base"
+    },
+    {
+     "name": "Economic development cost recovery rider",
+     "pct": 2.42007,
+     "p": "2.42007%",
+     "of": "base"
+    }
+   ]
+  },
+  "duke-ohio": {
+   "state": "OH",
+   "status": "partial",
+   "schedule": "Rate RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/docketing/tariffs/Electric/Duke%20Energy%20Ohio%20-%20Electric/PUCO%2019%20Schedules%20of%20Rates,%20Classifications,%20Rules%20and%20Regulations%20(1).pdf"
+   ],
+   "missing": "Rider DCI (the tariff book lists an October 2026 update but prints the July sheet, 18.124% of base distribution) and Rider PSR (not in the tariff book)",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 8.0,
+     "p": "8.00",
+     "base": true
+    },
+    {
+     "name": "Power future initiatives rider",
+     "dollars": 0.87,
+     "p": "0.87"
+    },
+    {
+     "name": "Distribution storm rider",
+     "dollars": 0.03,
+     "p": "0.03"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 3.9693,
+     "p": "0.039693",
+     "base": true
+    },
+    {
+     "name": "Base transmission rider",
+     "cents": 1.315,
+     "p": "0.013150"
+    },
+    {
+     "name": "Transmission expansion credit (RTEP)",
+     "cents": -0.0406,
+     "p": "0.000406"
+    },
+    {
+     "name": "Percentage of income payment plan rider",
+     "cents": 0.24282,
+     "p": "0.0024282"
+    },
+    {
+     "name": "Distribution decoupling rider",
+     "cents": 0.2229,
+     "p": "0.002229"
+    },
+    {
+     "name": "Uncollectible expense, distribution",
+     "cents": 0.2205,
+     "p": "0.002205"
+    },
+    {
+     "name": "Demand side management rider",
+     "cents": 0.0317,
+     "p": "0.000317"
+    }
+   ],
+   "pct": [
+    {
+     "name": "Electric service reliability rider",
+     "pct": 2.44,
+     "p": "2.44%",
+     "of": "base"
+    },
+    {
+     "name": "Economic competitiveness fund rider",
+     "pct": 0.96,
+     "p": "0.96%",
+     "of": "base"
+    },
+    {
+     "name": "Tax cuts and jobs act credit",
+     "pct": -2.75,
+     "p": "2.75%",
+     "of": "base"
+    }
+   ]
+  },
+  "aes-ohio": {
+   "state": "OH",
+   "status": "partial",
+   "schedule": "Sheet D17 (Residential)",
+   "effective": "2026-12-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://vault.aes.com/sites/aesvault.com/files/2026-01/D17-Residential-1-1-2026.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-06/T08-TCRR-6-1-2026-rf.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-10/D28%20-%20USF%2010-1-2026%20-%20clean.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-06/D37-Customer-Programs-Rider-6-1-2026.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-11/D39-Economic-Development-Rider-11.1.26.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-10/D29-IIR-10.1.26-Amnd.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-10/D36-DIR-10.1.26.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-11/D41-Tax-Savings-Credit-Rider-11.1.26.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-12/D30-Storm-Cost-Recovery-Rider-12-1-2026.pdf",
+    "https://vault.aes.com/sites/aesvault.com/files/2026-04/D32-PRO%20Rider-4-1-2026.pdf"
+   ],
+   "missing": "the Regulatory Compliance Rider (sheet D31), which isn't linked from the rates page",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 9.75,
+     "p": "9.75",
+     "base": true
+    },
+    {
+     "name": "Storm cost recovery rider",
+     "dollars": 0.89,
+     "p": "0.89",
+     "src": 8
+    },
+    {
+     "name": "Proactive reliability optimization rider",
+     "dollars": 0.65,
+     "p": "0.65",
+     "src": 9
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 4.9318,
+     "p": "0.0493180",
+     "base": true
+    },
+    {
+     "name": "Transmission cost recovery rider",
+     "cents": 1.79223,
+     "p": "0.0179223",
+     "src": 1
+    },
+    {
+     "name": "Percentage of income payment plan rider",
+     "cents": 0.42663,
+     "p": "0.0042663",
+     "src": 2
+    },
+    {
+     "name": "Customer programs rider",
+     "cents": 0.22468,
+     "p": "0.0022468",
+     "src": 3
+    },
+    {
+     "name": "Economic development rider",
+     "cents": 0.00725,
+     "p": "0.0000725",
+     "src": 4
+    }
+   ],
+   "pct": [
+    {
+     "name": "Infrastructure investment rider",
+     "pct": 6.888,
+     "p": "6.8880%",
+     "of": "base",
+     "src": 5
+    },
+    {
+     "name": "Distribution investment rider",
+     "pct": 7.466,
+     "p": "7.4660%",
+     "of": "base",
+     "src": 6
+    },
+    {
+     "name": "Tax savings credit rider",
+     "pct": -0.2577,
+     "p": "0.2577%",
+     "of": "base",
+     "src": 7
+    }
+   ]
+  },
+  "peco": {
+   "state": "PA",
+   "status": "full",
+   "schedule": "Rate R",
+   "effective": "2026-12-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.puc.pa.gov/pcdocs/1960169.pdf",
+    "https://www.peco.com/cdn/assets/v3/assets/blt1b5616c79bacadb4/bltc70b88d49d2a1491/6abbe397d463362a37c0f102/Current_Electric_tariff_eff_Oct_1_2026_(003).pdf?branch=prod_alias"
+   ],
+   "note": "The variable charge includes the delivery riders (universal service, energy efficiency, non-bypassable transmission and others).",
+   "fixed": [
+    {
+     "name": "Fixed distribution service charge",
+     "dollars": 11.29,
+     "p": "11.29",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Variable distribution service charge",
+     "cents": 10.303,
+     "p": "0.10303",
+     "base": true
+    }
+   ],
+   "pct": [
+    {
+     "name": "State tax adjustment clause (credit)",
+     "pct": -0.04,
+     "p": "0.04%",
+     "of": "all",
+     "src": 1
+    },
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 1.05,
+     "p": "1.05%",
+     "of": "all",
+     "src": 1
+    }
+   ]
+  },
+  "ppl": {
+   "state": "PA",
+   "status": "full",
+   "schedule": "Rate Schedule RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.pplelectric.com/site/-/media/PPLElectric/At-Your-Service/Docs/Current-Electric-Tariff/2026/October/402master4_posted-10-2-26.pdf"
+   ],
+   "note": "The per-kWh charge includes the energy efficiency, universal service and storm riders.",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 15.0,
+     "p": "15.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution charge",
+     "cents": 6.175,
+     "p": "6.175",
+     "base": true
+    }
+   ],
+   "pct": [
+    {
+     "name": "State tax adjustment surcharge",
+     "pct": 0.008,
+     "p": "0.008%",
+     "of": "all"
+    },
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 0.0,
+     "p": "0.00%",
+     "of": "all"
+    }
+   ]
+  },
+  "duquesne": {
+   "state": "PA",
+   "status": "partial",
+   "schedule": "Rate RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.puc.pa.gov/pcdocs/1859015.pdf",
+    "https://www.puc.pa.gov/pcdocs/1904364.pdf",
+    "https://www.puc.pa.gov/pcdocs/1927034.pdf",
+    "https://www.puc.pa.gov/pcdocs/1908047.pdf",
+    "https://www.puc.pa.gov/pcdocs/1950968.pdf"
+   ],
+   "missing": "the smart meter and retail market riders (not read; the research says $0), and the base rates come from the December 2024 rate-case filing, not a current tariff book",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 13.0,
+     "p": "13.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution energy charge",
+     "cents": 8.2479,
+     "p": "8.2479",
+     "base": true
+    },
+    {
+     "name": "Universal service charge",
+     "cents": 1.599,
+     "p": "1.599",
+     "src": 1
+    },
+    {
+     "name": "Energy efficiency (Phase V)",
+     "cents": 0.17,
+     "p": "0.17",
+     "src": 2
+    }
+   ],
+   "pct": [
+    {
+     "name": "State tax adjustment surcharge (credit)",
+     "pct": -0.0964,
+     "p": "0.0964%",
+     "of": "all",
+     "src": 3
+    },
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 3.36,
+     "p": "3.36%",
+     "of": "all",
+     "src": 4
+    }
+   ]
+  },
+  "met-ed": {
+   "state": "PA",
+   "status": "partial",
+   "schedule": "Rate RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/PA/tariffs/fe-pa-retail-tariff.pdf"
+   ],
+   "missing": "the solar and tax-act riders (not read; the research says 0)",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 11.25,
+     "p": "11.25",
+     "base": true
+    },
+    {
+     "name": "Smart meter charge",
+     "dollars": 0.06,
+     "p": "0.06"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 5.138,
+     "p": "5.138",
+     "base": true
+    },
+    {
+     "name": "Universal service",
+     "cents": 1.283,
+     "p": "1.283"
+    },
+    {
+     "name": "Energy efficiency (Phase V)",
+     "cents": 0.215,
+     "p": "0.215"
+    },
+    {
+     "name": "Default service support, incl. non-market transmission",
+     "cents": 0.546,
+     "p": "0.546"
+    },
+    {
+     "name": "LED streetlight conversion",
+     "cents": 0.013,
+     "p": "0.013"
+    }
+   ],
+   "pct": [
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 2.02,
+     "p": "2.02%",
+     "of": "all"
+    },
+    {
+     "name": "State tax adjustment surcharge",
+     "pct": -0.02,
+     "p": "0.02%",
+     "of": "all"
+    }
+   ]
+  },
+  "penelec": {
+   "state": "PA",
+   "status": "partial",
+   "schedule": "Rate RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/PA/tariffs/fe-pa-retail-tariff.pdf"
+   ],
+   "missing": "the solar and tax-act riders (not read; the research says 0)",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 11.25,
+     "p": "11.25",
+     "base": true
+    },
+    {
+     "name": "Smart meter charge",
+     "dollars": 0.05,
+     "p": "0.05"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 6.815,
+     "p": "6.815",
+     "base": true
+    },
+    {
+     "name": "Universal service",
+     "cents": 1.844,
+     "p": "1.844"
+    },
+    {
+     "name": "Energy efficiency (Phase V)",
+     "cents": 0.222,
+     "p": "0.222"
+    },
+    {
+     "name": "Default service support, incl. non-market transmission",
+     "cents": 0.375,
+     "p": "0.375"
+    },
+    {
+     "name": "LED streetlight conversion",
+     "cents": 0.007,
+     "p": "0.007"
+    }
+   ],
+   "pct": [
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 2.7,
+     "p": "2.70%",
+     "of": "all"
+    },
+    {
+     "name": "State tax adjustment surcharge",
+     "pct": -0.02,
+     "p": "0.02%",
+     "of": "all"
+    }
+   ]
+  },
+  "penn-power": {
+   "state": "PA",
+   "status": "partial",
+   "schedule": "Rate RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/PA/tariffs/fe-pa-retail-tariff.pdf"
+   ],
+   "missing": "the solar and tax-act riders (not read; the research says 0)",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 11.0,
+     "p": "11.00",
+     "base": true
+    },
+    {
+     "name": "Smart meter charge",
+     "dollars": 0.03,
+     "p": "0.03"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 5.48,
+     "p": "5.480",
+     "base": true
+    },
+    {
+     "name": "Universal service",
+     "cents": 1.236,
+     "p": "1.236"
+    },
+    {
+     "name": "Energy efficiency (Phase V)",
+     "cents": 0.189,
+     "p": "0.189"
+    },
+    {
+     "name": "Default service support, incl. non-market transmission",
+     "cents": 0.116,
+     "p": "0.116"
+    },
+    {
+     "name": "LED streetlight conversion",
+     "cents": 0.009,
+     "p": "0.009"
+    }
+   ],
+   "pct": [
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 2.4,
+     "p": "2.40%",
+     "of": "all"
+    },
+    {
+     "name": "State tax adjustment surcharge",
+     "pct": -0.01,
+     "p": "0.01%",
+     "of": "all"
+    }
+   ]
+  },
+  "west-penn": {
+   "state": "PA",
+   "status": "partial",
+   "schedule": "Rate RS",
+   "effective": "2026-10-01",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/PA/tariffs/fe-pa-retail-tariff.pdf"
+   ],
+   "missing": "the solar and tax-act riders (not read; the research says 0)",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 9.0,
+     "p": "9.00",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution",
+     "cents": 4.306,
+     "p": "4.306",
+     "base": true
+    },
+    {
+     "name": "Smart meter charge",
+     "cents": 0.002,
+     "p": "0.00002"
+    },
+    {
+     "name": "Universal service",
+     "cents": 1.058,
+     "p": "1.058"
+    },
+    {
+     "name": "Energy efficiency (Phase V)",
+     "cents": 0.224,
+     "p": "0.224"
+    },
+    {
+     "name": "Default service support, incl. non-market transmission",
+     "cents": 0.606,
+     "p": "0.606"
+    },
+    {
+     "name": "LED streetlight conversion",
+     "cents": 0.007,
+     "p": "0.007"
+    }
+   ],
+   "pct": [
+    {
+     "name": "Distribution system improvement charge",
+     "pct": 0.75,
+     "p": "0.75%",
+     "of": "all"
+    },
+    {
+     "name": "State tax adjustment surcharge",
+     "pct": 0.0,
+     "p": "0.00%",
+     "of": "all"
+    }
+   ]
+  },
+  "potomac-edison-md": {
+   "state": "MD",
+   "status": "partial",
+   "schedule": "Schedule R",
+   "effective": "2026-11-15",
+   "nextChange": "2027-01-01",
+   "sources": [
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/maryland/tariffs/PotomacEdisonRetailTariff.pdf",
+    "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/maryland/tariffs/pending-tariff-revisions/PE-2026-EmPOWER-Surcharge.pdf"
+   ],
+   "missing": "the Administrative Credit (posted on the utility's site, not in the tariff), a credit per kWh",
+   "note": "Schedule R's transmission charge applies only to customers on the standard offer, so it is part of the supply price, not delivery.",
+   "fixed": [
+    {
+     "name": "Fixed distribution charge",
+     "dollars": 6.0,
+     "p": "6.00",
+     "base": true
+    },
+    {
+     "name": "Universal service program",
+     "dollars": 0.32,
+     "p": "0.32"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Variable distribution charge",
+     "cents": 2.287,
+     "p": "0.02287",
+     "base": true
+    },
+    {
+     "name": "EmPOWER Maryland (energy efficiency)",
+     "cents": 1.376,
+     "p": "0.01376",
+     "src": 1
+    },
+    {
+     "name": "Cogeneration contract termination surcharge",
+     "cents": 0.806,
+     "p": "0.00806"
+    },
+    {
+     "name": "Grid programs surcharge",
+     "cents": 0.077,
+     "p": "0.00077"
+    },
+    {
+     "name": "Maryland environmental surcharge",
+     "cents": 0.0149,
+     "p": "0.000149"
+    }
+   ]
+  }
+ }
+}

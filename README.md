@@ -30,7 +30,7 @@ sh build.sh                  # site into dist/
 python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932/
 ```
 
-`data/default-rates.json` is maintained by hand from the official sources listed in it and in [SOURCES.md](SOURCES.md).
+`data/delivery-rates.json` is maintained by hand too: each value is entered only after a person reads it in the tariff. `node tools/check-delivery.js` (weekly, in the data workflow) downloads every tariff and confirms each value still appears; the tests fail 14 days after a company's next scheduled change (from the calendar in `docs/delivery-costs.md`) or when the file is 12 months old. `data/default-rates.json` is maintained by hand from the official sources listed in it and in [SOURCES.md](SOURCES.md).
 
 ## Files
 
@@ -43,6 +43,7 @@ python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932
 | `data/texas-plans.json` | Every Texas plan: Power to Choose's facts, the terms read from its EFL, the check, and flags |
 | `data/parse-report.json` | Counts and every failure, with its reason and host |
 | `data/tdu.json`, `data/tdu-puct.json` | Delivery charges: today's (PUCT) and every value seen on EFLs |
+| `data/delivery-rates.json` | Delivery charges and statewide taxes per delivery company outside Texas, read from each tariff (checked by `tools/check-delivery.js`; the tests fail once a company is past its next scheduled rate change) |
 | `data/default-rates.json`, `data/ma-offers.json`, `data/oh-offers.json`, `data/il-ptc-history.json`, `data/il-enforcement.json` | Other states: default rates, Massachusetts and Ohio offers, Illinois price history and Attorney General actions |
 | `site/` | The website: plain HTML, CSS and JavaScript, no outside scripts |
 | `test/` | `node:test` tests; `test/fixtures/` holds the price sections of real EFLs |

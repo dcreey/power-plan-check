@@ -72,6 +72,29 @@ Not used, because the source couldn't be read or doesn't say it: Texas switches 
 
 Not used: Connecticut, Pennsylvania and Ohio agency figures on switchers' losses (none read); Maryland OPC's 2018 figures (too old; the report wasn't read). Typical supply/delivery splits from utilities' sample bills weren't collected: the site's split is the EIA average minus the supply price, labeled rough.
 
+## Delivery charges and statewide taxes (data/delivery-rates.json, read December 23, 2026)
+
+Each value is in the file with the text as printed and its source; `tools/check-delivery.js` confirms they're still there.
+
+| Source | Used for |
+| --- | --- |
+| Eversource [Greater Boston](https://www.eversource.com/docs/default-source/rates-tariffs/ema-greater-boston-rates.pdf) and [Western MA](https://www.eversource.com/docs/default-source/rates-tariffs/wma-rates.pdf) rate summaries, Sept 1, 2026 | Rate R-1: $10.00 + 18.635¢ per kWh (eleven lines) |
+| National Grid [Massachusetts Electric](https://www.nationalgridus.com/media/pdfs/billing-payments/tariffs/mae/meco_delivery.pdf) and [Nantucket](https://www.nationalgridus.com/media/pdfs/billing-payments/tariffs/mae/nant_delivery.pdf) delivery summaries, Oct 1, 2026 | R-1: $10.00 + 22.829¢ (Nantucket 23.178¢) |
+| [Unitil MA residential rates](https://unitil.com/sites/default/files/2024-01/MA-Residential-Electric-Rates.pdf), Nov 1, 2026 | R1: $8.50 + 27.798¢ |
+| FirstEnergy Ohio tariff books: [Ohio Edison](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/OE-2026-Electric-Service.pdf), [Illuminating](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/CEI-2026-Electric-Service.pdf), [Toledo Edison](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/TE-2026-Electric-Service.pdf) | Rate RS and its riders; Rider TAS left out (not billed to suppliers' customers) |
+| [AEP Ohio tariff book, December 2026](https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/December_2026_Ohio_Power_Tariff_Book.pdf) | Schedule RS, the riders sheet 104-1 marks as applying to suppliers' customers |
+| [Duke Energy Ohio tariff (PUCO)](https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/docketing/tariffs/Electric/Duke%20Energy%20Ohio%20-%20Electric/PUCO%2019%20Schedules%20of%20Rates,%20Classifications,%20Rules%20and%20Regulations%20(1).pdf) | Rate RS and riders; DCI and PSR not used (see DECISIONS 43) |
+| AES Ohio sheets [D17](https://vault.aes.com/sites/aesvault.com/files/2026-01/D17-Residential-1-1-2026.pdf), [T8](https://vault.aes.com/sites/aesvault.com/files/2026-06/T08-TCRR-6-1-2026-rf.pdf), D28, D29, D30, D32, D36, D37, D39, D41 (linked from [the rates page](https://www.aes-ohio.com/rates-tariffs)) | Residential rate and riders; D31 not found |
+| [Ohio Revised Code §5727.81](https://codes.ohio.gov/ohio-revised-code/section-5727.81) | kWh tax: 0.465¢ (first 2,000), 0.419¢, 0.363¢ |
+| PECO [Supplement 41](https://www.puc.pa.gov/pcdocs/1960169.pdf) and [tariff](https://www.peco.com/cdn/assets/v3/assets/blt1b5616c79bacadb4/bltc70b88d49d2a1491/6abbe397d463362a37c0f102/Current_Electric_tariff_eff_Oct_1_2026_(003).pdf?branch=prod_alias) | Rate R, STAC, DSIC |
+| [PPL tariff No. 202](https://www.pplelectric.com/site/-/media/PPLElectric/At-Your-Service/Docs/Current-Electric-Tariff/2026/October/402master4_posted-10-2-26.pdf) | Rate RS, STAS, DSIC |
+| Duquesne Light PUC filings [1859015](https://www.puc.pa.gov/pcdocs/1859015.pdf), [1904364](https://www.puc.pa.gov/pcdocs/1904364.pdf), [1927034](https://www.puc.pa.gov/pcdocs/1927034.pdf), [1908047](https://www.puc.pa.gov/pcdocs/1908047.pdf), [1950968](https://www.puc.pa.gov/pcdocs/1950968.pdf) | Rate RS, universal service, energy efficiency, STAS, DSIC |
+| [FirstEnergy Pennsylvania tariff](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/PA/tariffs/fe-pa-retail-tariff.pdf) | Rate RS for Met-Ed, Penelec, Penn Power, West Penn and riders USC, EE&C, DSS, LEDC, SMT-C, DSIC, STAS |
+| [Potomac Edison tariff](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/maryland/tariffs/PotomacEdisonRetailTariff.pdf) and [2026 EmPOWER filing](https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/maryland/tariffs/pending-tariff-revisions/PE-2026-EmPOWER-Surcharge.pdf) | Schedule R and surcharges, franchise tax surcharge; transmission left out (standard-offer customers only) |
+| [M.G.L. c. 64H §6](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section6), [Texas Tax Code §151.317](https://texas.public.law/statutes/tex._tax_code_section_151.317) | No sales tax on a home's electricity |
+
+Not used: the Antigravity research in `docs/delivery-costs.md` (unverified) except as a map to these sources; ComEd, Ameren Illinois, Citizens', Pike, UGI, Wellsboro, BGE, Pepco, Delmarva.
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.
