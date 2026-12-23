@@ -1,0 +1,28 @@
+Electricity Facts Label
+Varsity Energy
+Centerpoint Service Area
+TOUCHDOWN 12
+November 16, 2026
+
+
+                                                                                                         Average Price per kWh
+                            Average Monthly Use                                           500 kWh                1000 kWh               2000 kWh
+                            Average Price per kWh                                          12.5¢                   12.1¢                  11.8¢
+
+                           The average price shown is an example based on the average monthly kWh usage levels indicated. Your average
+                           price per kWh will depend on your usage and the following price components:
+
+                                                 Base Usage Charge                        $0 per billing cycle
+     Electricity Price                           Usage Charge                             5¢ per kWh
+                                                 Centerpoint Delivery Charge              $4.9 per billing cycle
+                                                 Centerpoint Delivery Charge              6.5611¢ per kWh
+
+                            The average price shown includes generation costs and an estimate of recurring regulated charges from the
+                            Transmission and Distribution Service Provider (TDSP) as billed by the TDSP for the Customer’s ESI ID.
+                            The average prices shown excludes non-recurring charges assessed by the TDSP, other fees specified in the Terms
+                            of Service (TOS) that may be assessed (as applicable), state and local taxes and gross receipts tax reimbursements.
+
+
+ Other Key Terms and       See TOS for a full listing of fees, deposit policy, and other terms. This is a plan that requires enrollment in electronic
+      questions            document delivery and auto-payment.
+

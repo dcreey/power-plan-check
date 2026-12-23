@@ -7,38 +7,38 @@
   "aep-central": {
    "monthly": 3.24,
    "perKwh": 5.6898,
-   "votes": 98,
-   "of": 103
+   "votes": 110,
+   "of": 116
   },
   "aep-north": {
    "monthly": 3.24,
    "perKwh": 5.5751,
-   "votes": 98,
-   "of": 103
+   "votes": 110,
+   "of": 116
   },
   "centerpoint": {
    "monthly": 4.9,
    "perKwh": 6.5611,
-   "votes": 97,
-   "of": 105
+   "votes": 111,
+   "of": 120
   },
   "lubbock": {
    "monthly": 2.5,
    "perKwh": 6.008,
-   "votes": 59,
-   "of": 59
+   "votes": 67,
+   "of": 67
   },
   "oncor": {
    "monthly": 4.06,
    "perKwh": 6.8673,
-   "votes": 90,
-   "of": 105
+   "votes": 104,
+   "of": 120
   },
   "tnmp": {
    "monthly": 7.56,
    "perKwh": 7.771,
-   "votes": 83,
-   "of": 102
+   "votes": 95,
+   "of": 115
   }
  }
 }

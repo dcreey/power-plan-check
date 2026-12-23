@@ -1,0 +1,9 @@
+#!/bin/sh
+# Builds the static site into dist/ (Cloudflare build command: sh build.sh, output directory: dist).
+# Copies only what the site serves: the page, its script and styles, the shared cost math, and the public data.
+set -e
+rm -rf dist
+mkdir -p dist/data
+cp site/index.html site/app.js site/style.css llms.txt robots.txt _headers dist/
+cp lib/cost.js dist/cost.js
+cp data/texas-plans.json data/default-rates.json data/ma-offers.json data/parse-report.json data/tdu.json dist/data/

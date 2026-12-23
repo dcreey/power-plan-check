@@ -2,6 +2,7 @@
 // one request at a time per host, a pause between requests, and a cache so nothing is fetched twice.
 //   node tools/fetch.js            fetch the CSV (if older than a day) and any EFL not in the cache
 //   node tools/fetch.js --refresh  fetch the CSV again even if it is fresh
+//   node tools/fetch.js --retry    fetch again the EFLs that failed with a network error, 429 or 5xx, more slowly
 // Files go in cache/ (not committed): cache/ptc.csv, cache/efl/<id>.<pdf|html>, cache/efl/<id>.json (fetch notes).
 'use strict';
 const fs = require('node:fs');
@@ -14,7 +15,7 @@ const CACHE = path.join(ROOT, 'cache');
 const EFL_DIR = path.join(CACHE, 'efl');
 const CSV_URL = 'https://www.powertochoose.org/en-us/Plan/ExportToCsv';
 const UA = 'PowerPlanCheck/0.1 (open-source research; https://usefulailab.org/projects/power-plan-check)';
-const HOST_DELAY_MS = 2000;
+let HOST_DELAY_MS = 2000;
 const PARALLEL_HOSTS = 6;
 const TIMEOUT_MS = 30000;
 
@@ -54,7 +55,15 @@ async function main() {
   const csv = await fetchCsv(refresh);
   const rows = parseCsv(fs.readFileSync(csv, 'utf8')).filter((r) => r.Language === 'English' && r.FactsURL);
   const urls = [...new Set(rows.map((r) => r.FactsURL.trim()))];
-  const todo = urls.filter((u) => !fs.existsSync(path.join(EFL_DIR, idFor(u) + '.json')));
+  const retry = process.argv.includes('--retry');
+  if (retry) HOST_DELAY_MS = 10000;
+  const failedBefore = (u) => {
+    const f = path.join(EFL_DIR, idFor(u) + '.json');
+    if (!fs.existsSync(f)) return true;
+    const n = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return retry && (n.error || n.status === 429 || n.status >= 500);
+  };
+  const todo = urls.filter(failedBefore);
   console.log(`${rows.length} English plans, ${urls.length} EFL links, ${todo.length} to fetch`);
   const byHost = new Map();
   for (const u of todo) {

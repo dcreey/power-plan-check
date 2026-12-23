@@ -155,7 +155,7 @@ function main() {
       renewablePct: Number(r.Renewable) || 0,
       termMonths: Number(r.TermValue) || 0,
       cancelFee: r.CancelFee,
-      newCustomerOnly: r.NewCustomer === 'TRUE',
+      ptcNewCustomer: r.NewCustomer === 'TRUE', // Power to Choose's NewCustomer column; meaning not documented
       minUsage: r.MinUsageFeesCredits === 'TRUE',
       feesCredits: r['Fees/Credits'] || '',
       efl: w.url,

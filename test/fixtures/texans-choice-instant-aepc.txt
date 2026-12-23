@@ -1,0 +1,36 @@
+                                             Electricity Facts Label (EFL)
+                                              Texans Choice Power, LLC
+                                   Central Power & Light [CP&L / AEP] Service Area
+                                                    Texas Instant 12
+                                               ISSUE DATE: 12/22/2026
+
+                  Average Monthly Use                                    500 kWh                1000 kWh               2000 kWh
+
+                  Average Price per Kilowatt-hour (¢ per kWh)              25.0¢                  12.5¢                     13.3¢
+
+              This estimated average price per kWh disclosure is an example and is calculated using:
+
+                  *Energy Charge                            14.00¢                        ¢ per kWh
+                  Base Charge                               $125.00                       $ per bill month
+                  Minimum Usage Fee                         $0.00                         $ per bill month if usage < 1000 kWh
+                  TDU Delivery Charge                       0.00000¢                      ¢ per kWh
+                  TDU Delivery Charge                       $0.00                         $ per bill month
+Electricity
+Price             Residential Usage Credit                  $0.00                         $ per bill month if usage >= 1000 kWh
+                  Additional Residential Usage Credit       $0.00                         $ per bill month if usage >= 2000 kWh
+
+              *The Energy Charge is only applicable to usage above 1000 kWh in a billing cycle.
+
+              This average price disclosure does not include applicable federal, state and local taxes or any fees (including gross receipt
+              tax reimbursement), other non-recurring amounts charged by Texans Choice Power, governmental entities, or changes
+              resulting from federal, state or local laws or regulatory actions that impose new or modified fees or costs that are outside
+              our control. All delivery charges from your Transmission and Distribution Service Provider (“TDU”) are bundled into
+              your Monthly Base Charge and per kWh rate. The Monthly Base Charge may be prorated for partial meter reads. Your
+              actual Price for electricity may vary according to your exact monthly usage.
+
+              Some locations may be subject to a TDU Underground Facilities and Cost Recovery Charge authorized by your city that
+              is not included in this average price disclosure. See your TDU’s tariff for a list of cities and authorized charges.
+
+Other Key
+Terms and                       See Terms of Service statement for full listing of fees, deposit policy, and other terms.
+Questions

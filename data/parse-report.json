@@ -4,39 +4,25 @@
  "built": "2026-12-23",
  "counts": {
   "plans": 944,
-  "direct": 644,
-  "resolved": 75,
-  "weak": 30,
-  "failed": 89,
-  "fetchFailed": 71,
+  "direct": 759,
+  "resolved": 49,
+  "weak": 26,
+  "failed": 19,
+  "fetchFailed": 56,
   "noText": 35,
-  "parsedShare": 0.762,
-  "parsedShareOfFetched": 0.858,
-  "withWeakShare": 0.793
+  "parsedShare": 0.856,
+  "parsedShareOfFetched": 0.947,
+  "withWeakShare": 0.883
  },
  "reasons": {
   "HTTP 403": 7,
-  "no energy charge found": 30,
+  "no energy charge found": 9,
   "page built by JavaScript, no text": 35,
-  "averages do not match": 49,
   "fetch failed: fetch failed": 36,
   "HTTP 522": 13,
-  "HTTP 429": 15,
   "no average prices found": 10
  },
  "hosts": [
-  {
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "plans": 38,
-   "ok": 5,
-   "failed": 33
-  },
-  {
-   "host": "artemis-api.apge.com",
-   "plans": 30,
-   "ok": 0,
-   "failed": 30
-  },
   {
    "host": "shopping.myexpressenergy.com",
    "plans": 20,
@@ -56,16 +42,16 @@
    "failed": 18
   },
   {
-   "host": "pronto-gridlink.smartgridcis.net",
-   "plans": 15,
-   "ok": 0,
-   "failed": 15
-  },
-  {
    "host": "webs.justenergydeals.com",
    "plans": 13,
    "ok": 0,
    "failed": 13
+  },
+  {
+   "host": "pronto-gridlink.smartgridcis.net",
+   "plans": 15,
+   "ok": 5,
+   "failed": 10
   },
   {
    "host": "shopping.veteranenergyusa.com",
@@ -80,18 +66,6 @@
    "failed": 7
   },
   {
-   "host": "www.constellation.com",
-   "plans": 15,
-   "ok": 9,
-   "failed": 6
-  },
-  {
-   "host": "signup.texanschoicepower.com",
-   "plans": 18,
-   "ok": 12,
-   "failed": 6
-  },
-  {
    "host": "bit.ly",
    "plans": 65,
    "ok": 60,
@@ -104,15 +78,9 @@
    "failed": 5
   },
   {
-   "host": "signup.sparkenergy.com",
-   "plans": 5,
-   "ok": 0,
-   "failed": 5
-  },
-  {
-   "host": "signup.varsityenergy.com",
-   "plans": 4,
-   "ok": 0,
+   "host": "docs.championenergyservices.com",
+   "plans": 16,
+   "ok": 12,
    "failed": 4
   },
   {
@@ -122,9 +90,9 @@
    "failed": 0
   },
   {
-   "host": "docs.championenergyservices.com",
-   "plans": 16,
-   "ok": 16,
+   "host": "www.constellation.com",
+   "plans": 15,
+   "ok": 15,
    "failed": 0
   },
   {
@@ -137,6 +105,18 @@
    "host": "api.paylesspower.com",
    "plans": 25,
    "ok": 25,
+   "failed": 0
+  },
+  {
+   "host": "artemis-api.apge.com",
+   "plans": 30,
+   "ok": 30,
+   "failed": 0
+  },
+  {
+   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
+   "plans": 38,
+   "ok": 38,
    "failed": 0
   },
   {
@@ -254,6 +234,12 @@
    "failed": 0
   },
   {
+   "host": "signup.texanschoicepower.com",
+   "plans": 18,
+   "ok": 18,
+   "failed": 0
+  },
+  {
    "host": "enroll.atlantexpower.com",
    "plans": 12,
    "ok": 12,
@@ -266,9 +252,21 @@
    "failed": 0
   },
   {
+   "host": "signup.sparkenergy.com",
+   "plans": 5,
+   "ok": 5,
+   "failed": 0
+  },
+  {
    "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
    "plans": 48,
    "ok": 48,
+   "failed": 0
+  },
+  {
+   "host": "signup.varsityenergy.com",
+   "plans": 4,
+   "ok": 4,
    "failed": 0
   }
  ],
@@ -283,13 +281,13 @@
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-AEP-TCC.pdf"
   },
   {
-   "id": "20508",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
+   "id": "18540",
+   "host": "docs.championenergyservices.com",
+   "rep": "CHAMPION ENERGY SERVICES LLC",
+   "product": "Free Weekends-24",
    "tdu": "aep-central",
    "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_AEC_NA_NA_RES_F125M_SD0_T12_NEW"
+   "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN2415&state=TX&language=EN"
   },
   {
    "id": "21213",
@@ -299,158 +297,6 @@
    "tdu": "aep-central",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TCEXSPDYVBC12AD&tdsp=AEPTCC&lang=en&custClass=Residential"
-  },
-  {
-   "id": "21776",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Simply Days - 3",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062372&lang=English",
-   "attempt": {
-    "got": [
-     10.938,
-     10.614,
-     10.452
-    ],
-    "want": [
-     10.3,
-     9.5,
-     9.1
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.6
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
-  },
-  {
-   "id": "22157",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Balanced Days Bundle - 3",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062377&lang=English",
-   "attempt": {
-    "got": [
-     10.938,
-     10.614,
-     10.452
-    ],
-    "want": [
-     10.3,
-     9.5,
-     9.1
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.6
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
-  },
-  {
-   "id": "22762",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Sustainable Home Bundle - 3",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045557&lang=English",
-   "attempt": {
-    "got": [
-     9.438,
-     9.114,
-     8.952
-    ],
-    "want": [
-     10.3,
-     9.5,
-     9.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.1
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
-  },
-  {
-   "id": "22772",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Lifestyle - 3",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045611&lang=English",
-   "attempt": {
-    "got": [
-     9.438,
-     9.114,
-     8.952
-    ],
-    "want": [
-     10.3,
-     9.5,
-     9.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.1
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
   },
   {
    "id": "24334",
@@ -480,82 +326,6 @@
    "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=CKis5l54v4Q=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
   },
   {
-   "id": "24634",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Living Bundle - 3",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045616&lang=English",
-   "attempt": {
-    "got": [
-     9.338,
-     9.014,
-     8.852
-    ],
-    "want": [
-     10.2,
-     9.4,
-     9.1
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
-  },
-  {
-   "id": "24640",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Days Bundle - 3",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040065882&lang=English",
-   "attempt": {
-    "got": [
-     10.738,
-     10.414,
-     10.252
-    ],
-    "want": [
-     10.1,
-     9.4,
-     9
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
-  },
-  {
    "id": "24646",
    "host": "webs.justenergydeals.com",
    "rep": "JUST ENERGY",
@@ -563,15 +333,6 @@
    "tdu": "aep-central",
    "error": "HTTP 522",
    "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=zGBBqBsStak=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "26359",
-   "host": "www.constellation.com",
-   "rep": "CONSTELLATION NEWENERGY INC",
-   "product": "Simple Switch 7",
-   "tdu": "aep-central",
-   "error": "no energy charge found",
-   "efl": "https://www.constellation.com/bin/residential/GetContractVersionPDF?versionNum=5068858"
   },
   {
    "id": "27805",
@@ -619,42 +380,6 @@
    "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=ik4SlTGPA6o=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
-   "id": "33342",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 12",
-   "tdu": "aep-central",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_AEC_NA_NA_RES_FPR_SD0_T12_NEW"
-  },
-  {
-   "id": "33344",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "aep-central",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_AEC_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
-   "id": "33455",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "aep-central",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_AEC_NA_NA_RES_FPR_SD0_T14_NEW"
-  },
-  {
-   "id": "33457",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "Simple Saver 3",
-   "tdu": "aep-central",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_AEC_NA_NA_RES_F125M_SD0_T3_NEW"
-  },
-  {
    "id": "33673",
    "host": "pronto-gridlink.smartgridcis.net",
    "rep": "PRONTO POWER",
@@ -662,50 +387,6 @@
    "tdu": "aep-central",
    "error": "no average prices found",
    "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=1186"
-  },
-  {
-   "id": "35977",
-   "host": "signup.texanschoicepower.com",
-   "rep": "Texans Choice Power LLC",
-   "product": "Texas Instant 12",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://signup.texanschoicepower.com/getdocument/?getproductpdf=1&productid=153827&type=EFL_TIEREDPRICING&title=153827_EFL_TIEREDPRICING&language=english",
-   "attempt": {
-    "got": [
-     39,
-     26.5,
-     20.25
-    ],
-    "want": [
-     25,
-     12.5,
-     13.3
-    ],
-    "plan": {
-     "base": 125,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 14
-      }
-     ],
-     "credits": [
-      {
-       "amount": 0,
-       "min": 1000,
-       "max": null
-      }
-     ],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 0,
-      "perKwh": 0
-     }
-    }
-   }
   },
   {
    "id": "36332",
@@ -733,82 +414,6 @@
    "tdu": "aep-central",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.veteranenergyusa.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TCVTBASICAC12AB&tdsp=AEPTCC&lang=en&custClass=Residential"
-  },
-  {
-   "id": "36756",
-   "host": "pronto-gridlink.smartgridcis.net",
-   "rep": "PRONTO POWER",
-   "product": "Pronto Fall 2026",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=832",
-   "attempt": {
-    "got": [
-     15.064,
-     14.74,
-     14.578
-    ],
-    "want": [
-     30,
-     15.9,
-     17.4
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 8.7162
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.7
-     }
-    }
-   }
-  },
-  {
-   "id": "37302",
-   "host": "signup.sparkenergy.com",
-   "rep": "SPARK ENERGY LLC",
-   "product": "Sure Saver 12",
-   "tdu": "aep-central",
-   "error": "averages do not match",
-   "efl": "https://signup.sparkenergy.com/getdocument/?getproductpdf=1&productid=154444&type=EFL_MSFCREDIT&title=154444_EFL_MSFCREDIT&language=english",
-   "attempt": {
-    "got": [
-     36.338,
-     26.014,
-     20.852
-    ],
-    "want": [
-     18.2,
-     7.9,
-     12.7
-    ],
-    "plan": {
-     "base": 100,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 10
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6898
-     }
-    }
-   }
   },
   {
    "id": "38975",
@@ -865,82 +470,6 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TNEXSPDYVBC13AA&tdsp=AEPTNC&lang=en&custClass=Residential"
   },
   {
-   "id": "37309",
-   "host": "signup.sparkenergy.com",
-   "rep": "SPARK ENERGY LLC",
-   "product": "Sure Saver 12",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://signup.sparkenergy.com/getdocument/?getproductpdf=1&productid=154447&type=EFL_MSFCREDIT&title=154447_EFL_MSFCREDIT&language=english",
-   "attempt": {
-    "got": [
-     36.523,
-     26.199,
-     21.037
-    ],
-    "want": [
-     18.5,
-     8.2,
-     13
-    ],
-    "plan": {
-     "base": 100,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 10.3
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
-  },
-  {
-   "id": "36758",
-   "host": "pronto-gridlink.smartgridcis.net",
-   "rep": "PRONTO POWER",
-   "product": "Pronto Fall 2026",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=830",
-   "attempt": {
-    "got": [
-     15.179,
-     14.855,
-     14.693
-    ],
-    "want": [
-     30,
-     16,
-     17.5
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 8.9309
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.6
-     }
-    }
-   }
-  },
-  {
    "id": "36632",
    "host": "shopping.veteranenergyusa.com",
    "rep": "Veteran Energy",
@@ -977,50 +506,6 @@
    "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=777"
   },
   {
-   "id": "35983",
-   "host": "signup.texanschoicepower.com",
-   "rep": "Texans Choice Power LLC",
-   "product": "Texas Instant 12",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://signup.texanschoicepower.com/getdocument/?getproductpdf=1&productid=153833&type=EFL_TIEREDPRICING&title=153833_EFL_TIEREDPRICING&language=english",
-   "attempt": {
-    "got": [
-     41,
-     27.5,
-     20.75
-    ],
-    "want": [
-     27,
-     13.5,
-     13.8
-    ],
-    "plan": {
-     "base": 135,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 14
-      }
-     ],
-     "credits": [
-      {
-       "amount": 0,
-       "min": 1000,
-       "max": null
-      }
-     ],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 0,
-      "perKwh": 0
-     }
-    }
-   }
-  },
-  {
    "id": "33674",
    "host": "pronto-gridlink.smartgridcis.net",
    "rep": "PRONTO POWER",
@@ -1028,33 +513,6 @@
    "tdu": "aep-north",
    "error": "no average prices found",
    "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=1188"
-  },
-  {
-   "id": "33462",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "Simple Saver 3",
-   "tdu": "aep-north",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_AEN_NA_NA_RES_F125M_SD0_T3_NEW"
-  },
-  {
-   "id": "33346",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "aep-north",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_AEN_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
-   "id": "33194",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 12",
-   "tdu": "aep-north",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_AEN_NA_NA_RES_FPR_SD0_T12_NEW"
   },
   {
    "id": "31980",
@@ -1102,15 +560,6 @@
    "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=pJNCMM5RNHQ=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
-   "id": "26360",
-   "host": "www.constellation.com",
-   "rep": "CONSTELLATION NEWENERGY INC",
-   "product": "Simple Switch 7",
-   "tdu": "aep-north",
-   "error": "no energy charge found",
-   "efl": "https://www.constellation.com/bin/residential/GetContractVersionPDF?versionNum=5068859"
-  },
-  {
    "id": "24645",
    "host": "webs.justenergydeals.com",
    "rep": "JUST ENERGY",
@@ -1118,44 +567,6 @@
    "tdu": "aep-north",
    "error": "HTTP 522",
    "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=xzHEKmkXD0A=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24639",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Days Bundle - 3",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040065881&lang=English",
-   "attempt": {
-    "got": [
-     10.923,
-     10.599,
-     10.437
-    ],
-    "want": [
-     10.2,
-     9.5,
-     9.1
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.7
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
   },
   {
    "id": "24622",
@@ -1185,214 +596,6 @@
    "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=1tFJk6jBoZw=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
   },
   {
-   "id": "22771",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Lifestyle - 3",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045610&lang=English",
-   "attempt": {
-    "got": [
-     9.523,
-     9.199,
-     9.037
-    ],
-    "want": [
-     10.4,
-     9.6,
-     9.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.3
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
-  },
-  {
-   "id": "22761",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Sustainable Home Bundle - 3",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045609&lang=English",
-   "attempt": {
-    "got": [
-     9.523,
-     9.199,
-     9.037
-    ],
-    "want": [
-     10.4,
-     9.6,
-     9.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.3
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
-  },
-  {
-   "id": "20511",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "aep-north",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_AEN_NA_NA_RES_FPR_SD0_T14_NEW"
-  },
-  {
-   "id": "20513",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
-   "tdu": "aep-north",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_AEN_NA_NA_RES_F125M_SD0_T12_NEW"
-  },
-  {
-   "id": "17332",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Simply Days - 3",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062371&lang=English",
-   "attempt": {
-    "got": [
-     11.123,
-     10.799,
-     10.637
-    ],
-    "want": [
-     10.3,
-     9.6,
-     9.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.9
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
-  },
-  {
-   "id": "17270",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Balanced Days Bundle - 3",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062376&lang=English",
-   "attempt": {
-    "got": [
-     11.123,
-     10.799,
-     10.637
-    ],
-    "want": [
-     10.3,
-     9.6,
-     9.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.9
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
-  },
-  {
-   "id": "17289",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Living Bundle - 3",
-   "tdu": "aep-north",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045615&lang=English",
-   "attempt": {
-    "got": [
-     9.423,
-     9.099,
-     8.937
-    ],
-    "want": [
-     10.3,
-     9.5,
-     9.1
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.2
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 3.24,
-      "perKwh": 5.5751
-     }
-    }
-   }
-  },
-  {
    "id": "620",
    "host": "neccoopenergy.com",
    "rep": "NEC Co-op Energy",
@@ -1411,118 +614,13 @@
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-Centerpoint.pdf"
   },
   {
-   "id": "17267",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Balanced Days Bundle - 3",
+   "id": "10615",
+   "host": "docs.championenergyservices.com",
+   "rep": "CHAMPION ENERGY SERVICES LLC",
+   "product": "Free Weekends-24",
    "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040066108&lang=English",
-   "attempt": {
-    "got": [
-     11.741,
-     11.251,
-     11.006
-    ],
-    "want": [
-     11.2,
-     10.3,
-     9.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.2
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
-  },
-  {
-   "id": "17287",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Living Bundle - 3",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040065867&lang=English",
-   "attempt": {
-    "got": [
-     10.241,
-     9.751,
-     9.506
-    ],
-    "want": [
-     11.1,
-     10.2,
-     9.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.7
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
-  },
-  {
-   "id": "17330",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Simply Days - 3",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040066106&lang=English",
-   "attempt": {
-    "got": [
-     11.741,
-     11.251,
-     11.006
-    ],
-    "want": [
-     11.2,
-     10.3,
-     9.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.2
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
+   "error": "no energy charge found",
+   "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN2388&state=TX&language=EN"
   },
   {
    "id": "21212",
@@ -1532,82 +630,6 @@
    "tdu": "centerpoint",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPEXSPDYVBC12AD&tdsp=CENTERP&lang=en&custClass=Residential"
-  },
-  {
-   "id": "22143",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Lifestyle - 3",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040065942&lang=English",
-   "attempt": {
-    "got": [
-     10.341,
-     9.851,
-     9.606
-    ],
-    "want": [
-     11.2,
-     10.3,
-     9.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.8
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
-  },
-  {
-   "id": "22161",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Sustainable Home Bundle - 3",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040065941&lang=English",
-   "attempt": {
-    "got": [
-     10.341,
-     9.851,
-     9.606
-    ],
-    "want": [
-     11.2,
-     10.3,
-     9.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.8
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
   },
   {
    "id": "24328",
@@ -1644,62 +666,6 @@
    "tdu": "centerpoint",
    "error": "HTTP 522",
    "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=Pnb1YDLgCDU=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24638",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Days Bundle - 3",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062370&lang=English",
-   "attempt": {
-    "got": [
-     11.641,
-     11.151,
-     10.906
-    ],
-    "want": [
-     11.1,
-     10.2,
-     9.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.1
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
-  },
-  {
-   "id": "24734",
-   "host": "www.constellation.com",
-   "rep": "CONSTELLATION NEWENERGY INC",
-   "product": "Simple Switch 11",
-   "tdu": "centerpoint",
-   "error": "no energy charge found",
-   "efl": "https://www.constellation.com/bin/residential/GetContractVersionPDF?versionNum=5068855"
-  },
-  {
-   "id": "26357",
-   "host": "www.constellation.com",
-   "rep": "CONSTELLATION NEWENERGY INC",
-   "product": "Simple Switch 7",
-   "tdu": "centerpoint",
-   "error": "no energy charge found",
-   "efl": "https://www.constellation.com/bin/residential/GetContractVersionPDF?versionNum=5068854"
   },
   {
    "id": "27803",
@@ -1747,51 +713,6 @@
    "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=iNRG+F19+3M=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
-   "id": "33198",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 12",
-   "tdu": "centerpoint",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTXTS_CTP_NA_NA_RES_FPR_SD0_T12_NEW"
-  },
-  {
-   "id": "33348",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "centerpoint",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_CTP_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
-   "id": "33464",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "centerpoint",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_CTP_NA_NA_RES_FPR_SD0_T14_NEW"
-  },
-  {
-   "id": "33362",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
-   "tdu": "centerpoint",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_CTP_NA_NA_RES_F125M_SD0_T12_NEW"
-  },
-  {
-   "id": "33633",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "Simple Saver 3",
-   "tdu": "centerpoint",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_CTP_NA_NA_RES_F125M_SD0_T3_NEW"
-  },
-  {
    "id": "33670",
    "host": "pronto-gridlink.smartgridcis.net",
    "rep": "PRONTO POWER",
@@ -1799,59 +720,6 @@
    "tdu": "centerpoint",
    "error": "no average prices found",
    "efl": "https://pronto-gridlink.smartgridcis.net//Documents/Download.aspx?ProductDocumentID=1098"
-  },
-  {
-   "id": "35928",
-   "host": "signup.varsityenergy.com",
-   "rep": "VARSITY ENERGY LLC",
-   "product": "TOUCHDOWN 12",
-   "tdu": "centerpoint",
-   "error": "no energy charge found",
-   "efl": "https://signup.varsityenergy.com/Home/EFl?productId=33117&ver=english"
-  },
-  {
-   "id": "35975",
-   "host": "signup.texanschoicepower.com",
-   "rep": "Texans Choice Power LLC",
-   "product": "Texas Instant 12",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://signup.texanschoicepower.com/getdocument/?getproductpdf=1&productid=153825&type=EFL_TIEREDPRICING&title=153825_EFL_TIEREDPRICING&language=english",
-   "attempt": {
-    "got": [
-     41,
-     27.5,
-     20.75
-    ],
-    "want": [
-     27,
-     13.5,
-     13.8
-    ],
-    "plan": {
-     "base": 135,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 14
-      }
-     ],
-     "credits": [
-      {
-       "amount": 0,
-       "min": 1000,
-       "max": null
-      }
-     ],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 0,
-      "perKwh": 0
-     }
-    }
-   }
   },
   {
    "id": "36326",
@@ -1881,82 +749,6 @@
    "efl": "https://shopping.veteranenergyusa.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPVTBASICAC12AB&tdsp=CENTERP&lang=en&custClass=Residential"
   },
   {
-   "id": "36760",
-   "host": "pronto-gridlink.smartgridcis.net",
-   "rep": "PRONTO POWER",
-   "product": "Pronto Fall 2026",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=902",
-   "attempt": {
-    "got": [
-     15.82,
-     15.33,
-     15.085
-    ],
-    "want": [
-     30,
-     16.5,
-     18.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 8.3067
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5333
-     }
-    }
-   }
-  },
-  {
-   "id": "37300",
-   "host": "signup.sparkenergy.com",
-   "rep": "SPARK ENERGY LLC",
-   "product": "Sure Saver 12",
-   "tdu": "centerpoint",
-   "error": "averages do not match",
-   "efl": "https://signup.sparkenergy.com/getdocument/?getproductpdf=1&productid=154443&type=EFL_MSFCREDIT&title=154443_EFL_MSFCREDIT&language=english",
-   "attempt": {
-    "got": [
-     36.741,
-     26.251,
-     21.006
-    ],
-    "want": [
-     18.7,
-     8.2,
-     13
-    ],
-    "plan": {
-     "base": 100,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 9.2
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.9,
-      "perKwh": 6.5611
-     }
-    }
-   }
-  },
-  {
    "id": "38979",
    "host": "shopping.myexpressenergy.com",
    "rep": "Express Energy",
@@ -1975,15 +767,6 @@
    "efl": "https://shopping.veteranenergyusa.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPVTBASICAC11AA&tdsp=CENTERP&lang=en&custClass=Residential"
   },
   {
-   "id": "38015",
-   "host": "signup.varsityenergy.com",
-   "rep": "VARSITY ENERGY LLC",
-   "product": "TOUCHDOWN 24",
-   "tdu": "centerpoint",
-   "error": "no energy charge found",
-   "efl": "https://signup.varsityenergy.com/Home/EFl?productId=33122&ver=english"
-  },
-  {
    "id": "39531",
    "host": "shopping.myexpressenergy.com",
    "rep": "Express Energy",
@@ -1991,44 +774,6 @@
    "tdu": "centerpoint",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPEXFLASHCC18AA&tdsp=CENTERP&lang=en&custClass=Residential"
-  },
-  {
-   "id": "17285",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Living Bundle - 3",
-   "tdu": "lubbock",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611010039937&lang=English",
-   "attempt": {
-    "got": [
-     10.808,
-     10.558,
-     10.433
-    ],
-    "want": [
-     11.6,
-     11,
-     10.6
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.3
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 2.5,
-      "perKwh": 6.008
-     }
-    }
-   }
   },
   {
    "id": "24643",
@@ -2067,82 +812,6 @@
    "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=oJ6//wWTPmg=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
-   "id": "22160",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Sustainable Home Bundle - 3",
-   "tdu": "lubbock",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611010039225&lang=English",
-   "attempt": {
-    "got": [
-     10.908,
-     10.658,
-     10.533
-    ],
-    "want": [
-     11.7,
-     11.1,
-     10.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 2.5,
-      "perKwh": 6.008
-     }
-    }
-   }
-  },
-  {
-   "id": "22142",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Lifestyle - 3",
-   "tdu": "lubbock",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611010039226&lang=English",
-   "attempt": {
-    "got": [
-     10.908,
-     10.658,
-     10.533
-    ],
-    "want": [
-     11.7,
-     11.1,
-     10.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 4.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 2.5,
-      "perKwh": 6.008
-     }
-    }
-   }
-  },
-  {
    "id": "27802",
    "host": "webs.taraenergy.com",
    "rep": "TARA ENERGY",
@@ -2161,24 +830,6 @@
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-LUBBOCK.pdf"
   },
   {
-   "id": "33472",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "Simple Saver 3",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_LPL_NA_NA_RES_F125M_SD0_T3_NEW"
-  },
-  {
-   "id": "33357",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_LPL_NA_NA_RES_FPR_SD0_T14_NEW"
-  },
-  {
    "id": "33239",
    "host": "bit.ly",
    "rep": "SOUTHERN FEDERAL POWER LLC",
@@ -2195,33 +846,6 @@
    "tdu": "lubbock",
    "error": "fetch failed: fetch failed",
    "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=9go1u2iCjqo=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "32928",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 12",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_LPL_NA_NA_RES_FPR_SD0_T12_NEW"
-  },
-  {
-   "id": "32931",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_LPL_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
-   "id": "32933",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
-   "tdu": "lubbock",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_LPL_NA_NA_RES_F125M_SD0_T12_NEW"
   },
   {
    "id": "32953",
@@ -2260,6 +884,15 @@
    "efl": "https://bit.ly/3XdE4aR"
   },
   {
+   "id": "32969",
+   "host": "docs.championenergyservices.com",
+   "rep": "CHAMPION ENERGY SERVICES LLC",
+   "product": "Free Weekends-24",
+   "tdu": "lubbock",
+   "error": "no energy charge found",
+   "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN6176&state=TX&language=EN"
+  },
+  {
    "id": "31968",
    "host": "webs.amigoenergy.com",
    "rep": "AMIGO ENERGY",
@@ -2276,50 +909,6 @@
    "tdu": "lubbock",
    "error": "HTTP 522",
    "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=ffiZbWf+Qi8=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "36129",
-   "host": "signup.texanschoicepower.com",
-   "rep": "Texans Choice Power LLC",
-   "product": "Texas Instant 12",
-   "tdu": "lubbock",
-   "error": "averages do not match",
-   "efl": "https://signup.texanschoicepower.com/getdocument/?getproductpdf=1&productid=153968&type=EFL_TIEREDPRICING&title=153968_EFL_TIEREDPRICING&language=english",
-   "attempt": {
-    "got": [
-     41,
-     27.5,
-     20.75
-    ],
-    "want": [
-     27,
-     13.5,
-     13.8
-    ],
-    "plan": {
-     "base": 135,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 14
-      }
-     ],
-     "credits": [
-      {
-       "amount": 0,
-       "min": 1000,
-       "max": null
-      }
-     ],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 0,
-      "perKwh": 0
-     }
-    }
-   }
   },
   {
    "id": "12090",
@@ -2358,91 +947,6 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=ONEXSPDYVBC13AA&tdsp=ONCOR&lang=en&custClass=Residential"
   },
   {
-   "id": "38013",
-   "host": "signup.varsityenergy.com",
-   "rep": "VARSITY ENERGY LLC",
-   "product": "TOUCHDOWN 24",
-   "tdu": "oncor",
-   "error": "no energy charge found",
-   "efl": "https://signup.varsityenergy.com/Home/EFl?productId=33123&ver=english"
-  },
-  {
-   "id": "37305",
-   "host": "signup.sparkenergy.com",
-   "rep": "SPARK ENERGY LLC",
-   "product": "Sure Saver 12",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://signup.sparkenergy.com/getdocument/?getproductpdf=1&productid=154445&type=EFL_MSFCREDIT&title=154445_EFL_MSFCREDIT&language=english",
-   "attempt": {
-    "got": [
-     37.179,
-     26.773,
-     21.57
-    ],
-    "want": [
-     18,
-     7.6,
-     12.4
-    ],
-    "plan": {
-     "base": 100,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 9.5
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
-  },
-  {
-   "id": "36762",
-   "host": "pronto-gridlink.smartgridcis.net",
-   "rep": "PRONTO POWER",
-   "product": "Pronto Fall 2026",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=903",
-   "attempt": {
-    "got": [
-     15.839,
-     15.433,
-     15.23
-    ],
-    "want": [
-     30,
-     16.6,
-     18.2
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 8.0567
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.97
-     }
-    }
-   }
-  },
-  {
    "id": "36629",
    "host": "shopping.veteranenergyusa.com",
    "rep": "Veteran Energy",
@@ -2470,59 +974,6 @@
    "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=820"
   },
   {
-   "id": "35979",
-   "host": "signup.texanschoicepower.com",
-   "rep": "Texans Choice Power LLC",
-   "product": "Texas Instant 12",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://signup.texanschoicepower.com/getdocument/?getproductpdf=1&productid=153829&type=EFL_TIEREDPRICING&title=153829_EFL_TIEREDPRICING&language=english",
-   "attempt": {
-    "got": [
-     41,
-     27.5,
-     20.75
-    ],
-    "want": [
-     27,
-     13.5,
-     13.8
-    ],
-    "plan": {
-     "base": 135,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 14
-      }
-     ],
-     "credits": [
-      {
-       "amount": 0,
-       "min": 1000,
-       "max": null
-      }
-     ],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 0,
-      "perKwh": 0
-     }
-    }
-   }
-  },
-  {
-   "id": "35926",
-   "host": "signup.varsityenergy.com",
-   "rep": "VARSITY ENERGY LLC",
-   "product": "TOUCHDOWN 12",
-   "tdu": "oncor",
-   "error": "no energy charge found",
-   "efl": "https://signup.varsityenergy.com/Home/EFl?productId=33119&ver=english"
-  },
-  {
    "id": "33671",
    "host": "pronto-gridlink.smartgridcis.net",
    "rep": "PRONTO POWER",
@@ -2530,51 +981,6 @@
    "tdu": "oncor",
    "error": "no average prices found",
    "efl": "https://pronto-gridlink.smartgridcis.net//Documents/Download.aspx?ProductDocumentID=1088"
-  },
-  {
-   "id": "33631",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "Simple Saver 3",
-   "tdu": "oncor",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_ONC_NA_NA_RES_F125M_SD0_T3_NEW"
-  },
-  {
-   "id": "33364",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
-   "tdu": "oncor",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_ONC_NA_NA_RES_F125M_SD0_T12_NEW"
-  },
-  {
-   "id": "33453",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "oncor",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_ONC_NA_NA_RES_FPR_SD0_T14_NEW"
-  },
-  {
-   "id": "33352",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "oncor",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_ONC_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
-   "id": "33210",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 12",
-   "tdu": "oncor",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTXTS_ONC_NA_NA_RES_FPR_SD0_T12_NEW"
   },
   {
    "id": "31977",
@@ -2622,53 +1028,6 @@
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-Oncor.pdf"
   },
   {
-   "id": "26358",
-   "host": "www.constellation.com",
-   "rep": "CONSTELLATION NEWENERGY INC",
-   "product": "Simple Switch 7",
-   "tdu": "oncor",
-   "error": "no energy charge found",
-   "efl": "https://www.constellation.com/bin/residential/GetContractVersionPDF?versionNum=5068848"
-  },
-  {
-   "id": "24636",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Days Bundle - 3",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040065883&lang=English",
-   "attempt": {
-    "got": [
-     11.079,
-     10.673,
-     10.47
-    ],
-    "want": [
-     10.8,
-     10,
-     9.6
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
-  },
-  {
    "id": "24642",
    "host": "webs.justenergydeals.com",
    "rep": "JUST ENERGY",
@@ -2714,82 +1073,6 @@
    "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=rK2y5sPrSWk=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
-   "id": "22159",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Sustainable Home Bundle - 3",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045559&lang=English",
-   "attempt": {
-    "got": [
-     10.079,
-     9.673,
-     9.47
-    ],
-    "want": [
-     10.9,
-     10.1,
-     9.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
-  },
-  {
-   "id": "22141",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Lifestyle - 3",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045613&lang=English",
-   "attempt": {
-    "got": [
-     10.079,
-     9.673,
-     9.47
-    ],
-    "want": [
-     10.9,
-     10.1,
-     9.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
-  },
-  {
    "id": "21211",
    "host": "shopping.myexpressenergy.com",
    "rep": "Express Energy",
@@ -2797,120 +1080,6 @@
    "tdu": "oncor",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=ONEXSPDYVBC12AC&tdsp=ONCOR&lang=en&custClass=Residential"
-  },
-  {
-   "id": "17326",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Simply Days - 3",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062374&lang=English",
-   "attempt": {
-    "got": [
-     11.279,
-     10.873,
-     10.67
-    ],
-    "want": [
-     10.9,
-     10.1,
-     9.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.6
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
-  },
-  {
-   "id": "17263",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Balanced Days Bundle - 3",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062379&lang=English",
-   "attempt": {
-    "got": [
-     11.279,
-     10.873,
-     10.67
-    ],
-    "want": [
-     10.9,
-     10.1,
-     9.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.6
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
-  },
-  {
-   "id": "17283",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Living Bundle - 3",
-   "tdu": "oncor",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045618&lang=English",
-   "attempt": {
-    "got": [
-     9.979,
-     9.573,
-     9.37
-    ],
-    "want": [
-     10.8,
-     10,
-     9.6
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.3
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 4.06,
-      "perKwh": 6.8673
-     }
-    }
-   }
   },
   {
    "id": "621",
@@ -2922,212 +1091,13 @@
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-TNMP.pdf"
   },
   {
-   "id": "17281",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Living Bundle - 3",
+   "id": "18542",
+   "host": "docs.championenergyservices.com",
+   "rep": "CHAMPION ENERGY SERVICES LLC",
+   "product": "Free Weekends-24",
    "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045617&lang=English",
-   "attempt": {
-    "got": [
-     11.683,
-     10.927,
-     10.549
-    ],
-    "want": [
-     12.5,
-     11.3,
-     10.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.4
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
-  },
-  {
-   "id": "17324",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Simply Days - 3",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040066105&lang=English",
-   "attempt": {
-    "got": [
-     12.883,
-     12.127,
-     11.749
-    ],
-    "want": [
-     12.5,
-     11.4,
-     10.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.6
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
-  },
-  {
-   "id": "17261",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Balanced Days Bundle - 3",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612040066107&lang=English",
-   "attempt": {
-    "got": [
-     12.883,
-     12.127,
-     11.749
-    ],
-    "want": [
-     12.5,
-     11.4,
-     10.8
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.6
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
-  },
-  {
-   "id": "20525",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
-   "tdu": "tnmp",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_TNM_NA_NA_RES_F125M_SD0_T12_NEW"
-  },
-  {
-   "id": "20526",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "tnmp",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_TNM_NA_NA_RES_FPR_SD0_T14_NEW"
-  },
-  {
-   "id": "21779",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "AMIGO ENERGY",
-   "product": "Sustainable Lifestyle - 3",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045612&lang=English",
-   "attempt": {
-    "got": [
-     11.783,
-     11.027,
-     10.649
-    ],
-    "want": [
-     12.6,
-     11.4,
-     10.9
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.5
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
-  },
-  {
-   "id": "22158",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "TARA ENERGY",
-   "product": "Sustainable Home Bundle - 3",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202611100045558&lang=English",
-   "attempt": {
-    "got": [
-     11.783,
-     11.027,
-     10.649
-    ],
-    "want": [
-     12.6,
-     11.4,
-     10.9
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 2.5
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
+   "error": "no energy charge found",
+   "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN2437&state=TX&language=EN"
   },
   {
    "id": "22763",
@@ -3184,44 +1154,6 @@
    "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=Ba5zvyMb9IA=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
   },
   {
-   "id": "24635",
-   "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "rep": "JUST ENERGY",
-   "product": "Sustainable Days Bundle - 3",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://justenergy-shared-ux-api.us-e1.cloudhub.io/api/efl-v2?rateplan=ERK-202612020062368&lang=English",
-   "attempt": {
-    "got": [
-     12.783,
-     12.027,
-     11.649
-    ],
-    "want": [
-     12.5,
-     11.3,
-     10.7
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 3.5
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
-  },
-  {
    "id": "24647",
    "host": "webs.justenergydeals.com",
    "rep": "JUST ENERGY",
@@ -3229,15 +1161,6 @@
    "tdu": "tnmp",
    "error": "HTTP 522",
    "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=IIbX7HYX5+A=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "26361",
-   "host": "www.constellation.com",
-   "rep": "CONSTELLATION NEWENERGY INC",
-   "product": "Simple Switch 7",
-   "tdu": "tnmp",
-   "error": "no energy charge found",
-   "efl": "https://www.constellation.com/bin/residential/GetContractVersionPDF?versionNum=5068860"
   },
   {
    "id": "27806",
@@ -3258,33 +1181,6 @@
    "efl": "https://shopping.trieagleenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=NMXTESMSAVC12AA&tdsp=TNMPOWER&lang=en&custClass=Residential"
   },
   {
-   "id": "33206",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 12",
-   "tdu": "tnmp",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_TNM_NA_NA_RES_FPR_SD0_T12_NEW"
-  },
-  {
-   "id": "33350",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "tnmp",
-   "error": "no energy charge found",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_TNM_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
-   "id": "33468",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "Simple Saver 3",
-   "tdu": "tnmp",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_TNM_NA_NA_RES_F125M_SD0_T3_NEW"
-  },
-  {
    "id": "33605",
    "host": "webs.justenergydeals.com",
    "rep": "JUST ENERGY",
@@ -3301,50 +1197,6 @@
    "tdu": "tnmp",
    "error": "no average prices found",
    "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=1184"
-  },
-  {
-   "id": "35981",
-   "host": "signup.texanschoicepower.com",
-   "rep": "Texans Choice Power LLC",
-   "product": "Texas Instant 12",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://signup.texanschoicepower.com/getdocument/?getproductpdf=1&productid=153831&type=EFL_TIEREDPRICING&title=153831_EFL_TIEREDPRICING&language=english",
-   "attempt": {
-    "got": [
-     46,
-     30,
-     22
-    ],
-    "want": [
-     32,
-     16,
-     15
-    ],
-    "plan": {
-     "base": 160,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 14
-      }
-     ],
-     "credits": [
-      {
-       "amount": 0,
-       "min": 1000,
-       "max": null
-      }
-     ],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 0,
-      "perKwh": 0
-     }
-    }
-   }
   },
   {
    "id": "36336",
@@ -3374,44 +1226,6 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=NMEXFLASHCC12IL&tdsp=TNMPOWER&lang=en&custClass=Residential"
   },
   {
-   "id": "37307",
-   "host": "signup.sparkenergy.com",
-   "rep": "SPARK ENERGY LLC",
-   "product": "Sure Saver 12",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://signup.sparkenergy.com/getdocument/?getproductpdf=1&productid=154446&type=EFL_MSFCREDIT&title=154446_EFL_MSFCREDIT&language=english",
-   "attempt": {
-    "got": [
-     36.783,
-     26.027,
-     20.649
-    ],
-    "want": [
-     21.6,
-     10.8,
-     15.4
-    ],
-    "plan": {
-     "base": 100,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 7.5
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 7.771
-     }
-    }
-   }
-  },
-  {
    "id": "36722",
    "host": "shopping.veteranenergyusa.com",
    "rep": "Veteran Energy",
@@ -3419,44 +1233,6 @@
    "tdu": "tnmp",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.veteranenergyusa.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=NMVTBASICAC12AA&tdsp=TNMPOWER&lang=en&custClass=Residential"
-  },
-  {
-   "id": "37617",
-   "host": "pronto-gridlink.smartgridcis.net",
-   "rep": "PRONTO POWER",
-   "product": "Pronto Fall 2026",
-   "tdu": "tnmp",
-   "error": "averages do not match",
-   "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=829",
-   "attempt": {
-    "got": [
-     19.155,
-     18.399,
-     18.021
-    ],
-    "want": [
-     30,
-     19.6,
-     21.5
-    ],
-    "plan": {
-     "base": 0,
-     "energy": [
-      {
-       "from": 0,
-       "to": null,
-       "cents": 8.303
-      }
-     ],
-     "credits": [],
-     "fees": [],
-     "perKwhCredits": [],
-     "tdu": {
-      "monthly": 7.56,
-      "perKwh": 9.34
-     }
-    }
-   }
   },
   {
    "id": "38984",

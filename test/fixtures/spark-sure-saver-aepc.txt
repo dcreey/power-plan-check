@@ -1,0 +1,52 @@
+                                             Electricity Facts Label (EFL)
+                                                  Spark Energy, LLC
+                                   Central Power & Light [CP&L / AEP] Service Area
+                                                     Sure Saver 12
+                                               ISSUE DATE: 12/22/2026
+
+                  Average Monthly Use (Residential)                      500 kWh                1000 kWh               2000 kWh
+
+                  Average Price per Kilowatt-hour (¢ per kWh)              18.2¢                   7.9¢                     12.7¢
+
+
+                  Average Monthly Use (Small Commercial)                 1500 kWh               2500 kWh               3500 kWh
+                  Non-Demand Meter Average Price per
+                  Kilowatt-hour (¢ per kWh)                                10.0¢                  12.5¢                     13.6¢
+                  Demand Meter Average Price per Kilowatt-
+                  hour (¢ per kWh)                                         12.6¢                  14.4¢                     15.5¢
+
+              The average price examples shown above include your Transmission and Distribution Utility (TDU) delivery costs,
+              which will be passed through to you in accordance with the rates charged by your TDU. The average price per kWh
+              examples are based on the specified monthly kWh consumption amounts using a 30% load factor, if applicable. The price
+              disclosure is an estimate. This estimated average price per kWh disclosure is an example and is calculated using:
+
+                  Energy Charge                                 11.89¢                        ¢ per kWh
+                  Base Charge                                   $0.00                         $ per bill month
+                  Minimum Usage Fee                             $0.00                         $ per bill month if usage < 1000 kWh
+
+Electricity       TDU Delivery Charge                           5.68980¢                      ¢ per kWh
+Price             TDU Delivery Charge                           $3.24                         $ per bill month
+
+              With this energy plan, if your monthly usage is greater than 1,000 kWh, then you will receive a $100 monthly
+              service fee credit.
+
+              If Small Commercial
+
+                  TDU Delivery Charge Demand Meter                       0.07430¢                                ¢ per kWh
+                  TDU Delivery Charge Demand Meter                       $22.00                                  $ per bill month
+                  TDU Delivery Charge Non-Demand                         4.42180¢                                ¢ per kWh
+                  TDU Delivery Charge Non-Demand                         $5.66                                   $ per bill month
+                  TDU Demand Charges                                     $12.53                                  $ per kW/kVa
+
+              This average price disclosure does not include applicable federal, state and local taxes or any fees (including gross receipt
+              tax reimbursement), other non-recurring amounts charged by Spark Energy, governmental entities, or changes resulting
+              from federal, state or local laws or regulatory actions that impose new or modified fees or costs that are outside our
+              control. TDU Charges are estimated. Your actual price for electricity may vary according to your exact monthly usage
+              and your TDU pass-through charges.
+
+              Some locations may be subject to a TDU Underground Facilities and Cost Recovery Charge authorized by your city that
+              is not included in this average price disclosure. See your TDU’s tariff for a list of cities and authorized charges.
+
+Other Key
+Terms and                       See Terms of Service statement for full listing of fees, deposit policy, and other terms.
+Questions

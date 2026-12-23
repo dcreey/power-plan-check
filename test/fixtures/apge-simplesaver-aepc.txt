@@ -1,0 +1,27 @@
+                                                 ELECTRICITY FACTS LABEL (EFL)
+                                                 AP GAS & ELECTRIC (TX), LLC (APG&E)
+                                                           SimpleSaver 12
+                                                         AEP Texas Central
+                                                             2026-12-22
+             Average Monthly Usage                    500 kWh                     1,000 kWh                    2,000 kWh
+             Average Price in ¢ per kWh                 18.6 ¢                       5.8 ¢                       11.9 ¢
+            This price disclosure is based on the following components:
+
+            1) Energy Rate (¢) per kWh: 12.286¢        Energy Rate is listed as “Contract Price” on Schedule A
+            2) Base Charge ($) per month: $0.00
+            3) Energy Delivery Charges: 5.68980¢ per kWh and $3.24 per month
+            4) $125 credit when usage is >= 1,000 kWh in a billing cycle
+
+Electricity TDSP Delivery Charges include all recurring charges from TDU passed through without mark-up. This price
+  Price     disclosure is an example based on average prices - your average price for electricity service will vary according
+            to your usage. The price you pay each month will consist of the Energy Rate (Contract Price), Base Charge and
+            TDSP Energy Delivery Charges. The average price per kWh includes the PUC Assessment. Prices are
+            exclusive of state and local sales taxes, the Gross Receipts Reimbursement, and any other nonrecurring
+            charges.
+
+
+
+
+Other Key
+Terms and See Terms of Service for a full listing of fees, deposit policy, and other terms.
+Questions

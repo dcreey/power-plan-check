@@ -1,0 +1,19 @@
+# Power Plan Check
+
+> An open database of electricity plans' real terms, read from each plan's official facts label, and a page that prices them against a household's own monthly usage. A Useful AI Lab project: https://usefulailab.org/projects/power-plan-check
+
+The data is plain JSON. To price a plan for a household, add up 12 monthly bills:
+bill(kWh) = base + energy(kWh) + delivery.monthly + kWh × delivery.perKwh / 100 − credits that apply at that kWh + minimum-usage fees that apply.
+Money is in dollars; energy and delivery prices are in cents per kWh. A credit { amount, min, max } applies when min ≤ kWh ≤ max.
+
+## Data
+
+- [Texas plans](data/texas-plans.json): every English plan on Power to Choose; `terms` read from its Electricity Facts Label (EFL), `check` shows they reproduce the EFL's own averages at 500/1,000/2,000 kWh; `tdu` holds each delivery area's current charges. Plans without `terms` couldn't be read (`parseError`).
+- [Default rates](data/default-rates.json): utilities' standard supply rates ("price to compare") in Massachusetts, Pennsylvania, Ohio, Illinois and Maryland, with source and period.
+- [Massachusetts offers](data/ma-offers.json): supplier offers per utility from energyswitchma.gov, with basic service rates.
+- [Parse report](data/parse-report.json): how many EFLs were read, and every failure with its reason.
+
+## Notes
+
+- Advertised prices at exactly 1,000 kWh often include a bill credit that is lost below 1,000 kWh. Price each month separately.
+- Taxes, one-time fees and city underground charges are not included.

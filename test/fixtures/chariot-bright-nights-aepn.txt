@@ -1,0 +1,33 @@
+                                                    Electricity Facts Label
+                                                             Chariot Energy
+                                                       AEP Texas North Service Area
+                                                             Bright Nights 24
+                                                            December 2, 2026
+
+                                                                                                              Average Price per kWh
+                            Average Monthly Use                                                        500 kWh        1,000 kWh      2,000 kWh
+                            Average price per kWh                                                        13.3¢           11.9¢          11.3¢
+                                                  The above price disclosure is based on the following price components:
+                                            Chariot Energy Daytime Energy Charge       7.75¢      per kWh
+                                        Chariot Energy Bright Nights Energy Charge       0¢       per kWh
+                                               Chariot Energy Base Monthly Charge      $9.95      per billing cycle
+                                                 AEP Texas North Delivery Charges      $3.24      per billing cycle
+                                                 AEP Texas North Delivery Charges     5.5751¢     per kWh
+    Electricity Price      The Average Price per kWh disclosure, above, assumes that 35% of the Average Monthly Use occurs during the Bright
+                           Nights hours, below. Your actual Average Price will differ from the above disclosures if your usage during the Bright
+                           Nights hours is more or less than 35% of your total monthly usage. Your actual average price per kWh will depend on
+                           your usage and the pricing components above. Bright Nights hours are 11:00 PM to 06:00 AM. Daytime hours are 06:00
+                           AM to 11:00 PM.
+
+                           Price Per kWh =((Chariot Base Charge + TDSP Fixed) + ((Average Usage Tier x Daytime Usage % x Daytime Energy Rate)
+                                 + (Average Usage Tier x Bright Nights Usage % x Bright Nights Energy Rate) + Average Usage Tier * TDSP per
+                                                                         kWh))/Average Usage Tier
+                              The average prices shown above reflect all recurring charges, excluding state and local sales taxes. Some areas
+                              subject to a AEP Texas North underground Facilities and Cost Recovery Charge authorized by the city that is not
+                                     included in the price above. See AEP Texas North tariff for a list of cities and authorized charges.
+                             This product requires that, for the entire term, you: (i) authorize Chariot Energy to make transactions against your
+                           stored payment method(s) on an automatic and recurring basis for amounts you owe to Chariot Energy (“Auto-Pay”);
+Other Key Terms and             and (ii) you to consent to the receipt of bills, documents, and other communications, INCLUDING (WITHOUT
+     questions                LIMITATION) DISCONNECTION NOTICES, from Chariot Energy electronically (“E-Bill“). You will be charged a $5.00
+                            Processing Fee for each billing period during which you are not enrolled in Auto-Pay and/or your bill payment is not
+                             an Auto-Pay payment. See Terms of Service statement for a full listing of other fees, deposit policy, and other terms.
