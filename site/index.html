@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power Plan Check: what an electricity plan really costs you</title>
-<meta name="description" content="Enter your monthly electricity use and see what every plan would really cost you over a year, read from each plan's official facts label. Free, no tracking, your usage stays in your browser.">
+<title>Power Plan Check: the best electricity plan for your usage</title>
+<meta name="description" content="Pick your delivery company and enter your monthly electricity use: see the best supplier and plan for you, whether to switch at all, and what every plan would really cost over a year, read from official sources. Free, no tracking, your usage stays in your browser.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="./">Power Plan Check</a>
-  <span class="links"><a href="#use-data">Use the data</a><a href="#how">How it works</a><a href="https://usefulailab.org/projects/power-plan-check">About</a></span>
+  <span class="links"><a href="#faq">Questions</a><a href="#use-data">Use the data</a><a href="https://usefulailab.org/projects/power-plan-check">About</a></span>
 </div></nav>
 
 <main class="wrap">
-<section class="hero">
-  <h1>See what an electricity plan will really cost you</h1>
-  <p class="lede">Many plans that look cheapest only reach their advertised price at exactly the usage they were advertised at. Enter what you actually use, month by month, and every plan is priced from its official facts label.</p>
-</section>
+<h1>The best electricity plan for how much power you use</h1>
 
-<h2><span class="step">1</span>Where you live</h2>
-<div class="row">
+<details class="howto" id="howto">
+  <summary>How to use this site</summary>
+  <ol>
+    <li><b>Pick your state and delivery company.</b> It's printed on your bill. It owns the poles and wires, and it stays the same whoever you buy from.</li>
+    <li><b>Say how much you use.</b> A typical home works; your own 12 months from your bills work best.</li>
+    <li><b>Read the answer:</b> the best supplier and plan for you, whether to switch at all, and the full list with its traps. Take it to your own AI with one button.</li>
+  </ol>
+</details>
+
+<div class="inputs">
   <label>State
     <select id="state">
       <option value="TX">Texas</option>
@@ -31,62 +36,76 @@
       <option value="MD">Maryland</option>
     </select>
   </label>
-  <label id="areaLabel">Delivery company (on your bill)
+  <label>Delivery company (on your bill)
     <select id="area"></select>
   </label>
+  <label>Use per year (kWh)
+    <input id="annual" type="number" min="1200" max="60000" step="100" value="12000" inputmode="numeric">
+  </label>
+  <details class="months-box" id="monthsBox">
+    <summary id="usageSummary">Typical home</summary>
+    <p class="note">Type each month's kWh from your bills. In Texas, <a href="https://www.smartmetertexas.com/" rel="noopener noreferrer" target="_blank">Smart Meter Texas</a> has them for free. They stay in this browser and are never put in the page's address. <button type="button" class="ghost small" id="fillTypical">Back to a typical home</button></p>
+    <div class="months" id="months"></div>
+  </details>
 </div>
 <p class="note" id="areaNote"></p>
 
-<h2><span class="step">2</span>How much electricity you use</h2>
-<p class="muted">Your bills show kWh used each month. In Texas, <a href="https://www.smartmetertexas.com/">Smart Meter Texas</a> gives you every month for free. No bills handy? Use a typical year.</p>
-<div class="row">
-  <label>A year's total (kWh) <input id="annual" type="number" min="1200" max="60000" step="100" value="12000" inputmode="numeric"></label>
-  <button type="button" class="ghost" id="fillTypical">Fill in a typical year</button>
-  <span class="note" id="profileNote"></span>
-</div>
-<div class="months" id="months"></div>
-<p class="note">Your numbers stay in this browser. Nothing is sent anywhere unless you press an Ask button below. <button type="button" class="ghost small" id="copyLink">Copy a link with these numbers</button></p>
+<section id="answer" aria-live="polite"></section>
 
-<h2><span class="step">3</span>What each plan would cost you</h2>
-<div id="results"></div>
+<details class="list" id="listBox">
+  <summary id="listSummary">Every plan, ranked for you</summary>
+  <div id="results"></div>
+</details>
 
-<section id="askBox" class="ask-wrap">
-  <h2><span class="step">4</span>Ask your own AI about it</h2>
-  <div class="ask">
+<section class="ask" id="askBox" aria-label="Take this to your AI">
+  <div class="ask-row">
     <select id="question" aria-label="Question to ask">
-      <option value="best">Which plan is best for me, and what should I watch out for?</option>
-      <option value="traps">Explain the bill-credit and minimum-usage traps in these plans for my usage</option>
-      <option value="switch">I'm on a plan already: should I switch, given cancellation fees?</option>
-      <option value="default">Should I stay with my utility's standard rate?</option>
+      <option value="best">Which option is best for me, and what should I watch out for?</option>
+      <option value="switch">Should I switch at all, or stay where I am?</option>
+      <option value="traps">Explain the traps in these plans for my usage</option>
+      <option value="contract">I'm on a contract already: when and how should I switch?</option>
     </select>
-    <button type="button" data-llm="claude">Ask Claude</button>
-    <button type="button" data-llm="chatgpt">Ask ChatGPT</button>
-    <button type="button" data-llm="copy" class="ghost">Copy for any AI</button>
-    <span class="note" id="asknote">Sends your 12 monthly numbers, your area, and the public terms of the plans shown. Nothing else.</span>
+    <button type="button" id="copyAi">Copy for AI</button>
+    <a class="btn ghost" data-ai="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Ask Claude</a>
+    <a class="btn ghost" data-ai="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Ask ChatGPT</a>
+    <a class="btn ghost" data-ai="grok" href="https://grok.com/" target="_blank" rel="noopener noreferrer">Ask Grok</a>
+    <a class="btn ghost" data-ai="perplexity" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Ask Perplexity</a>
+    <span id="copyStatus" class="note" role="status" aria-live="polite"></span>
   </div>
+  <p class="note"><label class="inline"><input type="checkbox" id="includeMine" checked> Include my numbers</label> Your monthly kWh and the costs worked out from them; on by default, since the comparison means little without them. With them on, the Ask links carry only a short note and the data is copied for you to paste. Nothing is sent by this site. The Ask links open the AI's own site, where its terms apply.</p>
+  <details><summary class="note">See what's copied</summary><pre id="copyText"></pre></details>
 </section>
 
-<h2 id="use-data">Use the data</h2>
-<div class="ways">
-  <div class="way"><h3>The files</h3><p><a href="data/texas-plans.json">texas-plans.json</a>: every Texas plan on Power to Choose with the terms read from its facts label and whether they reproduce the label's own prices. <a href="data/default-rates.json">default-rates.json</a>: utilities' standard rates in other states. <a href="data/ma-offers.json">ma-offers.json</a> and <a href="data/oh-offers.json">oh-offers.json</a>: Massachusetts and Ohio offers. <a href="data/il-ptc-history.json">il-ptc-history.json</a> and <a href="data/il-enforcement.json">il-enforcement.json</a>: Illinois price history and Attorney General actions. <a href="data/parse-report.json">parse-report.json</a>: what couldn't be read, and why.</p></div>
-  <div class="way"><h3>Point an AI at it</h3><p>Assistants that read web pages can use the data directly:</p><span class="code" id="pointer">Read https://usefulailab.org/projects/power-plan-check and the data in this site's llms.txt. My monthly kWh are: … I live in the Oncor area. Which plan costs least for me?</span></div>
+<h2 id="faq">Questions</h2>
+<div class="faq">
+  <details><summary>Delivery company or supplier: which one can I change?</summary><p>Your <b>delivery company</b> (the utility, such as Oncor, Eversource or ComEd) owns the poles, wires and meter, fixes outages and sends the delivery charges. You can't change it; it depends on where you live. Your <b>supplier</b> sells you the electricity itself. In Texas it's called a retail electric provider and you must pick one; elsewhere you can buy from a supplier or keep the utility's standard price. Delivery charges are the same whichever you choose.</p></details>
+  <details><summary>Should I switch?</summary><p id="faqSwitch"></p></details>
+  <details><summary>What's a price to compare?</summary><p>Outside Texas, it's what your utility charges for the electricity itself (supply), per kWh, if you don't pick a supplier. It's on your bill. A supplier's offer saves you money only if it's below the price to compare, and it changes: in Massachusetts every six months, elsewhere usually once or twice a year. Delivery charges aren't part of it.</p></details>
+  <details><summary>What's a bill-credit trap?</summary><p>Many Texas plans give a bill credit (say $100) only in months you use at least 1,000 kWh. Power to Choose lists each plan's price at exactly 1,000 kWh, so those plans look cheapest. Use 999 kWh and you lose the whole credit, and the month can cost far more than a simple plan. This site prices each of your 12 months separately and says how many months a plan misses its credit.</p></details>
+  <details><summary>Will switching cut my power or change my meter?</summary><p>No. The same delivery company keeps delivering over the same wires and meter, and still handles outages. Only who bills you for the electricity changes, usually from your next meter reading.</p></details>
+  <details><summary>How do I switch, and how do I cancel?</summary><p>Sign up with the new supplier (on its own site or by phone). It arranges the switch; you don't need to cancel the old one first. Check your current contract's cancellation fee before you do. To go back to the standard price outside Texas, call your utility. In Texas a provider can't charge a cancellation fee when you move and give a forwarding address (<a href="https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-475" rel="noopener noreferrer" target="_blank">16 TAC §25.475</a>); month-to-month plans have none.</p></details>
+  <details><summary>What happens when my contract ends?</summary><p>Your supplier must tell you before it ends. If you do nothing, you usually move to a month-to-month or variable price, often higher. Put the end date in your calendar, and come back here a few weeks before it to compare again.</p></details>
+  <details><summary>Can everyone choose?</summary><p id="faqChoice"></p></details>
+  <details><summary>How it works</summary>
+    <ul class="plain">
+      <li>Every Texas plan comes from <a href="https://www.powertochoose.org/" rel="noopener noreferrer" target="_blank">Power to Choose</a>, the state's official list. Each plan's <b>Electricity Facts Label</b> (EFL) is read for its charges: base charge, energy charge and tiers, bill credits and when they apply, minimum-usage fees, and delivery charges.</li>
+      <li>Every reading is checked by recomputing the three average prices the label itself states (at 500, 1,000 and 2,000 kWh). Only plans whose terms reproduce all three are priced here.</li>
+      <li>Delivery charges are the same for every plan in an area, so every plan is priced with the same current ones. Taxes, one-time fees and city underground charges aren't included.</li>
+      <li>A plan's year cost is the sum of 12 monthly bills at your usage. Plans shorter than 12 months are priced as if the rate held all year, and flagged.</li>
+      <li>Outside Texas, offers are compared with the utility's price to compare, for supply only. Massachusetts and Ohio offers come from the states' own lists; Illinois's can't be read automatically, so there's a calculator instead.</li>
+    </ul>
+  </details>
 </div>
 
-<h2 id="how">How it works</h2>
-<ul class="plain">
-  <li>Every Texas plan comes from <a href="https://www.powertochoose.org/">Power to Choose</a>, the state's official list. Each plan's <b>Electricity Facts Label</b> (EFL), which every provider must publish, is read for its charges: monthly base charge, energy charge (and tiers), bill credits and when they apply, minimum-usage fees, and delivery charges.</li>
-  <li>Every reading is checked by recomputing the three average prices the label itself states (at 500, 1,000 and 2,000 kWh). Only plans whose terms reproduce all three are priced here.</li>
-  <li>Delivery charges are the same for every plan in an area, so every plan is priced with the same current ones. Taxes, one-time fees and city underground charges aren't included.</li>
-  <li>A plan's year cost is the sum of 12 monthly bills at your usage. Plans shorter than 12 months are priced as if the rate held all year; after their term the rate is unknown, which is flagged.</li>
-  <li>Outside Texas, offers are compared with the utility's own standard rate (the "price to compare") for supply only; delivery is the same either way.</li>
-</ul>
-<p class="note">Not financial advice. Terms can change; always read the plan's facts label (linked on every plan) before you sign up. Found a mistake? <a href="https://github.com/dcreey/power-plan-check/issues">Tell us</a>.</p>
+<h2 id="use-data">Use the data</h2>
+<p class="note"><a href="data/texas-plans.json">texas-plans.json</a> (every Texas plan with the terms read from its facts label and the check), <a href="data/default-rates.json">default-rates.json</a> (prices to compare), <a href="data/ma-offers.json">ma-offers.json</a>, <a href="data/oh-offers.json">oh-offers.json</a>, <a href="data/il-ptc-history.json">il-ptc-history.json</a>, <a href="data/il-enforcement.json">il-enforcement.json</a> and <a href="data/parse-report.json">parse-report.json</a> (what couldn't be read, and why). Assistants that read web pages can start from this site's <a href="llms.txt">llms.txt</a>.</p>
+<p class="note">Not financial advice. Terms change; read the plan's facts label or terms of service (linked on every plan) before you sign up. Found a mistake? <a href="https://github.com/dcreey/power-plan-check/issues">Tell us</a>.</p>
 </main>
 
 <footer><div class="wrap">No ads, no tracking, no affiliate links. Open source: <a href="https://github.com/dcreey/power-plan-check">code and data</a> (MIT). A <a href="https://usefulailab.org">Useful AI Lab</a> project.</div></footer>
-<div id="toast" role="status" aria-live="polite"></div>
 <script src="cost.js"></script>
 <script src="offers.js"></script>
+<script src="aicopy.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

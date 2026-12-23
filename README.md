@@ -11,7 +11,7 @@ An open database of electricity plans' real terms, plus a static website that pr
 - **Texas:** reads every English plan on [Power to Choose](https://www.powertochoose.org/) (944 in December 2026) and each plan's Electricity Facts Label (EFL). It extracts the base charge, energy charge (tiers, time of use), bill credits and their usage thresholds, minimum-usage fees and delivery charges. A reading is kept only if it reproduces the three average prices the EFL itself states, at 500, 1,000 and 2,000 kWh. 87% of all plans (96% of the labels that could be downloaded and read as text) pass that check.
 - Every plan is priced with the same current delivery charges, from the PUCT's monthly report. About 250 EFLs still show older Oncor or TNMP delivery charges, so their advertised prices are too low by 0.1¢ (Oncor) or 1.57¢ (TNMP) per kWh.
 - **Other states:** utilities' default supply rates ("price to compare") for Massachusetts, Pennsylvania, Ohio, Illinois and Potomac Edison in Maryland, each from an official source with its period. Supplier offers: Massachusetts from the state's energyswitchma.gov, and Ohio (all six utilities, about 830 offers) from PUCO's Apples to Apples charts. Illinois offers aren't collected, because the Illinois Commerce Commission's offer server asks automated tools not to read it. Instead Illinois gets what utility customers actually paid each month since 2017 (Plug In Illinois's price-to-compare history, with the monthly adjustment), the ICC's own figures on supplier customers and town aggregation, the Attorney General's actions against suppliers, and a calculator for any offer or town rate (DECISIONS.md 26–31).
-- **The website** takes a delivery area and 12 monthly kWh numbers (or a typical year). It ranks plans by what the year would cost and flags the traps: missed bill credits, short terms, variable rates, autopay-only credits, and offers above the price to compare. "Ask Claude", "Ask ChatGPT" and "Copy for any AI" buttons send the numbers and plan terms to your own AI chat.
+- **The website** asks for the state, the delivery company (from the bill) and a year of usage (a typical home, or 12 months from the bills), and leads with the answer: the best supplier and plan for that household, up to three alternatives that differ in a way a shopper cares about (no cancellation fee, a longer fixed price, 100% renewable, no bill credit to miss), and "Should I switch?" in plain words for the state. Outside Texas it says whether any offer beats the utility's standard price at all, in dollars. Areas without supplier choice (Texas city utilities and co-ops, Massachusetts light plants, Ohio and Illinois co-ops and city systems) get an option of their own that says so and shows no offers. The full ranked list, with its warning flags, is behind an expander; a short "How to use this site" and a FAQ are too. **Copy for AI** and **Ask Claude / ChatGPT / Grok / Perplexity** take exactly the current view (top 25 options, the price to compare, sources, caveats, and the household's usage if "Include my numbers" is ticked) to the person's own AI chat. Choices live in the address (`?st=TX&area=oncor&short=1`); usage never does.
 
 ## Run it
 
@@ -38,6 +38,7 @@ python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932
 | --- | --- |
 | `lib/efl.js` | EFL parser: finds every price, classifies it, and resolves the reading against the EFL's own averages |
 | `lib/cost.js` | Cost math, shared by the build, the tests and the website |
+| `lib/aicopy.js` | The Copy for AI text and the Ask links (size cap, personal-data toggle, link-length rule), shared by the website and the tests |
 | `tools/` | Fetchers and the data build |
 | `data/texas-plans.json` | Every Texas plan: Power to Choose's facts, the terms read from its EFL, the check, and flags |
 | `data/parse-report.json` | Counts and every failure, with its reason and host |
@@ -48,7 +49,7 @@ python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932
 
 ## Cost
 
-Nothing to run. The site is static files, and the data is rebuilt by a free weekly GitHub Actions job (`.github/workflows/update.yml`) that proposes a pull request. No paid AI or paid APIs anywhere. Your usage stays in your browser unless you press an Ask button.
+Nothing to run. The site is static files, and the data is rebuilt by a free weekly GitHub Actions job (`.github/workflows/update.yml`) that proposes a pull request. No paid AI or paid APIs anywhere. Your usage stays in your browser: it's never in the page's address, and the Ask links never carry it (with "Include my numbers" ticked, the data is copied for you to paste).
 
 ## License
 

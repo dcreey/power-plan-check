@@ -20,3 +20,5 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 
 - Advertised prices at exactly 1,000 kWh often include a bill credit that is lost below 1,000 kWh. Price each month separately.
 - Taxes, one-time fees and city underground charges are not included.
+- The page's address keeps the choices (`?st=TX&area=oncor`, filters `short`, `variable`, `prepaid`, `tou`, `all`, question `q`, calculator `offer`, `fee`, `supplier`), never usage. Its Copy for AI button copies the current view as plain text with sources.
+- Some areas have no supplier choice: Texas city utilities and most co-ops (and El Paso Electric, Entergy Texas, SWEPCO, Xcel), Massachusetts municipal light plants, Ohio co-ops, city systems and PIPP Plus households, Illinois city utilities and co-ops.

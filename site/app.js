@@ -1,13 +1,18 @@
-// Power Plan Check: prices every plan against the household's 12 months of usage, in the browser.
-// Uses cost.js (PPCCost) for the math, the same code the data build and tests use.
-/* global PPCCost, PPCOffers */
+// Power Plan Check: prices every plan against the household's 12 months of usage, in the browser, and leads with
+// the answer: the best option for them, the next few, and whether to switch at all.
+// Uses cost.js (PPCCost) and offers.js (PPCOffers) for the math, the same code the data build and tests use, and
+// aicopy.js (PPCAiCopy) for the Copy for AI text.
+// Choices (state, delivery company, filters, question, an offer typed into the calculator) live in the URL's query;
+// usage never does. Usage is kept only in this browser (localStorage).
+/* global PPCCost, PPCOffers, PPCAiCopy */
 (function () {
   'use strict';
-  const C = PPCCost;
+  const C = PPCCost, O = PPCOffers, A = PPCAiCopy;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (x) => (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US', { maximumFractionDigits: 0 });
   const money2 = (x) => '$' + x.toFixed(2);
+  const ext = (href, text) => `<a href="${esc(href)}" rel="noopener noreferrer" target="_blank">${text}</a>`;
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const TX_AREAS = [
     { key: 'oncor', name: 'Oncor', where: 'Dallas–Fort Worth, Waco, Tyler, Killeen, Midland–Odessa and much of north and west Texas' },
@@ -15,31 +20,123 @@
     { key: 'aep-central', name: 'AEP Texas Central', where: 'Corpus Christi, Laredo, Victoria, McAllen and the Rio Grande Valley' },
     { key: 'aep-north', name: 'AEP Texas North', where: 'Abilene, San Angelo, Alpine, Vernon' },
     { key: 'tnmp', name: 'Texas-New Mexico Power (TNMP)', where: 'League City, Texas City, Lewisville, Pecos and others' },
-    { key: 'lubbock', name: 'Lubbock Power & Light', where: 'Lubbock' },
+    { key: 'lubbock', name: 'Lubbock Power & Light', where: 'Lubbock (open to choice since 2024)' },
   ];
-  const STORE = 'ppc:v1';
+  const NONE = 'none';
+  // Who can choose, per state: the option for areas with no choice, what to say there, and the sources (SOURCES.md).
+  const CHOICE = {
+    TX: {
+      none: 'Not listed: a city utility, a co-op, or El Paso Electric, Entergy, SWEPCO or Xcel',
+      text: 'You can\'t pick a supplier there. City-owned utilities (such as Austin Energy, and CPS Energy in San Antonio) and most electric co-ops haven\'t opened their areas to competition, and El Paso Electric, Entergy Texas, SWEPCO and Xcel Energy serve areas outside the competitive market. You buy from your utility at its own rates, so the plans here don\'t apply to you.',
+      where: 'In Texas, which plans you can buy depends on your delivery company\'s area. The six listed are the areas open to choice (Lubbock since 2024).',
+      src: [['PUCT: municipal utilities and co-ops', 'https://www.puc.texas.gov/consumer/facts/faq/muni']],
+    },
+    MA: {
+      none: 'Not listed: a town light plant (municipal light plant)',
+      text: 'About 40 Massachusetts towns have their own municipal light plant (such as Braintree, Concord, Holyoke, Shrewsbury and Taunton). It buys power for its customers, and competitive suppliers don\'t serve them, so the offers here don\'t apply. Ask your light plant about its own rates and programs.',
+      where: 'Offers and the basic service price depend on your utility area. Many towns also buy power for every resident (a town program, or municipal aggregation): check your town\'s on energyswitchma.gov and compare it the same way.',
+      src: [['Mass.gov: municipally owned electric companies', 'https://www.mass.gov/service-details/massachusetts-municipally-owned-electric-companies'], ['220 CMR 11.02 (a light plant isn\'t a competitive supplier)', 'https://www.mass.gov/files/220_cmr_11.00_6_17_16_0.pdf']],
+    },
+    OH: {
+      none: 'Not listed: an electric co-op or a city power system',
+      text: 'Customers of electric co-ops and of city power systems can\'t use Ohio\'s choice program (a city system may opt in), and you buy from your co-op or city at its rates. Households on PIPP Plus, Ohio\'s income-based payment plan, can\'t choose a supplier either.',
+      where: 'Offers depend on your utility. Many Ohio communities also buy power for residents (government aggregation, which you can opt out of): compare its rate with the price to compare too. If you\'re on PIPP Plus, you can\'t choose a supplier.',
+      src: [['Energy Choice Ohio: FAQs', 'https://energychoice.ohio.gov/Pages/FAQs.aspx'], ['Energy Choice Ohio: aggregation', 'https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx']],
+    },
+    IL: {
+      none: 'Not listed: a city utility or an electric co-op',
+      text: 'Supplier choice is open to ComEd, Ameren Illinois and MidAmerican customers (MidAmerican isn\'t covered here). If a city-owned utility or an electric co-op serves you, you buy from it at its rates.',
+      where: 'Offers depend on your utility. Many Illinois towns buy power for every resident (municipal aggregation); you can opt out. Compare its rate with the calculator.',
+      src: [['Illinois Power Agency: customer electric choice', 'https://ipa.illinois.gov/electricity-procurement/customer-electric-choice.html']],
+    },
+    PA: {
+      none: 'Not listed: an electric co-op or a borough or city utility',
+      text: 'Supplier choice is for customers of the regulated utilities listed. If an electric co-op or a borough or city utility serves you, you buy from it at its rates.',
+      where: 'Supplier offers depend on your utility area.',
+      src: [['PA PUC: price to compare by utility', 'https://www.puc.pa.gov/press-release/2026/consumer-reminder-december-1-electric-price-changes-puc-urges-customers-to-review-bills-and-assistance-options']],
+    },
+    MD: {
+      none: 'Another Maryland utility (not covered yet)',
+      text: 'Only Potomac Edison is covered here so far. Other Maryland utilities\' customers can also choose a supplier, but their prices aren\'t collected yet; see the Maryland Public Service Commission.',
+      where: 'Supplier offers depend on your utility area.',
+      src: [['Maryland PSC: electric choice', 'https://www.psc.state.md.us/electricchoice/']],
+    },
+  };
+  // On average, switchers pay more (the states that measure it).
+  const LOSSES = {
+    MA: 'Massachusetts households on suppliers lost a net $87.4 million from July 2024 to June 2025 compared with basic service, the Attorney General found.',
+    IL: 'Illinois households on suppliers paid about $206 million more than the utilities\' price in a year (June 2025 to May 2026), the ICC found.',
+  };
+  const QUESTIONS = {
+    best: 'Which option is best for my usage? Explain the trade-offs, and anything in the terms I should watch out for.',
+    switch: 'Should I switch at all, or stay where I am? Use the price to compare where there is one, and consider how long offers last and what they renew at.',
+    traps: 'Explain, for my month-by-month usage, how bill credits, minimum-usage fees, short terms, monthly fees and variable or introductory prices in these options change what I would actually pay.',
+    contract: 'I may already be on a contract with a cancellation fee. Help me work out when and whether to switch to one of these. Ask me for my current plan\'s terms and end date first.',
+  };
+  const DEFAULT_OPTS = { short: false, variable: false, prepaid: true, tou: true };
+  const OPT_KEYS = Object.keys(DEFAULT_OPTS);
+  const STORE = 'ppc:v1', HELP = 'ppc:help';
   const data = {};
-  const state = load();
+  const store = load();
+  const view = { st: 'TX', area: null, opts: { ...DEFAULT_OPTS }, all: false, q: 'best', offerC: '', offerF: '', offerS: '' };
+  let last = null; // the current view's makeModel(), for Copy for AI
 
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; }
   }
+  // Only this browser keeps usage. Choices are kept too, for a returning visitor without a link.
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ st: $('#state').value, area: $('#area').value, months: readMonths(), annual: $('#annual').value, opts: state.opts })); } catch { /* private mode */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ st: view.st, area: view.area, opts: view.opts, months: readMonths(), annual: $('#annual').value, kind: store.kind || 'typical' })); } catch { /* private mode */ }
   }
-  function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2600); }
-
   async function getJson(name) {
     if (!data[name]) data[name] = fetch('data/' + name).then((r) => { if (!r.ok) throw new Error(name + ': ' + r.status); return r.json(); });
     return data[name];
   }
 
+  // ---------- the address (lab rule 21: choices in the query, never usage) ----------
+  function applyParams(q) {
+    const st = q.get('st');
+    if (st && CHOICE[st]) view.st = st;
+    view.area = q.get('area') || null;
+    for (const k of OPT_KEYS) view.opts[k] = q.has(k) ? q.get(k) === '1' : DEFAULT_OPTS[k];
+    view.all = q.get('all') === '1';
+    view.q = QUESTIONS[q.get('q')] ? q.get('q') : 'best';
+    view.offerC = q.get('offer') || '';
+    view.offerF = q.get('fee') || '';
+    view.offerS = (q.get('supplier') || '').slice(0, 80);
+  }
+  function query() {
+    const q = new URLSearchParams();
+    q.set('st', view.st);
+    if (view.area) q.set('area', view.area);
+    if (view.st === 'TX') {
+      for (const k of OPT_KEYS) if (view.opts[k] !== DEFAULT_OPTS[k]) q.set(k, view.opts[k] ? '1' : '0');
+      if (view.all) q.set('all', '1');
+    }
+    if (view.q !== 'best') q.set('q', view.q);
+    if (view.st !== 'TX' && view.st !== 'MA' && view.area !== NONE) {
+      if (view.offerC) q.set('offer', view.offerC);
+      if (view.offerF) q.set('fee', view.offerF);
+      if (view.st === 'IL' && view.offerS) q.set('supplier', view.offerS);
+    }
+    return '?' + q.toString();
+  }
+  function syncUrl(push) {
+    const u = location.pathname + query();
+    if (u === location.pathname + location.search && !location.hash) return;
+    history[push ? 'pushState' : 'replaceState'](null, '', u);
+  }
+  // The page's own address for the copied text: built from the query, never location.href.
+  const pageUrl = () => location.origin + location.pathname + query();
+
+  // ---------- usage ----------
   // The 12 months shown are the next 12 calendar months, so they can be matched with known rate periods.
   const start = new Date();
   start.setDate(1);
   start.setMonth(start.getMonth() + 1);
   const monthDates = Array.from({ length: 12 }, (_, i) => new Date(start.getFullYear(), start.getMonth() + i, 15));
   const order = monthDates.map((d) => d.getMonth());
+  const monthName = (i) => `${MONTHS[monthDates[i].getMonth()]} ${monthDates[i].getFullYear()}`;
 
   function buildMonths() {
     $('#months').innerHTML = monthDates.map((d, i) => `<label>${MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}<input type="number" min="0" max="20000" step="1" inputmode="numeric" data-i="${i}" aria-label="kWh in ${MONTHS[d.getMonth()]} ${d.getFullYear()}"></label>`).join('');
@@ -53,36 +150,73 @@
   function writeMonths(byCal) {
     document.querySelectorAll('#months input').forEach((el) => { el.value = byCal[order[+el.dataset.i]] || ''; });
   }
-  const usageInOrder = () => { const byCal = readMonths(); return order.map((m) => byCal[m]); };
-
+  function usage() {
+    const byCal = readMonths();
+    const months = order.map((m) => byCal[m]);
+    const kwh = months.reduce((a, b) => a + b, 0);
+    const kind = store.kind === 'mine' ? 'mine' : 'typical';
+    const line = `My electricity use (kWh), ${kind === 'mine' ? 'from my bills' : `a typical ${view.st === 'TX' ? 'Texas' : 'northern'} home's shape at the yearly total I entered`}: ${months.map((k, i) => `${monthName(i)} ${k}`).join(', ')} (${kwh.toLocaleString('en-US')} kWh a year).`;
+    return { byCal, months, kwh, kind, line };
+  }
   function fillTypical() {
-    const profile = $('#state').value === 'TX' ? 'texas' : 'north';
+    const profile = view.st === 'TX' ? 'texas' : 'north';
     writeMonths(C.profileMonths(Math.max(1200, +$('#annual').value || 12000), profile));
-    $('#profileNote').textContent = profile === 'texas' ? 'Shape: a typical Texas home (hot summers).' : 'Shape: a typical northern home (winter and summer peaks).';
-    save();
-    render();
+    store.kind = 'typical';
+  }
+  function usageSummary(u) {
+    $('#usageSummary').textContent = u.kind === 'mine' ? `Your 12 months (${u.kwh.toLocaleString('en-US')} kWh): edit` : 'Typical home: enter your 12 months instead';
   }
 
+  // ---------- delivery company ----------
   async function setupArea() {
-    const st = $('#state').value;
+    const st = view.st;
     const sel = $('#area');
-    if (st === 'TX') {
-      sel.innerHTML = TX_AREAS.map((a) => `<option value="${a.key}">${esc(a.name)}</option>`).join('');
-      $('#areaLabel').firstChild.textContent = 'Delivery company (on your bill) ';
-    } else {
+    let opts;
+    if (st === 'TX') opts = TX_AREAS.map((a) => [a.key, a.name]);
+    else {
       const d = await getJson('default-rates.json');
-      const s = d.states.find((x) => x.state === st);
-      sel.innerHTML = s.utilities.length ? s.utilities.map((u) => `<option value="${u.key}">${esc(u.name)}</option>`).join('') : '<option value="">Not collected yet</option>';
-      $('#areaLabel').firstChild.textContent = 'Utility (on your bill) ';
+      opts = d.states.find((x) => x.state === st).utilities.map((u) => [u.key, u.name]);
     }
-    if (state.area && [...sel.options].some((o) => o.value === state.area)) sel.value = state.area;
-    areaNote();
+    opts.push([NONE, CHOICE[st].none]);
+    sel.innerHTML = opts.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('');
+    if (view.area && opts.some(([k]) => k === view.area)) sel.value = view.area;
+    view.area = sel.value;
+    const a = TX_AREAS.find((x) => x.key === view.area);
+    $('#areaNote').textContent = st === 'TX' && a ? `Serves ${a.where}.` : '';
+    $('#faqChoice').innerHTML = `${esc(CHOICE[st].where)} ${esc(CHOICE[st].text)} <span class="note">Sources: ${CHOICE[st].src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</span>`;
   }
-  function areaNote() {
-    const st = $('#state').value;
-    const a = TX_AREAS.find((x) => x.key === $('#area').value);
-    $('#areaNote').textContent = st === 'TX' && a ? `Serves ${a.where}. Your delivery company is printed on your bill; it doesn't change when you switch plans.` : '';
+
+  // ---------- shared pieces ----------
+  const flagHtml = (fs) => fs.map(([cls, text, title]) => `<span class="flag ${cls}"${title ? ` title="${esc(title)}"` : ''}>${esc(text)}</span>`).join(' ');
+  const flagText = (fs) => fs.map((f) => f[1]).join('; ');
+  // Up to three alternatives to the best option, each different from it in a way a shopper cares about.
+  function pickAlts(list, tr) {
+    if (!list.length) return [];
+    const b = tr(list[0]), out = [], used = new Set([0]);
+    const take = (pred, why) => {
+      if (out.length >= 3) return;
+      const i = list.findIndex((x, j) => j < 60 && !used.has(j) && pred(tr(x)));
+      if (i > 0) { used.add(i); out.push({ x: list[i], why: typeof why === 'function' ? why(tr(list[i])) : why }); }
+    };
+    if (b.cancel > 0) take((t) => !t.cancel, 'No cancellation fee');
+    if (b.fee > 0) take((t) => !t.fee, 'No monthly fee');
+    if (b.term && b.term < 24) take((t) => t.term >= 24, (t) => `Price fixed for ${t.term} months`);
+    else if (b.term >= 24) take((t) => t.term >= 12 && t.term < b.term, (t) => `Shorter commitment: ${t.term} months`);
+    if (b.renew < 100) take((t) => t.renew >= 100, '100% renewable');
+    if (b.credit) take((t) => !t.credit, 'Simple pricing: no bill credit to miss');
+    for (let j = 1; out.length < 3 && j < list.length; j++) if (!used.has(j)) { used.add(j); out.push({ x: list[j], why: 'Next cheapest' }); }
+    return out;
   }
+  const kicker = (t) => `<p class="kicker">${t}</p>`;
+  function switchHtml(st, extra) {
+    return `<div class="card switch">${kicker('Should I switch?')}<p>${switchText(st, extra)}</p></div>`;
+  }
+  function switchText(st, extra) {
+    if (st === 'TX') return 'In most of Texas you must pick a supplier (a retail electric provider); there\'s no utility price to fall back on. So the question is which plan, and when. On a fixed contract, leaving early usually costs its cancellation fee: check your end date (on your bill) and switch near it. If you do nothing when it ends, you move to a month-to-month price that\'s usually higher.';
+    const agg = { MA: ' Your town may also run a town program (municipal aggregation); compare its price the same way.', OH: ' Your community may run a government aggregation program; compare its price the same way.', IL: ' Your town may run a municipal aggregation program; compare its rate with the calculator.' }[st] || '';
+    return `You can keep the utility's standard price or buy from a supplier, and on average people who switch pay more. Switching makes sense only when a <b>fixed</b> price is below the price to compare for the <b>whole term</b>, with no or a low cancellation fee, and you check again before it ends: many offers then renew at a higher variable price.${agg} <span class="note">${LOSSES[st] || 'Massachusetts and Illinois, which measure it, find switchers pay more on average.'}${extra ? ' ' + extra : ''}</span>`;
+  }
+  const plain = (h) => String(h).replace(/<[^>]+>/g, '');
 
   // ---------- Texas ----------
   function txPriced(d, area, months) {
@@ -100,19 +234,19 @@
       return { p, total: y.total, per: y.months, avg: (y.total * 100) / kwh, missed, feeMonths };
     });
   }
-
-  function flagsHtml(x) {
+  // [class, text, title]
+  function txFlags(x) {
     const p = x.p, out = [];
-    for (const m of x.missed) out.push(`<span class="flag bad" title="This plan's price depends on a $${m.amount} bill credit at ${m.min.toLocaleString()}${m.max ? '–' + m.max.toLocaleString() : '+'} kWh. Your usage misses it in ${m.months} month(s).">Misses its $${m.amount} credit in ${m.months} of 12 months</span>`);
-    if (!x.missed.length && (p.terms.credits || []).some((c) => c.min)) out.push('<span class="flag warn" title="You get the bill credit every month at your usage, but a lower-usage month would lose it.">Depends on a bill credit</span>');
-    for (const f of x.feeMonths) out.push(`<span class="flag bad">$${f.amount} minimum-usage fee in ${f.months} month(s)</span>`);
-    if (p.termMonths && p.termMonths < 12) out.push(`<span class="flag warn" title="Priced as if this rate held all year. After ${p.termMonths} months the rate is unknown.">Only ${p.termMonths}-month term</span>`);
-    if (p.rateType === 'Variable') out.push('<span class="flag warn" title="The price can change any month.">Variable rate</span>');
-    if (p.terms.tou) out.push(`<span class="flag info" title="Priced at the share of use in each time period that the facts label assumes. Your own share may differ.">Time of use</span>`);
-    if (p.prepaid) out.push('<span class="flag info">Prepaid</span>');
-    if (p.check && p.check.weak) out.push('<span class="flag info" title="This label prints no delivery charges; its terms were checked with fitted ones, a weaker check.">Weaker check</span>');
-    for (const c of p.terms.credits || []) if (!c.min && c.condition) out.push(`<span class="flag info" title="The price includes a $${c.amount} monthly credit that you get only with ${c.condition}.">Needs ${esc(c.condition)} for $${c.amount} credit</span>`);
-    return out.join(' ');
+    for (const m of x.missed) out.push(['bad', `Misses its $${m.amount} credit in ${m.months} of 12 months`, `This plan's price depends on a $${m.amount} bill credit at ${m.min.toLocaleString()}${m.max ? '–' + m.max.toLocaleString() : '+'} kWh. Your usage misses it in ${m.months} month(s).`]);
+    if (!x.missed.length && (p.terms.credits || []).some((c) => c.min)) out.push(['warn', 'Depends on a bill credit', 'You get the bill credit every month at your usage, but a lower-usage month would lose it.']);
+    for (const f of x.feeMonths) out.push(['bad', `$${f.amount} minimum-usage fee in ${f.months} month(s)`]);
+    if (p.termMonths && p.termMonths < 12) out.push(['warn', `Only ${p.termMonths}-month term`, `Priced as if this rate held all year. After ${p.termMonths} months the rate is unknown.`]);
+    if (p.rateType === 'Variable') out.push(['warn', 'Variable rate', 'The price can change any month.']);
+    if (p.terms.tou) out.push(['info', 'Time of use', 'Priced at the share of use in each time period that the facts label assumes. Your own share may differ.']);
+    if (p.prepaid) out.push(['info', 'Prepaid']);
+    if (p.check && p.check.weak) out.push(['info', 'Weaker check', 'This label prints no delivery charges; its terms were checked with fitted ones, a weaker check.']);
+    for (const c of p.terms.credits || []) if (!c.min && c.condition) out.push(['info', `Needs ${c.condition} for $${c.amount} credit`, `The price includes a $${c.amount} monthly credit that you get only with ${c.condition}.`]);
+    return out;
   }
   function termsText(t) {
     const parts = [];
@@ -125,53 +259,78 @@
     for (const c of t.perKwhCredits || []) parts.push(`${c.cents}¢/kWh credit at ${c.min}+ kWh`);
     return parts.join('; ');
   }
+  const txTerm = (p) => (p.termMonths ? p.termMonths + ' months' : 'month to month');
+  const txCancel = (p) => (p.cancelFee && +p.cancelFee ? '$' + p.cancelFee + ' to cancel' : 'no cancellation fee');
+  const txTraits = (x) => ({ cancel: +x.p.cancelFee || 0, term: x.p.termMonths || 0, renew: x.p.renewablePct || 0, credit: (x.p.terms.credits || []).some((c) => c.min) });
 
-  async function renderTexas(months) {
+  async function renderTexas(u) {
     const d = await getJson('texas-plans.json');
-    const area = $('#area').value;
-    const o = state.opts || (state.opts = { short: false, variable: false, prepaid: true, tou: true, all: false });
+    const area = view.area, o = view.opts, months = u.months;
+    const areaName = TX_AREAS.find((a) => a.key === area).name;
     const priced = txPriced(d, area, months);
     const shown = priced.filter((x) => (o.short || !(x.p.termMonths && x.p.termMonths < 12)) && (o.variable || x.p.rateType !== 'Variable') && (o.prepaid || !x.p.prepaid) && (o.tou || !x.p.terms.tou));
     shown.sort((a, b) => a.total - b.total);
     const ad = [...shown].sort((a, b) => a.p.csvCents[1] - b.p.csvCents[1]);
     const adRank = new Map(ad.map((x, i) => [x.p.id, i + 1]));
-    const inArea = d.plans.filter((p) => p.tdu === area);
-    const unpriced = inArea.filter((p) => !p.terms);
+    const unpriced = d.plans.filter((p) => p.tdu === area && !p.terms);
     const tdu = d.tdu[area];
-    const kwh = months.reduce((a, b) => a + b, 0);
-    let html = '';
-    if (shown.length) {
-      const best = shown[0], adBest = ad[0];
-      html += `<div class="summary"><p><b>Cheapest for you:</b> ${esc(best.p.rep)} · ${esc(best.p.product)}, about <b>${money(best.total)}</b> a year (${best.avg.toFixed(1)}¢ per kWh, all in).</p>`;
-      if (adBest.p.id !== best.p.id) html += `<p><b>Looks cheapest on Power to Choose</b> (at exactly 1,000 kWh): ${esc(adBest.p.rep)} · ${esc(adBest.p.product)}, advertised at ${adBest.p.csvCents[1]}¢. At your usage it would cost <b>${money(adBest.total)}</b> a year, <b>${money(adBest.total - best.total)} more</b>, and it ranks #${shown.indexOf(adBest) + 1} of ${shown.length} for you.</p>`;
-      html += `<p class="note">${shown.length} plans priced for ${esc(TX_AREAS.find((a) => a.key === area).name)} at ${kwh.toLocaleString()} kWh a year. Delivery charges for everyone: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${esc(tdu.source)}${tdu.asOf ? ', ' + esc(tdu.asOf) : ''}). Taxes not included. Plan list from Power to Choose, ${esc(d.fetched)}.</p></div>`;
-    }
-    html += `<div class="filters">
-      <label><input type="checkbox" data-o="short" ${o.short ? 'checked' : ''}> Include terms under 12 months</label>
-      <label><input type="checkbox" data-o="variable" ${o.variable ? 'checked' : ''}> Include variable rates</label>
-      <label><input type="checkbox" data-o="prepaid" ${o.prepaid ? 'checked' : ''}> Include prepaid</label>
-      <label><input type="checkbox" data-o="tou" ${o.tou ? 'checked' : ''}> Include time-of-use</label></div>`;
-    const list = o.all ? shown : shown.slice(0, 25);
-    html += `<table class="plans"><thead><tr><th>#</th><th>Plan</th><th class="n">Your year</th><th class="n">For you</th><th class="n">Advertised<br>at 1,000 kWh</th><th>Watch out</th></tr></thead><tbody>`;
+    const filterText = [o.short ? null : 'terms under 12 months hidden', o.variable ? null : 'variable rates hidden', o.prepaid ? null : 'prepaid hidden', o.tou ? null : 'time-of-use hidden'].filter(Boolean).join(', ') || 'none';
+    // The answer
+    let ans = '';
+    const best = shown[0], adBest = ad[0];
+    if (best) {
+      const p = best.p, f = txFlags(best);
+      ans += `<div class="side"><div class="card best">${kicker(`Best for you in the ${esc(areaName)} area`)}<p class="big"><b>${esc(p.rep)}</b> · ${esc(p.product)}</p>
+        <p><b class="price">${money(best.total)}</b> a year · ${best.avg.toFixed(1)}¢ per kWh all in · ${txTerm(p)} · ${txCancel(p)}${p.renewablePct ? ` · ${p.renewablePct}% renewable` : ''}</p>
+        ${f.length ? `<p>${flagHtml(f)}</p>` : ''}<p class="note">${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Sign up with ' + esc(p.rep)) : ''} · delivery and its charges included, taxes not</p></div>${switchHtml('TX')}</div>`;
+      const alts = pickAlts(shown, txTraits);
+      ans += `<div class="side"><div class="card">${kicker('Other good options')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.p.rep)} · ${esc(a.x.p.product)}, ${money(a.x.total)} a year <span class="note">(+${money(a.x.total - best.total)}; ${txTerm(a.x.p)}, ${txCancel(a.x.p)})</span></li>`).join('')}</ul>
+        ${adBest && adBest.p.id !== best.p.id ? `<p class="note"><b>Careful:</b> the plan that looks cheapest on Power to Choose, ${esc(adBest.p.rep)} · ${esc(adBest.p.product)} (${adBest.p.csvCents[1]}¢ at exactly 1,000 kWh), would cost you ${money(adBest.total)} a year: <b>${money(adBest.total - best.total)} more</b>.</p>` : ''}</div></div>`;
+    } else ans += `<div class="card">${kicker('No plans')}<p>No plans match these filters. Open the list below and include more kinds of plan.</p></div>`;
+    // The list
+    let html = `<p class="note">${shown.length} plans priced at ${u.kwh.toLocaleString()} kWh a year. Delivery for everyone: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${esc(tdu.source)}${tdu.asOf ? ', ' + esc(tdu.asOf) : ''}). Taxes not included. Plan list from Power to Choose, ${esc(d.fetched)}.</p>`;
+    html += `<div class="filters">${[['short', 'Include terms under 12 months'], ['variable', 'Include variable rates'], ['prepaid', 'Include prepaid'], ['tou', 'Include time-of-use']].map(([k, t]) => `<label><input type="checkbox" data-o="${k}" ${o[k] ? 'checked' : ''}> ${t}</label>`).join('')}</div>`;
+    const list = view.all ? shown : shown.slice(0, 25);
+    html += '<table class="plans"><thead><tr><th>#</th><th>Plan</th><th class="n">Your year</th><th class="n">For you</th><th class="n">Advertised<br>at 1,000 kWh</th><th>Watch out</th></tr></thead><tbody>';
     list.forEach((x, i) => {
       const p = x.p;
-      html += `<tr><td class="n">${i + 1}</td><td><details><summary><b>${esc(p.rep)}</b> · ${esc(p.product)}<br><span class="note">${p.termMonths ? p.termMonths + ' months' : 'month to month'}${p.cancelFee && +p.cancelFee ? ' · $' + esc(p.cancelFee) + ' to cancel' : ''}${p.renewablePct ? ' · ' + p.renewablePct + '% renewable' : ''}</span></summary>
-        <p class="note">${esc(termsText(p.terms))}. <a href="${esc(p.efl)}" rel="noopener noreferrer" target="_blank">Facts label</a>${p.enroll ? ` · <a href="${esc(p.enroll)}" rel="noopener noreferrer" target="_blank">Provider's sign-up page</a>` : ''}</p>
+      html += `<tr><td class="n">${i + 1}</td><td><details><summary><b>${esc(p.rep)}</b> · ${esc(p.product)}<br><span class="note">${txTerm(p)}${p.cancelFee && +p.cancelFee ? ' · $' + esc(p.cancelFee) + ' to cancel' : ''}${p.renewablePct ? ' · ' + p.renewablePct + '% renewable' : ''}</span></summary>
+        <p class="note">${esc(termsText(p.terms))}. ${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Provider\'s sign-up page') : ''}</p>
         <table class="mini"><tr>${months.map((_, j) => `<th>${MONTHS[monthDates[j].getMonth()]}</th>`).join('')}</tr><tr>${months.map((k) => `<td>${k}</td>`).join('')}</tr><tr>${x.per.map((c) => `<td>${money(c)}</td>`).join('')}</tr></table>
         <p class="note">Checked: these terms give ${p.check.recomputed.join('¢, ')}¢ at 500, 1,000 and 2,000 kWh; the label says ${p.eflCents.join('¢, ')}¢.${p.csvMatchesEfl ? '' : ' The label differs from the price listed on Power to Choose, so one of them may be out of date.'}${p.tduGap1000 >= 0.05 ? ` This label uses older delivery charges than today's, so its advertised prices are about ${p.tduGap1000.toFixed(2)}¢ per kWh too low; it's priced here with today's.` : ''}${p.eflDate ? ` Label dated ${esc(p.eflDate)}.` : ''}</p></details></td>
-        <td class="n">${money(x.total)}</td><td class="n">${x.avg.toFixed(1)}¢</td><td class="n">${p.csvCents[1]}¢ <span class="note">(#${adRank.get(p.id)})</span></td><td>${flagsHtml(x)}</td></tr>`;
+        <td class="n">${money(x.total)}</td><td class="n">${x.avg.toFixed(1)}¢</td><td class="n">${p.csvCents[1]}¢ <span class="note">(#${adRank.get(p.id)})</span></td><td>${flagHtml(txFlags(x))}</td></tr>`;
     });
     html += '</tbody></table>';
-    if (!o.all && shown.length > 25) html += `<button type="button" class="ghost" id="showAll">Show all ${shown.length}</button>`;
-    // The plans that look cheapest on Power to Choose (sorted by the 1,000 kWh price), and what they'd cost you.
+    if (!view.all && shown.length > 25) html += `<button type="button" class="ghost" id="showAll">Show all ${shown.length}</button>`;
     const lure = ad.slice(0, 5);
-    html += `<h3>The plans that look cheapest on Power to Choose</h3><p class="note">Power to Choose sorts by the price at exactly 1,000 kWh. Here's what those plans would cost you.</p><table class="plans"><thead><tr><th>Plan</th><th class="n">Advertised</th><th class="n">Your year</th><th class="n">Rank for you</th><th>Why</th></tr></thead><tbody>${lure.map((x) => `<tr><td><b>${esc(x.p.rep)}</b> · ${esc(x.p.product)}</td><td class="n">${x.p.csvCents[1]}¢</td><td class="n">${money(x.total)}</td><td class="n">#${shown.indexOf(x) + 1}</td><td>${flagsHtml(x) || '<span class="note">Simple pricing</span>'}</td></tr>`).join('')}</tbody></table>`;
+    html += `<h3>The plans that look cheapest on Power to Choose</h3><p class="note">Power to Choose sorts by the price at exactly 1,000 kWh. Here's what those plans would cost you.</p><table class="plans"><thead><tr><th>Plan</th><th class="n">Advertised</th><th class="n">Your year</th><th class="n">Rank for you</th><th>Why</th></tr></thead><tbody>${lure.map((x) => `<tr><td><b>${esc(x.p.rep)}</b> · ${esc(x.p.product)}</td><td class="n">${x.p.csvCents[1]}¢</td><td class="n">${money(x.total)}</td><td class="n">#${shown.indexOf(x) + 1}</td><td>${flagHtml(txFlags(x)) || '<span class="note">Simple pricing</span>'}</td></tr>`).join('')}</tbody></table>`;
     if (unpriced.length) {
       const dips = unpriced.filter((p) => p.csvDip >= 2);
-      html += `<details class="unpriced"><summary>${unpriced.length} plans in this area couldn't be priced${dips.length ? `, ${dips.length} of them with signs of a bill credit at 1,000 kWh` : ''}</summary><p class="note">Their facts label couldn't be downloaded or read, or the terms read from it didn't reproduce its own prices. They're left out rather than guessed.</p><ul>${unpriced.map((p) => `<li>${esc(p.rep)} · ${esc(p.product)}: advertised ${p.csvCents.join('¢ / ')}¢ at 500 / 1,000 / 2,000 kWh${p.csvDip >= 2 ? ' <span class="flag bad">1,000 kWh price far below the others: likely a bill credit</span>' : ''} · <a href="${esc(p.efl)}" rel="noopener noreferrer" target="_blank">facts label</a> <span class="note">(${esc(p.parseError)})</span></li>`).join('')}</ul></details>`;
+      html += `<details class="unpriced"><summary>${unpriced.length} plans in this area couldn't be priced${dips.length ? `, ${dips.length} of them with signs of a bill credit at 1,000 kWh` : ''}</summary><p class="note">Their facts label couldn't be downloaded or read, or the terms read from it didn't reproduce its own prices. They're left out rather than guessed.</p><ul>${unpriced.map((p) => `<li>${esc(p.rep)} · ${esc(p.product)}: advertised ${p.csvCents.join('¢ / ')}¢ at 500 / 1,000 / 2,000 kWh${p.csvDip >= 2 ? ' <span class="flag bad">1,000 kWh price far below the others: likely a bill credit</span>' : ''} · ${ext(p.efl, 'facts label')} <span class="note">(${esc(p.parseError)})</span></li>`).join('')}</ul></details>`;
     }
-    $('#results').innerHTML = html;
-    state.lastTexas = { area, shown, ad, tdu, d };
+    const top = shown.slice(0, 25);
+    const makeModel = () => ({
+      intro: `Texas electricity plans for the ${areaName} delivery area, ranked by what a year would cost at my usage, from Power Plan Check (each plan's terms read from its Electricity Facts Label and checked against the label's own average prices).`,
+      mine: [u.line],
+      withheld: 'My usage, and the costs worked out from it, are left out; the plans are still in the order of what they would cost me.',
+      blocks: [
+        { heading: 'Summary', lines: [
+          `${shown.length} plans priced (filters: ${filterText}); ${unpriced.length} more in this area couldn't be priced and are left out.`,
+          'Texas has no utility price to compare: in areas open to choice everyone picks a supplier (retail electric provider). The delivery company stays the same either way.',
+          `Delivery charges, the same for every plan and included in the costs: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${tdu.source}${tdu.asOf ? ', ' + tdu.asOf : ''}).`,
+          adBest && best && adBest.p.id !== best.p.id ? `The plan that looks cheapest on Power to Choose (sorted at exactly 1,000 kWh): ${adBest.p.rep} "${adBest.p.product}", advertised ${adBest.p.csvCents[1]}¢; it ranks #${shown.indexOf(adBest) + 1} of ${shown.length} for my usage.` : '',
+          adBest && best && adBest.p.id !== best.p.id ? { mine: true, text: `At my usage it would cost ${A.dollars(adBest.total)} a year, ${A.dollars(adBest.total - best.total)} more than the best plan.` } : '',
+        ] },
+        { heading: 'Plans, cheapest for my usage first', table: {
+          cols: [{ h: '#' }, { h: 'Supplier' }, { h: 'Plan' }, { h: 'My year (taxes not incl.)', mine: true }, { h: '¢/kWh all in for me', mine: true }, { h: 'Advertised ¢ at 500/1,000/2,000 kWh' }, { h: 'Term' }, { h: 'Cancel fee' }, { h: 'Terms' }, { h: 'Watch out (at my usage)', mine: true }, { h: 'Facts label' }],
+          rows: top.map((x, i) => [i + 1, x.p.rep, x.p.product, A.dollars(x.total), A.cents(x.avg, 1), x.p.csvCents.join('/'), txTerm(x.p), +x.p.cancelFee ? '$' + x.p.cancelFee : 'none', termsText(x.p.terms) + (x.p.rateType === 'Variable' ? '; variable rate' : '') + (x.p.renewablePct ? `; ${x.p.renewablePct}% renewable` : ''), flagText(txFlags(x)) || 'none', x.p.efl]),
+          total: shown.length, noun: 'plans' } },
+      ],
+      sources: [`Power to Choose plan list (Public Utility Commission of Texas), ${d.fetched}, https://www.powertochoose.org/`, `delivery charges: ${tdu.source}${tdu.asOf ? ', ' + tdu.asOf : ''}`, 'each plan\'s Electricity Facts Label (linked per plan)'],
+      caveats: ['Costs exclude taxes and one-time fees.', 'Plans shorter than 12 months are priced as if the rate held all year; time-of-use plans at the share of use their label assumes.', 'Terms change: check the facts label before signing up.'],
+      question: QUESTIONS[view.q],
+    });
+    return { answer: ans, list: html, listSummary: `All ${shown.length} plans, ranked for you, with their traps`, makeModel };
   }
 
   // ---------- Other states ----------
@@ -179,98 +338,81 @@
     const iso = date.toISOString().slice(0, 10);
     return (util.periods || []).find((p) => (!p.from || p.from <= iso) && (!p.to || p.to >= iso)) || null;
   }
-  // Ohio's supplier offers, ranked by what each would cost per kWh at this household's usage over the months its
-  // price is known, fees included, and compared with the price to compare for the same months.
-  function ohioOffers(oh, months, rates, latest) {
-    const O = PPCOffers;
-    const rows = oh.offers.map((x) => ({ x, c: O.compare(x, months, rates, latest) }));
-    const priced = rows.filter((r) => r.c).sort((a, b) => a.c.cents - b.c.cents);
-    const unpriced = rows.filter((r) => !r.c);
-    const above = priced.filter((r) => r.c.above).length;
-    const changing = priced.filter((r) => r.c.changesAfter).length;
-    const anyLatest = priced.some((r) => !r.c.allPosted);
-    let h = `<h3>${priced.length} supplier offers</h3><p class="note">From PUCO's <a href="${esc(oh.source)}" rel="noopener noreferrer" target="_blank">Apples to Apples chart</a> (checked ${esc(state.ohFetched || '')}). Each offer is priced at your usage for the months its price is known, with its monthly fee, and compared with the price to compare for the same months${anyLatest ? '; where no price to compare is posted yet, with the latest posted one, which will change' : ''}. Rewards and rebates aren't counted.</p>`;
-    h += `<p><b>${above}</b> of ${priced.length} cost more than the price to compare at your usage. <b>${changing}</b> have a price that lasts less than a year: a short term, an introductory rate, or a variable rate.</p>`;
-    // A price that lasts a month can't be ranked against one that lasts a year, so they're listed apart.
-    const yearLong = priced.filter((r) => !r.c.changesAfter);
-    const short = priced.filter((r) => r.c.changesAfter);
-    h += `<h4>Fixed for a year or more (${yearLong.length})</h4>` + offerTable(yearLong);
-    h += `<details class="unpriced"><summary><b>Prices that last less than a year (${short.length})</b>: compared only over the months they last</summary>${offerTable(short)}</details>`;
-    if (unpriced.length) h += `<details class="unpriced"><summary>${unpriced.length} offer(s) couldn't be priced</summary><ul>${unpriced.map((r) => `<li>${esc(r.x.supplier)}: ${esc(r.x.unpriced || 'no price listed')}${r.x.details ? ` <span class="note">(${esc(r.x.details)})</span>` : ''}</li>`).join('')}</ul></details>`;
-    state.lastOhio = [...yearLong, ...short];
-    return h;
+  const rateText = (r) => (r.tiers ? r.tiers.map((t) => `${t.cents}¢ (${t.to == null ? t.from + '+' : t.from + '–' + t.to} kWh)`).join(', ') : r.cents + '¢');
+  const periodText = (p) => `${p.from ? p.from : 'until'}${p.from && p.to ? ' to ' : ''}${p.to || (p.from ? ' onward' : '')}`;
+  // "Jan 2027–May 2027: 10.103¢; Jun 2027–Dec 2027: not posted yet"
+  function ratesByRun(rates) {
+    const out = [];
+    rates.forEach((r, i) => {
+      const t = r ? rateText(r) : 'not posted yet';
+      if (out.length && out[out.length - 1].t === t) out[out.length - 1].to = i;
+      else out.push({ t, from: i, to: i });
+    });
+    return out.map((x) => `${monthName(x.from)}${x.to > x.from ? '–' + monthName(x.to) : ''}: ${x.t}`).join('; ');
   }
+  // Ohio: [class, text, title]; the usage-dependent comparison is apart from the offer's own terms.
+  function ohNotes(x, c) {
+    const f = [];
+    if (x.rateType === 'variable' && x.introMonths) f.push(['bad', `Introductory: becomes a variable price after ${x.introMonths} month${x.introMonths > 1 ? 's' : ''}`]);
+    else if (x.rateType === 'variable') f.push(['warn', 'Variable: can change every month']);
+    else if (c && c.changesAfter) f.push(['warn', `Fixed for only ${c.changesAfter} month${c.changesAfter > 1 ? 's' : ''}`]);
+    if (x.monthlyFee) f.push(['warn', `$${x.monthlyFee}/month fee`]);
+    if (x.flat) f.push(['warn', `$${x.flat.amount} a month covers up to ${x.flat.upTo} kWh`]);
+    if (x.cancelFee) f.push(['warn', `$${x.cancelFee}${x.cancelFeePerMonthLeft ? ' per month left' : ''} to cancel`]);
+    if (x.gasBundle) f.push(['warn', 'Only if you also buy gas from them']);
+    if (x.newCustomerOnly) f.push(['info', 'New customers only']);
+    if (x.promo) f.push(['info', 'Promotion (not counted)']);
+    return f;
+  }
+  const ohAbove = (c) => (c.above ? [['bad', `More than the price to compare${c.diff != null ? ` (+${money2(c.diff)} over ${c.months} mo.)` : ''}`]] : []);
+  const ohLasts = (x) => (x.rateType === 'variable' ? (x.introMonths ? `${x.introMonths} mo., then variable` : 'variable') : x.termMonths >= 1 ? `${x.termMonths} mo. fixed` : 'month to month');
   function offerTable(list) {
-    let h = `<table class="plans"><thead><tr><th>#</th><th>Supplier</th><th class="n">Listed</th><th class="n">For you</th><th class="n">Price to compare</th><th>Price lasts</th><th>Watch out</th></tr></thead><tbody>`;
+    let h = '<table class="plans"><thead><tr><th>#</th><th>Supplier</th><th class="n">Listed</th><th class="n">For you</th><th class="n">Price to compare</th><th>Price lasts</th><th>Watch out</th></tr></thead><tbody>';
     list.forEach((r, i) => {
-      const x = r.x, c = r.c, f = [];
-      if (c.above) f.push(`<span class="flag bad">More than the price to compare${c.diff != null ? ` (+${money2(c.diff)} over ${c.months} mo.)` : ''}</span>`);
-      if (x.rateType === 'variable' && x.introMonths) f.push(`<span class="flag bad">Introductory: becomes a variable price after ${x.introMonths} month${x.introMonths > 1 ? 's' : ''}</span>`);
-      else if (x.rateType === 'variable') f.push('<span class="flag warn">Variable: can change every month</span>');
-      else if (c.changesAfter) f.push(`<span class="flag warn">Fixed for only ${c.changesAfter} month${c.changesAfter > 1 ? 's' : ''}</span>`);
-      if (x.monthlyFee) f.push(`<span class="flag warn">$${x.monthlyFee}/month fee</span>`);
-      if (x.flat) f.push(`<span class="flag warn">$${x.flat.amount} a month covers up to ${x.flat.upTo} kWh</span>`);
-      if (x.cancelFee) f.push(`<span class="flag warn">$${x.cancelFee}${x.cancelFeePerMonthLeft ? ' per month left' : ''} to cancel</span>`);
-      if (x.gasBundle) f.push('<span class="flag warn">Only if you also buy gas from them</span>');
-      if (x.newCustomerOnly) f.push('<span class="flag info">New customers only</span>');
-      if (x.promo) f.push('<span class="flag info">Promotion (not counted)</span>');
+      const x = r.x, c = r.c;
       const notes = [x.details, x.introDetails && `Introductory price: ${x.introDetails}`, x.cancelDetails && `Cancelling: ${x.cancelDetails}`, x.promo && `Promotion: ${x.promo}`].filter(Boolean);
-      h += `<tr><td class="n">${i + 1}</td><td><details><summary><b>${esc(x.supplier)}</b>${x.renewablePct ? ` <span class="note">${x.renewablePct}% renewable</span>` : ''}</summary>${notes.map((t) => `<p class="note">${esc(t)}</p>`).join('')}${x.terms ? `<p class="note"><a href="${esc(x.terms)}" rel="noopener noreferrer" target="_blank">Supplier's terms of service</a></p>` : ''}</details></td>
-        <td class="n">${x.cents}¢</td><td class="n">${c.cents.toFixed(2)}¢</td><td class="n">${c.ptcCents == null ? '?' : c.ptcCents.toFixed(2) + '¢'}${c.allPosted ? '' : '<br><span class="note">latest posted</span>'}</td><td>${x.rateType === 'variable' ? (x.introMonths ? `${x.introMonths} mo., then variable` : 'variable') : x.termMonths >= 1 ? `${x.termMonths} mo. fixed` : 'month to month'}</td><td>${f.join(' ')}</td></tr>`;
+      h += `<tr><td class="n">${i + 1}</td><td><details><summary><b>${esc(x.supplier)}</b>${x.renewablePct ? ` <span class="note">${x.renewablePct}% renewable</span>` : ''}</summary>${notes.map((t) => `<p class="note">${esc(t)}</p>`).join('')}${x.terms ? `<p class="note">${ext(x.terms, 'Supplier\'s terms of service')}</p>` : ''}</details></td>
+        <td class="n">${x.cents}¢</td><td class="n">${c.cents.toFixed(2)}¢</td><td class="n">${c.ptcCents == null ? '?' : c.ptcCents.toFixed(2) + '¢'}${c.allPosted ? '' : '<br><span class="note">latest posted</span>'}</td><td>${ohLasts(x)}</td><td>${flagHtml([...ohAbove(c), ...ohNotes(x, c)])}</td></tr>`;
     });
     return h + '</tbody></table>';
   }
+  const ohRow = (r, i) => [i + 1, r.x.supplier, A.cents(r.x.cents, 2), A.cents(r.c.cents), r.c.ptcCents == null ? '?' : A.cents(r.c.ptcCents) + (r.c.allPosted ? '' : ' (latest posted)'), ohLasts(r.x), r.x.monthlyFee ? '$' + r.x.monthlyFee : 'none', r.x.cancelFee ? '$' + r.x.cancelFee + (r.x.cancelFeePerMonthLeft ? ' per month left' : '') : 'none', flagText(ohNotes(r.x, r.c)) || 'none', r.c.above ? 'more' + (r.c.diff != null ? ` (+${A.dollars(r.c.diff)})` : '') : 'less', r.x.terms || ''];
+  const OH_COLS = [{ h: '#' }, { h: 'Supplier' }, { h: 'Listed ¢/kWh' }, { h: '¢/kWh for me, fees incl.', mine: true }, { h: 'Price to compare ¢', mine: true }, { h: 'Price lasts' }, { h: 'Monthly fee' }, { h: 'Cancel fee' }, { h: 'Notes' }, { h: 'vs price to compare for me', mine: true }, { h: 'Terms of service' }];
 
-  // ---------- Illinois ----------
-  // The past 12 months of the utility's price to compare with each month's adjustment (what utility customers
-  // actually paid), statewide figures on suppliers and town aggregation, and the Attorney General's actions.
-  // Plug In Illinois's offer and aggregation lists are served from icc.illinois.gov, which asks automated tools
-  // not to read it, so they're linked rather than shown.
+  // Illinois: the past 12 months of the price to compare with each month's adjustment (what utility customers
+  // actually paid), statewide figures, and the Attorney General's actions. Plug In Illinois's offer and
+  // aggregation lists are served from icc.illinois.gov, which asks automated tools not to read it.
   const fmtMonth = (m) => `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
-  async function illinoisContext(util, s) {
+  async function illinoisContext(util, s, byCal) {
     const [hist, enf] = await Promise.all([getJson(s.historyFile), getJson(s.enforcementFile)]);
     const rows = hist[util.key === 'comed' ? 'comed' : 'ameren'];
-    const byCal = readMonths();
-    const past = PPCOffers.pastCompare(rows, byCal, { cents: 0 }, 12);
-    const last = rows.slice(-12);
+    const past = O.pastCompare(rows, byCal, { cents: 0 }, 12);
+    const lastRows = rows.slice(-12);
+    const pastCents = past.kwh ? (past.utility * 100) / past.kwh : 0;
     let h = `<h3>What ${esc(util.name)}'s customers actually paid, ${fmtMonth(past.from)} to ${fmtMonth(past.to)}</h3>
-      <p class="note">The price to compare plus each month's Purchased Electricity Adjustment, which the utility sets after the fact (a charge when positive, a credit when negative). From Plug In Illinois's <a href="${esc(hist.source)}" rel="noopener noreferrer" target="_blank">historical prices to compare</a>.</p>
-      <table class="mini"><tr><th></th>${last.map((r) => `<th>${MONTHS[+r.month.slice(5, 7) - 1]}</th>`).join('')}</tr>
-      <tr><td>Price</td>${last.map((r) => `<td>${r.cents}${r.above800 != null ? `/${r.above800}` : ''}</td>`).join('')}</tr>
-      <tr><td>Adj.</td>${last.map((r) => `<td>${r.pea > 0 ? '+' : ''}${r.pea}</td>`).join('')}</tr></table>
-      <p>At your usage, supply from ${esc(util.name)} over those 12 months would have cost about <b>${money(past.utility)}</b> (${past.kwh ? ((past.utility * 100) / past.kwh).toFixed(2) : '0'}¢ per kWh, adjustment included).${util.key === 'ameren-il' ? ' Ameren\'s rate above 800 kWh applies October to May.' : ''}</p>`;
-    if (s.aggregation) h += `<h3>Town programs (municipal aggregation)</h3><p>${esc(s.aggregation.text)} ${s.aggregation.sources.map((x) => `<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.by)}</a>`).join(' · ')}</p><p class="note">Your town's current rate is on <a href="${esc(s.aggregation.list)}" rel="noopener noreferrer" target="_blank">Plug In Illinois's list of aggregation communities</a>; enter it below to compare.</p>`;
-    h += `<h3>Supplier offers</h3><p class="note">Suppliers post offers on <a href="https://plugin.illinois.gov/your-available-choices/offers-begin.html" rel="noopener noreferrer" target="_blank">Plug In Illinois</a> and must honor those prices. They aren't collected here: the server that provides them (icc.illinois.gov) asks automated tools not to read it. Enter one below.</p>`;
+      <p class="note">The price to compare plus each month's Purchased Electricity Adjustment, which the utility sets after the fact (a charge when positive, a credit when negative). From Plug In Illinois's ${ext(hist.source, 'historical prices to compare')}.</p>
+      <table class="mini"><tr><th></th>${lastRows.map((r) => `<th>${MONTHS[+r.month.slice(5, 7) - 1]}</th>`).join('')}</tr>
+      <tr><td>Price</td>${lastRows.map((r) => `<td>${r.cents}${r.above800 != null ? `/${r.above800}` : ''}</td>`).join('')}</tr>
+      <tr><td>Adj.</td>${lastRows.map((r) => `<td>${r.pea > 0 ? '+' : ''}${r.pea}</td>`).join('')}</tr></table>`;
+    if (s.aggregation) h += `<h3>Town programs (municipal aggregation)</h3><p>${esc(s.aggregation.text)} ${s.aggregation.sources.map((x) => ext(x.url, esc(x.by))).join(' · ')}</p><p class="note">Your town's current rate is on ${ext(s.aggregation.list, 'Plug In Illinois\'s list of aggregation communities')}; enter it in the calculator to compare.</p>`;
+    h += `<h3>Supplier offers</h3><p class="note">Suppliers post offers on ${ext('https://plugin.illinois.gov/your-available-choices/offers-begin.html', 'Plug In Illinois')} and must honor those prices. They aren't collected here: the server that provides them (icc.illinois.gov) asks automated tools not to read it. Enter one in the calculator.</p>`;
     const banText = (a) => (a.banUntil === 'permanent' ? 'Permanent ban on marketing in Illinois.' : a.banUntil ? `${a.ban} (to ${a.banUntil}).` : a.ban ? `${a.ban}${a.banEndedAbout ? `, which ended about ${a.banEndedAbout}` : ''}.` : '');
-    h += `<details class="unpriced"><summary><b>Illinois Attorney General actions against suppliers</b> (${enf.actions.length}, checked ${esc(enf.checked)})</summary><p class="note">${esc(enf.about)}</p><ul>${enf.actions.map((a) => `<li><b>${esc(a.name)}</b>${a.dba ? ` (${esc(a.dba)})` : ''}, ${esc(a.role)}: ${a.type === 'lawsuit' ? `sued ${esc(a.date)}, pending as of ${esc(enf.checked)}` : `${esc(a.type)} ${esc(a.date)}${a.amount ? `, $${(a.amount / 1e6).toLocaleString('en-US')} million` : ''}`}. ${esc(a.summary)} ${esc(banText(a))} <a href="${esc(a.source)}" rel="noopener noreferrer" target="_blank">Release</a></li>`).join('')}</ul><p class="note">${esc(enf.earlierSettled.text)} ${enf.earlierSettled.names.map(esc).join(', ')}. ${esc(enf.total.text)}</p></details>`;
-    return { html: h, rows, byCal, enf, util };
-  }
-  function illinoisOffer(il, c, f, supplier) {
-    const pastEl = $('#offerPast'), warnEl = $('#offerWarn');
-    if (c) {
-      const p = PPCOffers.pastCompare(il.rows, il.byCal, { cents: c, monthlyFee: f }, 12);
-      pastEl.innerHTML = `Over the last 12 months (${fmtMonth(p.from)} to ${fmtMonth(p.to)}), at your usage, this price would have cost <b>${money(p.offer)}</b> vs <b>${money(p.utility)}</b> on ${esc(il.util.name)}'s rate with its adjustments: <b>${money(Math.abs(p.diff))} ${p.diff > 0 ? 'more' : 'less'}</b>. The past doesn't set future prices, but it shows how the offer compares with what utility customers really paid.`;
-    } else pastEl.textContent = '';
-    const hits = PPCOffers.matchActions(supplier, il.enf);
-    warnEl.innerHTML = hits.length ? hits.map((x) => (x.kind === 'action'
-      ? `<span class="flag bad">Illinois Attorney General: ${x.a.type === 'lawsuit' ? 'lawsuit (allegations, pending) against' : esc(x.a.type) + ' with'} ${esc(x.a.name)}, ${esc(x.a.date)}</span> <a href="${esc(x.a.source)}" rel="noopener noreferrer" target="_blank">read it</a>`
-      : `<span class="flag warn">Illinois Attorney General lists ${esc(x.name)} among suppliers it settled with earlier</span> <a href="${esc(il.enf.earlierSettled.source)}" rel="noopener noreferrer" target="_blank">source</a>`)).join('<br>') + `<br><span class="note">${esc(il.enf.matchNote)}</span>` : '';
+    const actionText = (a) => `${a.name}${a.dba ? ` (${a.dba})` : ''}, ${a.role}: ${a.type === 'lawsuit' ? `sued ${a.date}, pending as of ${enf.checked}` : `${a.type} ${a.date}${a.amount ? `, $${(a.amount / 1e6).toLocaleString('en-US')} million` : ''}`}.`;
+    h += `<details class="unpriced"><summary><b>Illinois Attorney General actions against suppliers</b> (${enf.actions.length}, checked ${esc(enf.checked)})</summary><p class="note">${esc(enf.about)}</p><ul>${enf.actions.map((a) => `<li><b>${esc(a.name)}</b>${a.dba ? ` (${esc(a.dba)})` : ''}, ${esc(a.role)}: ${a.type === 'lawsuit' ? `sued ${esc(a.date)}, pending as of ${esc(enf.checked)}` : `${esc(a.type)} ${esc(a.date)}${a.amount ? `, $${(a.amount / 1e6).toLocaleString('en-US')} million` : ''}`}. ${esc(a.summary)} ${esc(banText(a))} ${ext(a.source, 'Release')}</li>`).join('')}</ul><p class="note">${esc(enf.earlierSettled.text)} ${enf.earlierSettled.names.map(esc).join(', ')}. ${esc(enf.total.text)}</p></details>`;
+    return { html: h, rows, lastRows, past, pastCents, enf, util, hist, actionText };
   }
 
-  async function renderOther(months, st) {
+  async function renderOther(u, st) {
     const d = await getJson('default-rates.json');
     const s = d.states.find((x) => x.state === st);
-    const util = s.utilities.find((u) => u.key === $('#area').value);
-    let html = '';
-    state.lastOhio = null;
-    if (s.losses) html += `<p class="callout">${esc(s.losses.text)} <a href="${esc(s.losses.source)}" rel="noopener noreferrer" target="_blank">${esc(s.losses.by)}</a></p>`;
-    if (!util) { $('#results').innerHTML = html + `<p>${esc(s.note || 'Not collected yet.')}</p>`; return; }
-    // Ohio: the chart pages state the current price to compare; add it when the hand-entered table lacks that period,
-    // so newly posted rates reach the site with the weekly refresh.
-    let oh = null;
+    const util = s.utilities.find((x) => x.key === view.area);
+    const months = u.months;
+    const term = s.term.toLowerCase();
+    // Ohio: the chart pages state the current price to compare; add it when the hand-entered table lacks that period.
+    let oh = null, ohFetched = '';
     if (st === 'OH') {
       const ohd = await getJson('oh-offers.json');
-      state.ohFetched = ohd.fetched;
+      ohFetched = ohd.fetched;
       oh = ohd.utilities.find((x) => x.utility === util.key) || null;
       const p = oh && oh.priceToCompare;
       if (p && !(util.periods || []).some((q) => q.from === p.from && q.to === p.to)) util.periods = [...(util.periods || []), { from: p.from, to: p.to, cents: p.cents }];
@@ -279,171 +421,315 @@
     const known = rates.map((r) => !!r);
     const ptcCost = months.map((k, i) => (rates[i] ? C.supplyCost(rates[i], k) : null));
     const knownN = known.filter(Boolean).length;
+    const knownKwh = months.reduce((a, k, i) => a + (known[i] ? k : 0), 0);
     const ptcTotal = ptcCost.reduce((a, b) => a + (b || 0), 0);
-    // When none of the next 12 months has a posted rate (Ohio's periods often end before the next is posted),
-    // compare against the latest posted price per kWh instead, and say which period it was for. No dollar totals.
+    // When none of the next 12 months has a posted rate, compare with the latest posted price per kWh instead.
     const latest = [...(util.periods || [])].sort((a, b) => String(b.to || '9999').localeCompare(String(a.to || '9999')))[0];
-    const avgKwh = months.reduce((a, b) => a + b, 0) / 12;
+    const avgKwh = u.kwh / 12;
     const latestCents = latest ? (C.supplyCost(latest, avgKwh) * 100) / avgKwh : null;
-    const periodText = (p) => `${p.from ? p.from : 'until'}${p.from && p.to ? ' to ' : ''}${p.to || (p.from ? ' onward' : '')}`;
-    const rateText = (r) => (r.tiers ? r.tiers.map((t) => `${t.cents}¢ (${t.from}–${t.to == null ? '' : t.to} kWh)`).join(', ') : r.cents + '¢');
-    html += `<h3>${esc(util.name)}: ${esc(s.term.toLowerCase())}</h3><table class="mini"><tr>${months.map((_, j) => `<th>${MONTHS[monthDates[j].getMonth()]}</th>`).join('')}</tr><tr>${rates.map((r) => `<td>${r ? (r.tiers ? r.tiers.map((t) => t.cents + '¢').join('/') : r.cents + '¢') : '<span class="unk">?</span>'}</td>`).join('')}</tr><tr>${ptcCost.map((c) => `<td>${c == null ? '' : money(c)}</td>`).join('')}</tr></table>`;
-    html += `<p class="note">Supply only, from <a href="${esc(util.source || s.source)}" rel="noopener noreferrer" target="_blank">the official source</a>. ${esc(util.note || '')} ${esc(s.note || '')} ${knownN < 12 && knownN > 0 ? `<b>${12 - knownN} month(s) have no published rate yet</b>, so comparisons below cover only the ${knownN} known month(s).` : ''}</p>`;
-    if (knownN) html += `<p>On the standard rate, supply for the known months costs about <b>${money(ptcTotal)}</b>.</p>`;
-    else if (latest) html += `<p>The latest posted ${esc(s.term.toLowerCase())} is <b>${esc(rateText(latest))}</b>, for ${esc(periodText(latest))}. The price for the months ahead isn't posted yet, so offers are compared with it per kWh only.</p>`;
+    const ptcCentsKnown = knownKwh ? (ptcTotal * 100) / knownKwh : null;
+    const ptcSummary = knownN
+      ? `${esc(util.name)}'s ${esc(term)}: ${esc(ratesByRun(rates))}. At your usage, about <b>${money(ptcTotal)}</b> for supply over the ${knownN === 12 ? '12 months ahead' : `${knownN} months with a posted price`}${ptcCentsKnown ? ` (${ptcCentsKnown.toFixed(2)}¢ per kWh)` : ''}.`
+      : latest ? `${esc(util.name)}'s latest posted ${esc(term)} is <b>${esc(rateText(latest))}</b>, for ${esc(periodText(latest))}. The price for the months ahead isn't posted yet.` : 'No price to compare collected.';
+    let list = '';
+    if (s.losses) list += `<p class="callout">${esc(s.losses.text)} ${ext(s.losses.source, esc(s.losses.by))}</p>`;
+    list += `<h3>${esc(util.name)}: ${esc(term)}</h3><table class="mini"><tr>${months.map((_, j) => `<th>${MONTHS[monthDates[j].getMonth()]}</th>`).join('')}</tr><tr>${rates.map((r) => `<td>${r ? (r.tiers ? r.tiers.map((t) => t.cents + '¢').join('/') : r.cents + '¢') : '<span class="unk">?</span>'}</td>`).join('')}</tr><tr>${ptcCost.map((c) => `<td>${c == null ? '' : money(c)}</td>`).join('')}</tr></table>`;
+    list += `<p class="note">Supply only, from ${ext(util.source || s.source, 'the official source')}. ${esc(util.note || '')} ${esc(s.note || '')} ${knownN < 12 && knownN > 0 ? `<b>${12 - knownN} month(s) have no published rate yet</b>, so comparisons cover only the ${knownN} known month(s).` : ''}</p>`;
+    let best = '', side = '', model = null, extraSwitch = '';
+    const modelBlocks = [];
+    modelBlocks.push({ heading: `${util.name}'s ${term} (supply only)`, lines: [knownN ? `By month: ${ratesByRun(rates)}.` : latest ? `Latest posted: ${rateText(latest)}, for ${periodText(latest)}; the price for the months ahead isn't posted yet.` : 'Not collected.', knownN ? { mine: true, text: `At my usage: about ${A.dollars(ptcTotal)} for supply over the ${knownN} months with a posted price.` } : '', util.note || ''] });
+    const sources = [`${util.name}'s ${term}: ${util.source || s.source}`];
+
     if (st === 'MA') {
       const ma = await getJson('ma-offers.json');
-      const u = ma.utilities.find((x) => x.utility === util.key);
-      if (u) {
-        const offers = u.offers.filter((x) => x.cents).map((x) => {
-          const cost = months.reduce((a, k, i) => a + (known[i] ? (k * x.cents) / 100 + (x.monthlyFee || 0) : 0), 0);
-          const aboveAll = rates.filter(Boolean).every((r) => x.cents > r.cents);
-          const aboveNow = rates[0] && x.cents > rates[0].cents;
-          return { x, cost, diff: cost - ptcTotal, aboveAll, aboveNow };
-        }).sort((a, b) => a.cost - b.cost);
-        html += `<p class="note">${offers.length} supplier offers listed on energyswitchma.gov for this utility (checked ${esc(ma.fetched)}). Town programs (municipal aggregation) vary by town and aren't shown; check your town's.</p>`;
-        html += `<table class="plans"><thead><tr><th>Supplier</th><th class="n">Price</th><th>Term</th><th class="n">Known months</th><th class="n">vs standard rate</th><th>Watch out</th></tr></thead><tbody>`;
-        for (const o of offers) {
-          const f = [];
-          if (o.aboveAll) f.push('<span class="flag bad">Above the standard rate in every known month</span>');
-          else if (o.aboveNow) f.push('<span class="flag warn">Above the current standard rate</span>');
-          if (!/fixed/i.test(o.x.structure || '')) f.push(`<span class="flag warn">${esc(o.x.structure || 'Not fixed')}</span>`);
-          if (o.x.autoRenew) f.push('<span class="flag warn" title="Renews automatically, often at a higher variable price.">Renews automatically</span>');
-          if (o.x.monthlyFee) f.push(`<span class="flag warn">$${o.x.monthlyFee}/month fee</span>`);
-          if (o.x.newCustomerOnly) f.push('<span class="flag info">New customers only</span>');
-          html += `<tr><td>${esc(o.x.supplier)}${o.x.renewablePct ? ` <span class="note">${o.x.renewablePct}% renewable</span>` : ''}</td><td class="n">${o.x.cents}¢</td><td>${esc(o.x.term)}${o.x.earlyTermination && o.x.earlyTermination !== 'none' ? `<br><span class="note">${esc(o.x.earlyTermination)} to cancel</span>` : ''}</td><td class="n">${money(o.cost)}</td><td class="n ${o.diff > 0 ? 'unk' : ''}">${o.diff > 0 ? '+' : ''}${money(o.diff)}</td><td>${f.join(' ')}</td></tr>`;
-        }
-        html += '</tbody></table>';
-      }
+      const mu = ma.utilities.find((x) => x.utility === util.key);
+      const offers = (mu ? mu.offers : []).filter((x) => x.cents).map((x) => {
+        const cost = months.reduce((a, k, i) => a + (known[i] ? (k * x.cents) / 100 + (x.monthlyFee || 0) : 0), 0);
+        const aboveAll = rates.filter(Boolean).every((r) => x.cents > r.cents);
+        const aboveNow = rates[0] && x.cents > rates[0].cents;
+        const fixed = /fixed/i.test(x.structure || '');
+        return { x, cost, diff: cost - ptcTotal, aboveAll, aboveNow, fixed };
+      }).sort((a, b) => a.cost - b.cost);
+      const maFlags = (o) => {
+        const f = [];
+        if (o.aboveAll) f.push(['bad', 'Above the standard price in every known month']);
+        else if (o.aboveNow) f.push(['warn', 'Above the current standard price']);
+        if (!o.fixed) f.push(['warn', o.x.structure || 'Not fixed']);
+        if (o.x.autoRenew) f.push(['warn', 'Renews automatically', 'Renews automatically, often at a higher variable price.']);
+        if (o.x.monthlyFee) f.push(['warn', `$${o.x.monthlyFee}/month fee`]);
+        if (o.x.newCustomerOnly) f.push(['info', 'New customers only']);
+        return f;
+      };
+      const maTerm = (x) => +String(x.term || '').replace(/\D+/g, '') || 0;
+      const fixed = offers.filter((o) => o.fixed);
+      const top = fixed[0];
+      const beats = top && top.diff < -1;
+      best = `<div class="card best">${kicker(beats ? 'Best for you' : 'Best for you: stay on basic service')}`;
+      if (beats) best += `<p class="big"><b>${esc(top.x.supplier)}</b> · ${top.x.cents}¢ fixed, ${esc(top.x.term)}</p><p>About <b class="price">${money(-top.diff)} less</b> than basic service over the ${knownN} months with a posted price (${money(top.cost)} vs ${money(ptcTotal)})${top.x.earlyTermination && top.x.earlyTermination !== 'none' ? ` · ${esc(top.x.earlyTermination)} to cancel` : ''}${top.x.renewablePct ? ` · ${top.x.renewablePct}% renewable` : ''}</p><p>${flagHtml(maFlags(top))}</p>`;
+      else best += `<p class="big"><b>${esc(util.name)} basic service</b></p><p>No fixed supplier offer listed for ${esc(util.name)} is cheaper at your usage over the ${knownN} months with a posted price${top ? ` (the cheapest fixed one, ${esc(top.x.supplier)} at ${top.x.cents}¢, would cost ${money(top.diff)} more)` : ''}.</p>`;
+      best += `<p class="note">${ptcSummary}</p></div>`;
+      const alts = beats ? pickAlts(fixed, (o) => ({ cancel: o.x.earlyTermination && o.x.earlyTermination !== 'none' ? 1 : 0, fee: o.x.monthlyFee || 0, term: maTerm(o.x), renew: o.x.renewablePct || 0 })) : fixed.slice(0, 3).map((o) => ({ x: o, why: 'Fixed offer' }));
+      side = `<div class="card">${kicker(beats ? 'Other good options' : 'Cheapest fixed offers')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.x.supplier)}, ${a.x.x.cents}¢, ${esc(a.x.x.term)} <span class="note">(${a.x.diff > 0 ? '+' : '−'}${money(Math.abs(a.x.diff))} vs basic service)</span></li>`).join('')}</ul><p class="note">${offers.length} offers listed on energyswitchma.gov (checked ${esc(ma.fetched)}). Basic service changes every February and August.</p></div>`;
+      list += `<p class="note">${offers.length} supplier offers listed on energyswitchma.gov for this utility (checked ${esc(ma.fetched)}). Town programs (municipal aggregation) vary by town and aren't shown; check your town's.</p>`;
+      list += '<table class="plans"><thead><tr><th>Supplier</th><th class="n">Price</th><th>Term</th><th class="n">Known months</th><th class="n">vs standard price</th><th>Watch out</th></tr></thead><tbody>';
+      for (const o of offers) list += `<tr><td>${esc(o.x.supplier)}${o.x.renewablePct ? ` <span class="note">${o.x.renewablePct}% renewable</span>` : ''}</td><td class="n">${o.x.cents}¢</td><td>${esc(o.x.term)}${o.x.earlyTermination && o.x.earlyTermination !== 'none' ? `<br><span class="note">${esc(o.x.earlyTermination)} to cancel</span>` : ''}</td><td class="n">${money(o.cost)}</td><td class="n ${o.diff > 0 ? 'unk' : ''}">${o.diff > 0 ? '+' : ''}${money(o.diff)}</td><td>${flagHtml(maFlags(o))}</td></tr>`;
+      list += '</tbody></table>';
+      modelBlocks.push({ heading: `Supplier offers for ${util.name}, cheapest for my usage first`, lines: [`${offers.length} offers listed; ${fixed.length} fixed.`, { mine: true, text: beats ? 'The cheapest fixed offer is below basic service at my usage.' : 'No fixed offer is below basic service at my usage over the months with a posted price.' }], table: {
+        cols: [{ h: '#' }, { h: 'Supplier' }, { h: '¢/kWh' }, { h: 'Price type' }, { h: 'Term' }, { h: 'Cancel fee' }, { h: 'Monthly fee' }, { h: 'Renews automatically' }, { h: 'New customers only' }, { h: 'Renewable %' }, { h: 'Cost over the posted months for me', mine: true }, { h: 'vs basic service for me', mine: true }],
+        rows: offers.slice(0, 25).map((o, i) => [i + 1, o.x.supplier, o.x.cents, o.x.structure, o.x.term, o.x.earlyTermination || 'none', o.x.monthlyFee ? '$' + o.x.monthlyFee : 'none', o.x.autoRenew ? 'yes' : 'no', o.x.newCustomerOnly ? 'yes' : 'no', o.x.renewablePct || 0, A.dollars(o.cost), (o.diff > 0 ? '+' : '') + A.dollars(o.diff)]),
+        total: offers.length, noun: 'offers' } });
+      sources.push(`supplier offers: energyswitchma.gov (Massachusetts DOER), checked ${ma.fetched}`);
+      model = { intro: `Electricity supply options in Massachusetts for ${util.name} customers: supplier offers compared with the utility's basic service at my usage, from Power Plan Check.`, caveats: ['Supply only; delivery charges are the same either way.', 'Basic service changes every February and August; months without a posted price are left out of the comparison.', 'Town programs (municipal aggregation) vary by town and aren\'t included.'] };
     } else if (st === 'OH' && oh) {
-      html += ohioOffers(oh, months, rates, latest);
+      const rows = oh.offers.map((x) => ({ x, c: O.compare(x, months, rates, latest) }));
+      const priced = rows.filter((r) => r.c).sort((a, b) => a.c.cents - b.c.cents);
+      const unpriced = rows.filter((r) => !r.c);
+      const above = priced.filter((r) => r.c.above).length;
+      const yearLong = priced.filter((r) => !r.c.changesAfter);
+      const short = priced.filter((r) => r.c.changesAfter);
+      const pickable = yearLong.filter((r) => !r.x.gasBundle);
+      const top = pickable[0];
+      const beats = top && !top.c.above;
+      // Dollars: exact when every month has a posted price to compare; otherwise an estimate at the latest one.
+      const dollarDiff = (r) => (r.c.diff != null ? r.c.diff : r.c.ptcCents == null ? null : ((r.c.cents - r.c.ptcCents) * r.c.kwh) / 100);
+      const ddText = (r) => { const x = dollarDiff(r); return x == null ? '' : `about ${money(Math.abs(x))} a year ${x > 0 ? 'more' : 'less'}${r.c.allPosted ? '' : ' if the latest price to compare held'}`; };
+      extraSwitch = `In Ohio today, ${above} of ${priced.length} listed offers cost more than the price to compare at your usage.`;
+      best = `<div class="card best">${kicker(beats ? 'Best for you' : 'Best for you: stay on the standard price')}`;
+      if (beats) best += `<p class="big"><b>${esc(top.x.supplier)}</b> · ${top.x.cents}¢, ${ohLasts(top.x)}</p><p><b class="price">${top.c.cents.toFixed(2)}¢</b> per kWh for you vs ${top.c.ptcCents.toFixed(2)}¢ ${top.c.allPosted ? '' : '(latest posted) '}price to compare: ${ddText(top)}.</p><p>${flagHtml(ohNotes(top.x, top.c))}</p>${top.x.terms ? `<p class="note">${ext(top.x.terms, 'Supplier\'s terms of service')}</p>` : ''}`;
+      else best += `<p class="big"><b>${esc(util.name)}'s standard price</b></p><p>No offer fixed for a year is below it at your usage${top ? ` (the cheapest, ${esc(top.x.supplier)} at ${top.c.cents.toFixed(2)}¢, is ${ddText(top)})` : ''}.</p>`;
+      best += `<p class="note">${ptcSummary}${!knownN ? ' Offers are compared with it per kWh until the next one is posted.' : ''}</p></div>`;
+      const alts = beats ? pickAlts(pickable, (r) => ({ cancel: r.x.cancelFee || 0, fee: r.x.monthlyFee || 0, term: r.x.termMonths || 0, renew: r.x.renewablePct || 0 })) : pickable.slice(1, 4).map((r) => ({ x: r, why: 'Next cheapest' }));
+      side = `<div class="card">${kicker(beats ? 'Other good options' : 'Cheapest offers fixed for a year')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.x.supplier)}, ${a.x.x.cents}¢, ${ohLasts(a.x.x)} <span class="note">(${a.x.c.cents.toFixed(2)}¢ for you${a.x.c.above ? ', above the price to compare' : ''})</span></li>`).join('')}</ul><p class="note">Offers that need you to buy gas too aren't picked here. ${short.length} prices that last under a year are in the list, compared only over their months.</p></div>`;
+      list += `<h3>${priced.length} supplier offers</h3><p class="note">From PUCO's ${ext(oh.source, 'Apples to Apples chart')} (checked ${esc(ohFetched)}). Each offer is priced at your usage for the months its price is known, with its monthly fee. Rewards and rebates aren't counted.</p>`;
+      list += `<h4>Fixed for a year or more (${yearLong.length})</h4>` + offerTable(yearLong);
+      list += `<details class="unpriced"><summary><b>Prices that last less than a year (${short.length})</b>: compared only over the months they last</summary>${offerTable(short)}</details>`;
+      if (unpriced.length) list += `<details class="unpriced"><summary>${unpriced.length} offer(s) couldn't be priced</summary><ul>${unpriced.map((r) => `<li>${esc(r.x.supplier)}: ${esc(r.x.unpriced || 'no price listed')}${r.x.details ? ` <span class="note">(${esc(r.x.details)})</span>` : ''}</li>`).join('')}</ul></details>`;
+      modelBlocks.push({ heading: 'Offers whose price lasts a year or more, cheapest for my usage first', lines: [`${priced.length} offers priced, ${unpriced.length} couldn't be priced.`, { mine: true, text: `${above} of ${priced.length} cost more than the price to compare at my usage.` }, !knownN ? 'No price to compare is posted for the months ahead, so offers are compared with the latest posted one per kWh.' : ''], table: { cols: OH_COLS, rows: yearLong.slice(0, 25).map(ohRow), total: yearLong.length, noun: 'year-long offers' } });
+      modelBlocks.push({ heading: 'Prices that last less than a year (short terms, introductory or variable), compared only over the months they last', table: { cols: OH_COLS, rows: short.slice(0, 10).map(ohRow), total: short.length, noun: 'short offers' } });
+      sources.push(`supplier offers: PUCO Apples to Apples chart, checked ${ohFetched}, ${oh.source}`);
+      model = { intro: `Electricity supply options in Ohio for ${util.name} customers: every residential supplier offer on PUCO's Apples to Apples chart, compared with the utility's price to compare at my usage, from Power Plan Check.`, caveats: ['Supply only; delivery charges are the same either way.', 'An offer is priced only for the months its price is known; offers that change within a year aren\'t ranked against year-long ones.', 'Rewards and rebates aren\'t subtracted. Households on PIPP Plus can\'t choose a supplier.'] };
     }
+
     let il = null;
     if (st === 'IL') {
-      il = await illinoisContext(util, s);
-      html += il.html;
+      il = await illinoisContext(util, s, u.byCal);
+      list += il.html;
+      best = `<div class="card best">${kicker('Best for you: the utility\'s price, unless an offer beats it')}<p>${ptcSummary}</p><p>Over the last 12 months, ${esc(util.name)}'s customers actually paid <b>${il.pastCents.toFixed(2)}¢</b> per kWh with the monthly adjustment: about <b class="price">${money(il.past.utility)}</b> at your usage.</p><p class="note">Illinois's offer list can't be read automatically. Check offers on ${ext('https://plugin.illinois.gov/your-available-choices/offers-begin.html', 'Plug In Illinois')} and enter one in the calculator.</p></div>`;
+      modelBlocks.push({ heading: `What ${util.name}'s customers actually paid, ${fmtMonth(il.past.from)} to ${fmtMonth(il.past.to)} (price to compare + monthly adjustment, ¢/kWh)`, lines: [{ mine: true, text: `At my usage that's about ${A.dollars(il.past.utility)} (${A.cents(il.pastCents)} per kWh) over the 12 months.` }], table: { cols: [{ h: 'Month' }, { h: 'Price to compare' }, { h: 'Adjustment' }], rows: il.lastRows.map((r) => [fmtMonth(r.month), r.cents + (r.above800 != null ? ` (${r.above800} above 800 kWh)` : ''), (r.pea > 0 ? '+' : '') + r.pea]), noun: 'months' } });
+      if (s.aggregation) modelBlocks.push({ heading: 'Town programs (municipal aggregation)', lines: [s.aggregation.text, `Each town's rate: ${s.aggregation.list}`] });
+      modelBlocks.push({ heading: `Illinois Attorney General actions against suppliers (checked ${il.enf.checked})`, lines: il.enf.actions.map((a) => `- ${il.actionText(a)} ${a.source}`).concat([`${il.enf.earlierSettled.text} ${il.enf.earlierSettled.names.join(', ')}.`]) });
+      sources.push(`price history: Plug In Illinois, ${il.hist.source}`, 'Attorney General actions: each release, linked');
+      model = { intro: `Electricity supply in Illinois for ${util.name} customers: the utility's price to compare, what its customers actually paid over the last year, and a check of an offer, from Power Plan Check. Supplier offers aren't included: icc.illinois.gov, which serves them, asks automated tools not to read it.`, caveats: ['Supply only; delivery charges are the same either way.', 'The monthly adjustment is set after the fact, so it isn\'t added to future months.', 'Lawsuits are allegations, pending as of the check date.', LOSSES.IL] };
     }
+    if (st === 'PA' || st === 'MD') {
+      best = `<div class="card best">${kicker('Best for you: the utility\'s price, unless an offer beats it')}<p>${ptcSummary}</p><p class="note">Supplier offers aren't collected for ${esc(s.name)} yet. Got one? Enter it in the calculator.</p></div>`;
+      model = { intro: `Electricity supply in ${s.name} for ${util.name} customers: the utility's ${term}, and a check of an offer, from Power Plan Check. Supplier offers aren't collected for this state.`, caveats: ['Supply only; delivery charges are the same either way.', 'Months without a posted price are left out of the comparison.'] };
+    }
+    if (!model) model = { intro: `Electricity supply in ${s.name} for ${util.name} customers, from Power Plan Check.`, caveats: [] };
+    // The calculator: in the answer for states without an offer list, in the list for Ohio.
+    let calc = '';
     if (st !== 'MA') {
-      html += `<div class="offer"><p>${st === 'IL' ? 'Got an offer from a supplier, or want to check your town\'s aggregation rate? Enter it to compare with the utility\'s rate at your usage.' : 'Got an offer from a supplier? Enter it to compare with the standard rate at your usage.'}</p>
-        <label>Price (¢ per kWh) <input id="offerC" type="number" step="0.001" min="0" max="100" value="${esc(state.offerC || '')}"></label>
-        <label>Monthly fee ($) <input id="offerF" type="number" step="0.01" min="0" max="100" value="${esc(state.offerF || '')}"></label>
-        ${st === 'IL' ? `<label>Supplier (optional) <input id="offerS" type="text" maxlength="80" autocomplete="off" value="${esc(state.offerS || '')}"></label>` : ''}
+      calc = `<div class="card offer">${kicker(st === 'IL' ? 'Check an offer or your town\'s rate' : 'Check an offer')}<div class="row">
+        <label>Price (¢ per kWh) <input id="offerC" type="number" step="0.001" min="0" max="100" value="${esc(view.offerC)}"></label>
+        <label>Monthly fee ($) <input id="offerF" type="number" step="0.01" min="0" max="100" value="${esc(view.offerF)}"></label>
+        ${st === 'IL' ? `<label>Supplier (optional) <input id="offerS" type="text" maxlength="80" autocomplete="off" value="${esc(view.offerS)}"></label>` : ''}</div>
         <p id="offerOut"></p><p id="offerPast"></p><p id="offerWarn"></p></div>`;
     }
-    $('#results').innerHTML = html;
-    const oc = $('#offerC');
-    if (oc) {
-      const upd = () => {
-        state.offerC = $('#offerC').value; state.offerF = $('#offerF').value;
-        if ($('#offerS')) state.offerS = $('#offerS').value;
-        const c = +state.offerC, f = +state.offerF || 0;
-        if (il) illinoisOffer(il, c, f, state.offerS || '');
-        if (!c) { $('#offerOut').textContent = ''; return; }
-        if (!knownN) {
-          if (latestCents == null) { $('#offerOut').textContent = ''; return; }
+    const calcResult = () => {
+      const c = +view.offerC, f = +view.offerF || 0;
+      const r = { lines: [], warnHtml: '' };
+      if (!c) return r;
+      if (!knownN) {
+        if (latestCents != null) {
           const eff = c + (f * 100) / Math.max(1, avgKwh);
-          $('#offerOut').innerHTML = `At your average ${Math.round(avgKwh)} kWh a month, the offer works out to <b>${eff.toFixed(2)}¢</b> per kWh, ${eff > latestCents ? '<b>above</b>' : '<b>below</b>'} the latest posted price to compare (${latestCents.toFixed(2)}¢, ${esc(periodText(latest))}). The next price to compare isn't posted yet, so this can change.`;
-          return;
+          r.out = `At your average ${Math.round(avgKwh)} kWh a month, the offer works out to ${eff.toFixed(2)}¢ per kWh, ${eff > latestCents ? 'above' : 'below'} the latest posted price to compare (${latestCents.toFixed(2)}¢, ${periodText(latest)}). The next price to compare isn't posted yet, so this can change.`;
         }
+      } else {
         const cost = months.reduce((a, k, i) => a + (known[i] ? (k * c) / 100 + f : 0), 0);
         const diff = cost - ptcTotal;
-        $('#offerOut').innerHTML = `Over the ${knownN} known month(s): <b>${money(cost)}</b> with the offer vs <b>${money(ptcTotal)}</b> on the standard rate: the offer would cost <b>${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'}</b>. ${diff > 0 ? '' : 'Check how long the price lasts and what it changes to afterward; many offers renew at a higher variable price.'}`;
-      };
-      $('#offerC').addEventListener('input', upd);
-      $('#offerF').addEventListener('input', upd);
-      if ($('#offerS')) $('#offerS').addEventListener('input', upd);
-      upd();
-    }
-    state.lastOther = { s, util, rates, ptcTotal, knownN, latest, rateText, periodText };
+        r.out = `Over the ${knownN} known month(s): ${money(cost)} with the offer vs ${money(ptcTotal)} on the standard price: the offer would cost ${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'}.${diff > 0 ? '' : ' Check how long the price lasts and what it changes to afterward; many offers renew at a higher variable price.'}`;
+      }
+      if (il) {
+        const p = O.pastCompare(il.rows, u.byCal, { cents: c, monthlyFee: f }, 12);
+        r.past = `Over the last 12 months (${fmtMonth(p.from)} to ${fmtMonth(p.to)}), at your usage, this price would have cost ${money(p.offer)} vs ${money(p.utility)} on ${util.name}'s price with its adjustments: ${money(Math.abs(p.diff))} ${p.diff > 0 ? 'more' : 'less'}. The past doesn't set future prices.`;
+      }
+      if (il && view.offerS) {
+        const hits = O.matchActions(view.offerS, il.enf);
+        r.hits = hits.map((x) => (x.kind === 'action' ? `Illinois Attorney General: ${x.a.type === 'lawsuit' ? 'lawsuit (allegations, pending) against' : x.a.type + ' with'} ${x.a.name}, ${x.a.date} (${x.a.source})` : `The Illinois Attorney General lists ${x.name} among suppliers it settled with earlier (${il.enf.earlierSettled.source})`));
+        r.warnHtml = hits.length ? hits.map((x) => (x.kind === 'action'
+          ? `<span class="flag bad">Illinois Attorney General: ${x.a.type === 'lawsuit' ? 'lawsuit (allegations, pending) against' : esc(x.a.type) + ' with'} ${esc(x.a.name)}, ${esc(x.a.date)}</span> ${ext(x.a.source, 'read it')}`
+          : `<span class="flag warn">Illinois Attorney General lists ${esc(x.name)} among suppliers it settled with earlier</span> ${ext(il.enf.earlierSettled.source, 'source')}`)).join('<br>') + `<br><span class="note">${esc(il.enf.matchNote)}</span>` : '';
+      }
+      r.lines = [`An offer I'm checking: ${c}¢ per kWh${f ? ` + $${f} a month` : ''}${il && view.offerS ? `, from "${view.offerS}"` : ''}.`, r.out ? { mine: true, text: r.out } : '', r.past ? { mine: true, text: r.past } : '', ...(r.hits || [])];
+      return r;
+    };
+    if (st === 'OH') list += calc;
+    else if (calc) side = calc + side;
+    const answer = `<div class="side">${best}${switchHtml(st, extraSwitch)}</div><div class="side">${side}</div>`;
+    const makeModel = () => {
+      const cr = calcResult();
+      const blocks = [...modelBlocks];
+      if (cr.lines.length) blocks.push({ heading: 'Offer check', lines: cr.lines });
+      blocks.push({ heading: 'Should I switch? (what this site says)', lines: [plain(switchText(st, extraSwitch))] });
+      return { ...model, url: '', mine: [u.line], withheld: 'My usage, and the costs worked out from it, are left out.', blocks, sources, question: QUESTIONS[view.q] };
+    };
+    const listSummary = st === 'MA' ? 'Every offer, with the standard price by month' : st === 'OH' ? `Every offer (${oh ? oh.offers.length : 0}), the standard price by month, and an offer check` : st === 'IL' ? 'The price history, town programs and Attorney General actions' : 'The standard price by month';
+    return { answer, list, listSummary, makeModel, afterRender: () => wireCalc(calcResult) };
+  }
+  function wireCalc(calcResult) {
+    if (!$('#offerC')) return;
+    const upd = (typing) => {
+      view.offerC = $('#offerC').value; view.offerF = $('#offerF').value;
+      if ($('#offerS')) view.offerS = $('#offerS').value.slice(0, 80);
+      const r = calcResult();
+      $('#offerOut').textContent = r.out || '';
+      $('#offerPast').textContent = r.past || '';
+      $('#offerWarn').innerHTML = r.warnHtml || '';
+      if (typing) { syncUrl(false); refreshAsk(); }
+    };
+    for (const id of ['#offerC', '#offerF', '#offerS']) if ($(id)) $(id).addEventListener('input', () => upd(true));
+    upd(false);
+  }
+
+  function renderNone(st) {
+    const c = CHOICE[st];
+    return {
+      answer: `<div class="card best none">${kicker('No choice of supplier here')}<p>${esc(c.text)}</p><p class="note">Sources: ${c.src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</p></div>`,
+      list: '', listSummary: '',
+      makeModel: () => ({ intro: `Can I choose an electricity supplier? ${$('#state').selectedOptions[0].textContent}, served by: ${c.none.replace(/^Not listed: /, '')}. From Power Plan Check.`, url: '', blocks: [{ lines: [c.text, c.where] }], sources: c.src.map(([t, h]) => `${t}: ${h}`), question: 'Can I choose who sells me electricity where I live, and if not, how can I lower my bill?' }),
+    };
   }
 
   async function render() {
-    const months = usageInOrder();
-    const st = $('#state').value;
-    if (months.reduce((a, b) => a + b, 0) <= 0) { $('#results').innerHTML = '<p class="muted">Enter your monthly use above, or fill in a typical year.</p>'; return; }
+    const u = usage();
+    usageSummary(u);
+    const st = view.st;
+    let r;
     try {
-      if (st === 'TX') await renderTexas(months);
-      else await renderOther(months, st);
+      if (view.area === NONE) r = renderNone(st);
+      else if (u.kwh <= 0) r = { answer: '<p class="muted">Enter your monthly use, or a yearly total for a typical home.</p>', list: '', listSummary: '', makeModel: null };
+      else if (st === 'TX') r = await renderTexas(u);
+      else r = await renderOther(u, st);
     } catch (e) {
-      $('#results').innerHTML = `<p class="unk">Couldn't load the plan data (${esc(e.message)}).</p>`;
+      r = { answer: `<p class="unk">Couldn't load the plan data (${esc(e.message)}).</p>`, list: '', listSummary: '', makeModel: null };
     }
+    $('#answer').innerHTML = `<div class="answer">${r.answer}</div>`;
+    $('#results').innerHTML = r.list;
+    $('#listSummary').textContent = r.listSummary;
+    $('#listBox').hidden = !r.list;
+    $('#faqSwitch').innerHTML = switchText(st);
+    if (r.afterRender) r.afterRender();
+    last = r.makeModel;
+    refreshAsk();
   }
 
-  // ---------- Ask your AI ----------
-  const QUESTIONS = {
-    best: 'Which of these plans is best for my usage? Explain the trade-offs, and anything in the terms I should watch out for.',
-    traps: 'Explain, for my month-by-month usage, how the bill credits and minimum-usage fees in these plans change what I would actually pay. Which months hurt?',
-    switch: 'I may already be on a plan with a cancellation fee. Help me work out whether switching to one of these would save money after the fee. Ask me for my current plan\'s terms first.',
-    default: 'Should I stay with my utility\'s standard rate or take a competitive offer? Consider how long offers last and what they renew at.',
-  };
-  function prompt() {
-    const months = usageInOrder();
-    const st = $('#state').value;
-    const usage = months.map((k, i) => `${MONTHS[monthDates[i].getMonth()]} ${monthDates[i].getFullYear()}: ${k}`).join(', ');
-    const q = QUESTIONS[$('#question').value];
-    if (st === 'TX' && state.lastTexas) {
-      const { area, shown, ad, tdu, d } = state.lastTexas;
-      const pick = [...shown.slice(0, 8)];
-      for (const x of ad.slice(0, 3)) if (!pick.includes(x)) pick.push(x);
-      const lines = pick.map((x) => `- ${x.p.rep} "${x.p.product}": ${x.p.termMonths || 'month-to-month'} months, cancel fee $${x.p.cancelFee || 0}, ${x.p.rateType}; ${termsText(x.p.terms)}; my 12-month cost about ${money(x.total)}; advertised ${x.p.csvCents.join('/')}¢ at 500/1000/2000 kWh; facts label ${x.p.efl}`);
-      return `My home's electricity use (kWh) by month: ${usage}. I'm in Texas, in the ${TX_AREAS.find((a) => a.key === area).name} delivery area (delivery charges: $${tdu.monthly}/month + ${tdu.perKwh}¢/kWh, the same for every plan).\n\n${q}\n\nPlans from Power to Choose (${d.fetched}), with terms read from each plan's Electricity Facts Label by Power Plan Check (usefulailab.org/projects/power-plan-check) and checked against the label's own average prices. Costs exclude taxes. Terms change, so say if something looks off and check the facts label:\n${lines.join('\n')}`;
-    }
-    if (state.lastOther) {
-      const { s, util, rates, ptcTotal, knownN, latest, rateText, periodText } = state.lastOther;
-      const offers = st === 'OH' && state.lastOhio ? `\n\nThe lowest-priced supplier offers for my usage, from PUCO's Apples to Apples chart (${state.ohFetched}), priced over the months each price is known, monthly fees included, rewards not counted:\n${state.lastOhio.slice(0, 8).map((r) => `- ${r.x.supplier}: ${r.x.cents}¢/kWh listed, ${r.c.cents.toFixed(2)}¢ for me; ${r.x.rateType}${r.x.introMonths ? `, introductory for ${r.x.introMonths} month(s)` : ''}; term ${r.x.termMonths || 0} months; monthly fee $${r.x.monthlyFee || 0}; cancel fee $${r.x.cancelFee || 0}${r.x.cancelFeePerMonthLeft ? ' per month left' : ''}${r.x.details ? `; "${r.x.details.slice(0, 200)}"` : ''}`).join('\n')}` : '';
-      if (!knownN) return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its latest posted ${s.term.toLowerCase()} (supply only) is ${latest ? rateText(latest) + ', for ' + periodText(latest) : 'not collected'}; the price for the coming months isn't posted yet. ${s.losses ? s.losses.text : ''}\n\n${q}${offers}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
-      return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its ${s.term.toLowerCase()} (supply only): ${rates.map((r, i) => `${MONTHS[monthDates[i].getMonth()]}: ${r ? (r.tiers ? r.tiers.map((t) => `${t.cents}¢ ${t.from}-${t.to || ''} kWh`).join(', ') : r.cents + '¢') : 'not published yet'}`).join('; ')}. That's about ${money(ptcTotal)} for supply over the ${knownN} known months. ${s.losses ? s.losses.text : ''}\n\n${q}${offers}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
-    }
-    return `My home's electricity use (kWh) by month: ${usage}.\n\n${q}`;
+  // ---------- Take it to your AI ----------
+  function currentText() {
+    if (!last) return '';
+    const m = last();
+    m.url = pageUrl();
+    return A.build(m, { includeMine: $('#includeMine').checked });
   }
-  document.querySelector('.ask').addEventListener('click', async (e) => {
-    const llm = e.target.dataset && e.target.dataset.llm;
-    if (!llm) return;
-    const p = prompt();
-    const home = { claude: 'https://claude.ai/new', chatgpt: 'https://chatgpt.com/' }[llm];
-    if (home && encodeURIComponent(p).length < 8000) { window.open(home + '?q=' + encodeURIComponent(p), '_blank', 'noopener'); return; }
-    try { await navigator.clipboard.writeText(p); } catch { /* fall through */ }
-    if (home) { toast('Too long for a link, so it was copied. Paste it in.'); window.open(home, '_blank', 'noopener'); }
-    else toast('Copied. Paste it into any AI.');
+  function refreshAsk() {
+    const text = currentText();
+    $('#copyText').textContent = text;
+    $('#askBox').hidden = !text;
+    const mine = $('#includeMine').checked && view.area !== NONE;
+    document.querySelectorAll('#askBox a[data-ai]').forEach((a) => {
+      const l = A.askLink(a.dataset.ai, text, { includesMine: mine, url: pageUrl(), question: QUESTIONS[view.q] });
+      a.href = l.href;
+      a.dataset.copy = l.copyFirst ? '1' : '';
+    });
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  let statusTimer = 0;
+  function status(t) {
+    $('#copyStatus').textContent = t;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { $('#copyStatus').textContent = ''; }, 2000);
+  }
+  $('#copyAi').addEventListener('click', async () => {
+    const ok = await copy(currentText());
+    status(ok ? 'Copied' : 'Couldn\'t copy: select the text under "See what\'s copied".');
+    $('#copyAi').textContent = ok ? 'Copied' : 'Copy for AI';
+    setTimeout(() => { $('#copyAi').textContent = 'Copy for AI'; }, 2000);
   });
+  $('#askBox').addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-ai]');
+    if (!a || !a.dataset.copy) return;
+    // The link opens in a new tab with a short note; the data goes to the clipboard first, to paste there.
+    copy(currentText()).then((ok) => status(ok ? `Copied. Paste it into ${A.AI[a.dataset.ai].name}.` : 'Couldn\'t copy: select the text under "See what\'s copied".'));
+  });
+  $('#includeMine').addEventListener('change', refreshAsk);
+  $('#question').addEventListener('change', () => { view.q = $('#question').value; syncUrl(false); refreshAsk(); });
 
   // ---------- wiring ----------
   buildMonths();
-  if (state.st) $('#state').value = state.st;
-  if (state.annual) $('#annual').value = state.annual;
+  const debounce = (() => { let t = 0; return (f) => { clearTimeout(t); t = setTimeout(f, 250); }; })();
   $('#results').addEventListener('change', (e) => {
     const k = e.target.dataset && e.target.dataset.o;
     if (!k) return;
-    state.opts[k] = e.target.checked;
-    save();
-    render();
+    view.opts[k] = e.target.checked;
+    syncUrl(true); save(); render();
   });
-  $('#results').addEventListener('click', (e) => { if (e.target.id === 'showAll') { state.opts.all = true; render(); } });
-  $('#state').addEventListener('change', async () => { state.area = null; await setupArea(); save(); render(); });
-  $('#area').addEventListener('change', () => { areaNote(); save(); render(); });
-  $('#months').addEventListener('input', () => { $('#annual').value = readMonths().reduce((a, b) => a + b, 0); save(); clearTimeout(state.t); state.t = setTimeout(render, 250); });
-  $('#fillTypical').addEventListener('click', fillTypical);
-  // A link can carry the numbers after "#" (never sent to the server): #TX/oncor/960,900,... (Jan..Dec).
+  $('#results').addEventListener('click', (e) => { if (e.target.id === 'showAll') { view.all = true; syncUrl(true); render(); } });
+  $('#state').addEventListener('change', async () => {
+    view.st = $('#state').value; view.area = null; view.offerC = view.offerF = view.offerS = '';
+    if (store.kind !== 'mine') fillTypical();
+    await setupArea(); syncUrl(true); save(); render();
+  });
+  $('#area').addEventListener('change', async () => { view.area = $('#area').value; await setupArea(); syncUrl(true); save(); render(); });
+  $('#months').addEventListener('input', () => { store.kind = 'mine'; $('#annual').value = readMonths().reduce((a, b) => a + b, 0); save(); debounce(render); });
+  $('#annual').addEventListener('input', () => { if (store.kind !== 'mine') fillTypical(); save(); debounce(render); });
+  $('#fillTypical').addEventListener('click', () => { fillTypical(); save(); render(); });
+  // "How to use this site" is open on a first visit and closed after. Only that fact is stored.
+  const howto = $('#howto');
+  try { howto.open = !localStorage.getItem(HELP); localStorage.setItem(HELP, '1'); } catch { howto.open = true; }
+
+  function syncControls() {
+    $('#state').value = view.st;
+    $('#question').value = view.q;
+  }
+  // Old links carried usage after "#" (#TX/oncor/960,900,...). Read them once into this browser, then drop the
+  // hash (syncUrl replaces the address), so usage never stays in the address.
   function fromHash() {
     const m = decodeURIComponent(location.hash.slice(1)).split('/');
-    if (m.length < 3 || ![...$('#state').options].some((o) => o.value === m[0])) return false;
+    if (m.length < 3 || !CHOICE[m[0]]) return false;
     const months = m[2].split(',').map((x) => Math.max(0, Math.round(+x || 0)));
     if (months.length !== 12) return false;
-    $('#state').value = m[0];
-    state.area = m[1];
-    state.months = months;
+    view.st = m[0]; view.area = m[1];
+    store.months = months; store.kind = 'mine';
     return true;
   }
-  (async () => {
-    fromHash();
+  window.addEventListener('popstate', async () => {
+    applyParams(new URLSearchParams(location.search));
+    syncControls();
     await setupArea();
-    if (state.months && state.months.some((x) => x > 0)) { writeMonths(state.months); $('#annual').value = state.months.reduce((a, b) => a + b, 0); }
+    render();
+  });
+  (async () => {
+    if (store.st && CHOICE[store.st]) view.st = store.st;
+    if (store.area) view.area = store.area;
+    if (store.opts) for (const k of OPT_KEYS) if (typeof store.opts[k] === 'boolean') view.opts[k] = store.opts[k];
+    fromHash();
+    const q = new URLSearchParams(location.search);
+    if (q.has('st')) applyParams(q);
+    syncControls();
+    await setupArea();
+    if (store.annual) $('#annual').value = store.annual;
+    if (store.kind === 'mine' && store.months && store.months.some((x) => x > 0)) { writeMonths(store.months); $('#annual').value = store.months.reduce((a, b) => a + b, 0); }
     else fillTypical();
+    syncUrl(false);
+    save();
     render();
   })();
-  window.addEventListener('hashchange', async () => { if (fromHash()) { await setupArea(); writeMonths(state.months); save(); render(); } });
-  $('#copyLink').addEventListener('click', async () => {
-    const url = location.href.split('#')[0] + '#' + [$('#state').value, $('#area').value, readMonths().join(',')].join('/');
-    try { await navigator.clipboard.writeText(url); toast('Link copied. Your numbers are in the part after #, which stays in the browser.'); } catch { location.hash = url.split('#')[1]; toast('The link is in the address bar.'); }
-  });
 })();

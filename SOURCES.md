@@ -29,6 +29,16 @@ Every source is public and needs no account. Downloads are cached (`cache/`, not
 | Massachusetts Attorney General, [2026 competitive supply report press release](https://www.mass.gov/news/new-report-massachusetts-residents-lost-over-738-million-through-competitive-electric-supply-contracts-over-the-last-decade) | $87.4 million net loss (July 2024 to June 2025), $738.7 million over ten years | Public. mass.gov blocks automated downloads (HTTP 403), so the figure was confirmed through search results and press coverage, not by reading the report itself. |
 | Citizens Utility Board, [August 10, 2026](https://www.citizensutilityboard.org/blog/2026/08/10/cub-review-of-state-data-comed-ameren-residential-customers-have-lost-more-than-2-3-billion-to-alternative-power-suppliers-over-last-decade/), summarizing the ICC Office of Retail Market Development's annual report | Illinois: $206 million over the last year, $2.3 billion since 2015 | A nonprofit's reading of state data; the ICC report itself should be cited once checked. |
 
+## Who can choose (cited on the site, read December 23, 2026)
+
+| Source | Used for |
+| --- | --- |
+| PUCT, [municipal utilities and co-ops FAQ](https://www.puc.texas.gov/consumer/facts/faq/muni) | Texas areas served by city utilities and co-ops aren't open to choice unless they opt in. The page refused our automated read (HTTP 402); its text was confirmed through search results. El Paso Electric, Entergy Texas, SWEPCO and Xcel (outside ERCOT) being outside retail choice is widely documented but should be checked against a PUCT page. |
+| Mass.gov, [municipally owned electric companies](https://www.mass.gov/service-details/massachusetts-municipally-owned-electric-companies); [220 CMR 11.02](https://www.mass.gov/files/220_cmr_11.00_6_17_16_0.pdf) | Massachusetts light plants (about 40) aren't served by competitive suppliers; the regulation excludes a municipal light department from "competitive supplier". The example towns should be checked against the list. |
+| Energy Choice Ohio, [FAQs](https://energychoice.ohio.gov/Pages/FAQs.aspx) and [aggregation](https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx) | Co-op, city power system and PIPP Plus customers aren't eligible for choice; government aggregation exists. |
+| Illinois Power Agency, [customer electric choice](https://ipa.illinois.gov/electricity-procurement/customer-electric-choice.html) | Choice is open to ComEd, Ameren Illinois and MidAmerican customers. |
+| [16 TAC §25.475](https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-475) | No cancellation fee in Texas when a customer moves and gives a forwarding address (FAQ). |
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.

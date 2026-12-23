@@ -2,7 +2,7 @@
 
 ## Summary
 
-The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states, including every residential supplier offer in Ohio (827). Illinois, whose offer list may not be read automatically, gets what utility customers actually paid over the last year, the ICC's own figures, and the Attorney General's actions against suppliers. 36 tests pass.
+The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states, including every residential supplier offer in Ohio (827). Illinois, whose offer list may not be read automatically, gets what utility customers actually paid over the last year, the ICC's own figures, and the Attorney General's actions against suppliers. 41 tests pass.
 
 The headline finding, reproduced with the real data: for a household that uses a little under 1,000 kWh in most months, **the plan Power to Choose shows as cheapest costs about $376 more a year than the best plan for that household, and ranks 82nd of 93**. In every Texas delivery area, 7 to 10 of the 10 plans advertised cheapest depend on a bill credit at 1,000 kWh.
 
@@ -54,11 +54,13 @@ The headline finding, reproduced with the real data: for a household that uses a
   - Lists unpriced plans with a bill-credit warning derived from their advertised prices.
   - Outside Texas: shows the price to compare month by month, ranks Massachusetts and Ohio offers against it, and has an offer calculator elsewhere.
   - Ohio: offers whose price lasts a year are ranked first; shorter, introductory and variable prices are listed apart, compared only over the months they last. Flags: more than the price to compare (with the dollar difference when every month compared has a posted price), introductory then variable, variable, fixed for only N months, monthly fee, flat bill, cancellation fee (per month left), only if you also buy gas from the supplier (Santanna's lowest prices), new customers only, and promotion not counted. Each offer opens to show the supplier's details and its terms of service.
-  - Ask Claude / Ask ChatGPT / Copy for any AI, as in Card Benefits.
+  - **Shopper-first layout (December 23, 2026):** the best option for the household, up to three alternatives with what makes each different, "Should I switch?" per state, and outside Texas whether any offer beats the standard price at all, in dollars. Areas with no supplier choice say so and show no offers. The full list, "How to use this site" and a FAQ (delivery company vs supplier, price to compare, bill-credit traps, power and meter, how to switch and cancel, contract end, who can choose) are behind expanders. On a 1366×768 laptop the answer fits on one screen for Texas, Massachusetts and Ohio; Illinois runs slightly over with an offer entered. Screenshots: `docs/screenshots/*-laptop.jpg`, `*-phone.jpg`.
+  - **Copy for AI and Ask Claude / ChatGPT / Grok / Perplexity** (`lib/aicopy.js`, 5 tests): the current view as text (Texas Oncor at a typical 9,700 kWh: 8,300 characters, top 25 of 93 plans), with "Include my numbers" (on by default). Checked in the browser: the "See what's copied" text for TX, MA, OH, IL, PA, MD and an area without choice; toggled off, no usage or costs in the text; every Ask link with numbers on carries only the short note; Copy for AI by keyboard; filters and back/forward through the address; an old `#` usage link loads once and leaves the address. No console errors.
   - When none of the next 12 months has a posted rate (Ohio: most periods end December 31, 2026), it shows the latest posted price and its period, and compares offers per kWh only, with no dollar totals.
-  - Illinois: checked in the browser for ComEd and Ameren, including the past-year table, the aggregation and Attorney General sections, an 11.49¢ offer, and supplier-name matches (Clearview, Spark). Screenshot: `docs/screenshots/illinois.png`.
+  - Illinois: checked in the browser for ComEd and Ameren, including the past-year table, the aggregation and Attorney General sections, an 11.49¢ offer, and supplier-name matches (Clearview, Spark). Screenshot: `docs/screenshots/illinois-laptop.jpg`.
   - Checked in the browser for Texas (Oncor, CenterPoint), Massachusetts, Pennsylvania, Ohio (Ohio Edison, Duke's flat bills and SFE's fee checked by hand, AES Ohio with posted months), Illinois (Ameren's tiers, ComEd with the Plug In Illinois note) and Maryland, with no console errors. Screenshots: `docs/screenshots/`.
-- **Tests** (`npm test`, 36 passing):
+- **Tests** (`npm test`, 41 passing):
+  - Copy for AI: rounding, the 20,000-character cap with "top N of M", the personal-data toggle, and the link-length rule (no usage in any Ask link).
   - Illinois:
     - the price-history parser, including Ameren's two tiers
     - ComEd's May 2026 price with its adjustment (17.826¢), matching the ICC report's Table 18
@@ -108,7 +110,7 @@ If every choice state were added (about 57 utility areas in 16 states, roughly 1
    - ComEd's purchased electricity adjustment.
    - Ameren's components not adding up.
 5. **The loss figures:** the Massachusetts AG's $87.4M (mass.gov blocks automated reading, so the report itself wasn't read). The Illinois $206M is now checked against the ICC report itself ($6.46M + $10.73M a month).
-6. **Wording on the site:** "not financial advice", how traps are described, and the fairness of "Looks cheapest on Power to Choose" next to named providers.
+6. **Wording on the site:** the "Should I switch?" text per state, the areas-without-choice text (Texas non-ERCOT utilities, the Massachusetts example towns, Ohio PIPP Plus; see SOURCES.md, "Who can choose"), the FAQ's Texas cancellation-fee line, "not financial advice", how traps are described, and the fairness of "Looks cheapest on Power to Choose" next to named providers.
 7. **Terms of use:** none were found for Power to Choose, energyswitchma.gov or energychoice.ohio.gov. A quick note to PUCT, DOER and PUCO before publishing would be prudent.
 8. **Illinois:**
    - Review and send `docs/illinois-request.md` to the ICC's Office of Retail Market Development.
@@ -130,5 +132,6 @@ If every choice state were added (about 57 utility areas in 16 states, roughly 1
 
 ```sh
 npm test && sh build.sh && python3 -m http.server 8932 --directory dist
-# http://127.0.0.1:8932/#TX/oncor/960,900,880,910,990,1250,1500,1600,1300,980,920,970   (household A)
+# http://127.0.0.1:8932/?st=TX&area=oncor, then open "enter your 12 months" and type household A:
+# 960, 900, 880, 910, 990, 1250, 1500, 1600, 1300, 980, 920, 970 (Jan..Dec; an old #TX/oncor/... link still loads them once)
 ```
