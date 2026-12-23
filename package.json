@@ -1,0 +1,15 @@
+{
+  "name": "power-plan-check",
+  "private": true,
+  "description": "An open database of electricity plans' real terms, and a static site that prices them against your own monthly usage.",
+  "license": "MIT",
+  "scripts": {
+    "fetch": "node tools/fetch.js",
+    "build-data": "node tools/build-data.js",
+    "test": "node --test test/",
+    "check": "node --check tools/*.js lib/*.js site/*.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
