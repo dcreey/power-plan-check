@@ -2,7 +2,7 @@
 
 ## Summary
 
-The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states. 26 tests pass.
+The Texas data is real and checked. Of the 944 English plans on Power to Choose, **822 (87%) have terms that reproduce all three average prices on their own facts label**. That's 96% of the labels that could be downloaded and read as text. Another 12 match only with fitted delivery charges and are marked as a weaker check. The website ranks plans by a year of real monthly bills for any household, flags the traps, and compares offers with default rates in five other states. 24 tests pass.
 
 The headline finding, reproduced with the real data: for a household that uses a little under 1,000 kWh in most months, **the plan Power to Choose shows as cheapest costs about $376 more a year than the best plan for that household, and ranks 82nd of 93**. In every Texas delivery area, 7 to 10 of the 10 plans advertised cheapest depend on a bill credit at 1,000 kWh.
 
@@ -40,15 +40,17 @@ The headline finding, reproduced with the real data: for a household that uses a
   - Lists unpriced plans with a bill-credit warning derived from their advertised prices.
   - Outside Texas: shows the price to compare month by month, ranks Massachusetts offers against it, and has an offer calculator elsewhere.
   - Ask Claude / Ask ChatGPT / Copy for any AI, as in Card Benefits.
-  - Checked in the browser for Texas (Oncor, CenterPoint), Massachusetts and Pennsylvania, with no console errors. Screenshots: `docs/screenshots/`.
-- **Tests** (`npm test`, 26 passing):
+  - When none of the next 12 months has a posted rate (Ohio: most periods end December 31, 2026), it shows the latest posted price and its period, and compares offers per kWh only, with no dollar totals.
+  - Checked in the browser for Texas (Oncor, CenterPoint), Massachusetts, Pennsylvania, Ohio, Illinois (Ameren's tiers) and Maryland, with no console errors. Screenshots: `docs/screenshots/`.
+- **Tests** (`npm test`, 24 passing):
   - 8 real EFL layouts.
   - Thresholds, tiers, dates, averages-row quirks.
   - PUCT report parsing.
   - The bill-credit cliff (999 vs 1,000 kWh: 18.84¢ vs 6.34¢).
   - Credit and fee boundaries, bundled delivery.
   - Three made-up households ranked on synthetic plans.
-  - Checks on the committed data: every priced plan reproduces its label; for household A no top-10 plan misses a credit and the advertised-cheapest plans rank in the bottom half; for household B a credit plan is near the top.
+  - On the committed data: every priced plan reproduces its own label (checked as a share of plans, so a bad week for one provider's host doesn't fail the build).
+- **Household rankings on the real data** (`node tools/market-report.js`, which the weekly PR also posts with 15 random plans to check by hand). Household A uses just under 1,000 kWh in 8 months; household B is always above 1,000. In every area, the plan advertised cheapest ranks 58th to 83rd for household A and costs $376–$596 a year more than the best plan for it. For household B, a bill-credit plan is the cheapest in 5 of 6 areas. In other words the ranking does what it should: credit plans win only for households that reliably reach the threshold.
 - **Repo:** MIT LICENSE, CLAUDE.md with the lab-rules block (identical to `docs/lab-rules.md`), `.gitignore` (covers `.env`), CI, the Security caller, a weekly data workflow that proposes a PR, and Dependabot. actionlint, zizmor and shellcheck pass locally.
 
 ## What doesn't work yet
@@ -85,7 +87,7 @@ The headline finding, reproduced with the real data: for a household that uses a
 3. Headless-browser fetch for the three JavaScript EFL hosts; parse cancellation fees per month remaining.
 4. Ohio offers from the Apples to Apples HTML; Massachusetts town aggregation by ZIP.
 5. Missing Maryland utilities and Connecticut once PURA approves January rates; then New Jersey and New York.
-6. A "people check a sample each refresh" step in the weekly PR (the method on the project page promises it): list 10 random plans with links to their EFLs in the PR body.
+6. The weekly PR already lists 15 random plans to check (the project page promises people check a sample each refresh). Make that check part of merging.
 7. Replace the typical-year shapes with ERCOT's published residential load profiles.
 
 ## How to see it

@@ -191,9 +191,17 @@
     const ptcCost = months.map((k, i) => (rates[i] ? C.supplyCost(rates[i], k) : null));
     const knownN = known.filter(Boolean).length;
     const ptcTotal = ptcCost.reduce((a, b) => a + (b || 0), 0);
+    // When none of the next 12 months has a posted rate (Ohio's periods often end before the next is posted),
+    // compare against the latest posted price per kWh instead, and say which period it was for. No dollar totals.
+    const latest = [...(util.periods || [])].sort((a, b) => String(b.to || '9999').localeCompare(String(a.to || '9999')))[0];
+    const avgKwh = months.reduce((a, b) => a + b, 0) / 12;
+    const latestCents = latest ? (C.supplyCost(latest, avgKwh) * 100) / avgKwh : null;
+    const periodText = (p) => `${p.from ? p.from : 'until'}${p.from && p.to ? ' to ' : ''}${p.to || (p.from ? ' onward' : '')}`;
+    const rateText = (r) => (r.tiers ? r.tiers.map((t) => `${t.cents}¢ (${t.from}–${t.to == null ? '' : t.to} kWh)`).join(', ') : r.cents + '¢');
     html += `<h3>${esc(util.name)}: ${esc(s.term.toLowerCase())}</h3><table class="mini"><tr>${months.map((_, j) => `<th>${MONTHS[monthDates[j].getMonth()]}</th>`).join('')}</tr><tr>${rates.map((r) => `<td>${r ? (r.tiers ? r.tiers.map((t) => t.cents + '¢').join('/') : r.cents + '¢') : '<span class="unk">?</span>'}</td>`).join('')}</tr><tr>${ptcCost.map((c) => `<td>${c == null ? '' : money(c)}</td>`).join('')}</tr></table>`;
-    html += `<p class="note">Supply only, from <a href="${esc(util.source || s.source)}" rel="noopener noreferrer" target="_blank">the official source</a>. ${esc(util.note || '')} ${esc(s.note || '')} ${knownN < 12 ? `<b>${12 - knownN} month(s) have no published rate yet</b>, so comparisons below cover only the ${knownN} known month(s).` : ''}</p>`;
-    html += `<p>On the standard rate, supply for the known months costs about <b>${money(ptcTotal)}</b>.</p>`;
+    html += `<p class="note">Supply only, from <a href="${esc(util.source || s.source)}" rel="noopener noreferrer" target="_blank">the official source</a>. ${esc(util.note || '')} ${esc(s.note || '')} ${knownN < 12 && knownN > 0 ? `<b>${12 - knownN} month(s) have no published rate yet</b>, so comparisons below cover only the ${knownN} known month(s).` : ''}</p>`;
+    if (knownN) html += `<p>On the standard rate, supply for the known months costs about <b>${money(ptcTotal)}</b>.</p>`;
+    else if (latest) html += `<p>The latest posted ${esc(s.term.toLowerCase())} is <b>${esc(rateText(latest))}</b>, for ${esc(periodText(latest))}. The price for the months ahead isn't posted yet, so offers are compared with it per kWh only.</p>`;
     if (st === 'MA') {
       const ma = await getJson('ma-offers.json');
       const u = ma.utilities.find((x) => x.utility === util.key);
@@ -231,6 +239,12 @@
         state.offerC = $('#offerC').value; state.offerF = $('#offerF').value;
         const c = +state.offerC, f = +state.offerF || 0;
         if (!c) { $('#offerOut').textContent = ''; return; }
+        if (!knownN) {
+          if (latestCents == null) { $('#offerOut').textContent = ''; return; }
+          const eff = c + (f * 100) / Math.max(1, avgKwh);
+          $('#offerOut').innerHTML = `At your average ${Math.round(avgKwh)} kWh a month, the offer works out to <b>${eff.toFixed(2)}¢</b> per kWh, ${eff > latestCents ? '<b>above</b>' : '<b>below</b>'} the latest posted price to compare (${latestCents.toFixed(2)}¢, ${esc(periodText(latest))}). The next price to compare isn't posted yet, so this can change.`;
+          return;
+        }
         const cost = months.reduce((a, k, i) => a + (known[i] ? (k * c) / 100 + f : 0), 0);
         const diff = cost - ptcTotal;
         $('#offerOut').innerHTML = `Over the ${knownN} known month(s): <b>${money(cost)}</b> with the offer vs <b>${money(ptcTotal)}</b> on the standard rate: the offer would cost <b>${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'}</b>. ${diff > 0 ? '' : 'Check how long the price lasts and what it changes to afterward; many offers renew at a higher variable price.'}`;
@@ -239,7 +253,7 @@
       $('#offerF').addEventListener('input', upd);
       upd();
     }
-    state.lastOther = { s, util, rates, ptcTotal, knownN };
+    state.lastOther = { s, util, rates, ptcTotal, knownN, latest, rateText, periodText };
   }
 
   async function render() {
@@ -274,7 +288,8 @@
       return `My home's electricity use (kWh) by month: ${usage}. I'm in Texas, in the ${TX_AREAS.find((a) => a.key === area).name} delivery area (delivery charges: $${tdu.monthly}/month + ${tdu.perKwh}¢/kWh, the same for every plan).\n\n${q}\n\nPlans from Power to Choose (${d.fetched}), with terms read from each plan's Electricity Facts Label by Power Plan Check (usefulailab.org/projects/power-plan-check) and checked against the label's own average prices. Costs exclude taxes. Terms change, so say if something looks off and check the facts label:\n${lines.join('\n')}`;
     }
     if (state.lastOther) {
-      const { s, util, rates, ptcTotal, knownN } = state.lastOther;
+      const { s, util, rates, ptcTotal, knownN, latest, rateText, periodText } = state.lastOther;
+      if (!knownN) return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its latest posted ${s.term.toLowerCase()} (supply only) is ${latest ? rateText(latest) + ', for ' + periodText(latest) : 'not collected'}; the price for the coming months isn't posted yet. ${s.losses ? s.losses.text : ''}\n\n${q}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
       return `My home's electricity use (kWh) by month: ${usage}. I'm in ${s.name}, served by ${util.name}. Its ${s.term.toLowerCase()} (supply only): ${rates.map((r, i) => `${MONTHS[monthDates[i].getMonth()]}: ${r ? (r.tiers ? r.tiers.map((t) => `${t.cents}¢ ${t.from}-${t.to || ''} kWh`).join(', ') : r.cents + '¢') : 'not published yet'}`).join('; ')}. That's about ${money(ptcTotal)} for supply over the ${knownN} known months. ${s.losses ? s.losses.text : ''}\n\n${q}\n\nSource: ${util.source || s.source}, via Power Plan Check (usefulailab.org/projects/power-plan-check).`;
     }
     return `My home's electricity use (kWh) by month: ${usage}.\n\n${q}`;

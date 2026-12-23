@@ -47,4 +47,5 @@ jobs:
           git add data/
           git commit -m "Weekly data $(date -u +%Y-%m-%d)"
           git push origin "$branch"
-          gh pr create --title "Weekly data $(date -u +%Y-%m-%d)" --body "Refreshed plan data. Before merging, check a sample of plans against their facts labels (see data/parse-report.json for the counts)."
+          node tools/market-report.js > "$RUNNER_TEMP/body.md"
+          gh pr create --title "Weekly data $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"

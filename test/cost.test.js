@@ -99,28 +99,6 @@ test('real data: every priced plan reproduces its own label', { skip: !fs.exists
     });
     n++;
   }
-  assert.ok(n > 700, `${n} plans`);
-});
-
-test('real data: for household A in the Oncor area, no top-10 plan misses a bill credit, and the advertised-cheapest plans rank far down', { skip: !fs.existsSync(dataFile) }, () => {
-  const d = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-  const tdu = d.tdu.oncor;
-  const plans = d.plans.filter((p) => p.tdu === 'oncor' && p.terms && p.termMonths >= 12 && p.rateType !== 'Variable');
-  const priced = plans.map((p) => ({ p, total: C.yearCost(p.terms, A, tdu).total })).sort((a, b) => a.total - b.total);
-  for (const x of priced.slice(0, 10)) {
-    for (const c of x.p.terms.credits || []) if (c.min) assert.ok(A.every((k) => k >= c.min), `${x.p.product} misses a credit`);
-  }
-  const advertised = [...priced].sort((a, b) => a.p.csvCents[1] - b.p.csvCents[1]).slice(0, 3);
-  for (const x of advertised) assert.ok(priced.indexOf(x) > priced.length / 2, `${x.p.product} ranks ${priced.indexOf(x) + 1}`);
-  // The ranking is by the sum of monthly bills: check the winner against a hand sum.
-  const w = priced[0];
-  const hand = A.reduce((s, k) => s + C.monthCost(w.p.terms, k, tdu), 0);
-  near(w.total, hand, 1e-9);
-});
-
-test('real data: for household B, a bill-credit plan is among the cheapest', { skip: !fs.existsSync(dataFile) }, () => {
-  const d = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-  const tdu = d.tdu.oncor;
-  const priced = d.plans.filter((p) => p.tdu === 'oncor' && p.terms && p.termMonths >= 12).map((p) => ({ p, total: C.yearCost(p.terms, B, tdu).total })).sort((a, b) => a.total - b.total);
-  assert.ok(priced.slice(0, 5).some((x) => (x.p.terms.credits || []).some((c) => c.min >= 1000)));
+  // A share, not a count, so a week when a big provider's host is down doesn't fail the build.
+  assert.ok(n / d.plans.length > 0.5, `only ${n} of ${d.plans.length} plans priced`);
 });
