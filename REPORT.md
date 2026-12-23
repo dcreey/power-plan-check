@@ -100,7 +100,7 @@ If every choice state were added (about 57 utility areas in 16 states, roughly 1
 
 ## Next steps
 
-1. Owner: create `github.com/dcreey/power-plan-check`, push, and change `status` in the site's `projects.js` from idea when ready.
+1. Owner: the repo is public at `github.com/dcreey/power-plan-check`; push these local commits when ready (each push is the owner's call), and change `status` in the site's `projects.js` from idea when ready.
 2. Read Smart Meter Texas interval CSV / Green Button XML in the browser: real monthly totals in one step, and real time-of-use shares.
 3. Headless-browser fetch for the three JavaScript EFL hosts; parse cancellation fees per month remaining.
 4. Massachusetts town aggregation by ZIP; Ohio government aggregation; Illinois offers if the ICC allows it.

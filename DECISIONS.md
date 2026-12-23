@@ -19,7 +19,7 @@
 17. **Links carry usage after `#`** (`#TX/oncor/960,900,...`), which browsers never send to the server, so a household can be shared or bookmarked without a backend. Usage is also kept in `localStorage`.
 18. **Content-Security-Policy** in `_headers` is stricter than the lab site's: `script-src 'self'` and `style-src 'self'`, no inline code.
 19. **Data is committed** (`data/`, about 850 KB of JSON) so the site and tests work from a clone. Raw downloads (`cache/`) aren't committed.
-20. **Repo name** in links is `dcreey/power-plan-check` (not created; the owner decides).
+20. **Repo:** `github.com/dcreey/power-plan-check` (public). The owner decides each push.
 21. **Ohio offers come from the plain chart pages,** one per utility (TerritoryId 2, 3, 4, 6, 7, 9, residential), not the site's Excel/CSV/XML export, because those are ASP.NET form posts. Every row and every "details" popup is in the page's HTML.
 22. **An Ohio offer is priced only for the months its price is known:** a fixed price for its term (at most 12 months; "0 mo." counts as one month), a variable price for its introductory months or else one month. Months after that aren't guessed. Offers whose price lasts a year are ranked separately from shorter ones, because a one-month teaser can't be ranked against a year-long price.
 23. **Ohio's "monthly fee" column is used as listed,** after checking the two odd values: SFE's $45.32 is its $1.49 daily charge; 4 Choice's $31–$124 is a flat monthly charge covering usage up to a limit (250–1,000 kWh), read from the offer details and priced as such. Santanna lists no per-kWh price, only "as low as $84 per month, tiered by usage", so it's left unpriced.

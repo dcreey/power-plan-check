@@ -33,7 +33,7 @@ jobs:
           node tools/fetch.js --retry
           node tools/fetch-tdu.js
           node tools/fetch-ma.js
-          node tools/fetch-oh.js --refresh
+          node tools/fetch-oh.js --refresh || echo "::warning::Ohio fetch failed; keeping last week's Ohio data"
           node tools/build-data.js
           npm test
       - name: Propose a pull request
