@@ -93,6 +93,6 @@ The headline finding, reproduced with the real data: for a household that uses a
 ## How to see it
 
 ```sh
-cd /Users/dcreey/dev/power-plan-check && npm test && sh build.sh && python3 -m http.server 8932 --directory dist
+npm test && sh build.sh && python3 -m http.server 8932 --directory dist
 # http://127.0.0.1:8932/#TX/oncor/960,900,880,910,990,1250,1500,1600,1300,980,920,970   (household A)
 ```

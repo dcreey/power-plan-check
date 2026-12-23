@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true # zizmor: ignore[artipacked] the last step pushes a branch with this checkout
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -46,6 +46,6 @@ jobs:
           git checkout -b "$branch"
           git add data/
           git commit -m "Weekly data $(date -u +%Y-%m-%d)"
-          git push origin "$branch"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           node tools/market-report.js > "$RUNNER_TEMP/body.md"
           gh pr create --title "Weekly data $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"
