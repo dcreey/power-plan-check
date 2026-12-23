@@ -29,7 +29,7 @@
       none: 'Not listed: a city utility, a co-op, or El Paso Electric, Entergy, SWEPCO or Xcel',
       text: 'You can\'t pick a supplier there. City-owned utilities (such as Austin Energy, and CPS Energy in San Antonio) and most electric co-ops haven\'t opened their areas to competition, and El Paso Electric, Entergy Texas, SWEPCO and Xcel Energy serve areas outside the competitive market. You buy from your utility at its own rates, so the plans here don\'t apply to you.',
       where: 'In Texas, which plans you can buy depends on your delivery company\'s area. The six listed are the areas open to choice (Lubbock since 2024).',
-      src: [['PUCT: municipal utilities and co-ops', 'https://www.puc.texas.gov/consumer/facts/faq/muni']],
+      src: [['PURA §40.051 (city utilities)', 'https://statutes.capitol.texas.gov/Docs/UT/htm/UT.40.htm#40.051'], ['PURA §41.051 (co-ops)', 'https://statutes.capitol.texas.gov/Docs/UT/htm/UT.41.htm#41.051']],
     },
     MA: {
       none: 'Not listed: a town light plant (municipal light plant)',
@@ -66,24 +66,24 @@
   // short goes in the "Should I switch?" card, text in the FAQ.
   const OFTEN = {
     TX: {
-      short: 'No rule limits how often you can switch, and you have 3 business days to cancel a new plan.',
-      text: 'No rule limits how often you can switch. You can ask for a specific switch date, and you can cancel a new plan without a fee within 3 business days of getting its terms (not when you move in). A provider can put a hold on switching while you\'re on a deferred payment plan, until the amount owed is paid.',
+      short: 'No rule limits how often you can switch, and you have 3 federal business days to cancel a new plan.',
+      text: 'No rule limits how often you can switch. You can ask for a specific switch date, and you can cancel a new plan without a fee within 3 federal business days of getting its terms (not when you move in). A provider can block switching (a switch-hold) while you\'re on a deferred payment plan, until the deferred balance is paid, or on a level or average payment plan set up while you were behind.',
       src: [['16 TAC §25.474', 'https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-474'], ['16 TAC §25.480', 'https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-480']],
     },
     MA: {
       short: 'No rule limits how often you can switch; you have 3 days to cancel a new contract.',
-      text: 'No rule limits how often you can switch, and there\'s no minimum stay on basic service. You can cancel a new supplier contract without charge until midnight on the third day after its written confirmation arrives.',
+      text: 'No rule limits how often you can switch. You can cancel a new supplier contract without charge until midnight on the third day after its written confirmation arrives.',
       src: [['M.G.L. c. 164 §1F(8)', 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter164/Section1F']],
     },
     OH: {
       short: 'No rule limits how often you can switch, but each switch waits for a meter reading.',
-      text: 'No rule limits how often you can switch, and there\'s no penalty for going back to the standard price when a contract ends. A switch starts at a meter reading: at Ohio Edison, for example, the request must reach the delivery company at least 12 days before it. You have 7 days from the postmark on the delivery company\'s letter to cancel a switch.',
+      text: 'No rule limits how often you can switch, and there\'s no penalty for going back to the standard price when a contract ends. A switch starts at a meter reading: at Ohio Edison, for example, the request must reach the delivery company at least 12 calendar days before it. You have 7 days from the postmark on the delivery company\'s letter to cancel a switch.',
       src: [['Ohio Adm. Code 4901:1-10-29', 'https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-10-29'], ['Ohio Edison supplier tariff', 'https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/OE-Supplier-Tariff-Master-FINAL.pdf']],
     },
     IL: {
       short: 'Suppliers can\'t charge a cancellation fee.',
-      ameren: 'If you go back to Ameren Illinois\'s standard price, pick a supplier within about two months or you stay on it for a year.',
-      text: 'You can leave a supplier at any time without a fee, and you have 10 days after the delivery company\'s letter to cancel a new switch. <b>Ameren Illinois:</b> if you go back to its standard price and don\'t choose a supplier by the meter reading at the end of the second full billing month, you must stay on it for 12 months in a row; and if you leave its hourly-price plan, you can\'t rejoin it for 12 months. A supplier can\'t sign up a household that got LIHEAP help in the last 12 months or is on PIPP, except through a town program or a savings-guarantee plan the ICC approved.',
+      ameren: 'If you go back to Ameren Illinois\'s standard price, pick a supplier (or its hourly-price plan) within about two months or you stay on it for a year.',
+      text: 'You can leave a supplier at any time without a fee, and you have 10 calendar days from the date of the delivery company\'s letter to cancel a new switch. <b>Ameren Illinois:</b> if you go back to its standard price and don\'t choose a supplier or its hourly-price plan (Rider RTP) by the meter reading at the end of the second full billing month, you must stay on it for 12 months in a row (and you can go back to the same supplier only if leaving it was a mistake); and if you leave its hourly-price plan, you can\'t rejoin it for 12 months. A supplier can\'t sign up a household that got LIHEAP help in the last 12 months or is on PIPP, except through a town program or a savings-guarantee plan the ICC approved.',
       src: [['83 Ill. Adm. Code 412.210', 'https://www.ilga.gov/commission/jcar/admincode/083/083004120C02100R.html'], ['412.220', 'https://www.ilga.gov/commission/jcar/admincode/083/083004120C02200R.html'], ['Ameren Rider BGS', 'https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf'], ['Rider RTP', 'https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf'], ['220 ILCS 5/16-115E', 'https://www.ilga.gov/Documents/legislation/ilcs/documents/022000050K16-115E.htm']],
     },
     PA: {
@@ -92,9 +92,9 @@
       src: [['52 Pa. Code §57.174', 'https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter57/s57.174.html&d=reduce']],
     },
     MD: {
-      short: 'Contracts signed or renewed since 2025 have no cancellation fee; a switch takes up to 3 business days.',
-      text: 'A switch takes effect within 3 business days, but the delivery company needn\'t handle more than 2 sign-ups and 2 cancellations per billing cycle. Supplier contracts signed or renewed from January 1, 2025 can\'t charge a cancellation fee.',
-      src: [['COMAR 20.53.04.02', 'https://www.law.cornell.edu/regulations/maryland/COMAR-20-53-04-02'], ['2024 Laws of Maryland Ch. 537', 'https://mgaleg.maryland.gov/2024RS/Chapters_noln/CH_537_sb0001e.pdf']],
+      short: 'A switch takes up to 3 business days, and except for green power a supplier can\'t charge more than the standard price when you sign (up to 110% on longer contracts).',
+      text: 'A switch takes effect within 3 business days, but the delivery company needn\'t handle more than 2 sign-ups and 2 cancellations per billing cycle. Except for green power, a supplier\'s price can\'t be above the utility\'s standard price on the day you sign: 100% for contracts up to 23 months, 105% for 24 to 35 months, 110% for 36 months, the longest allowed. A contract renews automatically only with notice 90 and 30 days before; green power can\'t renew automatically. Variable prices are allowed only for time of use, seasonal changes (at most twice a year), or if they never go above the standard price. A cancellation fee isn\'t banned: check the contract.',
+      src: [['COMAR 20.53.04.02', 'https://www.law.cornell.edu/regulations/maryland/COMAR-20-53-04-02'], ['Md. Code, Pub. Util. §7-510(d)', 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-510&enactments=false']],
     },
   };
   const oftenHtml = (st) => OFTEN[st] ? `${OFTEN[st].text} <span class="note">Sources: ${OFTEN[st].src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</span>` : '';
