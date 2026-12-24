@@ -398,13 +398,6 @@
    "note": "BGE, Pepco, Delmarva and SMECO not collected yet: their standard offer rates are on each utility's site and the Office of People's Counsel's rate pages."
   },
   {
-   "state": "CT",
-   "name": "Connecticut",
-   "term": "Standard service",
-   "utilities": [],
-   "note": "Not collected. Eversource and United Illuminating filed new standard service rates for January 1, 2027 that PURA had not approved when checked (December 22, 2026). Connecticut's comparison site, EnergizeCT, blocks automated access."
-  },
-  {
    "state": "DC",
    "name": "the District of Columbia",
    "term": "Standard Offer Service",
@@ -585,6 +578,57 @@
    "noChoiceWhy": "Since July 1, 2026 Virginia law says no residential customer of Dominion or Appalachian Power may buy electricity from a licensed supplier (Va. Code §56-577(A)(3)(f)).",
    "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
    "antigravityWrong": []
+  },
+  {
+   "state": "CT",
+   "name": "Connecticut",
+   "term": "Standard Service",
+   "utilities": [
+    {
+     "key": "eversource-ct",
+     "name": "Eversource (CL&P)",
+     "periods": [
+      {
+       "from": "2026-07-01",
+       "to": "2026-12-31",
+       "cents": 11.58
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-06-30",
+       "cents": 14.93,
+       "note": "Filed November 17, 2026; pending PURA approval when read."
+      }
+     ],
+     "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
+     "note": "Standard Service changes January 1 and July 1. The Office of Consumer Counsel publishes it to two decimals."
+    },
+    {
+     "key": "ui",
+     "name": "United Illuminating",
+     "periods": [
+      {
+       "from": "2026-07-01",
+       "to": "2026-12-31",
+       "cents": 11.95
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-06-30",
+       "cents": 15.65,
+       "note": "Filed November 17, 2026; pending PURA approval when read."
+      }
+     ],
+     "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
+     "note": "Standard Service changes January 1 and July 1. The Office of Consumer Counsel publishes it to two decimals."
+    }
+   ],
+   "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
+   "note": "From the Office of Consumer Counsel's consumer alert of November 18, 2026. Delivery isn't collected: Eversource's robots.txt disallows its /docs/ tariffs and UI's site refuses scripts.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": [
+    "It said UI expanded its Low-Income Discount Rate to five tiers along with Eversource; the state's Heating Help page says UI still has two tiers (10% or 50%) and only Eversource has five (5% to 50%)."
+   ]
   }
  ],
  "notCollected": [

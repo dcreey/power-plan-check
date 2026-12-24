@@ -73,6 +73,12 @@
       where: 'Rhode Island Energy delivers electricity to almost all of the state. A town can also buy power for its residents (municipal aggregation; if it enrolls everyone, you can opt out): compare its price with Last Resort Service the same way.',
       src: [['Empower RI (Division of Public Utilities and Carriers)', 'https://www.ri.gov/app/dpuc/empowerri'], ['R.I. Gen. Laws ch. 39-26.7 (supplier customers\' rights)', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/INDEX.htm'], ['§39-3-1.2 (town aggregation)', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-3/39-3-1.2.htm']],
     },
+    CT: {
+      none: 'Not listed: a town utility',
+      text: 'Customers of Eversource and United Illuminating can buy from a supplier or keep Standard Service, the supply price the utility sets every January and July. Town utilities set their own prices.',
+      where: 'Offers are listed on EnergizeCT\'s rate board.',
+      src: [['Office of Consumer Counsel: Standard Service rates, November 18, 2026', 'https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf']],
+    },
     ME: {
       none: 'Not listed: a co-op, a town utility or an island utility',
       text: 'Customers of Central Maine Power and Versant Power can buy from a competitive supplier or keep the Standard Offer, the supply price the Maine Public Utilities Commission sets each year from bids. Co-ops and town utilities set their own prices.',
@@ -136,6 +142,11 @@
       text: 'Rhode Island Energy must move you to a supplier, or back to Last Resort Service, by the next billing cycle after the request. A supplier can\'t charge a household more than $50 to leave early, or twice the estimated average monthly bill if that\'s less (moving within the state isn\'t leaving), and since August 2019 a supplier can\'t renew a household\'s contract automatically.',
       src: [['R.I. Gen. Laws §39-26.7-5', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/39-26.7-5.htm'], ['§39-26.7-6', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/39-26.7-6.htm']],
     },
+    CT: {
+      short: 'Suppliers can\'t charge households a cancellation fee or a variable price, and you can cancel a new contract within 3 business days.',
+      text: 'A supplier can\'t charge a household any fee for ending a contract early (moving within the state doesn\'t count as ending it), and since July 2022 can\'t charge a household a variable price. You can cancel a new contract until midnight of the third business day after signing or receiving the written contract, whichever is later. The supplier must write 30 to 60 days before a fixed price ends.',
+      src: [['C.G.S. §16-245o', 'https://www.cga.ct.gov/current/pub/chap_283.htm']],
+    },
     ME: {
       short: 'A switch takes effect at your next meter reading; suppliers can\'t charge households a cancellation fee, and you can cancel within 5 days of the first bill.',
       text: 'A switch, either way, takes effect at the next scheduled meter reading if the utility gets it 2 business days before. Since 2023 a supplier can\'t sign or renew a household contract with an early termination fee, can\'t renew it for a different term without your express consent (without it you go back to the Standard Offer), and must let you cancel within 5 days of its first bill.',
@@ -150,9 +161,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, ME: 30.34, MI: 21.95, VA: 17.09 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, ME: 30.34, MI: 21.95, VA: 17.09 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', ME: 'Maine', MI: 'Michigan', VA: 'Virginia' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', ME: 'Maine', MI: 'Michigan', VA: 'Virginia' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -330,6 +341,7 @@
   const SHOP = {
     PA: { name: 'PAPowerSwitch', url: 'https://www.papowerswitch.com/' },
     MD: { name: 'the Maryland PSC\'s supplier list', linkText: 'Maryland PSC: electric choice', url: 'https://www.psc.state.md.us/electricchoice/' },
+    CT: { name: 'EnergizeCT\'s rate board', linkText: 'EnergizeCT (rate board)', url: 'https://www.energizect.com/' },
     ME: { name: 'the Public Advocate\'s electricity supply page', linkText: 'Maine OPA: electricity supply', url: 'https://www.maine.gov/meopa/electricity/electricity-supply' },
     IL: { name: 'Plug In Illinois', url: 'https://plugin.illinois.gov/your-available-choices/offers-begin.html' },
   };
@@ -342,6 +354,7 @@
     MD: '',
     DC: '',
     RI: 'A town or district utility other than RI Energy has no choice of supplier.',
+    CT: 'Town utilities have no choice of supplier.',
     ME: 'Co-ops, town utilities and island utilities have no choice of supplier.',
   };
   const QS = (st) => (NOCHOICE.has(st) ? (x) => x.filter((q) => q[0] === 'help') : (x) => x)([
@@ -349,7 +362,7 @@
     ['fixed', 'Do you want a price that can\'t change?', [['yes', 'Yes'], ['no', 'Doesn\'t matter']], ''],
     ['help', 'Is your household income low enough that you might get help with the bill?', [['yes', 'Maybe yes'], ['no', 'No'], ['unsure', 'Not sure']], 'We don\'t ask your income. The programs and their limits are linked below.'],
   ]);
-  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service', ME: 'Standard Offer' };
+  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service', ME: 'Standard Offer', CT: 'Standard Service' };
   // States whose offer list is collected in the ma-offers.json shape ({ utilities: [{ utility, offers: [...] }] }).
   const OFFER_SRC = {
     MA: { file: 'ma-offers.json', site: 'energyswitchma.gov', url: 'https://www.energyswitchma.gov/', by: 'Massachusetts DOER', reset: 'Basic service changes every February and August.', listNote: 'Town programs (municipal aggregation) vary by town and aren\'t shown; check your town\'s.', caveats: ['Town programs (municipal aggregation) vary by town and aren\'t included.'] },
@@ -357,9 +370,9 @@
     RI: { file: 'ri-offers.json', site: 'Empower RI', url: 'https://www.ri.gov/app/dpuc/empowerri/rate_card', by: 'Rhode Island Division of Public Utilities and Carriers', reset: 'Last Resort Service resets every April 1 and October 1.', listNote: 'Empower RI lists fixed offers of 3 months or longer. A cancellation fee is shown only where the supplier\'s note states it; Rhode Island caps it at $50.', caveats: ['Town community electricity programs (aggregation) vary by town and aren\'t included.'] },
   };
   // States where offers aren't collected: the standard price, and an offer typed into "Check an offer".
-  const CALC = new Set(['PA', 'MD', 'ME']);
+  const CALC = new Set(['PA', 'MD', 'ME', 'CT']);
   // Calculator states whose official offer list can't be read politely (blocked or no feed): link out instead (DECISIONS 46).
-  const NOLIST = new Set(['ME']);
+  const NOLIST = new Set(['ME', 'CT']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
   const NOCHOICE = new Set(['MI', 'VA']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").

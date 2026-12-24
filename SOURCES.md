@@ -154,6 +154,14 @@ Antigravity's reports were leads; these are the documents each value was read in
 | R.I. Gen. Laws §44-13-4 and RI Energy's letter on H-7703, June 2, 2026, <https://www.rilegislature.gov/Special/comdoc/House%20Finance%202026/06-02-2026--H7703--Nicholas%20S._Ucci(Rhode%20Island%20Energy)--FIN.pdf> | The 4% gross earnings tax | Public. |
 | R.I. Gen. Laws §§39-26.7-5, 39-26.7-6, 39-3-1.2, webserver.rilegislature.gov | Switching by the next billing cycle, the $50 cancellation-fee cap, no automatic renewal, town aggregation | Public. |
 
+### Connecticut
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| Office of Consumer Counsel, consumer alert, November 18, 2026, <https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf> | Standard Service, July 2026 and January 2027 | Public PDF. |
+| C.G.S. chapter 283 (§16-245o), <https://www.cga.ct.gov/current/pub/chap_283.htm> | Supplier rules | Public statute. |
+| Heating Help, utility assistance, <https://portal.ct.gov/heatinghelp/utility-assistance-information> | Low Income Discount Rate, Matching Payment Program, CEAP | Public page. |
+
 ### Maine
 
 | Source | Used for | Terms found |

@@ -117,3 +117,12 @@ test('Maine: delivery plus the Standard Offer matches the PUC table\'s own 550 k
   near(b.taxes, (27.37 + 950 * 0.11959 + 136.28) * 0.055 * 0.25, 0.005);
   near(b.taxes, 3.81, 0.01);
 });
+
+test('Connecticut: Standard Service as the OCC published it, and the January 2027 rise it describes', () => {
+  const p = (key, from) => util('CT', key).periods.find((x) => x.from === from).cents;
+  assert.equal(p('eversource-ct', '2027-01-01'), 14.93);
+  assert.equal(p('ui', '2027-01-01'), 15.65);
+  // OCC: about $23 (Eversource) and $26 (UI) a month more at 700 kWh.
+  near((700 * (p('eversource-ct', '2027-01-01') - p('eversource-ct', '2026-07-01'))) / 100, 23, 0.5);
+  near((700 * (p('ui', '2027-01-01') - p('ui', '2026-07-01'))) / 100, 26, 0.5);
+});

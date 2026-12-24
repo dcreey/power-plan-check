@@ -8,7 +8,7 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 
 ## Pages
 
-- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage. `?st=TX` (also MA, OH, IL, PA, MD, DC, RI, ME, MI, VA) picks a state; see Notes for the other parameters.
+- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage. `?st=TX` (also MA, OH, IL, PA, MD, DC, RI, CT, ME, MI, VA) picks a state; see Notes for the other parameters.
 - [Sitemap](https://power-plans.usefulailab.org/sitemap.xml): the home page and every state's view.
 
 ## Data
@@ -30,6 +30,7 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 - Advertised prices at exactly 1,000 kWh often include a bill credit that is lost below 1,000 kWh. Price each month separately.
 - Taxes, one-time fees and city underground charges are not included.
 - The page's address keeps the choices (`?st=TX&area=oncor`, filters `short`, `variable`, `prepaid`, `tou`, `all`, question `q`, calculator `offer`, `fee`, `supplier`), never usage. Its Copy for AI button copies the current view as plain text with sources.
+- Connecticut: Standard Service for Eversource and UI from the Office of Consumer Counsel; delivery isn't collected (a rough bill from EIA's average instead) and offers aren't collected (EnergizeCT refuses scripts), so the page links out.
 - Maine: the Standard Offer and CMP/Versant delivery (Rate A) from the Maine PUC, 5.5% sales tax only on use above 750 kWh; offers aren't collected (maine.gov refuses scripted requests), so the page links to the Public Advocate's electricity supply page.
 - Michigan and Virginia households can't choose a supplier (Michigan: MCL 460.10a's 10% cap is full; Virginia: Va. Code §56-577(A)(3)(f) since July 2026); the page gives a rough bill from EIA's state average price, the utility's optional plans and bill help, and never suggests a supplier.
 - Some areas have no supplier choice: Texas city utilities and most co-ops (and El Paso Electric, Entergy Texas, SWEPCO, Xcel), Massachusetts municipal light plants, Ohio co-ops, city systems and PIPP Plus households, Illinois city utilities and co-ops.

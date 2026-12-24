@@ -551,6 +551,39 @@
         "source": "https://cdn-dominionenergy-prd-001.azureedge.net/-/media/content/rates-and-tariffs/pdfs/virginia/residential/schedule-1g.pdf",
         "checked": "2026-12-24"
       }
+    ],
+    "CT": [
+      {
+        "id": "ct-lidr",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Low Income Discount Rate",
+        "short": "Connecticut's Low Income Discount Rate",
+        "text": "A discount on the electric bill for low-income customers with a financial hardship designation on their account: Eversource has five tiers, 5% to 50% off; UI has two, 10% or 50%. Call Eversource (800-286-2828) or UI (800-722-5584) to see if you qualify.",
+        "url": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
+        "source": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "ct-mpp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Matching Payment Program",
+        "text": "With a financial hardship designation and a past-due balance of $100 for more than 60 days, the utility matches every dollar you pay, and every dollar of energy assistance you get.",
+        "url": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
+        "source": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "ct-ceap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Connecticut Energy Assistance Program (CEAP)",
+        "text": "Help with heating costs, electric heat included, for low-income households: apply online or through your local agency.",
+        "url": "https://portal.ct.gov/heatinghelp/connecticut-energy-assistance-program-ceap",
+        "source": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
+        "checked": "2026-12-24"
+      }
     ]
   },
   "priceJumps": {
@@ -655,6 +688,13 @@
         "text": "The Maine PUC sets the Standard Offer once a year from suppliers' bids, for January to December. CMP's residential price went from 12.721¢ in 2026 to 13.628¢ for 2027.",
         "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/cmp",
         "by": "Maine PUC, Standard Offer rates"
+      }
+    ],
+    "CT": [
+      {
+        "text": "Standard Service resets January 1 and July 1. Eversource's went from 11.58¢ (July to December 2026) to 14.93¢ for January 2027, about $23 a month more at 700 kWh.",
+        "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
+        "by": "Connecticut Office of Consumer Counsel"
       }
     ]
   }
