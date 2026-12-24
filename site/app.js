@@ -79,6 +79,12 @@
       where: 'Offers are listed on EnergizeCT\'s rate board.',
       src: [['Office of Consumer Counsel: Standard Service rates, November 18, 2026', 'https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf']],
     },
+    NJ: {
+      none: 'Not listed: Atlantic City Electric, Rockland Electric or a town utility (not covered yet)',
+      text: 'Customers of New Jersey\'s utilities can buy from a third-party supplier or keep Basic Generation Service, the price to compare set by a yearly auction. Only PSE&G and JCP&L are covered here so far.',
+      where: 'The Board of Public Utilities lists licensed suppliers by utility.',
+      src: [['PSE&G price to compare', 'https://nj.pseg.com/-/media/pseg/public-site/documents/current-electric-tariff/electric-ptc-website--2026-10-01.ashx'], ['JCP&L price to compare', 'https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/New%20Jersey/PriceToCompare.pdf']],
+    },
     ME: {
       none: 'Not listed: a co-op, a town utility or an island utility',
       text: 'Customers of Central Maine Power and Versant Power can buy from a competitive supplier or keep the Standard Offer, the supply price the Maine Public Utilities Commission sets each year from bids. Co-ops and town utilities set their own prices.',
@@ -161,9 +167,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, ME: 30.34, MI: 21.95, VA: 17.09 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', ME: 'Maine', MI: 'Michigan', VA: 'Virginia' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -342,6 +348,7 @@
     PA: { name: 'PAPowerSwitch', url: 'https://www.papowerswitch.com/' },
     MD: { name: 'the Maryland PSC\'s supplier list', linkText: 'Maryland PSC: electric choice', url: 'https://www.psc.state.md.us/electricchoice/' },
     CT: { name: 'EnergizeCT\'s rate board', linkText: 'EnergizeCT (rate board)', url: 'https://www.energizect.com/' },
+    NJ: { name: 'the Board of Public Utilities\' supplier lists', linkText: 'NJ BPU: shopping for energy', url: 'https://www.nj.gov/bpu/commercial/shopping.html' },
     ME: { name: 'the Public Advocate\'s electricity supply page', linkText: 'Maine OPA: electricity supply', url: 'https://www.maine.gov/meopa/electricity/electricity-supply' },
     IL: { name: 'Plug In Illinois', url: 'https://plugin.illinois.gov/your-available-choices/offers-begin.html' },
   };
@@ -355,6 +362,7 @@
     DC: '',
     RI: 'A town or district utility other than RI Energy has no choice of supplier.',
     CT: 'Town utilities have no choice of supplier.',
+    NJ: 'Town utilities and co-ops have no choice of supplier.',
     ME: 'Co-ops, town utilities and island utilities have no choice of supplier.',
   };
   const QS = (st) => (NOCHOICE.has(st) ? (x) => x.filter((q) => q[0] === 'help') : (x) => x)([
@@ -362,7 +370,7 @@
     ['fixed', 'Do you want a price that can\'t change?', [['yes', 'Yes'], ['no', 'Doesn\'t matter']], ''],
     ['help', 'Is your household income low enough that you might get help with the bill?', [['yes', 'Maybe yes'], ['no', 'No'], ['unsure', 'Not sure']], 'We don\'t ask your income. The programs and their limits are linked below.'],
   ]);
-  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service', ME: 'Standard Offer', CT: 'Standard Service' };
+  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service', ME: 'Standard Offer', CT: 'Standard Service', NJ: 'price to compare' };
   // States whose offer list is collected in the ma-offers.json shape ({ utilities: [{ utility, offers: [...] }] }).
   const OFFER_SRC = {
     MA: { file: 'ma-offers.json', site: 'energyswitchma.gov', url: 'https://www.energyswitchma.gov/', by: 'Massachusetts DOER', reset: 'Basic service changes every February and August.', listNote: 'Town programs (municipal aggregation) vary by town and aren\'t shown; check your town\'s.', caveats: ['Town programs (municipal aggregation) vary by town and aren\'t included.'] },
@@ -370,9 +378,9 @@
     RI: { file: 'ri-offers.json', site: 'Empower RI', url: 'https://www.ri.gov/app/dpuc/empowerri/rate_card', by: 'Rhode Island Division of Public Utilities and Carriers', reset: 'Last Resort Service resets every April 1 and October 1.', listNote: 'Empower RI lists fixed offers of 3 months or longer. A cancellation fee is shown only where the supplier\'s note states it; Rhode Island caps it at $50.', caveats: ['Town community electricity programs (aggregation) vary by town and aren\'t included.'] },
   };
   // States where offers aren't collected: the standard price, and an offer typed into "Check an offer".
-  const CALC = new Set(['PA', 'MD', 'ME', 'CT']);
+  const CALC = new Set(['PA', 'MD', 'ME', 'CT', 'NJ']);
   // Calculator states whose official offer list can't be read politely (blocked or no feed): link out instead (DECISIONS 46).
-  const NOLIST = new Set(['ME', 'CT']);
+  const NOLIST = new Set(['ME', 'CT', 'NJ']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
   const NOCHOICE = new Set(['MI', 'VA']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
@@ -805,7 +813,7 @@
       model = { intro: `Electricity supply in Illinois for ${util.name} customers: the utility's price to compare, what its customers actually paid over the last year, and a check of an offer, from Power Plan Check. Supplier offers aren't included: icc.illinois.gov, which serves them, asks automated tools not to read it.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', 'The monthly adjustment is set after the fact, so it isn\'t added to future months.', 'Lawsuits are allegations, pending as of the check date.', LOSSES.IL] };
     }
     if (CALC.has(st)) {
-      best = `<div class="card best">${kicker('Best for you: the utility\'s price, unless an offer beats it')}<p>${ptcSummary}</p><p class="note">${NOLIST.has(st) ? `${esc(s.name)}'s official offer list can't be read automatically: compare offers on ${ext(SHOP[st].url, esc(SHOP[st].linkText || SHOP[st].name))}, then enter one in the calculator.` : `Supplier offers aren't collected for ${esc(s.name)} yet. Got one? Enter it in the calculator.`}</p></div>`;
+      best = `<div class="card best">${kicker('Best for you: the utility\'s price, unless an offer beats it')}<p>${ptcSummary}</p><p class="note">${NOLIST.has(st) ? `Supplier offers aren't collected for ${esc(s.name)}: compare them on ${ext(SHOP[st].url, esc(SHOP[st].linkText || SHOP[st].name))}, then enter one in the calculator.` : `Supplier offers aren't collected for ${esc(s.name)} yet. Got one? Enter it in the calculator.`}</p></div>`;
       model = { intro: `Electricity supply in ${s.name} for ${util.name} customers: the utility's ${term}, and a check of an offer, from Power Plan Check. Supplier offers aren't collected for this state.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', 'Months without a posted price are left out of the comparison.'] };
     }
     if (!model) model = { intro: `Electricity supply in ${s.name} for ${util.name} customers, from Power Plan Check.`, caveats: [] };
@@ -864,7 +872,7 @@
     // PA, MD, IL: the selected offer is the one typed into the offer check.
     const calcVerdict = () => {
       const c = +view.offerC, f = +view.offerF || 0;
-      if (!c) return V.verdict({ offer: null, stay: stayName, noOffer: `No offer entered. ${st === 'IL' || NOLIST.has(st) ? `${st === 'IL' ? 'Illinois' : s.name}'s offer list can't be read automatically` : `Supplier offers aren't collected for ${s.name} yet`}: enter one in "Check an offer" for a verdict.`, resets, aggregation: aggNote });
+      if (!c) return V.verdict({ offer: null, stay: stayName, noOffer: `No offer entered. ${st === 'IL' ? 'Illinois\'s offer list can\'t be read automatically' : NOLIST.has(st) ? `Offers aren't collected for ${s.name} (see ${SHOP[st].linkText || SHOP[st].name})` : `Supplier offers aren't collected for ${s.name} yet`}: enter one in "Check an offer" for a verdict.`, resets, aggregation: aggNote });
       let offerCost, stayCost, n;
       if (knownN) { offerCost = months.reduce((a, k, i) => a + (known[i] ? (k * c) / 100 + f : 0), 0); stayCost = ptcTotal; n = knownN; }
       else { offerCost = (u.kwh * c) / 100 + 12 * f; stayCost = (u.kwh * latestCents) / 100; n = 12; }

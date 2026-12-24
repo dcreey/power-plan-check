@@ -629,10 +629,46 @@
    "antigravityWrong": [
     "It said UI expanded its Low-Income Discount Rate to five tiers along with Eversource; the state's Heating Help page says UI still has two tiers (10% or 50%) and only Eversource has five (5% to 50%)."
    ]
+  },
+  {
+   "state": "NJ",
+   "name": "New Jersey",
+   "term": "price to compare",
+   "utilities": [
+    {
+     "key": "pseg",
+     "name": "PSE&G",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2027-05-31",
+       "cents": 19.7926
+      }
+     ],
+     "source": "https://nj.pseg.com/-/media/pseg/public-site/documents/current-electric-tariff/electric-ptc-website--2026-10-01.ashx",
+     "note": "Rate RS winter (October to May), all kWh: BGS energy 12.9120¢ + transmission 6.8806¢, both including 6.625% sales tax; the BGS reconciliation charge (0 through February 2027) is excluded. Summer (June to September) prices come from February 2027's auction."
+    },
+    {
+     "key": "jcpl",
+     "name": "Jersey Central Power & Light",
+     "periods": [
+      {
+       "from": "2026-12-01",
+       "to": "2027-05-31",
+       "cents": 16.2488
+      }
+     ],
+     "source": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/New%20Jersey/PriceToCompare.pdf",
+     "note": "Rate RS winter, all kWh: BGS energy 14.1185¢ + transmission 2.1303¢ + reconciliation 0, including sales tax."
+    }
+   ],
+   "source": "https://www.nj.gov/bpu/assistance/programs/",
+   "note": "Prices include New Jersey's 6.625% sales tax, as the utilities publish them: compare an offer's price with tax. Atlantic City Electric and Rockland Electric aren't collected (their total price to compare wasn't confirmed).",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": []
   }
  ],
  "notCollected": [
-  "New Jersey",
   "New York",
   "New Hampshire",
   "Delaware"

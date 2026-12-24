@@ -162,6 +162,14 @@ Antigravity's reports were leads; these are the documents each value was read in
 | C.G.S. chapter 283 (§16-245o), <https://www.cga.ct.gov/current/pub/chap_283.htm> | Supplier rules | Public statute. |
 | Heating Help, utility assistance, <https://portal.ct.gov/heatinghelp/utility-assistance-information> | Low Income Discount Rate, Matching Payment Program, CEAP | Public page. |
 
+### New Jersey
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| PSE&G price to compare, October 1, 2026, <https://nj.pseg.com/-/media/pseg/public-site/documents/current-electric-tariff/electric-ptc-website--2026-10-01.ashx> | PSE&G price to compare | Public PDF. |
+| JCP&L price to compare, December 1, 2026, <https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/New%20Jersey/PriceToCompare.pdf> | JCP&L price to compare | Public PDF. |
+| NJ BPU assistance programs, <https://www.nj.gov/bpu/assistance/programs/>; shopping, <https://www.nj.gov/bpu/commercial/shopping.html> | USF, PAGE, Lifeline; the link out | Public pages. |
+
 ### Maine
 
 | Source | Used for | Terms found |

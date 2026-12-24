@@ -126,3 +126,8 @@ test('Connecticut: Standard Service as the OCC published it, and the January 202
   near((700 * (p('eversource-ct', '2027-01-01') - p('eversource-ct', '2026-07-01'))) / 100, 23, 0.5);
   near((700 * (p('ui', '2027-01-01') - p('ui', '2026-07-01'))) / 100, 26, 0.5);
 });
+
+test('New Jersey: the price to compare is the sum of the utility\'s published parts (sales tax included)', () => {
+  near(util('NJ', 'pseg').periods[0].cents, 12.9120 + 6.8806, 0.00005);
+  near(util('NJ', 'jcpl').periods[0].cents, 14.1185 + 2.1303, 0.00005);
+});
