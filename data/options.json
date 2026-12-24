@@ -370,6 +370,127 @@
         "source": "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/2026-08/Tariff%20No.%202283%20-%20Electric%20A-60%20Service%20Tariff%20-%20Effective%2009-01-2026.pdf",
         "checked": "2026-12-24"
       }
+    ],
+    "MI": [
+      {
+        "id": "mi-dte-standard",
+        "kind": "note",
+        "confirmed": true,
+        "utilities": [
+          "dte"
+        ],
+        "name": "Your standard rate is time of day (D1.11)",
+        "text": "DTE's standard residential rate charges more for power used on weekdays from 3 to 7 p.m., most of all from June through September (5.360¢ + 9.047¢ for power supply then, vs 3.240¢ + 5.469¢ off-peak, before surcharges and taxes). Moving laundry, dishwashing and charging out of those hours lowers the bill.",
+        "url": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-dte-overnight",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "dte"
+        ],
+        "name": "Overnight Savers (D1.13)",
+        "short": "DTE's Overnight Savers rate (D1.13)",
+        "text": "Power used from 1 to 7 a.m. costs much less (2.549¢ + 4.303¢ power supply and 4.892¢ distribution, vs 3.240¢ + 5.469¢ and 9.726¢ off-peak on the standard rate), but weekday 3 to 7 p.m. costs more. It pays if you charge an electric car or run big loads overnight. Rates from DTE's rate card (in effect as of February 6, 2025), before surcharges and taxes.",
+        "url": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-dte-ria",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "dte"
+        ],
+        "name": "Residential Income Assistance credit",
+        "short": "DTE's Residential Income Assistance credit",
+        "text": "$8.50 off every month, all year, for customers who meet the income rules. Call DTE at (800) 477-4747 to find out if you qualify.",
+        "url": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-dte-senior",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "dte"
+        ],
+        "name": "Senior citizen credit",
+        "text": "$4.25 a month for a head of household 65 or older, whatever the usage. Call (800) 477-4747.",
+        "url": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-ce-standard",
+        "kind": "note",
+        "confirmed": true,
+        "utilities": [
+          "consumers"
+        ],
+        "name": "Your standard rate has a summer peak (RSP)",
+        "text": "Consumers Energy's standard residential rate charges more from June through September on weekdays from 2 to 7 p.m.; the rest of the year one price applies. Moving use out of those summer hours lowers the bill.",
+        "url": "https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf",
+        "source": "https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-ce-nighttime",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "consumers"
+        ],
+        "name": "Nighttime Savers (RPM)",
+        "short": "Consumers Energy's Nighttime Savers rate",
+        "text": "Cheapest from 11 p.m. to 6 a.m. on weekdays and all weekend, dearest weekdays 2 to 7 p.m., year-round. For homes that can shift use (an electric car, a heat pump water heater) to nights and weekends. Smart Hours (RSH) is a simpler year-round on-peak/off-peak option.",
+        "url": "https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf",
+        "source": "https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-ce-care",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "consumers"
+        ],
+        "name": "CARE program",
+        "short": "Consumers Energy's CARE program",
+        "text": "A 24-month plan with an affordable fixed bill and forgiveness of past-due balances, for households at or below 60% of the state median income (automatic if you get SER, SNAP or the Home Heating Credit). Apply through an enrolling agency, from October 1 until funds last.",
+        "url": "https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance",
+        "source": "https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-ce-senior",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "consumers"
+        ],
+        "name": "Senior citizen credit",
+        "text": "$4.00 a month off the electric bill for an account holder 65 or older at the main home; automatic, not combined with the low-income credits.",
+        "url": "https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance",
+        "source": "https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "mi-ser",
+        "kind": "help",
+        "confirmed": true,
+        "name": "State Emergency Relief (SER)",
+        "short": "State Emergency Relief",
+        "text": "Help with a past-due electric or heat bill or a shut-off notice, for households at or below 150% of the federal poverty level. Apply on MI Bridges or at a local MDHHS office, from October 1 until funds last.",
+        "url": "https://newmibridges.michigan.gov/",
+        "source": "https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance",
+        "checked": "2026-12-24"
+      }
     ]
   },
   "priceJumps": {

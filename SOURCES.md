@@ -154,6 +154,15 @@ Antigravity's reports were leads; these are the documents each value was read in
 | R.I. Gen. Laws §44-13-4 and RI Energy's letter on H-7703, June 2, 2026, <https://www.rilegislature.gov/Special/comdoc/House%20Finance%202026/06-02-2026--H7703--Nicholas%20S._Ucci(Rhode%20Island%20Energy)--FIN.pdf> | The 4% gross earnings tax | Public. |
 | R.I. Gen. Laws §§39-26.7-5, 39-26.7-6, 39-3-1.2, webserver.rilegislature.gov | Switching by the next billing cycle, the $50 cancellation-fee cap, no automatic renewal, town aggregation | Public. |
 
+### Michigan
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| MCL 460.10a, <https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-460-10A> | The 10% cap on alternative suppliers | Public statute. |
+| MPSC news release, February 2, 2026, <https://www.michigan.gov/mpsc/commission/news-releases/2026/02/02/states-electric-choice-program-remains-fully-subscribed-in-2025> | The cap is full, with a queue | michigan.gov returns 403 to scripts (and to the fetch tool); read through a web search summary. |
+| DTE residential rate card, <https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf> | D1.11 and D1.13 plan descriptions, RIA and senior credits | Rates in effect as of February 6, 2025, before surcharges and taxes. |
+| Consumers Energy, Explanation of Unbundled Electricity Charges, January 2027, <https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf>; payment assistance, <https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance> | RSP, RSH, RPM plan hours; CARE, senior credit, SER | Public pages. |
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.

@@ -74,3 +74,32 @@ test('RI, A-16 delivery adds up to the Summary of Retail Delivery Rates totals: 
   near(b.delivery, 11.25 + 5.67 * 13.774, 0.005); // $89.35
   near(b.taxes, (b.delivery + 567 * 0.17029) * 0.04, 0.005);
 });
+
+test('no-choice states: the next step never suggests a supplier; help first when it may apply', () => {
+  const G = require('../lib/guide.js');
+  const opts = require('../data/options.json');
+  for (const [st, key] of [['MI', 'dte'], ['MI', 'consumers']]) {
+    const base = { st, noChoice: true, util: key, utilName: key, help: G.entries(opts, st, key, 'help'), plans: G.entries(opts, st, key, 'rate'), useLess: 263 };
+    for (const help of [null, 'no', 'unsure', 'yes']) {
+      const s = G.nextStep({ ...base, answers: { help } });
+      assert.ok(!/supplier contract|pick a supplier|offer/i.test(s.text.replace(/can't switch suppliers/, '')), `${st} ${help}: ${s.text}`);
+      if (help === 'yes') assert.equal(s.kind, 'help');
+    }
+    assert.equal(G.nextStep({ ...base, answers: {} }).kind, 'plan');
+  }
+});
+
+test('batch-1 states: data in every table, sources official https, and the standard price not past its end', () => {
+  const opts = require('../data/options.json');
+  const today = new Date().toISOString().slice(0, 10);
+  for (const s of dflt.states.filter((x) => x.research)) {
+    assert.ok(opts.states[s.state] && opts.states[s.state].length, `${s.state}: options`);
+    assert.ok(Array.isArray(s.antigravityWrong), `${s.state}: note where the research was wrong (or [])`);
+    for (const u of s.utilities) {
+      if (s.choice === false) continue;
+      const last = u.periods.map((p) => p.to).filter(Boolean).sort().pop();
+      assert.ok(!last || last >= today, `${s.state} ${u.key}: the standard price ended ${last}; read the new one`);
+      assert.ok(u.periods.length || u.note, `${s.state} ${u.key}: a price or a note saying why not`);
+    }
+  }
+});

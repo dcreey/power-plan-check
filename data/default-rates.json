@@ -468,6 +468,34 @@
     "Its 2026-27 A-60 discount schedule (five tiers up to 75%, from January 8, 2027) and the $14.51 and $20.45 monthly bill credits weren't found in a tariff or order that could be read; they're left out.",
     "It said RI Energy bills the 4% gross earnings tax grossed up, as 4.1667%; RI Energy's own June 2026 letter to the House Finance Committee gives 4% and no gross-up figure, so the site uses 4%."
    ]
+  },
+  {
+   "state": "MI",
+   "name": "Michigan",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "dte",
+     "name": "DTE Energy",
+     "periods": [],
+     "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf"
+    },
+    {
+     "key": "consumers",
+     "name": "Consumers Energy",
+     "periods": [],
+     "source": "https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf"
+    }
+   ],
+   "source": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-460-10A",
+   "note": "No supplier choice for households in practice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, not each utility's rates.",
+   "noChoiceWhy": "Michigan lets alternative suppliers serve at most 10% of a utility's sales (MCL 460.10a), and the share is full, with new sign-ups waiting in a queue.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": [
+    "It said michigan.gov's rate PDFs (rates1.pdf, rates2.pdf, pscr.pdf) are free to fetch; michigan.gov answered scripted requests with 403 Forbidden, so they weren't used.",
+    "DTE's residential rate card that it points to is dated February 6, 2025 and excludes surcharges and taxes; it's used here only to describe the plans, not to price a bill."
+   ]
   }
  ],
  "notCollected": [
@@ -475,7 +503,6 @@
   "New York",
   "New Hampshire",
   "Maine",
-  "Delaware",
-  "Michigan (limited choice)"
+  "Delaware"
  ]
 }

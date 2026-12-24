@@ -73,6 +73,12 @@
       where: 'Rhode Island Energy delivers electricity to almost all of the state. A town can also buy power for its residents (municipal aggregation; if it enrolls everyone, you can opt out): compare its price with Last Resort Service the same way.',
       src: [['Empower RI (Division of Public Utilities and Carriers)', 'https://www.ri.gov/app/dpuc/empowerri'], ['R.I. Gen. Laws ch. 39-26.7 (supplier customers\' rights)', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/INDEX.htm'], ['§39-3-1.2 (town aggregation)', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-3/39-3-1.2.htm']],
     },
+    MI: {
+      none: 'Not listed: another utility, a co-op or a city utility',
+      text: 'Michigan lets alternative suppliers serve at most 10% of each utility\'s sales, and that share is full: new sign-ups wait in a queue until space opens. In practice a household buys its electricity from its utility, at the rates the Michigan Public Service Commission approves.',
+      where: 'DTE Energy and Consumers Energy serve most Michigan homes. Co-ops, city utilities and the smaller utilities set their own rates.',
+      src: [['MCL 460.10a (the 10% cap)', 'https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-460-10A'], ['MPSC: choice program fully subscribed in 2025', 'https://www.michigan.gov/mpsc/commission/news-releases/2026/02/02/states-electric-choice-program-remains-fully-subscribed-in-2025']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -127,9 +133,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, MI: 21.95 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', MI: 'Michigan' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -319,11 +325,11 @@
     DC: '',
     RI: 'A town or district utility other than RI Energy has no choice of supplier.',
   };
-  const QS = (st) => [
+  const QS = (st) => (NOCHOICE.has(st) ? (x) => x.filter((q) => q[0] === 'help') : (x) => x)([
     ['contract', st === 'TX' ? 'Are you on a fixed-price contract now?' : 'Are you on a supplier contract now?', [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], st === 'TX' ? 'Your bill shows the plan and when it ends.' : 'Check the supply section of your bill: another company\'s name there means you are.'],
     ['fixed', 'Do you want a price that can\'t change?', [['yes', 'Yes'], ['no', 'Doesn\'t matter']], ''],
     ['help', 'Is your household income low enough that you might get help with the bill?', [['yes', 'Maybe yes'], ['no', 'No'], ['unsure', 'Not sure']], 'We don\'t ask your income. The programs and their limits are linked below.'],
-  ];
+  ]);
   const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service' };
   // States whose offer list is collected in the ma-offers.json shape ({ utilities: [{ utility, offers: [...] }] }).
   const OFFER_SRC = {
@@ -333,6 +339,8 @@
   };
   // States where offers aren't collected: the standard price, and an offer typed into "Check an offer".
   const CALC = new Set(['PA', 'MD']);
+  // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
+  const NOCHOICE = new Set(['MI']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
   const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
@@ -342,7 +350,7 @@
     const opts = g.options();
     const qs = QS(g.st).map(([k, q, choices, hint]) => `<fieldset><legend>${esc(q)}</legend>${choices.map(([v, t]) => `<label class="inline"><input type="radio" name="g-${k}" value="${v}"${answers[k] === v ? ' checked' : ''}> ${esc(t)}</label>`).join(' ')}${hint ? `<span class="note">${esc(hint)}</span>` : ''}</fieldset>`).join('');
     return `<h2 id="guideTitle">What can I change?</h2>
-      <div class="two"><p><b>The delivery company: ${esc(g.utilName)}.</b> It owns the wires and meter and sends the delivery charges. You can't change it: it comes with your address (move, and it's whoever serves the new one). ${g.shareHtml}</p>
+      <div class="two"><p><b>${g.noChoice ? 'Your utility' : 'The delivery company'}: ${esc(g.utilName)}.</b> ${g.noChoice ? 'It delivers the electricity and, here, sells it too.' : 'It owns the wires and meter and sends the delivery charges.'} You can't change it: it comes with your address (move, and it's whoever serves the new one). ${g.shareHtml}</p>
       <p><b>The supplier</b> sells the electricity itself. ${g.supplierHtml} ${esc(EXCEPT[g.st] || '')}</p></div>
       <form class="qs" id="guideQs">${qs}<p class="note">Your answers stay on this page: they aren't saved or put in the address.</p></form>
       <h3>Your options</h3><ul class="options">${opts.map((o) => `<li><b>${esc(o.title)}</b>${amountHtml(o.amount, o.unit)}${o.amountNote ? ` <span class="note">${esc(o.amountNote)}</span>` : ''}<br>${esc(o.text)}${o.url ? ` ${ext(o.url, esc(o.linkText || 'More'))}` : ''}</li>`).join('')}</ul>
@@ -358,9 +366,9 @@
   // For Copy for AI: everything worked out from usage or the answers is marked mine.
   function guideLines(g) {
     const step = G.nextStep(g.step());
-    const said = Object.entries(answers).filter(([, v]) => v).map(([k, v]) => `${QS(g.st).find((q) => q[0] === k)[1]} ${QS(g.st).find((q) => q[0] === k)[2].find((c) => c[0] === v)[1]}`);
+    const said = Object.entries(answers).filter(([k, v]) => v && QS(g.st).some((q) => q[0] === k)).map(([k, v]) => `${QS(g.st).find((q) => q[0] === k)[1]} ${QS(g.st).find((q) => q[0] === k)[2].find((c) => c[0] === v)[1]}`);
     return [
-      { mine: true, text: plain(`Delivery company: ${g.utilName} (can't be changed). ${g.shareHtml}`) },
+      { mine: true, text: plain(`${g.noChoice ? 'Utility' : 'Delivery company'}: ${g.utilName} (can't be changed). ${g.shareHtml}`) },
       plain(`Supplier: ${g.supplierHtml}`),
       said.length ? { mine: true, text: `My answers: ${said.join(' ')}` } : '',
       ...g.options().map((o) => (o.amount != null || o.mine ? { mine: true, text: `- ${o.title}${amountText(o.amount, o.unit)}: ${o.text}${o.url ? ' ' + o.url : ''}` } : `- ${o.title}: ${o.text}${o.url ? ' ' + o.url : ''}`)),
@@ -949,6 +957,39 @@
     upd(false);
   }
 
+  // Households can't choose a supplier (MI, VA): the utility's price at their usage, roughly, and what they can change.
+  async function renderNoChoice(u, st) {
+    const d = await getJson('default-rates.json');
+    const s = d.states.find((x) => x.state === st);
+    const util = s.utilities.find((x) => x.key === view.area);
+    const c = CHOICE[st];
+    const a = ALL_IN.cents[st], year = (u.kwh * a) / 100;
+    const gopts = await getJson('options.json');
+    const rates = G.entries(gopts, st, util.key, 'rate');
+    const less = (year * 0.1);
+    const roughLine = `${s.name} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, EIA), so at your usage a bill is roughly ${money(year / 12)} a month, ${money(year)} a year. It's a state average, not ${util.name}'s own rates.`;
+    const best = `<div class="card best none">${kicker('You can\'t choose a supplier here')}<p class="big"><b>${esc(util.name)}</b> delivers your electricity and sells it.</p><p>${esc(c.text)}</p><p class="note">${esc(s.name)} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, ${ext(ALL_IN.src, 'EIA')}), so at your usage a bill is roughly <b>${money(year / 12)} a month</b>, ${money(year)} a year. It's a state average, not ${esc(util.name)}'s own rates.</p><p class="note">Sources: ${c.src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</p></div>`;
+    const v = { kind: 'stay', headline: `You can't switch suppliers: you buy from ${util.name}`, reasons: [s.noChoiceWhy || c.text, 'What you can change: your rate plan (when you use power), bill help if your income qualifies, and how much you use. See "What can I change?" below.'] };
+    const g = {
+      st, noChoice: true, utilName: util.name, rangeText: '', jumps: [], jumpsHtml: '',
+      shareHtml: '',
+      supplierHtml: `Here you can't pick who sells it: ${esc(util.name)} does. What you can change is how you're billed and how much you use.`,
+      options: () => [
+        ...rates.map((e) => ({ title: e.name, amount: null, text: e.text, url: e.url, linkText: 'More' })),
+        ...helpOptions(st, util.key, gopts),
+        { title: 'Use less', amount: less, text: `Using 10% less would save roughly ${money(less)} a year at ${s.name}'s average price.` },
+      ],
+      step: () => ({ st, noChoice: true, util: util.key, utilName: util.name, answers, help: G.entries(gopts, st, util.key, 'help'), plans: rates, useLess: less }),
+    };
+    const modelBlocks = [
+      { heading: `Can I choose? ${s.name}, ${util.name}`, lines: [c.text, c.where] },
+      { heading: 'My bill, roughly', lines: [{ mine: true, text: roughLine }] },
+      { heading: 'What can I change? (the page\'s guide)', lines: [() => guideLines(g)] },
+    ];
+    const makeModel = () => ({ intro: `Electricity in ${s.name} for ${util.name} customers, who can't choose a supplier: the bill roughly, optional plans and help, from Power Plan Check.`, url: '', mine: [u.line], withheld: 'My usage, and the costs worked out from it, are left out.', blocks: modelBlocks.map((b) => ({ ...b, lines: b.lines.flatMap((l) => (typeof l === 'function' ? l() : [l])) })), sources: [...c.src.map(([t, h]) => `${t}: ${h}`), `average all-in price: EIA Electric Power Monthly Table 5.6.B, ${ALL_IN.period}, ${ALL_IN.src}`], caveats: ['The bill is a state average price times my usage, not the utility\'s own rates.'], question: 'I can\'t choose a supplier. Which of these plans or programs could lower my bill, given my usage? Ask me what I need to know.' });
+    return { answer: `<div class="side">${best}<div class="card switch">${kicker('Should I switch?')}<div id="verdictBody">${verdictBody(v)}</div></div></div>`, list: '', listSummary: '', makeModel, guide: g };
+  }
+
   function renderNone(st) {
     const c = CHOICE[st];
     return {
@@ -967,6 +1008,7 @@
       if (view.area === NONE) r = renderNone(st);
       else if (u.kwh <= 0) r = { answer: '<p class="muted">Enter your monthly use, or a yearly total for a typical home.</p>', list: '', listSummary: '', makeModel: null };
       else if (st === 'TX') r = await renderTexas(u);
+      else if (NOCHOICE.has(st)) r = await renderNoChoice(u, st);
       else r = await renderOther(u, st);
     } catch (e) {
       r = { answer: `<p class="unk">Couldn't load the plan data (${esc(e.message)}).</p>`, list: '', listSummary: '', makeModel: null };
