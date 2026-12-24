@@ -13,7 +13,7 @@ const { stale } = require('../lib/delivery-age.js');
 
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'delivery-rates.json'), 'utf8'));
 const squash = (s) => s.replace(/\s+/g, ' ');
-const NOFETCH = ['code.dccouncil.gov']; // "Please do not scrape": D.C. Code values are checked by hand
+const NOFETCH = ['code.dccouncil.gov', 'www.maine.gov']; // D.C. Code asks not to be scraped; www.maine.gov answers scripts with 403. Both checked by hand
 
 async function text(url, cache) {
   if (cache.has(url)) return cache.get(url);

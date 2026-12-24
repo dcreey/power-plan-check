@@ -491,6 +491,39 @@
         "source": "https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance",
         "checked": "2026-12-24"
       }
+    ],
+    "ME": [
+      {
+        "id": "me-liap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Low-Income Assistance Program (LIAP)",
+        "short": "LIAP, Maine's electric bill discount",
+        "text": "A monthly discount or credit on CMP and Versant bills for households eligible for LIHEAP or in a DHHS means-tested program with income at or below 150% of the federal poverty guidelines. From October 1, 2026, DHHS identifies eligible households from SNAP, TANF and MaineCare and the discount is applied automatically unless you opt out. LIAP households also pay no sales tax on electricity.",
+        "url": "https://www.maine.gov/mpuc/consumer-assistance/programs",
+        "source": "https://www.maine.gov/mpuc/consumer-assistance/programs",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "me-amp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Arrearage Management Program (AMP)",
+        "text": "If your electric account is past due and you're eligible, it helps reduce what you owe. Your local Community Action Agency checks eligibility and applies.",
+        "url": "https://www.maine.gov/mpuc/consumer-assistance/programs",
+        "source": "https://www.maine.gov/mpuc/consumer-assistance/programs",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "me-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "LIHEAP (heating assistance)",
+        "text": "Help with heating costs, electric heat included, through MaineHousing and your local Community Action Agency.",
+        "url": "https://www.maine.gov/mpuc/consumer-assistance/programs",
+        "source": "https://www.maine.gov/mpuc/consumer-assistance/programs",
+        "checked": "2026-12-24"
+      }
     ]
   },
   "priceJumps": {
@@ -588,6 +621,13 @@
         "text": "Last Resort Service has one residential price for each six-month period, set every April 1 and October 1. For October 2026 to March 2027 it's 17.029¢, including 1.604¢ for the state's renewable energy standard.",
         "source": "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf",
         "by": "RI Energy, Summary of Rates, Last Resort Service"
+      }
+    ],
+    "ME": [
+      {
+        "text": "The Maine PUC sets the Standard Offer once a year from suppliers' bids, for January to December. CMP's residential price went from 12.721¢ in 2026 to 13.628¢ for 2027.",
+        "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/cmp",
+        "by": "Maine PUC, Standard Offer rates"
       }
     ]
   }

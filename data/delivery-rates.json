@@ -90,6 +90,20 @@
    "taxNote": "State tax: the 4% gross earnings tax on electricity, a separate line on the bill (R.I. Gen. Laws §44-13-4; RI Energy, June 2026). No sales tax on a home's electricity.",
    "taxSrc": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-13/44-13-4.htm",
    "local": ""
+  },
+  "ME": {
+   "taxes": [
+    {
+     "name": "Sales tax on use above 750 kWh",
+     "pct": 5.5,
+     "aboveKwh": 750,
+     "p": "first 750 kilowatt hours",
+     "src": "https://legislature.maine.gov/statutes/36/title36sec1760.html"
+    }
+   ],
+   "taxNote": "State tax: Maine's 5.5% sales tax applies to a home's electricity, supply and delivery, only on use above 750 kWh a month (36 M.R.S. §1760(9-B)); households on LIAP or the Arrearage Management Program pay none.",
+   "taxSrc": "https://legislature.maine.gov/statutes/36/title36sec1760.html",
+   "local": ""
   }
  },
  "companies": {
@@ -1555,6 +1569,111 @@
      "name": "Energy efficiency",
      "cents": 1.199,
      "p": "$0.01199"
+    }
+   ]
+  },
+  "cmp": {
+   "state": "ME",
+   "status": "full",
+   "schedule": "Rate A (residential)",
+   "effective": "2026-07-01",
+   "nextChange": "2027-07-01",
+   "sources": [
+    "https://www.maine.gov/mpuc/regulated-utilities/electricity/delivery-rates"
+   ],
+   "fixed": [
+    {
+     "name": "Monthly minimum charge (includes the first 50 kWh)",
+     "dollars": 27.37,
+     "p": "$27.37",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Delivery above 50 kWh (distribution $0.067427, transmission $0.053154, stranded cost -$0.000991, $/kWh)",
+     "tiers": [
+      {
+       "upTo": 50,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": 11.959
+      }
+     ],
+     "p": "$0.119590",
+     "base": true
+    }
+   ]
+  },
+  "versant-bhd": {
+   "state": "ME",
+   "status": "full",
+   "schedule": "Rate A (residential)",
+   "effective": "2026-07-01",
+   "nextChange": "2027-07-01",
+   "sources": [
+    "https://www.maine.gov/mpuc/regulated-utilities/electricity/delivery-rates"
+   ],
+   "fixed": [
+    {
+     "name": "Monthly minimum charge (includes the first 100 kWh)",
+     "dollars": 22.41,
+     "p": "$22.41",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Delivery above 100 kWh (distribution $0.117351, transmission $0.060420, stranded cost -$0.003770, $/kWh)",
+     "tiers": [
+      {
+       "upTo": 100,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": 17.4
+      }
+     ],
+     "p": "$0.174000",
+     "base": true
+    }
+   ]
+  },
+  "versant-mpd": {
+   "state": "ME",
+   "status": "full",
+   "schedule": "Rate A (residential)",
+   "effective": "2026-07-01",
+   "nextChange": "2027-07-01",
+   "sources": [
+    "https://www.maine.gov/mpuc/regulated-utilities/electricity/delivery-rates"
+   ],
+   "fixed": [
+    {
+     "name": "Monthly minimum charge (includes the first 100 kWh)",
+     "dollars": 22.76,
+     "p": "$22.76",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Delivery above 100 kWh (distribution $0.113158, transmission $0.034796, stranded cost -$0.002010, $/kWh)",
+     "tiers": [
+      {
+       "upTo": 100,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": 14.785
+      }
+     ],
+     "p": "$0.147850",
+     "base": true
     }
    ]
   }

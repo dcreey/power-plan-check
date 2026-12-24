@@ -103,3 +103,17 @@ test('batch-1 states: data in every table, sources official https, and the stand
     }
   }
 });
+
+test('Maine: delivery plus the Standard Offer matches the PUC table\'s own 550 kWh bills (no tax below 750 kWh)', () => {
+  const at = (key, cents, kwh) => { const b = C.monthBill(dr.companies[key], kwh, dr.states.ME.taxes, { month: 1, supply: (kwh * cents) / 100 }); return b.delivery + b.taxes + (kwh * cents) / 100; };
+  const so = (key, y) => util('ME', key).periods.find((p) => p.from.startsWith(y)).cents;
+  // Delivery rates as of July 1, 2026 with the 2026 Standard Offer (Maine PUC delivery-rates table), and CMP with 2027's.
+  near(at('cmp', so('cmp', '2026'), 550), 157.13, 0.01);
+  near(at('versant-bhd', so('versant-bhd', '2026'), 550), 171.96, 0.01);
+  near(at('versant-mpd', so('versant-mpd', '2026'), 550), 171.11, 0.01);
+  near(at('cmp', so('cmp', '2027'), 550), 162.12, 0.01);
+  // Above 750 kWh the 5.5% sales tax applies to the bill's share for the kWh above 750 (pro-rated, DECISIONS 51).
+  const b = C.monthBill(dr.companies.cmp, 1000, dr.states.ME.taxes, { month: 1, supply: 136.28 });
+  near(b.taxes, (27.37 + 950 * 0.11959 + 136.28) * 0.055 * 0.25, 0.005);
+  near(b.taxes, 3.81, 0.01);
+});

@@ -154,6 +154,15 @@ Antigravity's reports were leads; these are the documents each value was read in
 | R.I. Gen. Laws §44-13-4 and RI Energy's letter on H-7703, June 2, 2026, <https://www.rilegislature.gov/Special/comdoc/House%20Finance%202026/06-02-2026--H7703--Nicholas%20S._Ucci(Rhode%20Island%20Energy)--FIN.pdf> | The 4% gross earnings tax | Public. |
 | R.I. Gen. Laws §§39-26.7-5, 39-26.7-6, 39-3-1.2, webserver.rilegislature.gov | Switching by the next billing cycle, the $50 cancellation-fee cap, no automatic renewal, town aggregation | Public. |
 
+### Maine
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| Maine PUC, Standard Offer rates (CMP, Versant BHD, Versant MPD small), <https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates> | Standard Offer 2026 and 2027 | www.maine.gov returns 403 to scripts; read once from the www1.maine.gov copy (DECISIONS 51). |
+| Maine PUC, Residential Electricity Rates in Maine as of July 1, 2026, <https://www.maine.gov/mpuc/regulated-utilities/electricity/delivery-rates> | Rate A delivery for CMP and both Versant districts | As above. |
+| Maine PUC, consumer assistance programs, <https://www.maine.gov/mpuc/consumer-assistance/programs> | LIAP, AMP, LIHEAP | As above. |
+| 36 M.R.S. §1760(9-B), §1811; 35-A M.R.S. §3203, legislature.maine.gov | Sales tax above 750 kWh; no cancellation fees, 5-day cancel, renewals | Public statutes. |
+
 ### Michigan
 
 | Source | Used for | Terms found |

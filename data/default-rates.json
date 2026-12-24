@@ -493,16 +493,79 @@
    "noChoiceWhy": "Michigan lets alternative suppliers serve at most 10% of a utility's sales (MCL 460.10a), and the share is full, with new sign-ups waiting in a queue.",
    "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
    "antigravityWrong": [
-    "It said michigan.gov's rate PDFs (rates1.pdf, rates2.pdf, pscr.pdf) are free to fetch; michigan.gov answered scripted requests with 403 Forbidden, so they weren't used.",
-    "DTE's residential rate card that it points to is dated February 6, 2025 and excludes surcharges and taxes; it's used here only to describe the plans, not to price a bill."
+    "It reported that michigan.gov's MPSC pages and rate PDFs load with a browser User-Agent. With this project's own User-Agent michigan.gov answers 403, and posing as a browser would be getting around the block, so none of them were fetched; the MPSC's release was read through a search summary."
    ]
+  },
+  {
+   "state": "ME",
+   "name": "Maine",
+   "term": "Standard Offer",
+   "utilities": [
+    {
+     "key": "cmp",
+     "name": "Central Maine Power",
+     "periods": [
+      {
+       "from": "2026-01-01",
+       "to": "2026-12-31",
+       "cents": 12.721
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-12-31",
+       "cents": 13.628
+      }
+     ],
+     "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/cmp",
+     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids."
+    },
+    {
+     "key": "versant-bhd",
+     "name": "Versant Power (Bangor Hydro District)",
+     "periods": [
+      {
+       "from": "2026-01-01",
+       "to": "2026-12-31",
+       "cents": 12.954
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-12-31",
+       "cents": 13.5526
+      }
+     ],
+     "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/bhd",
+     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids."
+    },
+    {
+     "key": "versant-mpd",
+     "name": "Versant Power (Maine Public District)",
+     "periods": [
+      {
+       "from": "2026-01-01",
+       "to": "2026-12-31",
+       "cents": 14.876
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-12-31",
+       "cents": 15.3368
+      }
+     ],
+     "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/mpd-small",
+     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids."
+    }
+   ],
+   "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates",
+   "note": "Read once, by a script, from the Maine PUC's standard offer and delivery-rate pages on www1.maine.gov, the state's own copy of www.maine.gov (which answers scripts with 403). Nothing fetches Maine automatically; the links point at www.maine.gov.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": []
   }
  ],
  "notCollected": [
   "New Jersey",
   "New York",
   "New Hampshire",
-  "Maine",
   "Delaware"
  ]
 }
