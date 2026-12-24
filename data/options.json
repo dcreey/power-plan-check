@@ -3,66 +3,410 @@
   "checked": "2026-12-23",
   "states": {
     "TX": [
-      { "id": "tx-ceap", "kind": "help", "confirmed": true, "name": "Comprehensive Energy Assistance Program (CEAP)", "text": "Help paying electric bills for low-income households, run by local agencies for the Texas Department of Housing and Community Affairs. Find yours on its Help for Texans page.", "url": "https://www.tdhca.texas.gov/help-for-texans", "source": "https://www.tdhca.texas.gov/programs/community-affairs-division", "checked": "2026-12-23" },
-      { "id": "tx-liteup-ended", "kind": "note", "confirmed": true, "name": "The state discount (LITE-UP Texas) has ended", "text": "Texas's electricity discount for low-income households, LITE-UP Texas, paid from the System Benefit Fund, ran out of money in 2016; a 2017 bill didn't bring it back.", "url": "https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm", "source": "https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm", "checked": "2026-12-23" }
+      {
+        "id": "tx-ceap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Comprehensive Energy Assistance Program (CEAP)",
+        "text": "Help paying electric bills for low-income households, run by local agencies for the Texas Department of Housing and Community Affairs. Find yours on its Help for Texans page.",
+        "url": "https://www.tdhca.texas.gov/help-for-texans",
+        "source": "https://www.tdhca.texas.gov/programs/community-affairs-division",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "tx-liteup-ended",
+        "kind": "note",
+        "confirmed": true,
+        "name": "The state discount (LITE-UP Texas) has ended",
+        "text": "Texas's electricity discount for low-income households, LITE-UP Texas, paid from the System Benefit Fund, ran out of money in 2016; a 2017 bill didn't bring it back.",
+        "url": "https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm",
+        "source": "https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm",
+        "checked": "2026-12-23"
+      }
     ],
     "MA": [
-      { "id": "ma-discount-rate", "kind": "help", "confirmed": true, "name": "Your utility's discount rate", "text": "A discount on your electric bill if you get public benefits such as SNAP, MassHealth, fuel assistance or SSI (or through your Community Action Agency). From November 1, 2026 it's 25% to 92% depending on your income, household size and utility.", "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "checked": "2026-12-23" },
-      { "id": "ma-heap", "kind": "help", "confirmed": true, "name": "Home Energy Assistance Program (fuel assistance)", "text": "Help with winter heating costs for income-eligible households; applications open every October 1. Call 211 or apply through a local agency.", "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "checked": "2026-12-23" },
-      { "id": "ma-amp", "kind": "help", "confirmed": true, "name": "Arrearage management program", "text": "If you owe at least $300 that's 60 or more days past due, part of the past-due balance is forgiven each month you pay.", "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "checked": "2026-12-23" },
-      { "id": "ma-aggregation", "kind": "aggregation", "confirmed": true, "name": "Your town's program (municipal aggregation)", "text": "Many towns buy electricity in bulk for residents, usually for longer than basic service's 6 months. If your town has one you may already be in it; compare its price with basic service the same way.", "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "checked": "2026-12-23" },
-      { "id": "ma-budget", "kind": "rate", "confirmed": true, "name": "Budget billing", "text": "The same bill every month, settled up once a year. It doesn't lower the total. Open to everyone; ask your utility.", "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill", "checked": "2026-12-23" },
-      { "id": "ma-monthly-basic", "kind": "rate", "confirmed": true, "name": "Basic service priced monthly", "text": "Instead of the 6-month fixed basic service price, you can ask your utility for a price that changes every month.", "url": "https://www.mass.gov/info-details/basic-service-information-and-rates", "source": "https://www.mass.gov/info-details/basic-service-information-and-rates", "checked": "2026-12-23" }
+      {
+        "id": "ma-discount-rate",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Your utility's discount rate",
+        "text": "A discount on your electric bill if you get public benefits such as SNAP, MassHealth, fuel assistance or SSI (or through your Community Action Agency). From November 1, 2026 it's 25% to 92% depending on your income, household size and utility.",
+        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "checked": "2026-12-23",
+        "short": "your utility's discount rate"
+      },
+      {
+        "id": "ma-heap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Home Energy Assistance Program (fuel assistance)",
+        "text": "Help with winter heating costs for income-eligible households; applications open every October 1. Call 211 or apply through a local agency.",
+        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "ma-amp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Arrearage management program",
+        "text": "If you owe at least $300 that's 60 or more days past due, part of the past-due balance is forgiven each month you pay.",
+        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "ma-aggregation",
+        "kind": "aggregation",
+        "confirmed": true,
+        "name": "Your town's program (municipal aggregation)",
+        "text": "Many towns buy electricity in bulk for residents, usually for longer than basic service's 6 months. If your town has one you may already be in it; compare its price with basic service the same way.",
+        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "ma-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Budget billing",
+        "text": "The same bill every month, settled up once a year. It doesn't lower the total. Open to everyone; ask your utility.",
+        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "ma-monthly-basic",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Basic service priced monthly",
+        "text": "Instead of the 6-month fixed basic service price, you can ask your utility for a price that changes every month.",
+        "url": "https://www.mass.gov/info-details/basic-service-information-and-rates",
+        "source": "https://www.mass.gov/info-details/basic-service-information-and-rates",
+        "checked": "2026-12-23"
+      }
     ],
     "OH": [
-      { "id": "oh-pipp", "kind": "help", "confirmed": true, "name": "PIPP Plus (Percentage of Income Payment Plan)", "text": "If your household income is at or below 175% of the federal poverty level, you pay a share of your income (5%, or 10% in an all-electric home; at least $10) instead of the bill, and on-time payments wipe out part of what you owe. Households on PIPP Plus can't choose a supplier.", "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs", "source": "https://occ.ohio.gov/factsheet/pipp-plus", "checked": "2026-12-23", "blocksChoice": true },
-      { "id": "oh-heap", "kind": "help", "confirmed": true, "name": "Home Energy Assistance Program (HEAP)", "text": "Help with energy bills for lower-income households; listed with Ohio's other assistance programs.", "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs", "source": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs", "checked": "2026-12-23" },
-      { "id": "oh-aggregation", "kind": "aggregation", "confirmed": true, "name": "Your community's program (government aggregation)", "text": "Many Ohio communities buy power for residents; you can opt out. Compare its rate with the price to compare.", "url": "https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx", "source": "https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx", "checked": "2026-12-23" },
-      { "id": "oh-budget", "kind": "rate", "confirmed": true, "name": "Budget billing and payment plans", "text": "Ask your utility; the PUCO lists budget billing, payment plans and assistance on one page. Budget billing evens out the bills but doesn't lower the total.", "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs", "source": "https://puco.ohio.gov/news/puco-alerts-aep-ohio-customers-to-upcoming-price-changes", "checked": "2026-12-23" }
+      {
+        "id": "oh-pipp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "PIPP Plus (Percentage of Income Payment Plan)",
+        "text": "If your household income is at or below 175% of the federal poverty level, you pay a share of your income (5%, or 10% in an all-electric home; at least $10) instead of the bill, and on-time payments wipe out part of what you owe. Households on PIPP Plus can't choose a supplier.",
+        "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
+        "source": "https://occ.ohio.gov/factsheet/pipp-plus",
+        "checked": "2026-12-23",
+        "blocksChoice": true,
+        "sourceChoice": "https://puco.ohio.gov/utilities/electricity/resources/how-are-electric-generation-rates-set"
+      },
+      {
+        "id": "oh-heap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Home Energy Assistance Program (HEAP)",
+        "text": "Help with energy bills for lower-income households; listed with Ohio's other assistance programs.",
+        "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
+        "source": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "oh-aggregation",
+        "kind": "aggregation",
+        "confirmed": true,
+        "name": "Your community's program (government aggregation)",
+        "text": "Many Ohio communities buy power for residents; you can opt out. Compare its rate with the price to compare.",
+        "url": "https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx",
+        "source": "https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "oh-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Budget billing and payment plans",
+        "text": "Ask your utility; the PUCO lists budget billing, payment plans and assistance on one page. Budget billing evens out the bills but doesn't lower the total.",
+        "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
+        "source": "https://puco.ohio.gov/news/puco-alerts-aep-ohio-customers-to-upcoming-price-changes",
+        "checked": "2026-12-23"
+      }
     ],
     "PA": [
-      { "id": "pa-cap", "kind": "help", "confirmed": true, "name": "Your utility's Customer Assistance Program (CAP)", "text": "A lower monthly bill based on your household income, and it may reduce what you owe. The limit is generally 150% of the federal poverty guidelines; call your utility to see if you qualify.", "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/", "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/", "checked": "2026-12-23" },
-      { "id": "pa-liheap", "kind": "help", "confirmed": true, "name": "LIHEAP", "text": "Cash and crisis grants for home energy bills, from the Department of Human Services. Hotline 866-857-7095.", "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/", "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/", "checked": "2026-12-23" },
-      { "id": "pa-standard-offer", "kind": "rate", "confirmed": true, "name": "Standard Offer Program", "utilities": ["peco", "met-ed", "penn-power", "west-penn"], "saveFromPtcPct": 7, "text": "7% below the price to compare on the day you enroll, fixed for 12 months, and you can leave any time with no fee. Ask your utility; it assigns a supplier.", "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/", "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/", "checked": "2026-12-23" },
-      { "id": "pa-tou", "kind": "rate", "confirmed": true, "name": "Time-of-use rate", "utilities": ["duquesne", "peco", "ppl"], "text": "Cheaper power at night, dearer in the late afternoon and evening. It saves only if you can move use to the cheap hours.", "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/", "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/", "checked": "2026-12-23" },
-      { "id": "pa-budget", "kind": "rate", "confirmed": true, "name": "Budget billing", "text": "Any household can ask for the same bill every month (adjusted up to four times a year). It doesn't lower the total.", "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/", "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/", "checked": "2026-12-23" }
+      {
+        "id": "pa-cap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Your utility's Customer Assistance Program (CAP)",
+        "text": "A lower monthly bill based on your household income, and it may reduce what you owe. The limit is generally 150% of the federal poverty guidelines; call your utility to see if you qualify.",
+        "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "checked": "2026-12-23",
+        "short": "your utility's Customer Assistance Program (CAP)"
+      },
+      {
+        "id": "pa-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "LIHEAP",
+        "text": "Cash and crisis grants for home energy bills, from the Department of Human Services. Hotline 866-857-7095.",
+        "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "pa-standard-offer",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Standard Offer Program",
+        "utilities": [
+          "peco",
+          "met-ed",
+          "penn-power",
+          "west-penn"
+        ],
+        "saveFromPtcPct": 7,
+        "text": "7% below the price to compare on the day you enroll, fixed for 12 months, and you can leave any time with no fee. Ask your utility; it assigns a supplier.",
+        "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/",
+        "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "pa-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Time-of-use rate",
+        "utilities": [
+          "duquesne",
+          "peco",
+          "ppl"
+        ],
+        "text": "Cheaper power at night, dearer in the late afternoon and evening. It saves only if you can move use to the cheap hours.",
+        "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/",
+        "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "pa-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Budget billing",
+        "text": "Any household can ask for the same bill every month (adjusted up to four times a year). It doesn't lower the total.",
+        "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "checked": "2026-12-23"
+      }
     ],
     "IL": [
-      { "id": "il-liheap", "kind": "help", "confirmed": true, "name": "LIHEAP", "text": "Help with energy bills, through your county's agency. Hotline 877-411-9276.", "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "checked": "2026-12-23" },
-      { "id": "il-comed-lid", "kind": "help", "confirmed": true, "name": "ComEd's low-income discount", "utilities": ["comed"], "text": "A discount on your ComEd bill once you're approved for LIHEAP (since January 1, 2026).", "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "checked": "2026-12-23" },
-      { "id": "il-ameren-lid", "kind": "help", "confirmed": false, "utilities": ["ameren-il"], "name": "Ameren Illinois's low-income electric discount", "text": "DCEO's FAQ said Ameren Illinois electric discounts were projected for later in 2026; not confirmed as started.", "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "checked": "2026-12-23" },
-      { "id": "il-pipp", "kind": "help", "confirmed": false, "name": "Percentage of Income Payment Plan (PIPP)", "text": "DCEO's FAQ says PIPP wasn't accepting new applications from October 1, 2025 through August 15, 2026; whether it is open now wasn't confirmed.", "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html", "checked": "2026-12-23" },
-      { "id": "il-aggregation", "kind": "aggregation", "confirmed": true, "name": "Your town's program (municipal aggregation)", "text": "Many towns buy power for residents; you can opt out. In Ameren's area most programs cost more than Ameren's price (Citizens Utility Board, August 2026). Find your town's rate on Plug In Illinois's list and check it in \"Check an offer\".", "url": "https://plugin.illinois.gov/municipal-aggregation/municipal-aggregation-list.html", "source": "https://www.citizensutilityboard.org/blog/2026/08/26/cub-analysis-dont-assume-your-towns-municipal-aggregation-deal-will-save-you-money/", "checked": "2026-12-23" },
-      { "id": "il-comed-hourly", "kind": "rate", "confirmed": true, "utilities": ["comed"], "name": "ComEd Hourly Pricing", "text": "You pay the hourly market price instead of the fixed price to compare, plus a small monthly fee. It can save if you use less in the expensive hours, and cost more if you don't.", "url": "https://www.comed.com/SmartEnergy/InnovationTechnology/Pages/RateOptions.aspx", "source": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias", "checked": "2026-12-23" },
-      { "id": "il-ameren-rtp", "kind": "rate", "confirmed": true, "utilities": ["ameren-il"], "name": "Ameren Illinois hourly pricing (Rider RTP)", "text": "The hourly market price instead of the fixed price to compare. It can save if you use less in the expensive hours, and cost more if you don't.", "url": "https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf", "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf", "checked": "2026-12-23" },
-      { "id": "il-comed-budget", "kind": "rate", "confirmed": true, "utilities": ["comed"], "name": "Budget billing", "text": "The same amount every month. It doesn't lower the total.", "url": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias", "source": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias", "checked": "2026-12-23" }
+      {
+        "id": "il-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "LIHEAP",
+        "text": "Help with energy bills, through your county's agency. Hotline 877-411-9276.",
+        "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-comed-lid",
+        "kind": "help",
+        "confirmed": true,
+        "name": "ComEd's low-income discount",
+        "utilities": [
+          "comed"
+        ],
+        "text": "A discount on your ComEd bill once you're approved for LIHEAP (since January 1, 2026).",
+        "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-ameren-lid",
+        "kind": "help",
+        "confirmed": false,
+        "utilities": [
+          "ameren-il"
+        ],
+        "name": "Ameren Illinois's low-income electric discount",
+        "text": "DCEO's FAQ said Ameren Illinois electric discounts were projected for later in 2026; not confirmed as started.",
+        "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-pipp",
+        "kind": "help",
+        "confirmed": false,
+        "name": "Percentage of Income Payment Plan (PIPP)",
+        "text": "DCEO's FAQ says PIPP wasn't accepting new applications from October 1, 2025 through August 15, 2026; whether it is open now wasn't confirmed.",
+        "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-aggregation",
+        "kind": "aggregation",
+        "confirmed": true,
+        "name": "Your town's program (municipal aggregation)",
+        "text": "Many towns buy power for residents; you can opt out. Find your town's rate on Plug In Illinois's list and check it in \"Check an offer\".",
+        "url": "https://plugin.illinois.gov/municipal-aggregation/municipal-aggregation-list.html",
+        "source": "https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7101RSGAEmail15943RSGAAttachORMD%20Section%2020-110%20Report%202026.pdf",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-comed-hourly",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "comed"
+        ],
+        "name": "ComEd Hourly Pricing",
+        "text": "You pay the hourly market price instead of the fixed price to compare, plus a small monthly fee. It can save if you use less in the expensive hours, and cost more if you don't.",
+        "url": "https://www.comed.com/SmartEnergy/InnovationTechnology/Pages/RateOptions.aspx",
+        "source": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-ameren-rtp",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "ameren-il"
+        ],
+        "name": "Ameren Illinois hourly pricing (Rider RTP)",
+        "text": "The hourly market price instead of the fixed price to compare. It can save if you use less in the expensive hours, and cost more if you don't.",
+        "url": "https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf",
+        "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "il-comed-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "comed"
+        ],
+        "name": "Budget billing",
+        "text": "The same amount every month. It doesn't lower the total.",
+        "url": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias",
+        "source": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias",
+        "checked": "2026-12-23"
+      }
     ],
     "MD": [
-      { "id": "md-eusp", "kind": "help", "confirmed": true, "name": "Electric Universal Service Program (EUSP)", "text": "The state's electric bill grant for low-income households, once each July-to-June year, from the Office of Home Energy Programs. Apply online or call 1-800-332-6347.", "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/", "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/", "checked": "2026-12-23" },
-      { "id": "md-arrearage", "kind": "help", "confirmed": true, "name": "Arrearage Retirement Assistance", "text": "Up to $2,000 toward a past-due electric or gas bill of at least $300, generally once every five years.", "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/", "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/", "checked": "2026-12-23" },
-      { "id": "md-budget", "kind": "rate", "confirmed": true, "name": "Budget billing", "text": "Your utility can bill the same amount each month. It doesn't lower the total.", "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/", "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/", "checked": "2026-12-23" }
+      {
+        "id": "md-eusp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Electric Universal Service Program (EUSP)",
+        "text": "The state's electric bill grant for low-income households, once each July-to-June year, from the Office of Home Energy Programs. Apply online or call 1-800-332-6347.",
+        "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "md-arrearage",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Arrearage Retirement Assistance",
+        "text": "Up to $2,000 toward a past-due electric or gas bill of at least $300, generally once every five years.",
+        "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "checked": "2026-12-23"
+      },
+      {
+        "id": "md-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Budget billing",
+        "text": "Your utility can bill the same amount each month. It doesn't lower the total.",
+        "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "checked": "2026-12-23"
+      }
     ]
   },
   "priceJumps": {
     "common": [
-      { "states": ["OH", "PA", "MD", "IL"], "utilitiesNot": ["ameren-il", "pike"], "text": "Capacity, the price of power plants promising to be there at peak times, is part of the standard price. PJM, the grid these utilities are on, held its capacity auction for June 2025 to May 2026 at $269.92 per megawatt-day, up from $28.92 the year before: about nine times as much.", "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-base-residual-auction-report.pdf", "by": "PJM 2025/2026 auction report" }
+      {
+        "states": [
+          "OH",
+          "PA",
+          "MD",
+          "IL"
+        ],
+        "utilitiesNot": [
+          "ameren-il",
+          "pike"
+        ],
+        "text": "Capacity, the price of power plants promising to be there at peak times, is part of the standard price. PJM, the grid these utilities are on, held its capacity auction for June 2025 to May 2026 at $269.92 per megawatt-day, up from $28.92 the year before: about nine times as much.",
+        "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-base-residual-auction-report.pdf",
+        "by": "PJM 2025/2026 auction report"
+      }
     ],
     "MA": [
-      { "text": "Your utility buys basic service on the open market twice a year, each time half of a year's supply, and charges what it cost: it makes no profit on it. The price is fixed for 6 months, so a change arrives in one step every February and August.", "source": "https://www.mass.gov/info-details/basic-service-information-and-rates", "by": "Mass. DPU" },
-      { "text": "Winter costs more in New England: gas pipelines fill up with home heating, and in winter 2026 higher gas prices were the main driver of the region's power costs.", "source": "https://www.iso-ne.com/static-assets/documents/100037/a02_2026_07_21_mc_winter_2026_qmr_report.pdf", "by": "ISO New England, Winter 2026 markets report" }
+      {
+        "text": "Your utility buys basic service on the open market twice a year, each time half of a year's supply, and charges what it cost: it makes no profit on it. The price is fixed for 6 months, so a change arrives in one step every February and August.",
+        "source": "https://www.mass.gov/info-details/basic-service-information-and-rates",
+        "by": "Mass. DPU"
+      },
+      {
+        "text": "Winter costs more in New England: gas pipelines fill up with home heating, and in winter 2026 higher gas prices were the main driver of the region's power costs.",
+        "source": "https://www.iso-ne.com/static-assets/documents/100037/a02_2026_07_21_mc_winter_2026_qmr_report.pdf",
+        "by": "ISO New England, Winter 2026 markets report"
+      }
     ],
     "OH": [
-      { "text": "Your utility holds auctions where wholesale suppliers bid to supply its customers; by law it passes the cost along and earns no profit on it.", "source": "https://puco.ohio.gov/news/puco-alerts-aep-ohio-customers-to-upcoming-price-changes", "by": "PUCO" }
+      {
+        "text": "Ohio's utilities buy the power for the standard price in competitive wholesale auctions; the auction price is the main part of it, plus approved riders and fees.",
+        "source": "https://puco.ohio.gov/utilities/electricity/resources/how-are-electric-generation-rates-set",
+        "by": "PUCO"
+      },
+      {
+        "utilities": [
+          "aep-ohio"
+        ],
+        "text": "AEP Ohio must by law pass the auction cost along and earns no profit on it.",
+        "source": "https://puco.ohio.gov/news/puco-alerts-aep-ohio-customers-to-upcoming-price-changes",
+        "by": "PUCO, April 2025"
+      }
     ],
     "PA": [
-      { "text": "The price to compare is based on wholesale market prices, which the state commission doesn't directly control, and it changes on June 1 and December 1, so an increase arrives in one step.", "source": "https://www.puc.pa.gov/press-release/2026/puc-encourages-consumers-to-prepare-for-rising-winter-electric-costs-as-december-1-brings-price-changes-11132026", "by": "PA PUC, November 2026" }
+      {
+        "text": "The price to compare is based on wholesale market prices, which the state commission doesn't directly control.",
+        "source": "https://www.puc.pa.gov/press-release/2026/puc-encourages-consumers-to-prepare-for-rising-winter-electric-costs-as-december-1-brings-price-changes-11132026",
+        "by": "PA PUC, November 2026"
+      },
+      {
+        "text": "All the state's regulated utilities changed it on June 1, 2026 and again on December 1, 2026, so an increase arrives in one step.",
+        "source": "https://www.puc.pa.gov/press-release/2026/puc-alerts-consumers-to-june-1-electric-price-changes-and-higher-summer-energy-costs-5-20-26",
+        "by": "PA PUC, May 2026"
+      }
     ],
     "MD": [
-      { "text": "The standard offer is bought in four auctions over two years, a quarter of the supply each time, to smooth out swings. The utility earns a small administrative fee on it, not its usual profit. PJM's capacity cost is passed through in the supply price; Potomac Edison customers saw the 2025 increase from their October 2025 bills.", "source": "https://opc.maryland.gov/Portals/0/Files/Publications/Summer%202025%20Electric%20Rates%20Factsheet%206-12-25.pdf?ver=QCUNu6o6_wS67lPH7YZsVA%3D%3D", "by": "Maryland Office of People's Counsel, 2025" }
+      {
+        "text": "The standard offer is bought in four auctions over two years, a quarter of the supply each time, to smooth out swings. The utility earns a small administrative fee on it, not its usual profit. PJM's capacity cost is passed through in the supply price; Potomac Edison customers saw the 2025 increase from their October 2025 bills.",
+        "source": "https://opc.maryland.gov/Portals/0/Files/Publications/Summer%202025%20Electric%20Rates%20Factsheet%206-12-25.pdf?ver=QCUNu6o6_wS67lPH7YZsVA%3D%3D",
+        "by": "Maryland Office of People's Counsel, 2025"
+      }
     ],
     "IL": [
-      { "utilities": ["comed"], "text": "ComEd's price to compare is set for a season (now October 1, 2026 to May 31, 2027), and a monthly adjustment makes customers pay no more or less than what the power actually cost ComEd.", "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html", "by": "Plug In Illinois" },
-      { "utilities": ["ameren-il"], "text": "Ameren Illinois adjusts its price every month to match what the power actually cost.", "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf", "by": "Ameren Illinois Rider BGS" }
+      {
+        "utilities": [
+          "comed"
+        ],
+        "text": "ComEd's price to compare is set for a season (now October 1, 2026 to May 31, 2027), and a monthly adjustment makes customers pay no more or less than what the power actually cost ComEd.",
+        "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html",
+        "by": "Plug In Illinois"
+      },
+      {
+        "utilities": [
+          "ameren-il"
+        ],
+        "text": "Ameren Illinois adjusts its price every month to match what the power actually cost.",
+        "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf",
+        "by": "Ameren Illinois Rider BGS"
+      }
     ]
   }
 }

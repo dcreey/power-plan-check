@@ -43,7 +43,8 @@ test('may qualify for help: apply; Ohio adds that PIPP Plus households can\'t ch
   assert.match(s.text, /^You may qualify for PIPP Plus.*apply here\. On it you can't choose a supplier/);
   assert.ok(s.url.startsWith('https://'));
   const pa = G.nextStep({ ...ohBase, st: 'PA', util: 'ppl', utilName: 'PPL Electric', help: G.entries(opts, 'PA', 'ppl', 'help'), answers: { help: 'yes' } });
-  assert.match(pa.text, /Customer Assistance Program/);
+  assert.match(G.nextStep({ ...ohBase, answers: { contract: 'yes' }, calcWhere: 'at the end of the list below' }).text, /"Check an offer" at the end of the list below/);
+  assert.match(pa.text, /^You may qualify for your utility's Customer Assistance Program/);
   assert.doesNotMatch(pa.text, /can't choose/);
   // "Not sure" ranks below a contract question, above price advice.
   assert.equal(G.nextStep({ ...ohBase, answers: { help: 'unsure' } }).kind, 'help');
@@ -60,6 +61,16 @@ test('not on a contract: a fixed offer that clears the bar, else the standard pr
   assert.match(stay.text, /^The standard price is the best deal right now/);
   const oi = G.nextStep({ ...ohBase, answers: {}, best: { ...best, kind: 'only-if', headline: 'Only if you keep it the whole term' } });
   assert.match(oi.text, /only if you keep it the whole term/);
+});
+
+test('wants a price that can\'t change: name how long the standard price lasts and what a longer fixed price costs', () => {
+  const best = { name: 'X', save: 20, months: 12, kind: 'stay', headline: 'Stay' };
+  const s = G.nextStep({ ...ohBase, answers: { fixed: 'yes' }, best, fixedAlt: { name: 'AEP Energy, 10.35¢ 12 mo. fixed', save: -30, months: 12 } });
+  assert.equal(s.kind, 'stay-fixed');
+  assert.match(s.text, /fixed only until Dec 31, 2026\. For a price fixed longer, AEP Energy, 10\.35¢ 12 mo\. fixed would cost about \$30 more over 12 months/);
+  assert.equal(G.nextStep({ ...ohBase, answers: { fixed: 'no' }, best, fixedAlt: { name: 'A', save: -30, months: 12 } }).kind, 'stay');
+  const il = G.nextStep({ ...ohBase, st: 'IL', offersListed: false, shopAt: { name: 'Plug In Illinois', url: 'https://plugin.illinois.gov/' }, ptcAdjusts: true, ptcAbout: true, ptcEnds: 'May 31, 2027', answers: { fixed: 'yes' } });
+  assert.match(il.text, /about 11\.24¢ \(at your usage\) standard price.*for one with a price fixed longer.*set until May 31, 2027, plus a monthly adjustment/);
 });
 
 test('Pennsylvania: the Standard Offer where the utility has it; elsewhere shop on PAPowerSwitch', () => {
@@ -84,6 +95,7 @@ test('Texas: best plan vs month-to-month, the rollover, and "I don\'t need a fix
   assert.match(G.nextStep({ st: 'TX', answers: { contract: 'yes' }, help: [], tx }).text, /end date.*roll to a month-to-month price/);
   // Not answered and month to month is cheaper by the bar: the fixed plan, with the trade-off named.
   const un = G.nextStep({ st: 'TX', answers: {}, help: [], tx: cheapM });
+  assert.doesNotMatch(G.nextStep({ st: 'TX', answers: { fixed: 'yes' }, help: [], tx: cheapM }).text, /doesn't matter/);
   assert.match(un.text, /^Pick A · Simple 12: about \$1,800 a year with a fixed price\. M · Monthly \(month to month\) costs about \$150 a year less now, but its price can change any month/);
 });
 
