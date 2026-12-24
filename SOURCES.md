@@ -172,6 +172,14 @@ Antigravity's reports were leads; these are the documents each value was read in
 | DTE residential rate card, <https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf> | D1.11 and D1.13 plan descriptions, RIA and senior credits | Rates in effect as of February 6, 2025, before surcharges and taxes. |
 | Consumers Energy, Explanation of Unbundled Electricity Charges, January 2027, <https://www.consumersenergy.com/-/media/CE/Documents/rates/explanation-of-residential-electric-charges.pdf>; payment assistance, <https://www.consumersenergy.com/residential/account-and-billing/billing-and-payment/payment-assistance> | RSP, RSH, RPM plan hours; CARE, senior credit, SER | Public pages. |
 
+### Virginia
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| Va. Code §56-577 and §56-585.6, law.lis.virginia.gov | No residential choice for Dominion and Appalachian Power; PIPP from January 1, 2027 | Public statutes. |
+| Dominion Schedule 1G, <https://cdn-dominionenergy-prd-001.azureedge.net/-/media/content/rates-and-tariffs/pdfs/virginia/residential/schedule-1g.pdf> | Off-Peak Plan hours and conditions | Public tariff. |
+| VDSS PIPP page, <https://www.dss.virginia.gov/relief/pipp/> | Where to apply | Public page. |
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.

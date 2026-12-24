@@ -78,14 +78,14 @@ test('RI, A-16 delivery adds up to the Summary of Retail Delivery Rates totals: 
 test('no-choice states: the next step never suggests a supplier; help first when it may apply', () => {
   const G = require('../lib/guide.js');
   const opts = require('../data/options.json');
-  for (const [st, key] of [['MI', 'dte'], ['MI', 'consumers']]) {
+  for (const [st, key] of [['MI', 'dte'], ['MI', 'consumers'], ['VA', 'dominion-va'], ['VA', 'apco-va']]) {
     const base = { st, noChoice: true, util: key, utilName: key, help: G.entries(opts, st, key, 'help'), plans: G.entries(opts, st, key, 'rate'), useLess: 263 };
     for (const help of [null, 'no', 'unsure', 'yes']) {
       const s = G.nextStep({ ...base, answers: { help } });
       assert.ok(!/supplier contract|pick a supplier|offer/i.test(s.text.replace(/can't switch suppliers/, '')), `${st} ${help}: ${s.text}`);
       if (help === 'yes') assert.equal(s.kind, 'help');
     }
-    assert.equal(G.nextStep({ ...base, answers: {} }).kind, 'plan');
+    assert.equal(G.nextStep({ ...base, answers: {} }).kind, base.plans.length ? 'plan' : 'use-less');
   }
 });
 

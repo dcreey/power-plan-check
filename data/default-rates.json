@@ -560,6 +560,31 @@
    "note": "Read once, by a script, from the Maine PUC's standard offer and delivery-rate pages on www1.maine.gov, the state's own copy of www.maine.gov (which answers scripts with 403). Nothing fetches Maine automatically; the links point at www.maine.gov.",
    "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
    "antigravityWrong": []
+  },
+  {
+   "state": "VA",
+   "name": "Virginia",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "dominion-va",
+     "name": "Dominion Energy Virginia",
+     "periods": [],
+     "source": "https://www.dominionenergy.com/virginia/rates-and-tariffs/residential-rates"
+    },
+    {
+     "key": "apco-va",
+     "name": "Appalachian Power",
+     "periods": [],
+     "source": "https://www.appalachianpower.com/"
+    }
+   ],
+   "source": "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-577/",
+   "note": "No supplier choice for Dominion and Appalachian Power households (Va. Code §56-577(A)(3)(f), from July 1, 2026). The page gives a rough bill from EIA's state average price, not each utility's rates.",
+   "noChoiceWhy": "Since July 1, 2026 Virginia law says no residential customer of Dominion or Appalachian Power may buy electricity from a licensed supplier (Va. Code §56-577(A)(3)(f)).",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": []
   }
  ],
  "notCollected": [

@@ -524,6 +524,33 @@
         "source": "https://www.maine.gov/mpuc/consumer-assistance/programs",
         "checked": "2026-12-24"
       }
+    ],
+    "VA": [
+      {
+        "id": "va-pipp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Percentage of Income Payment Program (PIPP)",
+        "short": "Virginia's Percentage of Income Payment Program",
+        "text": "From January 1, 2027, Dominion and Appalachian Power customers with household income at or below 200% of the federal poverty guidelines can have their electric bill capped at 3% of income (5% if the home is heated with electricity). Run by the Department of Social Services: apply on CommonHelp or at your local social services office.",
+        "url": "https://www.dss.virginia.gov/relief/pipp/",
+        "source": "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-585.6/",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "va-dominion-1g",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "dominion-va"
+        ],
+        "name": "Off-Peak Plan (Schedule 1G)",
+        "short": "Dominion's Off-Peak Plan (Schedule 1G)",
+        "text": "Prices by time of day: highest on weekdays 3 to 6 p.m. from May through September (6 to 9 a.m. and 5 to 8 p.m. from October through April), lowest from midnight to 5 a.m. every day. It needs a smart meter, and if you leave within a year you can't rejoin a time-of-use plan at that home for a year. It pays if you can move laundry, dishwashing or car charging out of the peak hours.",
+        "url": "https://cdn-dominionenergy-prd-001.azureedge.net/-/media/content/rates-and-tariffs/pdfs/virginia/residential/schedule-1g.pdf",
+        "source": "https://cdn-dominionenergy-prd-001.azureedge.net/-/media/content/rates-and-tariffs/pdfs/virginia/residential/schedule-1g.pdf",
+        "checked": "2026-12-24"
+      }
     ]
   },
   "priceJumps": {

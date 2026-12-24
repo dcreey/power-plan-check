@@ -85,6 +85,12 @@
       where: 'DTE Energy and Consumers Energy serve most Michigan homes. Co-ops, city utilities and the smaller utilities set their own rates.',
       src: [['MCL 460.10a (the 10% cap)', 'https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-460-10A'], ['MPSC: choice program fully subscribed in 2025', 'https://www.michigan.gov/mpsc/commission/news-releases/2026/02/02/states-electric-choice-program-remains-fully-subscribed-in-2025']],
     },
+    VA: {
+      none: 'Not listed: a co-op or a town utility',
+      text: 'Since July 1, 2026 Virginia law says no residential customer of Dominion Energy or Appalachian Power may buy electricity from a licensed supplier. Households buy from their utility, at the rates the State Corporation Commission approves.',
+      where: 'Dominion Energy Virginia and Appalachian Power serve most Virginia homes. Co-ops and town utilities set their own rates.',
+      src: [['Va. Code §56-577(A)(3)(f)', 'https://law.lis.virginia.gov/vacode/title56/chapter23/section56-577/']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -144,9 +150,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, ME: 30.34, MI: 21.95 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, ME: 30.34, MI: 21.95, VA: 17.09 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', ME: 'Maine', MI: 'Michigan' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', ME: 'Maine', MI: 'Michigan', VA: 'Virginia' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -355,7 +361,7 @@
   // Calculator states whose official offer list can't be read politely (blocked or no feed): link out instead (DECISIONS 46).
   const NOLIST = new Set(['ME']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
-  const NOCHOICE = new Set(['MI']);
+  const NOCHOICE = new Set(['MI', 'VA']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
   const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
