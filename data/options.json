@@ -559,7 +559,7 @@
         "confirmed": true,
         "name": "Low Income Discount Rate",
         "short": "Connecticut's Low Income Discount Rate",
-        "text": "A discount on the electric bill for low-income customers with a financial hardship designation on their account: Eversource has five tiers, 5% to 50% off; UI has two, 10% or 50%. Call Eversource (800-286-2828) or UI (800-722-5584) to see if you qualify.",
+        "text": "A discount on the electric bill for low-income customers with a financial hardship designation on their account: Eversource has five tiers, 5% to 50% off. The state's Heating Help page lists UI with two (10% or 50%); ask UI which applies. Call Eversource (800-286-2828) or UI (800-722-5584) to see if you qualify.",
         "url": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
         "source": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
         "checked": "2026-12-24"
@@ -592,7 +592,7 @@
         "confirmed": true,
         "name": "Universal Service Fund (USF)",
         "short": "New Jersey's Universal Service Fund",
-        "text": "Monthly credits on electric and gas bills, based on how much of your income goes to energy: at least $20 a month, at most $200 for gas and electric together. Overdue balances of $60 or more can be forgiven through Fresh Start. For a household of one, income up to $51,273 (December 2026 limits).",
+        "text": "Monthly credits on electric and gas bills, based on how much of your income goes to energy: at least $20 a month, at most $200 for gas and electric together. Overdue balances of $60 or more can be forgiven through Fresh Start. For a household of one, income up to $51,273 (as listed on December 24, 2026).",
         "url": "https://www.nj.gov/bpu/assistance/programs/",
         "source": "https://www.nj.gov/bpu/assistance/programs/",
         "checked": "2026-12-24"

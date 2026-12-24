@@ -626,9 +626,7 @@
    "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
    "note": "From the Office of Consumer Counsel's consumer alert of November 18, 2026. Delivery isn't collected: Eversource's robots.txt disallows its /docs/ tariffs and UI's site refuses scripts.",
    "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
-   "antigravityWrong": [
-    "It said UI expanded its Low-Income Discount Rate to five tiers along with Eversource; the state's Heating Help page says UI still has two tiers (10% or 50%) and only Eversource has five (5% to 50%)."
-   ]
+   "antigravityWrong": []
   },
   {
    "state": "NJ",
