@@ -37,17 +37,18 @@ async function main() {
   for (const [key, co] of Object.entries(data.companies)) {
     const items = [...(co.fixed || []), ...(co.perKwh || []), ...(co.pct || [])];
     const missing = [];
+    let byHand = 0;
     for (const it of items) {
       const src = co.sources[it.src || 0];
       // Statutory amounts on sites that ask not to be read by scripts change only by law: checked by a person.
-      if (NOFETCH.some((h) => src.includes(h))) continue;
+      if (NOFETCH.some((h) => src.includes(h))) { byHand++; continue; }
       try {
         const t = await text(src, cache);
         if (!t.includes(it.p)) missing.push(`${it.name} (${it.p})`);
       } catch (e) { missing.push(`${it.name}: ${e.message}`); }
     }
     if (missing.length) { bad++; console.log(`${key}: not found in the source: ${missing.join('; ')}`); }
-    else console.log(`${key}: ${items.length} values found`);
+    else console.log(`${key}: ${items.length - byHand} values found${byHand ? `, ${byHand} to check by hand` : ''}`);
   }
   for (const s of stale(data, new Date())) console.log(`${s.key}: ${s.why}`);
   if (bad) { console.log(`${bad} companies need a look.`); process.exitCode = 1; }
