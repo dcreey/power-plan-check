@@ -6,6 +6,11 @@ The data is plain JSON. To price a plan for a household, add up 12 monthly bills
 bill(kWh) = base + energy(kWh) + delivery.monthly + kWh × delivery.perKwh / 100 − credits that apply at that kWh + minimum-usage fees that apply.
 Money is in dollars; energy and delivery prices are in cents per kWh. A credit { amount, min, max } applies when min ≤ kWh ≤ max.
 
+## Pages
+
+- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage. `?st=TX` (also MA, OH, IL, PA, MD) picks a state; see Notes for the other parameters.
+- [Sitemap](https://power-plans.usefulailab.org/sitemap.xml): the home page and every state's view.
+
 ## Data
 
 - [Texas plans](data/texas-plans.json): every English plan on Power to Choose; `terms` read from its Electricity Facts Label (EFL), `check` shows they reproduce the EFL's own averages at 500/1,000/2,000 kWh; `tdu` holds each delivery area's current charges. Plans without `terms` couldn't be read (`parseError`).
