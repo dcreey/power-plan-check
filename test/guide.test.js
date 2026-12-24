@@ -82,6 +82,9 @@ test('Texas: best plan vs month-to-month, the rollover, and "I don\'t need a fix
   assert.equal(G.nextStep({ st: 'TX', answers: { fixed: 'no' }, help: [], tx: cheapM }).kind, 'month-to-month');
   assert.equal(G.nextStep({ st: 'TX', answers: { fixed: 'yes' }, help: [], tx: cheapM }).kind, 'fixed-saves');
   assert.match(G.nextStep({ st: 'TX', answers: { contract: 'yes' }, help: [], tx }).text, /end date.*roll to a month-to-month price/);
+  // Not answered and month to month is cheaper by the bar: the fixed plan, with the trade-off named.
+  const un = G.nextStep({ st: 'TX', answers: {}, help: [], tx: cheapM });
+  assert.match(un.text, /^Pick A · Simple 12: about \$1,800 a year with a fixed price\. M · Monthly \(month to month\) costs about \$150 a year less now, but its price can change any month/);
 });
 
 test('options data: every shown entry has an official https source and a checked date; unconfirmed ones never show', () => {

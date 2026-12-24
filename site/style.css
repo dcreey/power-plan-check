@@ -109,3 +109,20 @@ h2 { margin-top: 28px; }
 [hidden] { display: none !important; }
 @media (max-width: 760px) { .answer { grid-template-columns: 1fr; } h1 { font-size: 22px; } .inputs label { flex: 1 1 45%; } .inputs select { max-width: none; width: 100%; } }
 .scroll-x { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* What can I change? */
+.guide { margin: 12px 0; font-size: 15px; }
+.guide h2 { margin-top: 18px; }
+.guide .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.guide .two p { margin: 4px 0; }
+.guide .qs { display: grid; gap: 6px; margin: 8px 0; }
+.guide fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 6px 12px; min-width: 0; }
+.guide legend { font-weight: 600; font-size: 14px; padding: 0 4px; }
+.guide fieldset label.inline { margin-right: 12px; font-size: 14px; }
+.guide fieldset .note { display: block; }
+.guide ul.options { padding-left: 18px; margin: 4px 0; }
+.guide ul.options li { margin: 6px 0; overflow-wrap: anywhere; }
+.guide b.save { color: var(--accent); }
+.guide b.cost { color: var(--bad); }
+.guide .card.next { border-color: var(--accent); font-size: 15px; margin: 10px 0; }
+@media (max-width: 760px) { .guide .two { grid-template-columns: 1fr; } }

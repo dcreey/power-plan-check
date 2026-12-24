@@ -95,6 +95,32 @@ Each value is in the file with the text as printed and its source; `tools/check-
 
 Not used: the Antigravity research in `docs/delivery-costs.md` (unverified) except as a map to these sources; ComEd, Ameren Illinois, Citizens', Pike, UGI, Wellsboro, BGE, Pepco, Delmarva.
 
+## What can I change? (data/options.json and the guide, read December 23, 2026)
+
+Each program, town program and optional rate is in `data/options.json` with its source and checked date; only `confirmed: true` entries appear on the page. Eligibility limits and amounts are shown only where the source states them.
+
+| Source | Used for |
+| --- | --- |
+| Mass.gov (DPU Consumer Division), [Help paying your utility bill](https://www.mass.gov/info-details/help-paying-your-utility-bill) | Discount rate (benefit programs that qualify; six tiers from November 1, 2026; electric discounts 25%–92%), HEAP, arrearage management ($300, 60 days), budget billing, municipal aggregation |
+| Mass. DPU, [Basic service information and rates](https://www.mass.gov/info-details/basic-service-information-and-rates) | Basic service bought on the open market twice a year, half a year's supply each time; 6-month fixed price; monthly pricing option; "does not make any profit" |
+| ISO New England, [Winter 2026 Quarterly Markets Report](https://www.iso-ne.com/static-assets/documents/100037/a02_2026_07_21_mc_winter_2026_qmr_report.pdf) | Pipelines constrained in winter, driven by residential heating; higher gas prices the main driver of winter energy costs |
+| PJM, [2025/2026 Base Residual Auction report](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-base-residual-auction-report.pdf) | RTO capacity price $269.92/MW-day for 2025/26 vs $28.92 for 2024/25 (9.3 times); the COMED, ATSI, DAY, DEOK, PPL and other zones are in it. Not applied to Ameren Illinois (not in PJM), Massachusetts, Texas or Pike County |
+| PUCO, [AEP Ohio price change release](https://puco.ohio.gov/news/puco-alerts-aep-ohio-customers-to-upcoming-price-changes) (April 30, 2025) | Utility auctions; by law the cost is passed along with no profit; budget billing and assistance at PUCO's assistance page |
+| PUCO, [Utility assistance programs](https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs) | PIPP Plus (past-due balance and the rest of the bill forgiven with on-time payments), HEAP |
+| Ohio Consumers' Counsel, [PIPP Plus fact sheet](https://occ.ohio.gov/factsheet/pipp-plus) | 175% of the federal poverty level; 5% of income, 10% in all-electric homes, $10 minimum |
+| PA PUC, [Utility assistance programs](https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/) | CAP (150% of federal poverty guidelines, call the utility), LIHEAP (hotline), budget billing (up to four adjustments a year) |
+| PA PUC, [December 1, 2026 price change release](https://www.puc.pa.gov/press-release/2026/puc-encourages-consumers-to-prepare-for-rising-winter-electric-costs-as-december-1-brings-price-changes-11132026) | Price to compare based on wholesale market rates "not directly controlled by the Commission"; December 1 change |
+| PAPowerSwitch (PA PUC), [Standard Offer Program](https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/) and [Time of use](https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/) | 7% below the price to compare at enrollment, 12 months, no cancellation fee, PECO, Met-Ed, Penn Power and West Penn only; time-of-use at Duquesne, PECO and PPL |
+| Illinois DCEO, [Utility bill assistance FAQ](https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html) | LIHEAP (hotline), ComEd low-income discount from January 1, 2026 for LIHEAP-approved customers; PIPP closed to new applications October 1, 2025 to August 15, 2026 (status now unconfirmed, not shown); Ameren electric discount "projected" (not shown) |
+| Plug In Illinois, [ComEd price to compare](https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html) | 10.103¢ October 1, 2026 to May 31, 2027; the monthly adjustment makes customers pay "no more or less than ComEd's actual cost" |
+| ComEd, [rates booklet](https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias) (2023) and [rate options](https://www.comed.com/SmartEnergy/InnovationTechnology/Pages/RateOptions.aspx) | Hourly Pricing (hourly market price, small monthly fee) and budget billing |
+| Maryland DHS, [About energy assistance](https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/) | EUSP (OHEP's electric grant, once per July–June year; apply online or 1-800-332-6347), Arrearage Retirement (up to $2,000, bill at least $300, once in five years), budget billing |
+| Maryland Office of People's Counsel, [Summer 2025 electric rates guide](https://opc.maryland.gov/Portals/0/Files/Publications/Summer%202025%20Electric%20Rates%20Factsheet%206-12-25.pdf?ver=QCUNu6o6_wS67lPH7YZsVA%3D%3D) | Standard offer bought in four auctions over two years (25% each); utilities earn a small administrative fee, not their usual return; PJM capacity passed through; Potomac Edison's increase from October 2025 bills |
+| TDHCA, [Community Affairs](https://www.tdhca.texas.gov/programs/community-affairs-division) | CEAP, through local agencies; Help for Texans page |
+| Texas Senate Research Center, [SB 1976 bill analysis (2017)](https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm) | LITE-UP Texas's System Benefit Fund ran out by September 1, 2016; the bill didn't reinstate it |
+
+Not used: National Grid's discount-rate page (blocked automated reading; the mass.gov table covers it); PUCO's other release pages (404 to automated tools); a "no profit" statement for Pennsylvania's price to compare (none found on an official page, so the site doesn't say it); Maryland and Pennsylvania town aggregation (not confirmed); Texas level or average payment plans; the Illinois PIPP's current status; Ameren Illinois's low-income electric discount.
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.
