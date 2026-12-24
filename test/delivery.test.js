@@ -53,5 +53,8 @@ test('every company is one the site covers, with sources, an effective date, and
 
 test('delivery charges are current: none past its next scheduled change (+14 days), file checked within 12 months', () => {
   assert.deepEqual(stale(dr, new Date()), [], 'Run node tools/check-delivery.js, read the new tariff sheets, update data/delivery-rates.json');
-  assert.equal(stale(dr, new Date('2027-01-20T00:00:00Z')).length, Object.keys(dr.companies).length);
+  const last = Object.values(dr.companies).map((c) => c.nextChange).sort().pop();
+  const after = new Date(Date.parse(last + 'T00:00:00Z') + 15 * 864e5);
+  const keys = stale(dr, after).map((x) => x.key);
+  for (const k of Object.keys(dr.companies)) assert.ok(keys.includes(k), k);
 });
