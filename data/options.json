@@ -357,6 +357,19 @@
         "source": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
         "checked": "2026-12-24"
       }
+    ],
+    "RI": [
+      {
+        "id": "ri-a60",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Low Income Rate (A-60)",
+        "short": "the A-60 low-income discount",
+        "text": "25% off the bill for households found eligible for LIHEAP, on SNAP or getting SSI; 30% for households on Medicaid, Rhode Island Works or General Public Assistance. It covers a supplier's charges too when they're on RI Energy's bill. Once you're in one of these programs, ask RI Energy for the A-60 rate.",
+        "url": "https://www.rienergy.com/site/ways-to-save/rates-and-shopping/service-rates/residential-service-rates",
+        "source": "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/2026-08/Tariff%20No.%202283%20-%20Electric%20A-60%20Service%20Tariff%20-%20Effective%2009-01-2026.pdf",
+        "checked": "2026-12-24"
+      }
     ]
   },
   "priceJumps": {
@@ -447,6 +460,13 @@
         "text": "Pepco buys Standard Offer Service power in laddered auctions and resets the price every June 1, with a summer (June to October) and a winter (November to May) price. For July 2026 to May 2027 the residential generation price rose 9.5% to 11.9% over the year before; the rates include an adjustment for PJM's 2026/2027 capacity auction.",
         "source": "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf",
         "by": "Pepco SOS compliance filing, Formal Case 1017, May 27, 2026"
+      }
+    ],
+    "RI": [
+      {
+        "text": "Last Resort Service has one residential price for each six-month period, set every April 1 and October 1. For October 2026 to March 2027 it's 17.029¢, including 1.604¢ for the state's renewable energy standard.",
+        "source": "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf",
+        "by": "RI Energy, Summary of Rates, Last Resort Service"
       }
     ]
   }

@@ -48,3 +48,29 @@ test('percentage taxes: on supply + delivery, or only on the kWh above a thresho
   near(C.monthBill(co, 1000, [{ pct: 4 }], { supply: 150 }).taxes, (10 + 100 + 150) * 0.04, 1e-9);
   near(C.monthBill(co, 1000, [{ pct: 5.5, aboveKwh: 750 }], { supply: 150 }).taxes, 260 * 0.055 * 0.25, 1e-9);
 });
+
+test('RI, Empower RI page: Last Resort Service row, every offer, fees only where the supplier says', () => {
+  const { parse } = require('../tools/fetch-ri.js');
+  const p = parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures/empower-ri-rate-card.html'), 'utf8'));
+  assert.equal(p.lrs.cents, 17.029);
+  assert.equal(p.offers.length, 9);
+  const archer = p.offers.find((o) => o.cents === 15.319);
+  assert.equal(archer.earlyTermination, '$50.00');
+  assert.equal(p.offers.find((o) => o.cents === 14.22).earlyTermination, 'none');
+  const think = p.offers.find((o) => o.cents === 14);
+  assert.ok(think.etfUnknown && think.earlyTermination === 'not listed');
+  assert.ok(p.offers.find((o) => o.cents === 15.29).newCustomerOnly);
+});
+
+test('RI, the committed offers and default rate agree with Empower RI\'s Last Resort Service row', () => {
+  const ri = require('../data/ri-offers.json').utilities[0];
+  const r = rate(util('RI', 'rie'), ri.lastResortCents ? '2027-01-15' : '');
+  assert.equal(r.cents, ri.lastResortCents, 'Empower RI shows a new Last Resort Service price: update default-rates.json');
+});
+
+test('RI, A-16 delivery adds up to the Summary of Retail Delivery Rates totals: $11.25 + 13.774¢; 4% gross earnings tax', () => {
+  const co = dr.companies.rie;
+  const b = C.monthBill(co, 567, dr.states.RI.taxes, { supply: 567 * 0.17029 });
+  near(b.delivery, 11.25 + 5.67 * 13.774, 0.005); // $89.35
+  near(b.taxes, (b.delivery + 567 * 0.17029) * 0.04, 0.005);
+});

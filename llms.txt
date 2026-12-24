@@ -8,16 +8,17 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 
 ## Pages
 
-- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage. `?st=TX` (also MA, OH, IL, PA, MD, DC) picks a state; see Notes for the other parameters.
+- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage. `?st=TX` (also MA, OH, IL, PA, MD, DC, RI) picks a state; see Notes for the other parameters.
 - [Sitemap](https://power-plans.usefulailab.org/sitemap.xml): the home page and every state's view.
 
 ## Data
 
 - [Texas plans](data/texas-plans.json): every English plan on Power to Choose; `terms` read from its Electricity Facts Label (EFL), `check` shows they reproduce the EFL's own averages at 500/1,000/2,000 kWh; `tdu` holds each delivery area's current charges. Plans without `terms` couldn't be read (`parseError`).
 - [Delivery rates](data/delivery-rates.json): delivery charges per delivery company outside Texas (residential tariff: fixed $ a month, ¢ per kWh, percentage riders) and statewide taxes, each value read in the tariff named, with effective date and next scheduled change; `status: partial` names what's missing. Month's delivery = Σ fixed + kWh × Σ perKwh / 100 + percentage riders (of: base → on the base charges; all → on all delivery charges). A perKwh charge may come in blocks (tiers, upTo = top of the block) and only in some calendar months (months). A tax is per kWh (cents, or tiers) or a percentage of supply + delivery (pct; aboveKwh: only on the share for the kWh above it).
-- [Default rates](data/default-rates.json): utilities' standard supply rates ("price to compare") in Massachusetts, Pennsylvania, Ohio, Illinois, Maryland and the District of Columbia, with source and period. A price in blocks has tiers ({ from, to, cents }). `antigravityWrong` lists claims from the AI research a state started from that the sources contradicted.
+- [Default rates](data/default-rates.json): utilities' standard supply rates ("price to compare") in Massachusetts, Pennsylvania, Ohio, Illinois, Maryland, the District of Columbia and Rhode Island, with source and period. A price in blocks has tiers ({ from, to, cents }). `antigravityWrong` lists claims from the AI research a state started from that the sources contradicted.
 - [Massachusetts offers](data/ma-offers.json): supplier offers per utility from energyswitchma.gov, with basic service rates.
 - [District of Columbia offers](data/dc-offers.json): every current residential offer on DC Power Connect (the Public Service Commission's JSON service), with its cancellation fee from the offer's fee list ("not listed" when it couldn't be read), in the Massachusetts file's shape.
+- [Rhode Island offers](data/ri-offers.json): every residential offer on Empower RI (the Division of Public Utilities and Carriers' rate board), with Rhode Island Energy's Last Resort Service price as listed there; a cancellation fee only where the supplier's note states it.
 - [Ohio offers](data/oh-offers.json): every residential supplier offer per utility from PUCO's Apples to Apples charts (rate, fixed or variable, term, introductory months, monthly fee, cancellation fee, promotions), with each chart's price to compare.
 - [Illinois price history](data/il-ptc-history.json): ComEd and Ameren price to compare and monthly Purchased Electricity Adjustment since January 2017, from Plug In Illinois.
 - [Illinois Attorney General actions](data/il-enforcement.json): settlements, consent judgments and pending lawsuits against electricity suppliers, each with its press release.

@@ -67,6 +67,12 @@
       where: 'All of the District is Pepco\'s area. Offers are listed on DC Power Connect, the Public Service Commission\'s site.',
       src: [['D.C. Code §34-1502 (customer choice)', 'https://code.dccouncil.gov/us/dc/council/code/sections/34-1502'], ['DC Power Connect', 'https://dcpowerconnect.com/']],
     },
+    RI: {
+      none: 'Not listed: a town or district utility',
+      text: 'Empower RI, the state\'s rate board, lists offers for Rhode Island Energy customers. If a municipal utility district delivers your electricity instead, these offers and Last Resort Service don\'t apply: ask your utility about its rates.',
+      where: 'Rhode Island Energy delivers electricity to almost all of the state. A town can also buy power for its residents (municipal aggregation; if it enrolls everyone, you can opt out): compare its price with Last Resort Service the same way.',
+      src: [['Empower RI (Division of Public Utilities and Carriers)', 'https://www.ri.gov/app/dpuc/empowerri'], ['R.I. Gen. Laws ch. 39-26.7 (supplier customers\' rights)', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/INDEX.htm'], ['§39-3-1.2 (town aggregation)', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-3/39-3-1.2.htm']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -107,6 +113,11 @@
       text: 'Every customer can switch to a supplier and go back to Standard Offer Service without restrictions. Pepco makes a switch, either way, within 3 business days of the request. You can cancel a new supplier contract within 3 business days (from signing, the recorded verification, the online acceptance, or receiving the written contract). No rule caps a supplier\'s cancellation fee: the contract must state it.',
       src: [['15 DCMR §4105.5 and Chapter 41', 'https://dcpsc.org/getattachment/Orders-and-Regulations/Orders-Rules-and-Regulations/District-of-Columbia-Municipal-Regulations-Title-1/15-41-Compiled-(1).pdf.aspx?lang=en-US'], ['15 DCMR §§327.15, 327.35 (Chapter 3)', 'https://dcpsc.org/getattachment/Orders-and-Regulations/Orders-Rules-and-Regulations/District-of-Columbia-Municipal-Regulations-Title-1/15-3-Compiled-(3).pdf.aspx?lang=en-US']],
     },
+    RI: {
+      short: 'A switch, either way, happens by the next billing cycle; a cancellation fee can\'t be more than $50 (or twice an average month\'s bill, if less), and contracts can\'t renew automatically.',
+      text: 'Rhode Island Energy must move you to a supplier, or back to Last Resort Service, by the next billing cycle after the request. A supplier can\'t charge a household more than $50 to leave early, or twice the estimated average monthly bill if that\'s less (moving within the state isn\'t leaving), and since August 2019 a supplier can\'t renew a household\'s contract automatically.',
+      src: [['R.I. Gen. Laws §39-26.7-5', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/39-26.7-5.htm'], ['§39-26.7-6', 'https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.7/39-26.7-6.htm']],
+    },
   };
   const oftenHtml = (st) => OFTEN[st] ? `${OFTEN[st].text} <span class="note">Sources: ${OFTEN[st].src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</span>` : '';
   // On average, switchers pay more (the states that measure it).
@@ -116,9 +127,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -268,7 +279,7 @@
   const kicker = (t) => `<p class="kicker">${t}</p>`;
   function switchText(st, extra) {
     if (st === 'TX') return 'In most of Texas you must pick a supplier (a retail electric provider); there\'s no utility price to fall back on. So the question is which plan, and when. On a fixed contract, leaving early usually costs its cancellation fee: check your end date (on your bill) and switch near it. If you do nothing when it ends, you move to a month-to-month price that\'s usually higher. ' + OFTEN.TX.short;
-    const agg = { MA: ' Your town may also run a town program (municipal aggregation); compare its price the same way.', OH: ' Your community may run a government aggregation program; compare its price the same way.', IL: ' Your town may run a municipal aggregation program; compare its rate with the calculator.' }[st] || '';
+    const agg = { MA: ' Your town may also run a town program (municipal aggregation); compare its price the same way.', OH: ' Your community may run a government aggregation program; compare its price the same way.', IL: ' Your town may run a municipal aggregation program; compare its rate with the calculator.', RI: ' Your town may run a municipal aggregation program; compare its price the same way.' }[st] || '';
     return `You can keep the utility's standard price or buy from a supplier, and on average people who switch pay more. Switching makes sense only when a <b>fixed</b> price is below the price to compare for the <b>whole term</b>, with no or a low cancellation fee, and you check again before it ends: many offers then renew at a higher variable price.${agg}${OFTEN[st] ? ' ' + OFTEN[st].short : ''}${view.area === 'ameren-il' ? ' ' + OFTEN.IL.ameren : ''} <span class="note">${LOSSES[st] || 'Massachusetts and Illinois, which measure it, find switchers pay more on average.'}${extra ? ' ' + extra : ''}</span>`;
   }
   const plain = (h) => String(h).replace(/<[^>]+>/g, '');
@@ -306,17 +317,19 @@
     PA: 'Co-ops and borough or city utilities have no choice of supplier.',
     MD: '',
     DC: '',
+    RI: 'A town or district utility other than RI Energy has no choice of supplier.',
   };
   const QS = (st) => [
     ['contract', st === 'TX' ? 'Are you on a fixed-price contract now?' : 'Are you on a supplier contract now?', [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], st === 'TX' ? 'Your bill shows the plan and when it ends.' : 'Check the supply section of your bill: another company\'s name there means you are.'],
     ['fixed', 'Do you want a price that can\'t change?', [['yes', 'Yes'], ['no', 'Doesn\'t matter']], ''],
     ['help', 'Is your household income low enough that you might get help with the bill?', [['yes', 'Maybe yes'], ['no', 'No'], ['unsure', 'Not sure']], 'We don\'t ask your income. The programs and their limits are linked below.'],
   ];
-  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service' };
+  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service' };
   // States whose offer list is collected in the ma-offers.json shape ({ utilities: [{ utility, offers: [...] }] }).
   const OFFER_SRC = {
     MA: { file: 'ma-offers.json', site: 'energyswitchma.gov', url: 'https://www.energyswitchma.gov/', by: 'Massachusetts DOER', reset: 'Basic service changes every February and August.', listNote: 'Town programs (municipal aggregation) vary by town and aren\'t shown; check your town\'s.', caveats: ['Town programs (municipal aggregation) vary by town and aren\'t included.'] },
     DC: { file: 'dc-offers.json', site: 'DC Power Connect', url: 'https://search.dcpowerconnect.com/search-offers', by: 'DC Public Service Commission', reset: 'Pepco\'s Standard Offer Service price resets every June 1 (summer and winter prices).', listNote: 'Cancellation fees are as each offer lists them on DC Power Connect; read the contract before signing.', caveats: ['Pepco\'s Procurement Cost Adjustment, a small true-up on Standard Offer Service bills, isn\'t included in its price (see the note).'] },
+    RI: { file: 'ri-offers.json', site: 'Empower RI', url: 'https://www.ri.gov/app/dpuc/empowerri/rate_card', by: 'Rhode Island Division of Public Utilities and Carriers', reset: 'Last Resort Service resets every April 1 and October 1.', listNote: 'Empower RI lists fixed offers of 3 months or longer. A cancellation fee is shown only where the supplier\'s note states it; Rhode Island caps it at $50.', caveats: ['Town community electricity programs (aggregation) vary by town and aren\'t included.'] },
   };
   // States where offers aren't collected: the standard price, and an offer typed into "Check an offer".
   const CALC = new Set(['PA', 'MD']);
@@ -628,7 +641,7 @@
     const modelBlocks = [];
     // The selected offer and its verdict (DECISIONS 44). sel: { name, cents, fee } for the bill breakdown.
     const resets = st === 'IL' && latest ? `${util.name}'s price to compare is posted for ${latest.from} to ${latest.to}, and a monthly adjustment is added after the fact.` : resetText(util, term);
-    const aggNote = { MA: 'Your town may run a town program (municipal aggregation); compare its price the same way.', OH: 'Your community may run a government aggregation program; compare its price the same way.', IL: 'Your town may run a municipal aggregation program; compare its rate with the calculator.' }[st] || '';
+    const aggNote = { MA: 'Your town may run a town program (municipal aggregation); compare its price the same way.', OH: 'Your community may run a government aggregation program; compare its price the same way.', IL: 'Your town may run a municipal aggregation program; compare its rate with the calculator.', RI: 'Your town may run a municipal aggregation program; compare its price the same way.' }[st] || '';
     const stayName = `${util.name}'s ${term}`;
     let v = null, sel = null, selLine = '';
     let stepBest = null, greenOpt = null, fixedTop = null; // for the guide: the selected offer's verdict, the cheapest 100% renewable offer

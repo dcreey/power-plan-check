@@ -441,6 +441,33 @@
     "It called the 0.316¢ Procurement Cost Adjustment confirmed, from the PSC's bill calculator; the D.C. Register (July 17, 2026) shows Pepco proposed 0.638¢ from August 1, 2026, so the calculator is out of date and its \"all-in SOS price to compare\" of about 17.4¢ is built on the old figure.",
     "It said edocket.dcpsc.org has a permissive robots.txt; no robots.txt is served there (the address returns the web app), so nothing allows or forbids it."
    ]
+  },
+  {
+   "state": "RI",
+   "name": "Rhode Island",
+   "term": "Last Resort Service",
+   "utilities": [
+    {
+     "key": "rie",
+     "name": "Rhode Island Energy",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2027-03-31",
+       "cents": 17.029
+      }
+     ],
+     "source": "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf",
+     "note": "Residential Last Resort Service (rates A-16 and A-60), October 2026 to March 2027: 14.725¢ base + 0.350¢ adjustment + 0.350¢ administrative cost + 1.604¢ renewable energy standard = 17.029¢. It resets every April 1 and October 1; April's isn't posted yet."
+    }
+   ],
+   "source": "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf",
+   "note": "Empower RI, the state's rate board, shows the same 17.029¢.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": [
+    "Its 2026-27 A-60 discount schedule (five tiers up to 75%, from January 8, 2027) and the $14.51 and $20.45 monthly bill credits weren't found in a tariff or order that could be read; they're left out.",
+    "It said RI Energy bills the 4% gross earnings tax grossed up, as 4.1667%; RI Energy's own June 2026 letter to the House Finance Committee gives 4% and no gross-up figure, so the site uses 4%."
+   ]
   }
  ],
  "notCollected": [
@@ -448,7 +475,6 @@
   "New York",
   "New Hampshire",
   "Maine",
-  "Rhode Island",
   "Delaware",
   "Michigan (limited choice)"
  ]

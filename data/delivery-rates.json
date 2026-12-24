@@ -77,6 +77,19 @@
    "taxNote": "District tax: the delivery tax, 0.7¢ per kWh (D.C. Code §47-2501(d-1)); no sales tax on a home's electricity.",
    "taxSrc": "https://code.dccouncil.gov/us/dc/council/code/sections/47-2501",
    "local": "The Sustainable Energy Trust Fund and Mayor's Energy Surcharge Fund charges are in delivery."
+  },
+  "RI": {
+   "taxes": [
+    {
+     "name": "Gross earnings tax",
+     "pct": 4,
+     "p": "4%",
+     "src": "https://www.rilegislature.gov/Special/comdoc/House%20Finance%202026/06-02-2026--H7703--Nicholas%20S._Ucci(Rhode%20Island%20Energy)--FIN.pdf"
+    }
+   ],
+   "taxNote": "State tax: the 4% gross earnings tax on electricity, a separate line on the bill (R.I. Gen. Laws §44-13-4; RI Energy, June 2026). No sales tax on a home's electricity.",
+   "taxSrc": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-13/44-13-4.htm",
+   "local": ""
   }
  },
  "companies": {
@@ -1490,6 +1503,58 @@
      "cents": 0.5544,
      "p": "$0.005544",
      "src": 2
+    }
+   ]
+  },
+  "rie": {
+   "state": "RI",
+   "status": "partial",
+   "schedule": "Rate A-16",
+   "effective": "2026-12-01",
+   "nextChange": "2027-04-01",
+   "sources": [
+    "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-12-1_Summary_of_Rates_2095.pdf"
+   ],
+   "missing": "April 2027's charges (several charges reset each April 1, and the December 2026 distribution charge may be a lower winter rate), and the temporary bill credits",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 7.47,
+     "p": "$7.47",
+     "base": true
+    },
+    {
+     "name": "Renewable Energy Growth charge",
+     "dollars": 3.0,
+     "p": "$3.00"
+    },
+    {
+     "name": "LIHEAP enhancement charge",
+     "dollars": 0.78,
+     "p": "$0.78"
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Billing distribution",
+     "cents": 5.353,
+     "p": "$0.05353",
+     "base": true
+    },
+    {
+     "name": "Renewable energy distribution",
+     "cents": 1.947,
+     "p": "$0.01947"
+    },
+    {
+     "name": "Transmission",
+     "cents": 5.275,
+     "p": "$0.05275"
+    },
+    {
+     "name": "Energy efficiency",
+     "cents": 1.199,
+     "p": "$0.01199"
     }
    ]
   }

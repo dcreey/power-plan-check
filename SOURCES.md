@@ -143,6 +143,17 @@ Antigravity's reports were leads; these are the documents each value was read in
 | DC PSC, utility discount programs, <https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx>; DOEE LIHEAP, <https://doee.dc.gov/liheap> | RAD, the senior and disabled credit, LIHEAP | Public pages. |
 | EIA Electric Power Monthly Table 5.6.B (as above), October 2026 year to date | All-in residential price: DC 25.09¢ (and CT 27.27¢, ME 30.34¢, NH 27.28¢, RI 29.54¢, NJ 24.09¢, NY 29.12¢, MI 21.95¢, DE 18.21¢, VA 17.09¢) | Read with plain curl, HTTP 200. |
 
+### Rhode Island
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| Empower RI rate card, <https://www.ri.gov/app/dpuc/empowerri/rate_card> (Division of Public Utilities and Carriers) | Every residential offer, Last Resort Service row (`tools/fetch-ri.js`; `test/fixtures/empower-ri-rate-card.html` is the December 24, 2026 page) | ri.gov's robots.txt disallows only /opengovernment/browse; public state page. |
+| RI Energy Summary of Rates, Last Resort Service (R.I.P.U.C. No. 2096), October 1, 2026, <https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf> | Last Resort Service, October 2026 to March 2027 | Public tariff. |
+| RI Energy Summary of Retail Delivery Rates (R.I.P.U.C. No. 2095), December 1, 2026, <https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-12-1_Summary_of_Rates_2095.pdf> | A-16 delivery charges | Public tariff. |
+| A-60 Low Income Rate tariff (R.I.P.U.C. No. 2283), effective September 1, 2026, ripuc.ri.gov | The 25%/30% discount and who qualifies | Public tariff. |
+| R.I. Gen. Laws §44-13-4 and RI Energy's letter on H-7703, June 2, 2026, <https://www.rilegislature.gov/Special/comdoc/House%20Finance%202026/06-02-2026--H7703--Nicholas%20S._Ucci(Rhode%20Island%20Energy)--FIN.pdf> | The 4% gross earnings tax | Public. |
+| R.I. Gen. Laws §§39-26.7-5, 39-26.7-6, 39-3-1.2, webserver.rilegislature.gov | Switching by the next billing cycle, the $50 cancellation-fee cap, no automatic renewal, town aggregation | Public. |
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.

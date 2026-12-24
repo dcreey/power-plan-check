@@ -1,0 +1,124 @@
+{
+ "source": "https://www.ri.gov/app/dpuc/empowerri/rate_card (Rhode Island Division of Public Utilities and Carriers, Empower RI)",
+ "fetched": "2026-12-24",
+ "asOf": "December 24, 2026",
+ "note": "Empower RI lists fixed offers of 3 months or longer and no monthly fees (its monthly cost is price x usage). Rhode Island law caps a residential cancellation fee at $50 or twice an average month's bill, whichever is less, and bans automatic renewal (R.I. Gen. Laws §§39-26.7-6, 39-26.7-5(m)). A fee is shown only when the supplier's note states it.",
+ "utilities": [
+  {
+   "utility": "rie",
+   "name": "Rhode Island Energy",
+   "lastResortCents": 17.029,
+   "lastResortNote": "Price to Compare: RI Energy's Residential rate is effective October 1 2026 - March 31, 2027. To see historical rates: https://ripuc.ri.gov/utility-information/electric/national-grid-last-resort-service.",
+   "offers": [
+    {
+     "supplier": "Think Energy",
+     "cents": 14,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "9 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "not listed",
+     "etfUnknown": true,
+     "renewablePct": 0,
+     "note": ""
+    },
+    {
+     "supplier": "Major Energy Electric Services",
+     "cents": 14.22,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "12 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "none",
+     "etfUnknown": false,
+     "renewablePct": 0,
+     "note": "A great choice for new customers to lock in a fixed rate. Enjoy peace of mind with a consistent rate for 12 months. With this energy plan, there is no monthly service fee and no early termination fee."
+    },
+    {
+     "supplier": "Major Energy Electric Services",
+     "cents": 14.79,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "24 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "none",
+     "etfUnknown": false,
+     "renewablePct": 0,
+     "note": "A great choice for new customers to lock in a fixed rate. Enjoy peace of mind with a consistent rate for 24 months. With this energy plan, there is no monthly service fee and no early termination fee."
+    },
+    {
+     "supplier": "Direct Energy",
+     "cents": 15.29,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "11 months",
+     "newCustomerOnly": true,
+     "earlyTermination": "not listed",
+     "etfUnknown": true,
+     "renewablePct": 0,
+     "note": "New Customers Only"
+    },
+    {
+     "supplier": "Archer Energy",
+     "cents": 15.319,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "18 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "$50.00",
+     "etfUnknown": false,
+     "renewablePct": 0,
+     "note": "Fixed rate at 15.319 cents/kWh for 18 months! $50 Early Termination Fee. See full terms in terms and conditions on our website."
+    },
+    {
+     "supplier": "Direct Energy",
+     "cents": 15.89,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "12 months",
+     "newCustomerOnly": true,
+     "earlyTermination": "not listed",
+     "etfUnknown": true,
+     "renewablePct": 0,
+     "note": "New Customers Only"
+    },
+    {
+     "supplier": "Archer Energy",
+     "cents": 15.999,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "12 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "$50.00",
+     "etfUnknown": false,
+     "renewablePct": 0,
+     "note": "Fixed rate at 15.999 cents/kWh for 12 months! $50 Early Termination Fee. See full terms in terms and conditions on our website."
+    },
+    {
+     "supplier": "Town Square Energy",
+     "cents": 16.97,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "24 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "not listed",
+     "etfUnknown": true,
+     "renewablePct": 0,
+     "note": "24 monthly bill cycles fixed at 16.97 cents/kWh. See full terms in terms of service."
+    },
+    {
+     "supplier": "Think Energy",
+     "cents": 17.1,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "12 months",
+     "newCustomerOnly": true,
+     "earlyTermination": "not listed",
+     "etfUnknown": true,
+     "renewablePct": 100,
+     "note": "Click the link to sign up. Sign up and receive a $100 gift card. New Customers only. Eligibility rules apply. See www.thinkenergy.com/gift-card-promotion for more information."
+    }
+   ]
+  }
+ ]
+}
