@@ -1,6 +1,6 @@
 {
  "about": "Each utility's default supply rate (\"price to compare\", basic service, standard offer) for residential customers, from official sources. Supply only: delivery charges are the same whoever supplies you. A period with no known rate is left out; it is never filled in by extending the current price. Check your own bill: most print the price to compare.",
- "collected": "2026-12-22",
+ "collected": "2026-12-24",
  "states": [
   {
    "state": "MA",
@@ -403,6 +403,44 @@
    "term": "Standard service",
    "utilities": [],
    "note": "Not collected. Eversource and United Illuminating filed new standard service rates for January 1, 2027 that PURA had not approved when checked (December 22, 2026). Connecticut's comparison site, EnergizeCT, blocks automated access."
+  },
+  {
+   "state": "DC",
+   "name": "the District of Columbia",
+   "term": "Standard Offer Service",
+   "utilities": [
+    {
+     "key": "pepco-dc",
+     "name": "Pepco",
+     "periods": [
+      {
+       "from": "2026-11-01",
+       "to": "2027-05-31",
+       "tiers": [
+        {
+         "from": 0,
+         "to": 30,
+         "cents": 15.633
+        },
+        {
+         "from": 30,
+         "to": null,
+         "cents": 17.159
+        }
+       ]
+      }
+     ],
+     "source": "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf",
+     "note": "Pepco's Rider SOS for Schedule R, winter (November 2026 to May 2027): generation $4.57 a month for the first 30 kWh, then 14.795¢ + 0.440¢ administrative charge per kWh; transmission $0.12 for the first 30 kWh, then 1.924¢ (a supplier replaces both). Shown as 15.633¢ for the first 30 kWh and 17.159¢ after. Not included: the Procurement Cost Adjustment, a true-up added to SOS bills (0.316¢ in the PSC's bill calculator; Pepco proposed 0.638¢ from August 2026, D.C. Register July 17, 2026; the approved figure wasn't found). The price resets every June 1."
+    }
+   ],
+   "source": "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf",
+   "note": "Taxes are included in the SOS generation rate, per the tariff. The 2027-28 SOS rate isn't posted yet.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
+   "antigravityWrong": [
+    "It called the 0.316¢ Procurement Cost Adjustment confirmed, from the PSC's bill calculator; the D.C. Register (July 17, 2026) shows Pepco proposed 0.638¢ from August 1, 2026, so the calculator is out of date and its \"all-in SOS price to compare\" of about 17.4¢ is built on the old figure.",
+    "It said edocket.dcpsc.org has a permissive robots.txt; no robots.txt is served there (the address returns the web app), so nothing allows or forbids it."
+   ]
   }
  ],
  "notCollected": [
@@ -412,7 +450,6 @@
   "Maine",
   "Rhode Island",
   "Delaware",
-  "District of Columbia",
   "Michigan (limited choice)"
  ]
 }

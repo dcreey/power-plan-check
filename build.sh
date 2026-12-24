@@ -12,4 +12,4 @@ cp lib/verdict.js dist/verdict.js
 cp lib/guide.js dist/guide.js
 cp lib/urlstate.js dist/urlstate.js
 node tools/build-sitemap.js dist/sitemap.xml
-cp data/texas-plans.json data/default-rates.json data/ma-offers.json data/oh-offers.json data/il-ptc-history.json data/il-enforcement.json data/parse-report.json data/tdu.json data/tdu-puct.json data/delivery-rates.json data/options.json dist/data/
+cp data/texas-plans.json data/default-rates.json data/ma-offers.json data/dc-offers.json data/oh-offers.json data/il-ptc-history.json data/il-enforcement.json data/parse-report.json data/tdu.json data/tdu-puct.json data/delivery-rates.json data/options.json dist/data/

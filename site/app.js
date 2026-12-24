@@ -61,6 +61,12 @@
       where: 'Supplier offers depend on your utility area.',
       src: [['Maryland PSC: electric choice', 'https://www.psc.state.md.us/electricchoice/']],
     },
+    DC: {
+      none: 'Not listed: I don\'t get my own Pepco bill',
+      text: 'Pepco delivers electricity to the whole District, and every customer can choose a supplier or keep Pepco\'s Standard Offer Service. If your electricity comes with the rent and you don\'t get your own Pepco bill, whoever holds the account chooses.',
+      where: 'All of the District is Pepco\'s area. Offers are listed on DC Power Connect, the Public Service Commission\'s site.',
+      src: [['D.C. Code §34-1502 (customer choice)', 'https://code.dccouncil.gov/us/dc/council/code/sections/34-1502'], ['DC Power Connect', 'https://dcpowerconnect.com/']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -96,6 +102,11 @@
       text: 'A switch takes effect within 3 business days, but the delivery company needn\'t handle more than 2 sign-ups and 2 cancellations per billing cycle. Except for green power, a supplier\'s price can\'t be above the utility\'s standard price on the day you sign: 100% for contracts up to 23 months, 105% for 24 to 35 months, 110% for 36 months, the longest allowed. A contract renews automatically only with notice 90 and 30 days before; green power can\'t renew automatically. Variable prices are allowed only for time of use, seasonal changes (at most twice a year), or if they never go above the standard price. A cancellation fee isn\'t banned: check the contract.',
       src: [['COMAR 20.53.04.02', 'https://www.law.cornell.edu/regulations/maryland/COMAR-20-53-04-02'], ['Md. Code, Pub. Util. §7-510(d)', 'https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-510&enactments=false']],
     },
+    DC: {
+      short: 'You can go back to Pepco\'s standard price at any time without restrictions; a switch takes up to 3 business days, and you have 3 business days to cancel a new contract.',
+      text: 'Every customer can switch to a supplier and go back to Standard Offer Service without restrictions. Pepco makes a switch, either way, within 3 business days of the request. You can cancel a new supplier contract within 3 business days (from signing, the recorded verification, the online acceptance, or receiving the written contract). No rule caps a supplier\'s cancellation fee: the contract must state it.',
+      src: [['15 DCMR §4105.5 and Chapter 41', 'https://dcpsc.org/getattachment/Orders-and-Regulations/Orders-Rules-and-Regulations/District-of-Columbia-Municipal-Regulations-Title-1/15-41-Compiled-(1).pdf.aspx?lang=en-US'], ['15 DCMR §§327.15, 327.35 (Chapter 3)', 'https://dcpsc.org/getattachment/Orders-and-Regulations/Orders-Rules-and-Regulations/District-of-Columbia-Municipal-Regulations-Title-1/15-3-Compiled-(3).pdf.aspx?lang=en-US']],
+    },
   };
   const oftenHtml = (st) => OFTEN[st] ? `${OFTEN[st].text} <span class="note">Sources: ${OFTEN[st].src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</span>` : '';
   // On average, switchers pay more (the states that measure it).
@@ -105,9 +116,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -117,11 +128,13 @@
   }
   // Outside Texas, where data/delivery-rates.json has the delivery company: the whole bill at the person's usage, an
   // average month over their 12 (supply at supplyCents + a monthly fee, delivery, statewide taxes). DECISIONS 43.
-  function fullBill(dr, st, key, supplyCents, months, fee) {
+  // calMonths: each month's calendar month (1-12); default the next 12 months, or this month for one.
+  function fullBill(dr, st, key, supplyCents, months, fee, calMonths) {
     const co = dr && dr.companies[key];
     if (!co || !(supplyCents > 0)) return null;
     const taxes = dr.states[st] ? dr.states[st].taxes : [];
-    const t = months.reduce((a, k) => { const b = C.monthBill(co, k, taxes); return { d: a.d + b.delivery, x: a.x + b.taxes }; }, { d: 0, x: 0 });
+    const cm = calMonths || (months.length === 12 ? order.map((m) => m + 1) : [new Date().getMonth() + 1]);
+    const t = months.reduce((a, k, i) => { const b = C.monthBill(co, k, taxes, { month: cm[i], supply: (k * supplyCents) / 100 + (fee || 0) }); return { d: a.d + b.delivery, x: a.x + b.taxes }; }, { d: 0, x: 0 });
     const supply = months.reduce((a, k) => a + (k * supplyCents) / 100 + (fee || 0), 0);
     const n = months.length || 1;
     return { co, supply: supply / n, delivery: t.d / n, taxes: t.x / n, total: (supply + t.d + t.x) / n };
@@ -292,16 +305,18 @@
     IL: 'City utilities and co-ops have no choice of supplier.',
     PA: 'Co-ops and borough or city utilities have no choice of supplier.',
     MD: '',
+    DC: '',
   };
   const QS = (st) => [
     ['contract', st === 'TX' ? 'Are you on a fixed-price contract now?' : 'Are you on a supplier contract now?', [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], st === 'TX' ? 'Your bill shows the plan and when it ends.' : 'Check the supply section of your bill: another company\'s name there means you are.'],
     ['fixed', 'Do you want a price that can\'t change?', [['yes', 'Yes'], ['no', 'Doesn\'t matter']], ''],
     ['help', 'Is your household income low enough that you might get help with the bill?', [['yes', 'Maybe yes'], ['no', 'No'], ['unsure', 'Not sure']], 'We don\'t ask your income. The programs and their limits are linked below.'],
   ];
-  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service' };
+  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service' };
   // States whose offer list is collected in the ma-offers.json shape ({ utilities: [{ utility, offers: [...] }] }).
   const OFFER_SRC = {
     MA: { file: 'ma-offers.json', site: 'energyswitchma.gov', url: 'https://www.energyswitchma.gov/', by: 'Massachusetts DOER', reset: 'Basic service changes every February and August.', listNote: 'Town programs (municipal aggregation) vary by town and aren\'t shown; check your town\'s.', caveats: ['Town programs (municipal aggregation) vary by town and aren\'t included.'] },
+    DC: { file: 'dc-offers.json', site: 'DC Power Connect', url: 'https://search.dcpowerconnect.com/search-offers', by: 'DC Public Service Commission', reset: 'Pepco\'s Standard Offer Service price resets every June 1 (summer and winter prices).', listNote: 'Cancellation fees are as each offer lists them on DC Power Connect; read the contract before signing.', caveats: ['Pepco\'s Procurement Cost Adjustment, a small true-up on Standard Offer Service bills, isn\'t included in its price (see the note).'] },
   };
   // States where offers aren't collected: the standard price, and an offer typed into "Check an offer".
   const CALC = new Set(['PA', 'MD']);
@@ -626,8 +641,9 @@
       const mu = ma.utilities.find((x) => x.utility === util.key);
       const offers = (mu ? mu.offers : []).filter((x) => x.cents).map((x) => {
         const cost = months.reduce((a, k, i) => a + (known[i] ? (k * x.cents) / 100 + (x.monthlyFee || 0) : 0), 0);
-        const aboveAll = rates.filter(Boolean).every((r) => x.cents > r.cents);
-        const aboveNow = rates[0] && x.cents > rates[0].cents;
+        const rc = (r) => (r.tiers ? r.tiers[r.tiers.length - 1].cents : r.cents); // a tiered price: its top block
+        const aboveAll = rates.filter(Boolean).every((r) => x.cents > rc(r));
+        const aboveNow = rates[0] && x.cents > rc(rates[0]);
         const fixed = /fixed/i.test(x.structure || '');
         return { x, cost, diff: cost - ptcTotal, aboveAll, aboveNow, fixed, id: V.offerId(x.supplier, x.cents, x.term) };
       }).sort((a, b) => a.cost - b.cost);
@@ -830,7 +846,7 @@
     };
     if (best) best = best.replace(/<\/div>$/, `<p class="note" id="billBox">${billBox(sel)}</p></div>`);
     if (stayFb) {
-      const co = stayFb.co, x = fullBillText(stayFb, st, util.name, dr), items = [...co.fixed.map((i) => `${i.name}: $${+i.dollars.toFixed(3)} a month`), ...co.perKwh.map((i) => `${i.name}: ${+i.cents.toFixed(5)}¢ per kWh`), ...(co.pct || []).map((i) => `${i.name}: ${i.pct}% of ${i.of === 'base' ? 'the base distribution charges' : 'delivery'}`)];
+      const co = stayFb.co, x = fullBillText(stayFb, st, util.name, dr), items = [...co.fixed.map((i) => `${i.name}: $${+i.dollars.toFixed(3)} a month`), ...co.perKwh.map((i) => `${i.name}: ${i.tiers ? i.tiers.filter((t) => t.cents).map((t, j, a) => `${+t.cents.toFixed(5)}¢ per kWh`).join(', ') : `${+i.cents.toFixed(5)}¢ per kWh`}`), ...(co.pct || []).map((i) => `${i.name}: ${i.pct}% of ${i.of === 'base' ? 'the base distribution charges' : 'delivery'}`)];
       modelBlocks.push({ heading: `My whole bill: supply + ${util.name}'s delivery + statewide taxes`, lines: [() => billLines(usesCalc ? calcSel() : sel), `${util.name}'s delivery charges (${co.schedule}, effective ${co.effective}), the same whoever supplies: ${items.join('; ')}.`, x.gap.trim(), x.local] });
       sources.push(`${util.name} delivery charges: ${co.sources.join(' , ')}`);
       if (dr.states[st] && dr.states[st].taxSrc) sources.push(`statewide tax: ${dr.states[st].taxSrc}`);
@@ -882,7 +898,7 @@
         for (const e of G.entries(gopts, st, util.key, 'rate')) out.push({ title: e.name, amount: e.saveFromPtcPct ? (ptcYear * e.saveFromPtcPct) / 100 : null, text: e.text, url: e.url, linkText: 'More' });
         out.push(...helpOptions(st, util.key, gopts));
         const co = stayFb && stayFb.co, taxes = dr.states[st] ? dr.states[st].taxes : [];
-        const less = G.usingLess(months, supplyC, co ? (k) => { const b = C.monthBill(co, k, taxes); return b.delivery + b.taxes; } : null);
+        const less = G.usingLess(months, supplyC, co ? (k, i) => { const b = C.monthBill(co, k, taxes, { month: order[i] + 1, supply: (k * supplyC) / 100 }); return b.delivery + b.taxes; } : null);
         out.push({ title: 'Use less', amount: less.total, text: `Using 10% less would save about ${money(less.total)} a year: ${money(less.supply)} on supply${less.delivery != null ? ` and ${money(less.delivery)} on per-kWh delivery charges${taxes.length ? ' and tax' : ''}, which go down with use too` : '; per-kWh delivery charges go down too (not collected for this company)'}.` });
         return out;
       },

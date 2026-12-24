@@ -324,6 +324,39 @@
         "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
         "checked": "2026-12-23"
       }
+    ],
+    "DC": [
+      {
+        "id": "dc-rad",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Residential Aid Discount (RAD)",
+        "short": "Pepco's Residential Aid Discount",
+        "text": "A monthly credit that covers Pepco's whole customer charge and distribution energy charge, and drops three surcharges: about 25% of a typical RAD customer's bill, the PSC says. For households up to $93,050 a year (1 person) to $175,450 (8), October 2026 to September 2027. You keep it if you buy from a supplier. Apply through the Department of Energy and Environment.",
+        "url": "https://doee.dc.gov/udp",
+        "source": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "dc-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "LIHEAP (Low-Income Home Energy Assistance Program)",
+        "text": "A one-time benefit of $250 to $1,800 toward heating and cooling bills, by household size, income, heating source and home; a crisis benefit if you face disconnection with $250 or more past due. Apply online or call 311 or (202) 737-4404.",
+        "url": "https://doee.dc.gov/liheap",
+        "source": "https://doee.dc.gov/liheap",
+        "checked": "2026-12-24"
+      },
+      {
+        "id": "dc-senior",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Senior and disabled resident credit",
+        "text": "$7.50 a month off the Pepco bill for seniors and residents with disabilities who get the D.C. Homestead Deduction or the senior or disabled property tax reduction (not with RAD). It's automatic; if it's missing, call Pepco at (202) 496-5830.",
+        "url": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
+        "source": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
+        "checked": "2026-12-24"
+      }
     ]
   },
   "priceJumps": {
@@ -333,7 +366,8 @@
           "OH",
           "PA",
           "MD",
-          "IL"
+          "IL",
+          "DC"
         ],
         "utilitiesNot": [
           "ameren-il",
@@ -406,6 +440,13 @@
         "text": "Ameren Illinois adjusts its price every month to match what the power actually cost.",
         "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel22rdbgs.pdf",
         "by": "Ameren Illinois Rider BGS"
+      }
+    ],
+    "DC": [
+      {
+        "text": "Pepco buys Standard Offer Service power in laddered auctions and resets the price every June 1, with a summer (June to October) and a winter (November to May) price. For July 2026 to May 2027 the residential generation price rose 9.5% to 11.9% over the year before; the rates include an adjustment for PJM's 2026/2027 capacity auction.",
+        "source": "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf",
+        "by": "Pepco SOS compliance filing, Formal Case 1017, May 27, 2026"
       }
     ]
   }

@@ -126,6 +126,23 @@ Automated link checks get 403 from mass.gov and 404 from puco.ohio.gov; both set
 
 Not used: the Citizens Utility Board's count of Ameren-area town programs above Ameren's price (not an agency; it stays in the Illinois list section only); National Grid's discount-rate page (blocked automated reading; the mass.gov table covers it); PUCO's other release pages (404 to automated tools); a "no profit" statement for Pennsylvania's price to compare (none found on an official page, so the site doesn't say it); Maryland and Pennsylvania town aggregation (not confirmed); Texas level or average payment plans; the Illinois PIPP's current status; Ameren Illinois's low-income electric discount.
 
+## States added from the batch-1 research (read December 24, 2026; DECISIONS 46-)
+
+Antigravity's reports were leads; these are the documents each value was read in.
+
+### District of Columbia
+
+| Source | Used for | Terms found |
+| --- | --- | --- |
+| DC Power Connect JSON, <https://edocket.dcpsc.org/apis/api/retail-choice/offers?isCommercial=false&isRetail=true&renewablePercentMin=0&renewablePercentMax=100&itemsPerPage=50&pageNumber=1> and `/offers/{id}` (DC PSC) | Every residential offer and its fees (`tools/fetch-dc.js`) | The service behind search.dcpowerconnect.com; no robots.txt is served at edocket.dcpsc.org (the address returns the web app); dcpowerconnect.com's disclaimer says the site is for access to public information. |
+| Pepco Rider SOS, Formal Case 1017 compliance filing, May 27, 2026, <https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf> | Standard Offer Service, Schedule R, November 2026 to May 2027; Attachment C averages for the test | Public filing. |
+| D.C. Register, July 17, 2026, notice on Pepco's PCA filing, <https://dcpsc.org/PSCDC/media/PDFFiles/DC-Register-FC-1017-FC-1134-ET-2026-01-7-17-26.pdf> | The proposed 0.638¢ Procurement Cost Adjustment (not used in the price; DECISIONS 48) | Public notice. |
+| DC PSC Electric Bill Calculator, <https://dcpsc.org/Utility-Information/Electric/Electric-Bill-Calculator.aspx> | Schedule R customer charge, distribution blocks, riders | Commission page; its SETF and MESF are fiscal 2026's. |
+| D.C. Code §8-1774.10 (SETF), §8-1774.10a (MESF), §47-2501(d-1) (delivery tax), §34-1502, <https://code.dccouncil.gov/> | Fiscal-2027 surcharges, the 0.7¢ delivery tax, who can choose | Public domain; the site asks scripts not to read it, so it's read by hand only. |
+| 15 DCMR Chapter 41 (§4105.5) and Chapter 3 (§§327.15, 327.35), dcpsc.org | Switching rules | Public regulations. |
+| DC PSC, utility discount programs, <https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx>; DOEE LIHEAP, <https://doee.dc.gov/liheap> | RAD, the senior and disabled credit, LIHEAP | Public pages. |
+| EIA Electric Power Monthly Table 5.6.B (as above), October 2026 year to date | All-in residential price: DC 25.09¢ (and CT 27.27¢, ME 30.34¢, NH 27.28¢, RI 29.54¢, NJ 24.09¢, NY 29.12¢, MI 21.95¢, DE 18.21¢, VA 17.09¢) | Read with plain curl, HTTP 200. |
+
 ## Checked but not used
 
 - Connecticut: EnergizeCT blocks automated access; January 2027 standard service rates were filed but not approved when checked.

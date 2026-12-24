@@ -35,6 +35,7 @@ jobs:
           node tools/fetch-ma.js
           node tools/fetch-oh.js --refresh || echo "::warning::Ohio fetch failed; keeping last week's Ohio data"
           node tools/fetch-il.js --refresh || echo "::warning::Illinois price-to-compare history fetch failed; keeping last week's"
+          node tools/fetch-dc.js || echo "::warning::DC offers fetch failed; keeping last week's"
           node tools/build-data.js
           node tools/check-delivery.js || echo "::warning::A delivery charge in data/delivery-rates.json no longer matches its tariff; read the new sheet and update the file"
           npm test

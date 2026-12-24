@@ -64,6 +64,19 @@
    "taxNote": "",
    "taxSrc": "",
    "local": "City utility taxes vary and aren't included."
+  },
+  "DC": {
+   "taxes": [
+    {
+     "name": "D.C. delivery tax",
+     "cents": 0.7,
+     "p": "$0.007",
+     "src": "https://code.dccouncil.gov/us/dc/council/code/sections/47-2501"
+    }
+   ],
+   "taxNote": "District tax: the delivery tax, 0.7¢ per kWh (D.C. Code §47-2501(d-1)); no sales tax on a home's electricity.",
+   "taxSrc": "https://code.dccouncil.gov/us/dc/council/code/sections/47-2501",
+   "local": "The Sustainable Energy Trust Fund and Mayor's Energy Surcharge Fund charges are in delivery."
   }
  },
  "companies": {
@@ -1298,6 +1311,185 @@
      "name": "Maryland environmental surcharge",
      "cents": 0.0149,
      "p": "0.000149"
+    }
+   ]
+  },
+  "pepco-dc": {
+   "state": "DC",
+   "status": "partial",
+   "schedule": "Schedule R",
+   "effective": "2026-10-01",
+   "nextChange": "2027-03-01",
+   "sources": [
+    "https://dcpsc.org/Utility-Information/Electric/Electric-Bill-Calculator.aspx",
+    "https://code.dccouncil.gov/us/dc/council/code/sections/8-1774.10",
+    "https://code.dccouncil.gov/us/dc/council/code/sections/8-1774.10a"
+   ],
+   "missing": "a check against Pepco's own tariff sheets, which don't load without a browser (the values are the Public Service Commission's bill calculator's, with the D.C. Code's fiscal-2027 SETF and MESF amounts; the Bill Stabilization Adjustment changes every month)",
+   "fixed": [
+    {
+     "name": "Customer charge",
+     "dollars": 18.09,
+     "p": "18.09",
+     "base": true
+    }
+   ],
+   "perKwh": [
+    {
+     "name": "Distribution, first 400 kWh",
+     "tiers": [
+      {
+       "upTo": 400,
+       "cents": 1.982
+      },
+      {
+       "upTo": null,
+       "cents": 0
+      }
+     ],
+     "p": "0.01982",
+     "base": true
+    },
+    {
+     "name": "Distribution above 400 kWh (summer, June to October)",
+     "tiers": [
+      {
+       "upTo": 400,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": 5.659
+      }
+     ],
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "p": "0.05659",
+     "base": true
+    },
+    {
+     "name": "Distribution above 400 kWh (winter, November to May)",
+     "tiers": [
+      {
+       "upTo": 400,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": 3.952
+      }
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "p": "0.03952",
+     "base": true
+    },
+    {
+     "name": "Excess deferred income tax credit, first 400 kWh",
+     "tiers": [
+      {
+       "upTo": 400,
+       "cents": -0.047
+      },
+      {
+       "upTo": null,
+       "cents": 0
+      }
+     ],
+     "p": "-0.00047"
+    },
+    {
+     "name": "Excess deferred income tax credit above 400 kWh (summer)",
+     "tiers": [
+      {
+       "upTo": 400,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": -0.133
+      }
+     ],
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "p": "-0.00133"
+    },
+    {
+     "name": "Excess deferred income tax credit above 400 kWh (winter)",
+     "tiers": [
+      {
+       "upTo": 400,
+       "cents": 0
+      },
+      {
+       "upTo": null,
+       "cents": -0.093
+      }
+     ],
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "p": "-0.00093"
+    },
+    {
+     "name": "Public space occupancy surcharge",
+     "cents": 0.235,
+     "p": "0.00235"
+    },
+    {
+     "name": "Energy Assistance Trust Fund",
+     "cents": 0.02322,
+     "p": "0.0002322"
+    },
+    {
+     "name": "Residential Aid Discount surcharge",
+     "cents": 0.1155,
+     "p": "0.001155"
+    },
+    {
+     "name": "Underground project charge (DC PLUG)",
+     "cents": 0.055,
+     "p": "0.00055"
+    },
+    {
+     "name": "Bill Stabilization Adjustment",
+     "cents": 0.0134,
+     "p": "0.000134"
+    },
+    {
+     "name": "Sustainable Energy Trust Fund (fiscal 2027)",
+     "cents": 0.1666,
+     "p": "$0.001666",
+     "src": 1
+    },
+    {
+     "name": "Mayor's Energy Surcharge Fund (fiscal 2027)",
+     "cents": 0.5544,
+     "p": "$0.005544",
+     "src": 2
     }
    ]
   }
