@@ -194,38 +194,35 @@
   est_time: 30m
   est_cost: $0
 
-- id: add-new-hampshire
-  what: Add New Hampshire (listed as not collected)
-  why_manual: "A new state is researched at the official sources by hand (DECISIONS 46)"
-  schedule: { once: "2027-03-01" }
-  lead_days: 30
+- id: nh-default-service
+  what: "New Hampshire Default Service (Eversource, Liberty, Unitil, NHEC): February 1 and August 1"
+  why_manual: "energy.nh.gov and puc.nh.gov answer scripts with 403 (Akamai WAF), so Feb/Aug default rates are checked from Liberty/NHEC PDFs and NHPUC orders"
+  schedule: { months: [2, 8], day: 5 }
+  lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, add New Hampshire as DECISIONS 46 describes: read the default energy service rates, supplier rules and help programs at the commission's and utilities' own documents, add an NH entry to data/default-rates.json (and remove it from notCollected), cite sources in SOURCES.md, add a DECISIONS entry and tests, run npm test, and commit. Don't push."
-  done_when: { path: data/default-rates.json, match: '"state": "NH"' }
-  est_time: 4h
+  agent_prompt: "In ~/dev/power-plan-check, read the new February 1 or August 1 residential Default Service / Co-op Power rates for Eversource NH, Liberty Utilities, Unitil and NHEC, update the NH periods in data/default-rates.json, set collected to today, run npm test, and commit. Don't push."
+  done_when: { path: data/default-rates.json, field: collected }
+  est_time: 30m
   est_cost: $0
-  confirm: "The target date is a placeholder; the owner sets when new states are added"
 
-- id: add-delaware
-  what: Add Delaware (listed as not collected)
-  why_manual: "A new state is researched at the official sources by hand (DECISIONS 46)"
-  schedule: { once: "2027-04-01" }
-  lead_days: 30
+- id: de-standard-offer
+  what: "Delaware Standard Offer Service (Delmarva Power): annual June 1 reset"
+  why_manual: "Delmarva's Price to Compare chart is a PNG image and tariff leaves update June 1"
+  schedule: { yearly: "06-05" }
+  lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, add Delaware as DECISIONS 46 describes: read Delmarva's standard offer service, supplier rules and help programs at the commission's and utility's own documents, add a DE entry to data/default-rates.json (and remove it from notCollected), cite sources in SOURCES.md, add a DECISIONS entry and tests, run npm test, and commit. Don't push."
-  done_when: { path: data/default-rates.json, match: '"state": "DE"' }
-  est_time: 4h
+  agent_prompt: "In ~/dev/power-plan-check, check Delmarva Power's Delaware residential Price to Compare for June–September (summer) and October–May (winter) via Delmarva's tariff/content API, update the DE periods in data/default-rates.json, set collected to today, run npm test, and commit. Don't push."
+  done_when: { path: data/default-rates.json, field: collected }
+  est_time: 20m
   est_cost: $0
-  confirm: "The target date is a placeholder; the owner sets when new states are added"
 
-- id: add-new-york
-  what: Add New York (listed as not collected)
-  why_manual: "A new state is researched at the official sources by hand (DECISIONS 46)"
-  schedule: { once: "2027-05-01" }
-  lead_days: 30
+- id: jan-2027-discounts-and-rates
+  what: "Verify January 2027 policy launches (MD RCAP & HB 1532 credits, MA H.5175/S.3166 low-income supplier ban, PA FirstEnergy SOP sunset)"
+  why_manual: "Several late-2026 laws and commission orders take effect Jan 1–8, 2027 (DECISIONS 55)"
+  schedule: { once: "2027-01-15" }
+  lead_days: 7
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, add New York as DECISIONS 46 describes: read each utility's supply rates, the supplier rules and help programs at the PSC's and utilities' own documents, add an NY entry to data/default-rates.json (and remove it from notCollected), cite sources in SOURCES.md, add a DECISIONS entry and tests, run npm test, and commit. Don't push."
-  done_when: { path: data/default-rates.json, match: '"state": "NY"' }
-  est_time: 6h
+  agent_prompt: "In ~/dev/power-plan-check, check: (1) MD PSC final RCAP tier/cap sheets and HB 1532 CY 2027 monthly EmPOWER credits; (2) whether MA H.5175/S.3166 passed banning competitive supply for Rate R-2 customers (if so, add blocksChoice: true to ma-discount-rate); (3) TX Oncor and TNMP Rider IS expiration in tdu-puct.json; (4) NC Duke DEC+DEP merger and CAP successor. Update data/options.json, run npm test, and commit. Don't push."
+  done_when: { path: data/options.json, field: checked }
+  est_time: 1h
   est_cost: $0
-  confirm: "The target date is a placeholder; the owner sets when new states are added"

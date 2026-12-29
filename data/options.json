@@ -1182,8 +1182,8 @@
         "name": "TEP Lifeline Discount (20%–50% off) & LIHEAP",
         "short": "TEP's Lifeline discount",
         "text": "TEP's Lifeline program offers tiered monthly discounts (20%–50% off eff. Dec 2026) for income-eligible households; federal LIHEAP is also available statewide through DES.",
-        "url": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Crisis-Bill-Assistance",
-        "source": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Crisis-Bill-Assistance",
+        "url": "https://des.az.gov/liheap",
+        "source": "https://des.az.gov/liheap",
         "checked": "2026-12-28"
       },
       {
@@ -1198,6 +1198,17 @@
         "text": "Choosing between APS's Fixed Energy (R-1), Time-of-Use 4–7 p.m. (R-TOU-E), TOU with Demand (R-3) and EV Overnight (R-EV) plans can cut bills sharply if you avoid weekday 4–7 p.m. peaks.",
         "url": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/Time-of-Use-4pm-7pmWeekdays_R-TOU-E.pdf",
         "source": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/Time-of-Use-4pm-7pmWeekdays_R-TOU-E.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "az-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Arizona LIHEAP (cooling, heating & crisis assistance)",
+        "short": "Arizona LIHEAP",
+        "text": "Federal heating, summer cooling and crisis utility bill grants for income-eligible Arizona households through the Arizona Department of Economic Security (DES).",
+        "url": "https://des.az.gov/liheap",
+        "source": "https://des.az.gov/liheap",
         "checked": "2026-12-28"
       }
     ],

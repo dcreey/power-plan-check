@@ -8,8 +8,8 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 
 ## Pages
 
-- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage. `?st=TX` (also MA, OH, IL, PA, MD, DC, RI, CT, NJ, ME, MI, VA) picks a state; see Notes for the other parameters.
-- [Sitemap](https://power-plans.usefulailab.org/sitemap.xml): the home page and every state's view.
+- [Power Plan Check](https://power-plans.usefulailab.org/): the page that prices plans against a household's usage across all 50 states and the District of Columbia (`?st=TX`, `?st=MA`, `?st=CA`, etc.); see Notes for the other parameters.
+- [Sitemap](https://power-plans.usefulailab.org/sitemap.xml): the home page and all 51 jurisdiction views.
 
 ## Data
 
