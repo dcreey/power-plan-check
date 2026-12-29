@@ -1,6 +1,6 @@
 {
   "about": "What a household can change, per state, for the \"What can I change?\" guide: bill help for lower incomes, town programs (aggregation), the delivery company's optional rates and billing plans, and notes. Each entry was read on the official page in `source` on the date in `checked`. Only entries with confirmed: true are shown on the page; the others are kept so later research can confirm or drop them. Eligibility limits and amounts are given only where the source states them. kind: help | aggregation | rate | note. utilities: only these delivery companies (keys from default-rates.json); absent = the whole state. saveFromPtcPct: a sure discount off the price to compare, in percent (the guide prices it).",
-  "checked": "2026-12-23",
+  "checked": "2026-12-28",
   "states": {
     "TX": [
       {
@@ -8,20 +8,41 @@
         "kind": "help",
         "confirmed": true,
         "name": "Comprehensive Energy Assistance Program (CEAP)",
-        "text": "Help paying electric bills for low-income households, run by local agencies for the Texas Department of Housing and Community Affairs. Find yours on its Help for Texans page.",
+        "short": "CEAP (Texas energy bill assistance)",
+        "text": "Utility and crisis bill assistance for households at or below 150% of the federal poverty guidelines (up to ,200–,800 each for utility and crisis aid, plus HVAC help), run by local agencies for TDHCA. Works with any retail electric provider that has a TDHCA vendor agreement.",
         "url": "https://www.tdhca.texas.gov/help-for-texans",
         "source": "https://www.tdhca.texas.gov/programs/community-affairs-division",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "tx-tdu-weatherization",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Free low-income weatherization (through your delivery company)",
+        "text": "Oncor, CenterPoint, AEP Texas and TNMP must spend at least 10% of their energy-efficiency budgets on no-cost weatherization for households at or below 200% of the federal poverty guidelines (16 TAC §25.181(p)). Works with any retail electric provider.",
+        "url": "https://www.tdhca.texas.gov/weatherization-assistance-program",
+        "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-181",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "tx-protections",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Deposit waivers, switch-hold warning and Critical Care",
+        "text": "Providers must waive security deposits for customers 65+ (not past due) and survivors of family violence (16 TAC §25.478), and waive cancellation fees when you move out with a forwarding address (§25.475). Critical Care and Chronic Condition designations (§25.497) give disconnect protections, not a rate discount. Watch out: a deferred payment plan, or level/average billing started while past due, can put a switch-hold on your account until paid in full (§25.480).",
+        "url": "https://www.puc.texas.gov/consumer/lowincome/assistance/",
+        "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-478",
+        "checked": "2026-12-28"
       },
       {
         "id": "tx-liteup-ended",
         "kind": "note",
         "confirmed": true,
         "name": "The state discount (LITE-UP Texas) has ended",
-        "text": "Texas's electricity discount for low-income households, LITE-UP Texas, paid from the System Benefit Fund, ran out of money in 2016; a 2017 bill didn't bring it back.",
+        "text": "Texas's statewide electricity discount, LITE-UP Texas, ended in 2016 with no statewide replacement. Non-choice city utilities and non-ERCOT utilities (such as Austin Energy CAP, CPS Energy ADP and El Paso Electric) run their own low-income discounts.",
         "url": "https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm",
         "source": "https://capitol.texas.gov/tlodocs/85R/analysis/html/SB01976S.htm",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       }
     ],
     "MA": [
@@ -29,52 +50,82 @@
         "id": "ma-discount-rate",
         "kind": "help",
         "confirmed": true,
-        "name": "Your utility's discount rate",
-        "text": "A discount on your electric bill if you get public benefits such as SNAP, MassHealth, fuel assistance or SSI (or through your Community Action Agency). From November 1, 2026 it's 25% to 92% depending on your income, household size and utility.",
+        "name": "Your utility's 6-tier discount rate (Rate R-2)",
+        "short": "your utility's discount rate",
+        "text": "From November 1, 2026 (D.P.U. 24-15-B), six income tiers up to 60% of state median income (,585 for 1 person, ,049 for 4 in FY27) or via SNAP, MassHealth, HEAP, SSI or Chapter 115 Veterans' Benefits cut electric bills by 25%–89% at Eversource (40%–92% electric heat), 29%–91% at National Grid, and 32%–91% at Unitil. Warning: the Attorney General found low-income households on competitive suppliers lost  a year on average.",
         "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
         "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
-        "checked": "2026-12-23",
-        "short": "your utility's discount rate"
+        "checked": "2026-12-28"
       },
       {
         "id": "ma-heap",
         "kind": "help",
         "confirmed": true,
-        "name": "Home Energy Assistance Program (fuel assistance)",
-        "text": "Help with winter heating costs for income-eligible households; applications open every October 1. Call 211 or apply through a local agency.",
-        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
+        "name": "Home Energy Assistance Program (HEAP / fuel assistance)",
+        "text": "Heating assistance for households up to 60% of state median income (,585 for 1 person, ,049 for 4 in FY27; estimated –,000 for utility heat) and automatic enrollment in utility discount rates. Winter shutoff protections run November 1 to April 1 for 2026–2027.",
+        "url": "https://www.mass.gov/how-to/apply-for-home-heating-and-utility-assistance",
         "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "ma-amp",
         "kind": "help",
         "confirmed": true,
-        "name": "Arrearage management program",
-        "text": "If you owe at least $300 that's 60 or more days past due, part of the past-due balance is forgiven each month you pay.",
+        "name": "Arrearage Management Program (AMP)",
+        "text": "For discount-rate customers who owe at least  that is 60+ days past due: each on-time budget payment forgives 1/12th of eligible past-due balances (up to ,000 a year at Eversource and National Grid).",
         "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
         "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ma-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Low-income community solar (SMART 3.0)",
+        "text": "Under Massachusetts SMART 3.0 (225 CMR 28.00), low-income community solar subscriptions must guarantee at least a 40% discount on solar bill credits. Compatible with basic service, municipal aggregation and competitive suppliers.",
+        "url": "https://www.mass.gov/info-details/community-shared-solar-and-low-income-solar",
+        "source": "https://www.mass.gov/regulations/225-CMR-2800-solar-massachusetts-renewable-target-smart-30-program",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ma-gnef",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Massachusetts Good Neighbor Energy Fund",
+        "text": "Up to  per heating season for households just above HEAP limits (60%–80% of state median income: ,586–,447 for 1 person, ,050–,399 for 4 in 2026–2027).",
+        "url": "https://www.magoodneighbor.org/",
+        "source": "https://www.magoodneighbor.org/",
+        "checked": "2026-12-28"
       },
       {
         "id": "ma-aggregation",
         "kind": "aggregation",
         "confirmed": true,
         "name": "Your town's program (municipal aggregation)",
-        "text": "Many towns buy electricity in bulk for residents, usually for longer than basic service's 6 months. If your town has one you may already be in it; compare its price with basic service the same way.",
-        "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
-        "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
-        "checked": "2026-12-23"
+        "text": "243 Massachusetts municipalities have DPU-approved opt-out aggregation programs (with zsh exit fee) that buy electricity in bulk, often for longer than basic service's 6 months. Compatible with the low-income discount rate; check your town's rate against basic service.",
+        "url": "https://www.mass.gov/info-details/municipal-aggregation",
+        "source": "https://www.mass.gov/info-details/municipal-aggregation",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ma-heat-pump",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Seasonal Heat Pump rate (Nov 1 – Apr 30)",
+        "text": "Eversource, National Grid and Unitil offer lower winter delivery rates across your whole household electric use if you heat with a qualifying heat pump (D.P.U. 25-08). Stackable with the Rate R-2 low-income discount.",
+        "url": "https://www.mass.gov/info-details/residential-electric-seasonal-heat-pump-rates",
+        "source": "https://www.mass.gov/info-details/residential-electric-seasonal-heat-pump-rates",
+        "checked": "2026-12-28"
       },
       {
         "id": "ma-budget",
         "kind": "rate",
         "confirmed": true,
         "name": "Budget billing",
-        "text": "The same bill every month, settled up once a year. It doesn't lower the total. Open to everyone; ask your utility.",
+        "text": "The same bill every month, settled up once a year. It doesn't lower the total. Open to everyone; Eversource and National Grid include competitive supply and town aggregation on consolidated budget billing.",
         "url": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
         "source": "https://www.mass.gov/info-details/help-paying-your-utility-bill",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "ma-monthly-basic",
@@ -84,7 +135,7 @@
         "text": "Instead of the 6-month fixed basic service price, you can ask your utility for a price that changes every month.",
         "url": "https://www.mass.gov/info-details/basic-service-information-and-rates",
         "source": "https://www.mass.gov/info-details/basic-service-information-and-rates",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       }
     ],
     "OH": [
@@ -93,42 +144,66 @@
         "kind": "help",
         "confirmed": true,
         "name": "PIPP Plus (Percentage of Income Payment Plan)",
-        "text": "If your household income is at or below 175% of the federal poverty level, you pay a share of your income (5%, or 10% in an all-electric home; at least $10) instead of the bill, and on-time payments wipe out part of what you owe. Households on PIPP Plus can't choose a supplier.",
-        "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
-        "source": "https://occ.ohio.gov/factsheet/pipp-plus",
-        "checked": "2026-12-23",
+        "short": "PIPP Plus",
+        "text": "For households at or below 175% of the federal poverty guidelines (60% of state median income for 8+): caps electric payments at 5% of gross monthly income (10% if all-electric;  minimum) and forgives the remaining bill plus 1/24th of pre-PIPP arrears with each on-time payment. Administered by ODJFS. Households on PIPP Plus cannot choose a supplier or join government aggregation.",
+        "url": "https://energyhelp.ohio.gov/",
+        "source": "https://codes.ohio.gov/ohio-revised-code/section-4928.54",
+        "checked": "2026-12-28",
         "blocksChoice": true,
-        "sourceChoice": "https://puco.ohio.gov/utilities/electricity/resources/how-are-electric-generation-rates-set"
+        "sourceChoice": "https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-44-04"
+      },
+      {
+        "id": "oh-duke-rsli",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "duke-ohio"
+        ],
+        "name": "Duke Energy Ohio Low-Income Rate (Rate RSLI)",
+        "text": "Cuts Duke Energy Ohio's monthly customer charge from  to  (/year) for non-PIPP households at or below 200% of the federal poverty level (capped at 10,000 customers). Unlike PIPP Plus, Rate RSLI is compatible with supplier choice.",
+        "url": "https://www.duke-energy.com/home/products/ohio-customer-choice",
+        "source": "https://www.duke-energy.com/home/products/ohio-customer-choice",
+        "checked": "2026-12-28"
       },
       {
         "id": "oh-heap",
         "kind": "help",
         "confirmed": true,
-        "name": "Home Energy Assistance Program (HEAP)",
-        "text": "Help with energy bills for lower-income households; listed with Ohio's other assistance programs.",
+        "name": "HEAP, Winter Crisis and Summer Crisis programs",
+        "text": "One-time annual heating credit (HEAP) plus Winter Crisis (Nov–Mar, up to  for PUCO utilities) and Summer Crisis (Jul–Sep, up to ; includes seniors 60+ and medical need) for households at or below 175% of federal poverty guidelines. Standalone HEAP/crisis grants work with a supplier contract unless you enroll in PIPP Plus.",
+        "url": "https://energyhelp.ohio.gov/",
+        "source": "https://jfs.ohio.gov/public-assistance/energy-and-community-assistance",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "oh-sro",
+        "kind": "help",
+        "confirmed": true,
+        "name": "PUCO Special Reconnect Order (winter protection)",
+        "text": "Once per winter season (October 12, 2026 to April 16, 2027), any residential customer of a PUCO-regulated electric utility—regardless of income—can pay up to  (plus up to  reconnect fee) to keep, restore or start service.",
         "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
         "source": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "oh-aggregation",
         "kind": "aggregation",
         "confirmed": true,
         "name": "Your community's program (government aggregation)",
-        "text": "Many Ohio communities buy power for residents; you can opt out. Compare its rate with the price to compare.",
+        "text": "Hundreds of Ohio cities, villages, townships and counties buy power in bulk for residents (opt-out with a 21-day notice and a penalty-free opt-out every 3 years; PIPP Plus accounts are excluded). Compare its rate with the price to compare.",
         "url": "https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx",
-        "source": "https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx",
-        "checked": "2026-12-23"
+        "source": "https://codes.ohio.gov/ohio-revised-code/section-4928.20",
+        "checked": "2026-12-28"
       },
       {
         "id": "oh-budget",
         "kind": "rate",
         "confirmed": true,
         "name": "Budget billing and payment plans",
-        "text": "Ask your utility; the PUCO lists budget billing, payment plans and assistance on one page. Budget billing evens out the bills but doesn't lower the total.",
+        "text": "Evens out bills over 12 months (doesn't lower the total). Watch out: at AEP Ohio, AES Ohio and FirstEnergy, utility budget billing levels delivery charges only when you buy from a competitive supplier—supplier supply charges vary each month with usage.",
         "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
-        "source": "https://puco.ohio.gov/news/puco-alerts-aep-ohio-customers-to-upcoming-price-changes",
-        "checked": "2026-12-23"
+        "source": "https://www.aepohio.com/account/bills/pay/amp",
+        "checked": "2026-12-28"
       }
     ],
     "PA": [
@@ -136,64 +211,111 @@
         "id": "pa-cap",
         "kind": "help",
         "confirmed": true,
+        "utilities": [
+          "peco",
+          "ppl",
+          "duquesne",
+          "met-ed",
+          "penelec",
+          "penn-power",
+          "west-penn"
+        ],
         "name": "Your utility's Customer Assistance Program (CAP)",
-        "text": "A lower monthly bill based on your household income, and it may reduce what you owe. The limit is generally 150% of the federal poverty guidelines; call your utility to see if you qualify.",
+        "short": "your utility's Customer Assistance Program (CAP)",
+        "text": "Caps electric bills at 2%–4% of household income for non-heating electric service (6%–10% for electric heating) and forgives pre-program arrears over 12–24 months for households at or below 150% of federal poverty guidelines (52 Pa. Code §69.265). All four major PA utilities (PECO, PPL OnTrack, Duquesne Light and FirstEnergy PCAP) prohibit CAP customers from shopping with competitive suppliers.",
+        "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
+        "source": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter69/s69.265.html",
+        "checked": "2026-12-28",
+        "blocksChoice": true,
+        "sourceChoice": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/"
+      },
+      {
+        "id": "pa-cap-small",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "ugi",
+          "pike"
+        ],
+        "name": "Your utility's Customer Assistance Program (CAP)",
+        "short": "your utility's Customer Assistance Program (CAP)",
+        "text": "A lower monthly bill based on household income (generally at or below 150% of federal poverty guidelines) plus arrearage forgiveness. Call your utility to apply and confirm supplier rules.",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
-        "checked": "2026-12-23",
-        "short": "your utility's Customer Assistance Program (CAP)"
+        "checked": "2026-12-28"
       },
       {
         "id": "pa-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "LIHEAP",
-        "text": "Cash and crisis grants for home energy bills, from the Department of Human Services. Hotline 866-857-7095.",
+        "name": "LIHEAP (Cash and Crisis grants)",
+        "text": "Open November 2, 2026 to April 23, 2027 for households at or below 150% of federal poverty guidelines: Cash grants of –,000 and Crisis grants up to ,000. Compatible with competitive suppliers for non-CAP customers. Apply on COMPASS or call 866-857-7095.",
+        "url": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
+        "source": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "pa-hardship",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Utility hardship funds and free weatherization (LIURP)",
+        "text": "Hardship grants (PECO MEAF, PPL Operation HELP, Duquesne Light and FirstEnergy Dollar Energy Fund, generally up to 200% FPL) plus free LIURP weatherization (52 Pa. Code Ch. 58, up to 150%–200% FPL). Veterans in need may also qualify for PA DMVA Veterans Temporary Assistance (up to ,600/12 months).",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "pa-standard-offer",
         "kind": "rate",
         "confirmed": true,
-        "name": "Standard Offer Program",
         "utilities": [
           "peco",
           "met-ed",
+          "penelec",
           "penn-power",
           "west-penn"
         ],
         "saveFromPtcPct": 7,
-        "text": "7% below the price to compare on the day you enroll, fixed for 12 months, and you can leave any time with no fee. Ask your utility; it assigns a supplier.",
+        "name": "Standard Offer Program",
+        "text": "7% below the price to compare on the day you enroll, fixed for 12 months, and you can leave any time with no fee (non-CAP customers). Active at PECO through May 2029; FirstEnergy PA's program runs through May 31, 2027 (PPL and Duquesne ended theirs in 2025). Ask your utility.",
         "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/",
         "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "pa-tou",
         "kind": "rate",
         "confirmed": true,
-        "name": "Time-of-use rate",
         "utilities": [
           "duquesne",
           "peco",
           "ppl"
         ],
+        "name": "Time-of-use rate",
         "text": "Cheaper power at night, dearer in the late afternoon and evening. It saves only if you can move use to the cheap hours.",
         "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/",
         "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/time-of-use/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "pa-budget",
         "kind": "rate",
         "confirmed": true,
         "name": "Budget billing",
-        "text": "Any household can ask for the same bill every month (adjusted up to four times a year). It doesn't lower the total.",
+        "text": "Any household can ask for the same bill every month (reviewed at least three times a year under 52 Pa. Code §56.12(8)). It doesn't lower the total.",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "pa-no-agg-cs",
+        "kind": "note",
+        "confirmed": true,
+        "name": "No opt-out town aggregation or statewide community solar",
+        "text": "Pennsylvania does not allow opt-out municipal aggregation (reaffirmed by the PUC in August 2025) and has not enacted a statewide community solar program as of late 2026.",
+        "url": "https://www.puc.pa.gov/press-release/2025/puc-rules-municipal-opt-out-energy-aggregation-not-permitted-under-current-pennsylvania-law-08142025",
+        "source": "https://www.puc.pa.gov/press-release/2025/puc-rules-municipal-opt-out-energy-aggregation-not-permitted-under-current-pennsylvania-law-08142025",
+        "checked": "2026-12-28"
       }
     ],
     "IL": [
@@ -201,57 +323,86 @@
         "id": "il-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "LIHEAP",
-        "text": "Help with energy bills, through your county's agency. Hotline 877-411-9276.",
+        "name": "LIHEAP (Help Illinois Families)",
+        "short": "LIHEAP",
+        "text": "Open October 1, 2026 through August 2027 for ComEd and Ameren Illinois households up to 300% of federal poverty guidelines (60% of state median income for smaller utilities): grants of –,564 plus reconnection crisis aid up to ,000. Under 220 ILCS 5/16-115E, individual suppliers cannot enroll LIHEAP recipients for 12 months—except opt-out town aggregation, so check your town's rate.",
         "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
-        "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
-        "checked": "2026-12-23"
+        "source": "https://www.ilga.gov/Documents/legislation/ilcs/documents/022000050K16-115E.htm",
+        "checked": "2026-12-28",
+        "blocksChoice": true,
+        "sourceChoice": "https://www.ilga.gov/Documents/legislation/ilcs/documents/022000050K16-115E.htm"
       },
       {
         "id": "il-comed-lid",
         "kind": "help",
         "confirmed": true,
-        "name": "ComEd's low-income discount",
         "utilities": [
           "comed"
         ],
-        "text": "A discount on your ComEd bill once you're approved for LIHEAP (since January 1, 2026).",
+        "name": "ComEd Low-Income Discount (Rider LID)",
+        "text": "Active since January 1, 2026: 5% to 83% off monthly electric bills across income tiers up to 300% of federal poverty guidelines, auto-qualified once approved for LIHEAP.",
         "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
         "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "il-ameren-lid",
         "kind": "help",
-        "confirmed": false,
+        "confirmed": true,
         "utilities": [
           "ameren-il"
         ],
-        "name": "Ameren Illinois's low-income electric discount",
-        "text": "DCEO's FAQ said Ameren Illinois electric discounts were projected for later in 2026; not confirmed as started.",
-        "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
-        "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
-        "checked": "2026-12-23"
+        "name": "Ameren Illinois Electric Service Discount (Rider ESDA)",
+        "short": "Ameren Illinois's Electric Service Discount",
+        "text": "Active since October 1, 2026 for LIHEAP-verified households up to 300% of federal poverty guidelines: caps your total electric bill at 3% of income (6% with electric space heat) on Rollover Budget Billing, forgives annual true-up balances, and waives deposits and late fees. Subject to 220 ILCS 5/16-115E supplier restrictions.",
+        "url": "https://www.ameren.com/illinois/account/customer-service/bill/assistance",
+        "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel32rdesda.ashx",
+        "checked": "2026-12-28",
+        "blocksChoice": true,
+        "sourceChoice": "https://www.ameren.com/-/media/rates/files/illinois/aiel32rdesda.ashx"
+      },
+      {
+        "id": "il-ameren-sarp",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "ameren-il"
+        ],
+        "name": "Ameren Illinois Arrearage Reduction (SARP) & Warm Neighbors Cool Friends",
+        "text": "SARP forgives up to ,000/year in electric arrears for LIHEAP-qualified customers on Budget Billing Rollover or ESD. Warm Neighbors Cool Friends offers up to  for households at 200%–300% FPL (or ≤80% AMI).",
+        "url": "https://www.ameren.com/illinois/account/customer-service/bill/assistance",
+        "source": "https://www.ameren.com/illinois/account/customer-service/bill/assistance",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "il-solar-for-all",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Illinois Solar for All (low-income community solar)",
+        "text": "For households at or below 80% of area median income: guarantees at least 50% savings on solar bill credits (valued at the utility's total price to compare), zsh upfront cost, cancel any time with 30 days' notice. Compatible with ComEd/Ameren supply, town aggregation and suppliers.",
+        "url": "https://www.illinoissfa.com/",
+        "source": "https://ipa.illinois.gov/content/dam/soi/en/web/ipa/documents/2026-long-term-plan/modified-2026-long-term-renewable-resources-procurement-plan.pdf",
+        "checked": "2026-12-28"
       },
       {
         "id": "il-pipp",
         "kind": "help",
         "confirmed": false,
         "name": "Percentage of Income Payment Plan (PIPP)",
-        "text": "DCEO's FAQ says PIPP wasn't accepting new applications from October 1, 2025 through August 15, 2026; whether it is open now wasn't confirmed.",
+        "text": "DCEO's FAQ says PIPP wasn't accepting new applications from October 1, 2025 through August 15, 2026; whether new enrollments reopened for PY2027 wasn't confirmed.",
         "url": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
         "source": "https://dceo.illinois.gov/communityservices/utilitybillassistance/faqs.html",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "il-aggregation",
         "kind": "aggregation",
         "confirmed": true,
         "name": "Your town's program (municipal aggregation)",
-        "text": "Many towns buy power for residents; you can opt out. Find your town's rate on Plug In Illinois's list and check it in \"Check an offer\".",
+        "text": "443 Illinois communities run opt-out municipal aggregation programs (zsh fee to leave any time). Unlike regular suppliers, town aggregation CAN auto-enroll LIHEAP/PIPP households—check your town's rate against the utility's price to compare in \"Check an offer\" and opt out if higher.",
         "url": "https://plugin.illinois.gov/municipal-aggregation/municipal-aggregation-list.html",
         "source": "https://www.ilga.gov/Documents/Reports/ReportsSubmitted/7101RSGAEmail15943RSGAAttachORMD%20Section%2020-110%20Report%202026.pdf",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "il-comed-hourly",
@@ -264,7 +415,7 @@
         "text": "You pay the hourly market price instead of the fixed price to compare, plus a small monthly fee. It can save if you use less in the expensive hours, and cost more if you don't.",
         "url": "https://www.comed.com/SmartEnergy/InnovationTechnology/Pages/RateOptions.aspx",
         "source": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "il-ameren-rtp",
@@ -277,52 +428,86 @@
         "text": "The hourly market price instead of the fixed price to compare. It can save if you use less in the expensive hours, and cost more if you don't.",
         "url": "https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf",
         "source": "https://www.ameren.com/-/media/rates/files/illinois/aiel27rdrtp.pdf",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
       },
       {
         "id": "il-comed-budget",
         "kind": "rate",
         "confirmed": true,
         "utilities": [
-          "comed"
+          "comed",
+          "ameren-il"
         ],
         "name": "Budget billing",
-        "text": "The same amount every month. It doesn't lower the total.",
+        "text": "The same amount every month, reconciled periodically (83 Ill. Adm. Code 280.80). It doesn't lower the total.",
         "url": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias",
-        "source": "https://www.comed.com/cdn/assets/v3/assets/blt3ebb3fed6084be2a/blt3a1828306a7f3fb6/65ccef76646b600009330912/07EXE131844-Res_Rates_booklet_0723-4c_508.pdf?branch=prod_alias",
-        "checked": "2026-12-23"
+        "source": "https://www.ilga.gov/commission/jcar/admincode/083/083002800A00800R.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "il-protections",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Deposit/late-fee waivers and extreme-weather shutoff bans",
+        "text": "Households at or below 80% AMI, 150% FPL, or on LIHEAP/PIPP/Lifeline pay zsh deposits and zsh late fees (220 ILCS 5/8-201.7, 8-201.8). Disconnections are barred when temperatures are ≤32°F or ≥90°F / under an NWS heat advisory (220 ILCS 5/8-205).",
+        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=022000050K8-205",
+        "source": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=022000050K8-201.7",
+        "checked": "2026-12-28"
       }
     ],
     "MD": [
       {
-        "id": "md-eusp",
+        "id": "md-rcap",
         "kind": "help",
         "confirmed": true,
-        "name": "Electric Universal Service Program (EUSP)",
-        "text": "The state's electric bill grant for low-income households, once each July-to-June year, from the Office of Home Energy Programs. Apply online or call 1-800-332-6347.",
-        "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
+        "name": "Residential Customer Assistance Program (RCAP) & OHEP (EUSP / MEAP)",
+        "short": "Maryland's OHEP energy assistance and Jan 2027 RCAP discount",
+        "text": "Starting January 1, 2027 (MD PSC Order No. 92190), OHEP recipients at BGE, Pepco, Delmarva Power, Potomac Edison and SMECO are auto-enrolled for 18 months in tiered monthly bill credits targeting ~6% combined energy burden. OHEP (≤200% FPL for 1–10 members) also provides annual EUSP grants (–,125 electric heat / – non-heat) and MEAP/Winter Crisis aid. Under Pub. Util. §4-308, retail suppliers need PSC approval to serve OHEP customers—and zero suppliers are approved statewide, so stay on Standard Offer Service.",
+        "url": "https://mymdthink.maryland.gov/",
         "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28",
+        "blocksChoice": true,
+        "sourceChoice": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=4-308&enactments=false"
       },
       {
         "id": "md-arrearage",
         "kind": "help",
         "confirmed": true,
-        "name": "Arrearage Retirement Assistance",
-        "text": "Up to $2,000 toward a past-due electric or gas bill of at least $300, generally once every five years.",
+        "name": "Arrearage Retirement Assistance (ARA)",
+        "text": "Up to ,000 toward a past-due electric bill (plus up to ,000 gas) of at least  for OHEP-eligible households (≤200% FPL), once every five fiscal years.",
         "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
         "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "md-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Maryland Permanent Community Solar (LMI discount)",
+        "text": "Projects reserve at least 40% of capacity for low- and moderate-income households (≤200% FPL or ≤80% state median income) with at least 10% guaranteed bill-credit savings (25%–100% with MEA LMI-PPA grants) on utility consolidated bills (Pub. Util. §7-306.2). Explicitly compatible with Standard Offer Service, OHEP and RCAP.",
+        "url": "https://energy.maryland.gov/residential/Pages/CommunitySolar.aspx",
+        "source": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-306.2&enactments=false",
+        "checked": "2026-12-28"
       },
       {
         "id": "md-budget",
         "kind": "rate",
         "confirmed": true,
-        "name": "Budget billing",
-        "text": "Your utility can bill the same amount each month. It doesn't lower the total.",
+        "name": "Budget billing & Utility Service Protection Program (USPP)",
+        "text": "Your utility can bill an equal amount each month (USPP pairs budget billing with winter shutoff protection for OHEP recipients). It doesn't lower the total.",
         "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
         "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
-        "checked": "2026-12-23"
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "md-hb1532-credit",
+        "kind": "note",
+        "confirmed": true,
+        "name": "2027 statewide monthly EmPOWER bill credits (HB 1532)",
+        "text": "Under 2026 Laws of Maryland Ch. 353 (HB 1532 §10),  million from the Strategic Energy Investment Fund funds equal monthly residential electric bill credits throughout 2027—automatic on Standard Offer Service and supplier bills alike.",
+        "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
+        "source": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
+        "checked": "2026-12-28"
       }
     ],
     "DC": [

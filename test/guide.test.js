@@ -37,15 +37,19 @@ test('on a contract, nothing entered: read the bill and enter it', () => {
   assert.equal(G.nextStep({ ...ohBase, answers: { contract: 'unsure' } }).kind, 'check-bill');
 });
 
-test('may qualify for help: apply; Ohio adds that PIPP Plus households can\'t choose a supplier', () => {
+test('may qualify for help: apply; states with low-income supplier bars (OH PIPP, PA major CAP, MD OHEP/RCAP, IL LIHEAP/ESDA) warn you can\'t choose a supplier', () => {
   const s = G.nextStep({ ...ohBase, answers: { help: 'yes', contract: 'yes' } });
   assert.equal(s.kind, 'help');
   assert.match(s.text, /^You may qualify for PIPP Plus.*apply here\. On it you can't choose a supplier/);
   assert.ok(s.url.startsWith('https://'));
   const pa = G.nextStep({ ...ohBase, st: 'PA', util: 'ppl', utilName: 'PPL Electric', help: G.entries(opts, 'PA', 'ppl', 'help'), answers: { help: 'yes' } });
   assert.match(G.nextStep({ ...ohBase, answers: { contract: 'yes' }, calcWhere: 'at the end of the list below' }).text, /"Check an offer" at the end of the list below/);
-  assert.match(pa.text, /^You may qualify for your utility's Customer Assistance Program/);
-  assert.doesNotMatch(pa.text, /can't choose/);
+  assert.match(pa.text, /^You may qualify for your utility's Customer Assistance Program.*can't choose a supplier/);
+  const md = G.nextStep({ ...ohBase, st: 'MD', util: 'potomac-edison-md', utilName: 'Potomac Edison', help: G.entries(opts, 'MD', 'potomac-edison-md', 'help'), answers: { help: 'yes' } });
+  assert.match(md.text, /can't choose a supplier/);
+  const ma = G.nextStep({ ...ohBase, st: 'MA', util: 'eversource-east', utilName: 'Eversource', help: G.entries(opts, 'MA', 'eversource-east', 'help'), answers: { help: 'yes' } });
+  assert.match(ma.text, /^You may qualify for your utility's discount rate/);
+  assert.doesNotMatch(ma.text, /can't choose/);
   // "Not sure" ranks below a contract question, above price advice.
   assert.equal(G.nextStep({ ...ohBase, answers: { help: 'unsure' } }).kind, 'help');
   assert.equal(G.nextStep({ ...ohBase, answers: { help: 'unsure', contract: 'yes' } }).kind, 'contract-check');
