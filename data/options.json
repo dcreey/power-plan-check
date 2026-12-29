@@ -802,6 +802,255 @@
         "source": "https://www.nj.gov/bpu/assistance/programs/",
         "checked": "2026-12-24"
       }
+    ],
+    "DE": [
+      {
+        "id": "de-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Delaware Energy Assistance Program (DEAP / LIHEAP)",
+        "short": "Delaware LIHEAP (DEAP)",
+        "text": "Heating (–,346), crisis and summer cooling grants for households at or below 60% of Delaware state median income (,380 for 1 person, ,654 for 4 in PY2027). Apply through Catholic Charities or Delaware ASSIST.",
+        "url": "https://dhss.delaware.gov/dssc/liheap/",
+        "source": "https://dhss.delaware.gov/dssc/liheap/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "de-ramp",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "delmarva-de"
+        ],
+        "name": "Delmarva Power Arrearage Forgiveness (Rider R-AMP)",
+        "text": "Effective December 2, 2026 (Order No. 11157): up to ,000 in direct forgiveness of past-due Delmarva Power delivery and Standard Offer balances for households at or below 60% of state median income.",
+        "url": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de",
+        "source": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "de-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "delmarva-de"
+        ],
+        "name": "Delaware Community Solar (20% LMI / 10% standard guaranteed savings)",
+        "text": "Open to all Delmarva Power customers (homeowners and renters): projects certified from September 3, 2026 guarantee at least 20% net bill-credit savings for low- and moderate-income households (≤350% FPL or ≤80% SMI) and at least 10% for standard subscribers, with zsh upfront or exit fees (26 Del. C. §1022). Compatible with competitive suppliers.",
+        "url": "https://depsc.delaware.gov/community-energy-facilities/",
+        "source": "https://delcode.delaware.gov/title26/c010/index.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "de-tou-rsh",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "delmarva-de"
+        ],
+        "name": "Delmarva optional rates: Space Heating (R-SH), Time-of-Use (R-TOU-ND) & EV (PIV)",
+        "text": "Homes with electric primary heat can switch to R-SH (winter PTC 12.19¢ vs 13.71¢ standard). Optional R-TOU-ND (capped at 5,000 customers, 1-year term) and separately metered EV charging (PIV) offer steep off-peak discounts.",
+        "url": "https://www.delmarva.com/smart-energy/innovation-technology/electric-vehicles-de",
+        "source": "https://www.delmarva.com/my-account/my-service/customer-choice-de/price-to-compare-residential",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "de-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "delmarva-de"
+        ],
+        "name": "Budget billing",
+        "text": "Averages bills over 12 months to smooth seasonal swings (doesn't lower the total).",
+        "url": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de/budget-billing",
+        "source": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de/budget-billing",
+        "checked": "2026-12-28"
+      }
+    ],
+    "NH": [
+      {
+        "id": "nh-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "New Hampshire Electric Assistance Program (EAP)",
+        "short": "New Hampshire's Electric Assistance Program (5%–86% off)",
+        "text": "Five-tier monthly discount of 5% to 86% on the first 750 kWh/month for Eversource, Liberty, Unitil and NHEC households at or below 60% of state median income (,713 for 1 person, ,680 for 4 in PY2026–27). You keep the EAP discount even if you use a competitive supplier or Community Power.",
+        "url": "https://www.eversource.com/residential/account-billing/payment-assistance/electric-assistance",
+        "source": "https://new-hampshire.libertyutilities.com/uploads/22-043_2023-08-09_nhpuc_order-26870.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nh-fap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Fuel Assistance Program (FAP / LIHEAP)",
+        "text": "Winter heating grants of  to ,500 for households at or below 60% of state median income (applications open through April 30, 2027 via your county Community Action Agency). Compatible with any supplier.",
+        "url": "https://www.caphr.org/services/fuel-assistance",
+        "source": "https://www.caphr.org/services/fuel-assistance",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nh-community-power",
+        "kind": "aggregation",
+        "confirmed": true,
+        "name": "Your town's Community Power program (RSA 53-E)",
+        "text": "Dozens of New Hampshire cities, towns and counties (including 69 members of the Community Power Coalition of NH) run opt-out bulk power programs with zsh exit fee and full EAP discount compatibility. Compare your town's rate against your utility's default service.",
+        "url": "https://www.communitypowernh.gov/customers/residential-rates",
+        "source": "https://gc.nh.gov/rsa/html/III/53-E/53-E-mrg.htm",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nh-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Budget billing & NHSaves weatherization",
+        "text": "Utilities offer 12-month budget billing (smooths bills, no total discount). Income-eligible households (≤60% SMI) can also get free NHSaves weatherization.",
+        "url": "https://nhsaves.com/",
+        "source": "https://gc.nh.gov/rsa/html/XXXIV/374-F/374-F-mrg.htm",
+        "checked": "2026-12-28"
+      }
+    ],
+    "NY": [
+      {
+        "id": "ny-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Energy Affordability Program (EAP) & Enhanced EAP (EEAP)",
+        "short": "New York's Energy Affordability Program (EAP)",
+        "text": "Monthly electric bill credits targeting a 6% energy burden (e.g., .69–.45/mo at Con Edison; .99–.60/mo at National Grid) for households on HEAP, SNAP, Medicaid, SSI, TANF or VA Disability/Survivors Pension; EEAP extends tiered credits up to 100% of state/area median income. EAP customers cannot sign up with standard ESCOs (zero low-income ESCOs are approved statewide), so stay on utility supply.",
+        "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/energy-affordability-program",
+        "source": "https://documents.dps.ny.gov/PTC/api/Service/GetLowIncomeESCOs",
+        "checked": "2026-12-28",
+        "blocksChoice": true,
+        "sourceChoice": "https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=15-M-0127"
+      },
+      {
+        "id": "ny-heap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Home Energy Assistance Program (HEAP)",
+        "text": "2026–2027 regular heating grants up to  (electric/gas heat), emergency grants up to , and cooling aid up to –,000 for households up to 60% SMI (or SNAP/SSI/TA). Receiving HEAP auto-enrolls you in your utility's monthly EAP discount.",
+        "url": "https://otda.ny.gov/programs/heap/",
+        "source": "https://otda.ny.gov/programs/heap/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ny-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Statewide Solar for All & NY-Sun Community Solar",
+        "text": "Statewide Solar for All automatically delivers extra monthly solar bill credits to eligible EAP customers at zero cost. NY-Sun Inclusive Community Solar projects guarantee 10%–20% savings on monthly electric bills for income-eligible households.",
+        "url": "https://www.nyserda.ny.gov/",
+        "source": "https://www.nyserda.ny.gov/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ny-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "coned"
+        ],
+        "name": "Con Edison Voluntary Time-of-Day (Rate III)",
+        "text": "Much lower off-peak delivery rates from midnight to 8 a.m. every day (5.50¢ vs 18.00¢–29.30¢ on-peak from Jan 2027). Pays if you charge an EV or run big appliances overnight (1-year commitment).",
+        "url": "https://www.coned.com/en/rates-tariffs/rates/electric-rates-schedule/electric-psc-10",
+        "source": "https://www.coned.com/en/rates-tariffs/rates/electric-rates-schedule/electric-psc-10",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ny-cca-note",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Community Choice Aggregation (CCA) inactive in 2026",
+        "text": "Active New York municipal CCA programs fell to zero by 2026, and DPS Staff proposed discontinuing the state CCA framework in August 2026 (Case 14-M-0224).",
+        "url": "https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=14-M-0224",
+        "source": "https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=14-M-0224",
+        "checked": "2026-12-28"
+      }
+    ],
+    "CA": [
+      {
+        "id": "ca-care",
+        "kind": "help",
+        "confirmed": true,
+        "name": "CARE (30%–35% off electric bills)",
+        "short": "California's CARE discount (30%–35% off)",
+        "text": "30%–35% off electric bills (plus a /month Tier 1 Base Services Charge instead of .15) for households at or below 200% of federal poverty guidelines (,280 for 1–2 people, ,000 for 4 in 2026–27) or enrolled in Medi-Cal, CalFresh/SNAP, SSI, WIC, LIHEAP, CalWORKs or NSLP. Works with all California CCAs.",
+        "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
+        "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-fera",
+        "kind": "help",
+        "confirmed": true,
+        "name": "FERA (18% off electric bills — now open to 1–2 person homes)",
+        "text": "18% off electric bills (plus a .08/month Tier 2 Base Services Charge) for households between 200% and 250% of federal poverty guidelines (,281–,100 for 1–2 people, ,001–,500 for 4 in 2026–27, expanded to 1–2 person households under SB 1130). Works with all CCAs.",
+        "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
+        "source": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_E-FERA.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-amp",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Arrearage Management Plan (AMP — up to ,000 debt forgiveness)",
+        "text": "For CARE or FERA customers who owe at least  that is 90+ days past due: each on-time monthly bill payment forgives 1/12th of eligible debt, up to ,000 over 12 months. Works with participating CCAs.",
+        "url": "https://www.pge.com/amp",
+        "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/infrastructure/disconnection",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-dac-gt",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Disadvantaged Communities Green Tariff (extra 20% off)",
+        "text": "CARE or FERA-eligible households in qualifying CalEnviroScreen disadvantaged communities get an extra 20% total electric bill discount (stacked on top of CARE/FERA) plus 100% solar power—offered by PG&E, SCE, SDG&E and participating CCAs.",
+        "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/solar-in-disadvantaged-communities",
+        "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/solar-in-disadvantaged-communities",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-medical-baseline",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Medical Baseline Allowance & CA LIHEAP",
+        "text": "Medical Baseline (no income limit) adds 16.5 kWh/day (~500 kWh/mo) at the lowest baseline price for qualifying medical equipment or heating/cooling conditions. CA LIHEAP (≤60% SMI) adds crisis/utility grants and free weatherization.",
+        "url": "https://www.csd.ca.gov/pages/liheapprogram.aspx",
+        "source": "https://www.csd.ca.gov/pages/liheapprogram.aspx",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-cca",
+        "kind": "aggregation",
+        "confirmed": true,
+        "name": "Your local Community Choice Aggregator (CCA)",
+        "text": "25 local public CCAs serve over 15 million residents in PG&E, SCE and SDG&E areas (opt-out within 60 days for zsh; returning to the utility later requires 6 months' notice or Transitional Bundled Service plus a 12-month stay). Check your utility's Joint Rate Comparison PDF—CARE, FERA, AMP and Climate Credit all apply on CCAs.",
+        "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/electric-rate-comparison",
+        "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=366.2",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Compare your utility's Time-of-Use, Tiered and EV/Electrification plans",
+        "text": "Default plans charge the highest prices from 4–9 p.m. daily (PG&E E-TOU-C, SCE TOU-D-4-9PM, SDG&E TOU-DR1). Switching to a 5–8 p.m., EV/Electrification (PG&E EV2-A/E-ELEC, SCE TOU-D-PRIME, SDG&E EV-TOU-5), or flat tiered plan (E-1, Schedule D, DR) often saves more than changing generation providers.",
+        "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/electric-rate-comparison",
+        "source": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_E-TOU-C.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ca-climate-credit",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Automatic California Climate Credit (–/year in 2026)",
+        "text": "Every PG&E (.36), SCE (.00) and SDG&E (.72) household automatically receives two electric Climate Credits a year (Aug & Sep in 2026), with no income limit and full CCA compatibility.",
+        "url": "https://www.cpuc.ca.gov/climatecredit",
+        "source": "https://www.cpuc.ca.gov/climatecredit",
+        "checked": "2026-12-28"
+      }
     ]
   },
   "priceJumps": {

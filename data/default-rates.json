@@ -1,6 +1,6 @@
 {
  "about": "Each utility's default supply rate (\"price to compare\", basic service, standard offer) for residential customers, from official sources. Supply only: delivery charges are the same whoever supplies you. A period with no known rate is left out; it is never filled in by extending the current price. Check your own bill: most print the price to compare.",
- "collected": "2026-12-24",
+ "collected": "2026-12-28",
  "states": [
   {
    "state": "MA",
@@ -664,11 +664,184 @@
    "note": "Prices include New Jersey's 6.625% sales tax, as the utilities publish them: compare an offer's price with tax. Atlantic City Electric and Rockland Electric aren't collected (their total price to compare wasn't confirmed).",
    "research": "Leads from Antigravity's batch-1 report (December 24, 2026), each checked at the source cited here.",
    "antigravityWrong": []
+  },
+  {
+   "state": "DE",
+   "name": "Delaware",
+   "term": "Standard Offer Service",
+   "utilities": [
+    {
+     "key": "delmarva-de",
+     "name": "Delmarva Power",
+     "periods": [
+      {
+       "from": "2026-10-01",
+       "to": "2027-05-31",
+       "cents": 13.71
+      }
+     ],
+     "source": "https://www.delmarva.com/my-account/my-service/customer-choice-de/price-to-compare-residential",
+     "note": "Residential Rate R winter Price to Compare (Oct 2026 to May 2027): 10.91¢ SOS + 0.50¢ PCA + 2.30¢ average transmission estimate (a supplier replaces generation and transmission). Summer (Jun–Sep 2026) was 13.41¢; resets annually June 1."
+    }
+   ],
+   "source": "https://depsc.delaware.gov/customer-electric-choice/",
+   "note": "Delaware does not run a supplier price-comparison website; the DE PSC publishes a directory of active Delmarva Power suppliers without prices.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), checked against primary tariff/statute sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "NH",
+   "name": "New Hampshire",
+   "term": "Default Service",
+   "utilities": [
+    {
+     "key": "eversource-nh",
+     "name": "Eversource NH",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 14.009
+      }
+     ],
+     "source": "https://www.puc.nh.gov/energy-rates/electric-rates",
+     "note": "Energy Service (Rate R), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-017). Supply only; transmission is in delivery. Resets Feb 1 and Aug 1; Feb 2027 rate pending final order."
+    },
+    {
+     "key": "liberty-nh",
+     "name": "Liberty Utilities",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 15.835
+      }
+     ],
+     "source": "https://new-hampshire.libertyutilities.com/uploads/2026-09%20Summary%20of%20Rates%20for%20Electricity%20Delivery%20Service.pdf",
+     "note": "Energy Service (Rate D), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-023, Order 28,231). Supply only; resets Feb 1 and Aug 1."
+    },
+    {
+     "key": "unitil-nh",
+     "name": "Unitil Energy Systems",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 14.348
+      }
+     ],
+     "source": "https://www.puc.nh.gov/energy-rates/electric-rates",
+     "note": "Default Service fixed 6-month rate (Schedule D / Rate R), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-024). Supply only; resets Feb 1 and Aug 1."
+    },
+    {
+     "key": "nhec",
+     "name": "New Hampshire Electric Cooperative (NHEC)",
+     "periods": [
+      {
+       "from": "2026-08-01",
+       "to": "2027-01-31",
+       "cents": 13.968
+      }
+     ],
+     "source": "https://www.nhec.com/wp-content/uploads/2026/06/Schedule_of_Rates_202608.pdf",
+     "note": "Co-op Power Charge (Rate B), eff. Aug 1, 2026. NHEC is a member-owned co-op open to retail choice under RSA 374-F:4, XII."
+    }
+   ],
+   "source": "https://www.energy.nh.gov/engyapps/ceps/shop.aspx",
+   "note": "NH DOE's Shop for Electricity portal and NHPUC pages block scripted fetches (Akamai WAF), so offers are not collected here; compare offers and Community Power rates on the NH DOE portal.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), checked against Liberty/NHEC PDFs and RSA statutes.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "NY",
+   "name": "New York",
+   "term": "utility supply charge",
+   "utilities": [
+    {
+     "key": "coned",
+     "name": "Con Edison",
+     "periods": [],
+     "source": "https://www.coned.com/en/accounts-billing/your-bill/rate-calculators/market-supply-charge",
+     "note": "New York utilities pass through wholesale supply costs every month rather than setting a fixed 6-month price to compare. Con Edison Nov–Dec 2026 supply (MSC + MFC + CESS) was ~12.67¢/kWh in NYC (Zone J) and ~10.79¢ in Westchester (Zone I); check your recent bills for your zone's monthly supply price."
+    },
+    {
+     "key": "ngrid-ny",
+     "name": "National Grid (Upstate NY)",
+     "periods": [],
+     "source": "https://www.nationalgridus.com/Upstate-NY-Home/Rates/Rate-Statements",
+     "note": "Changes monthly by NYISO load zone (A–F) as a pass-through of wholesale supply (ESCost + ESRM + CESS + MFC). Check your recent bills for your zone's monthly supply charge."
+    },
+    {
+     "key": "nyseg",
+     "name": "NYSEG",
+     "periods": [],
+     "source": "https://www.nyseg.com/",
+     "note": "Changes every billing cycle based on daily NYISO market prices (12-month trailing average Oct 2025–Sep 2026 was 10.82¢–11.68¢/kWh by region). Check your bill for your recent supply rate."
+    },
+    {
+     "key": "rge",
+     "name": "RG&E",
+     "periods": [],
+     "source": "https://www.rge.com/",
+     "note": "Changes every billing cycle based on daily NYISO market prices. Check your bill for your recent supply rate."
+    },
+    {
+     "key": "cenhud",
+     "name": "Central Hudson",
+     "periods": [],
+     "source": "https://www.cenhud.com/en/account-resources/rates/electric-supply-prices/",
+     "note": "Changes every month (Dec 2026 Market Price Charge was 9.859¢/kWh; 2026 monthly rates ranged from 8.09¢ to 15.20¢). Check Central Hudson's supply price history."
+    },
+    {
+     "key": "or-ny",
+     "name": "Orange & Rockland",
+     "periods": [],
+     "source": "https://www.oru.com/",
+     "note": "Changes every month (Market Supply Charge + adjustment + ZEC/REC + MFC; Nov 2026 ~9.66¢ excl. MFC). Check your bill for your recent supply rate."
+    },
+    {
+     "key": "pseg-li",
+     "name": "PSEG Long Island (LIPA)",
+     "periods": [],
+     "source": "https://www.psegliny.com/aboutpseglongisland/ratesandtariffs/rateinformation",
+     "note": "Changes monthly (Dec 2026 Power Supply Charge 12.48¢ = 10.38¢ bypassable Market Supply + 2.10¢ non-bypassable Local Supply). Almost no residential ESCO offers exist on Long Island."
+    }
+   ],
+   "source": "https://documents.dps.ny.gov/PTC/home",
+   "note": "New York utility default supply changes every month by load zone, so no single fixed price to compare is posted ahead of time. Compare offers on NY Power to Choose against your utility's trailing 12-month average.",
+   "research": "Leads from Antigravity's batch-1 report (December 24, 2026), checked against NY PSC Case 15-M-0127 and utility statements.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "CA",
+   "name": "California",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "pge",
+     "name": "PG&E (Pacific Gas and Electric)",
+     "periods": [],
+     "source": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_E-TOU-C.pdf"
+    },
+    {
+     "key": "sce",
+     "name": "Southern California Edison (SCE)",
+     "periods": [],
+     "source": "https://www.sce.com/save-money/rates-financing/residential-rate-plans/time-of-use-plans"
+    },
+    {
+     "key": "sdge",
+     "name": "San Diego Gas & Electric (SDG&E)",
+     "periods": [],
+     "source": "https://www.sdge.com/total-electric-rates"
+    }
+   ],
+   "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=365.1",
+   "note": "Private retail supplier choice (Direct Access) is closed to California households, though 25 local public Community Choice Aggregators (CCAs) serve over 15 million residents in PG&E, SCE and SDG&E areas on an opt-out basis. The page gives a rough bill from EIA's state average price, optional rate plans, CCA comparisons and bill help.",
+   "noChoiceWhy": "California suspended private residential supplier choice (Direct Access) in 2001 (Cal. Pub. Util. Code §365.1). Inside PG&E, SCE and SDG&E territories, local public Community Choice Aggregators (CCAs, §366.2) offer opt-out generation alongside your utility.",
+   "research": "Leads from Antigravity's batch-2 report (December 24, 2026), checked against CPUC and PG&E/SDG&E tariff PDFs.",
+   "antigravityWrong": []
   }
- ],
- "notCollected": [
-  "New York",
-  "New Hampshire",
-  "Delaware"
  ]
 }

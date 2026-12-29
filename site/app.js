@@ -103,6 +103,30 @@
       where: 'Dominion Energy Virginia and Appalachian Power serve most Virginia homes. Co-ops and town utilities set their own rates.',
       src: [['Va. Code §56-577(A)(3)(f)', 'https://law.lis.virginia.gov/vacode/title56/chapter23/section56-577/']],
     },
+    DE: {
+      none: 'Not listed: Delaware Electric Cooperative or a town utility (DEMEC)',
+      text: 'Retail electric supplier choice is open to Delmarva Power electric customers. Delaware Electric Cooperative (self-regulated) and the 9 DEMEC municipal electric utilities set their own bundled rates.',
+      where: 'Delmarva Power is Delaware\'s only utility with active residential supplier choice; the PSC publishes a directory of active suppliers without prices.',
+      src: [['26 Del. C. §1003', 'https://delcode.delaware.gov/title26/c010/index.html'], ['DE PSC: Customer Electric Choice', 'https://depsc.delaware.gov/customer-electric-choice/']],
+    },
+    NH: {
+      none: 'Not listed: a municipal electric utility (Ashland, Littleton, New Hampton, Wolfeboro, Woodsville)',
+      text: 'Customers of Eversource, Liberty Utilities, Unitil and New Hampshire Electric Cooperative can choose a competitive supplier, join a local Community Power aggregation (RSA 53-E), or keep utility default service. The 5 municipal electric utilities set their own rates.',
+      where: 'Offers and town Community Power rates are listed on the NH Department of Energy\'s Shop for Electricity portal.',
+      src: [['RSA Ch. 374-F (restructuring)', 'https://gc.nh.gov/rsa/html/XXXIV/374-F/374-F-mrg.htm'], ['RSA Ch. 53-E (Community Power)', 'https://gc.nh.gov/rsa/html/III/53-E/53-E-mrg.htm']],
+    },
+    NY: {
+      none: 'Not listed: a municipal electric utility (47) or rural electric co-op (4)',
+      text: 'Customers of New York\'s 6 investor-owned utilities can choose an Energy Service Company (ESCO) or keep the utility\'s monthly market supply charge (PSEG Long Island choice is nearly inactive). Low-income Energy Affordability Program (EAP) customers cannot enroll with regular ESCOs (zero low-income ESCOs are approved statewide). The 47 municipal utilities and 4 co-ops are excluded.',
+      where: 'Utility supply prices change every month by load zone; ESCO offers are listed on NY DPS Power to Choose.',
+      src: [['NY DPS Power to Choose', 'https://documents.dps.ny.gov/PTC/home'], ['NY PSC Case 15-M-0127 (ESCO Reset Order)', 'https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=15-M-0127']],
+    },
+    CA: {
+      none: 'Not listed: a public utility (LADWP, SMUD, etc.), a small IOU or a co-op',
+      text: 'California suspended private residential supplier choice (Direct Access) in 2001. Inside PG&E, SCE and SDG&E areas, 25 local public Community Choice Aggregators (CCAs) offer opt-out generation service alongside the utility; public utilities (LADWP, SMUD and ~45 others) and co-ops set their own rates.',
+      where: 'PG&E, SCE and SDG&E serve most California homes. Compare your utility\'s Time-of-Use, tiered and EV plans, check your local CCA\'s Joint Rate Comparison, and check CARE/FERA.',
+      src: [['Cal. Pub. Util. Code §365.1 (Direct Access)', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=365.1'], ['§366.2 (CCAs)', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=366.2']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -158,6 +182,21 @@
       text: 'A switch, either way, takes effect at the next scheduled meter reading if the utility gets it 2 business days before. Since 2023 a supplier can\'t sign or renew a household contract with an early termination fee, can\'t renew it for a different term without your express consent (without it you go back to the Standard Offer), and must let you cancel within 5 days of its first bill.',
       src: [['35-A M.R.S. §3203(4) and (4-B)', 'https://legislature.maine.gov/statutes/35-A/title35-Asec3203.html']],
     },
+    DE: {
+      short: 'A switch takes up to 3 business days; you have 3 business days to cancel a new contract, and variable-rate contracts can\'t charge a cancellation fee.',
+      text: 'Delmarva Power switches you within 3 business days (up to 2 enrollments and 2 drops per billing cycle) with no minimum stay on Standard Offer Service. You have 3 business days to cancel a new contract without fee; variable-rate contracts and out-of-territory moves carry no cancellation fee, while fixed contracts may charge one.',
+      src: [['26 Del. Admin. Code §3001', 'https://www.law.cornell.edu/regulations/delaware/title-26/3000/3001']],
+    },
+    NH: {
+      short: 'A switch happens at the next meter reading; you have 5–6 business days to cancel (10–11 door-to-door), and variable contracts can\'t charge a cancellation fee.',
+      text: 'Switches take effect on your next regular meter read with at least 2 business days\' notice. Under N.H. Code Admin. R. En 2000 (effective May 15, 2026), you have 5 business days (electronic) or 6 business days (mail) to rescind—10 to 11 business days for door-to-door sales. Variable contracts cannot charge a cancellation fee or bind you past one billing cycle; Community Power aggregations carry $0 exit fees.',
+      src: [['N.H. Code Admin. R. En 2000', 'https://gc.nh.gov/rules/state_agencies/en2000.html'], ['RSA Ch. 53-E', 'https://gc.nh.gov/rsa/html/III/53-E/53-E-mrg.htm']],
+    },
+    NY: {
+      short: 'A switch takes as little as 5 business days; cancellation fees are capped at $100 (<12 mo.) or $200 (12+ mo.), and EAP low-income households can\'t use standard ESCOs.',
+      text: 'Electric switches process in as few as 5 business days (1 valid enrollment per switching cycle) with no minimum stay on standard utility supply. You have 3 business days to cancel a new contract (and 3 business days after the first bill on an auto-renewal). Cancellation fees are capped by statute at $100 if under 12 months remain, or $200 if 12+ months remain. Under Case 15-M-0127, ESCOs may sell only guaranteed-savings, 5%-capped fixed, or compliant renewable offers—and zero ESCOs are approved to serve low-income EAP customers.',
+      src: [['N.Y. GBL §349-d', 'https://www.nysenate.gov/legislation/laws/GBS/349-D'], ['NY PSC Case 15-M-0127', 'https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=15-M-0127']],
+    },
   };
   const oftenHtml = (st) => OFTEN[st] ? `${OFTEN[st].text} <span class="note">Sources: ${OFTEN[st].src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</span>` : '';
   // On average, switchers pay more (the states that measure it).
@@ -167,9 +206,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09, DE: 18.21, NH: 27.28, NY: 29.12, CA: 32.40 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia', DE: 'Delaware', NH: 'New Hampshire', NY: 'New York', CA: 'California' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -351,6 +390,9 @@
     NJ: { name: 'the Board of Public Utilities\' supplier lists', linkText: 'NJ BPU: shopping for energy', url: 'https://www.nj.gov/bpu/commercial/shopping.html' },
     ME: { name: 'the Public Advocate\'s electricity supply page', linkText: 'Maine OPA: electricity supply', url: 'https://www.maine.gov/meopa/electricity/electricity-supply' },
     IL: { name: 'Plug In Illinois', url: 'https://plugin.illinois.gov/your-available-choices/offers-begin.html' },
+    DE: { name: 'the Delaware PSC\'s supplier list', linkText: 'DE PSC: Customer Electric Choice', url: 'https://depsc.delaware.gov/customer-electric-choice/' },
+    NH: { name: 'NH DOE\'s Shop for Electricity', linkText: 'NH DOE: Shop for Electricity', url: 'https://www.energy.nh.gov/engyapps/ceps/shop.aspx' },
+    NY: { name: 'NY DPS Power to Choose', linkText: 'NY Power to Choose', url: 'https://documents.dps.ny.gov/PTC/home' },
   };
   const EXCEPT = {
     TX: 'City-owned utilities and most co-ops have no choice of supplier.',
@@ -364,13 +406,16 @@
     CT: 'Town utilities have no choice of supplier.',
     NJ: 'Town utilities and co-ops have no choice of supplier.',
     ME: 'Co-ops, town utilities and island utilities have no choice of supplier.',
+    DE: 'Delaware Electric Cooperative and the 9 municipal utilities have no supplier choice.',
+    NH: 'The 5 municipal utilities have no choice; NHEC co-op and EAP customers DO have choice.',
+    NY: 'The 47 municipal utilities, 4 co-ops, and low-income EAP households cannot use standard ESCOs.',
   };
   const QS = (st) => (NOCHOICE.has(st) ? (x) => x.filter((q) => q[0] === 'help') : (x) => x)([
     ['contract', st === 'TX' ? 'Are you on a fixed-price contract now?' : 'Are you on a supplier contract now?', [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']], st === 'TX' ? 'Your bill shows the plan and when it ends.' : 'Check the supply section of your bill: another company\'s name there means you are.'],
     ['fixed', 'Do you want a price that can\'t change?', [['yes', 'Yes'], ['no', 'Doesn\'t matter']], ''],
     ['help', 'Is your household income low enough that you might get help with the bill?', [['yes', 'Maybe yes'], ['no', 'No'], ['unsure', 'Not sure']], 'We don\'t ask your income. The programs and their limits are linked below.'],
   ]);
-  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service', ME: 'Standard Offer', CT: 'Standard Service', NJ: 'price to compare' };
+  const SHORT = { MA: 'basic service', PA: 'price to compare', OH: 'standard service offer', IL: 'price to compare', MD: 'standard offer service', DC: 'Standard Offer Service', RI: 'Last Resort Service', ME: 'Standard Offer', CT: 'Standard Service', NJ: 'price to compare', DE: 'Standard Offer Service', NH: 'Default Service', NY: 'monthly utility supply' };
   // States whose offer list is collected in the ma-offers.json shape ({ utilities: [{ utility, offers: [...] }] }).
   const OFFER_SRC = {
     MA: { file: 'ma-offers.json', site: 'energyswitchma.gov', url: 'https://www.energyswitchma.gov/', by: 'Massachusetts DOER', reset: 'Basic service changes every February and August.', listNote: 'Town programs (municipal aggregation) vary by town and aren\'t shown; check your town\'s.', caveats: ['Town programs (municipal aggregation) vary by town and aren\'t included.'] },
@@ -378,11 +423,11 @@
     RI: { file: 'ri-offers.json', site: 'Empower RI', url: 'https://www.ri.gov/app/dpuc/empowerri/rate_card', by: 'Rhode Island Division of Public Utilities and Carriers', reset: 'Last Resort Service resets every April 1 and October 1.', listNote: 'Empower RI lists fixed offers of 3 months or longer. A cancellation fee is shown only where the supplier\'s note states it; Rhode Island caps it at $50.', caveats: ['Town community electricity programs (aggregation) vary by town and aren\'t included.'] },
   };
   // States where offers aren't collected: the standard price, and an offer typed into "Check an offer".
-  const CALC = new Set(['PA', 'MD', 'ME', 'CT', 'NJ']);
+  const CALC = new Set(['PA', 'MD', 'ME', 'CT', 'NJ', 'DE', 'NH', 'NY']);
   // Calculator states whose official offer list can't be read politely (blocked or no feed): link out instead (DECISIONS 46).
-  const NOLIST = new Set(['ME', 'CT', 'NJ']);
+  const NOLIST = new Set(['ME', 'CT', 'NJ', 'DE', 'NH', 'NY']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
-  const NOCHOICE = new Set(['MI', 'VA']);
+  const NOCHOICE = new Set(['MI', 'VA', 'CA']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
   const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
@@ -834,6 +879,10 @@
         if (latestCents != null) {
           const eff = c + (f * 100) / Math.max(1, avgKwh);
           r.out = `At your average ${Math.round(avgKwh)} kWh a month, the offer works out to ${eff.toFixed(2)}¢ per kWh, ${eff > latestCents ? 'above' : 'below'} the latest posted price to compare (${latestCents.toFixed(2)}¢, ${periodText(latest)}). The next price to compare isn't posted yet, so this can change.`;
+        } else {
+          const yr = (u.kwh * c) / 100 + 12 * f;
+          const eff = c + (f * 100) / Math.max(1, avgKwh);
+          r.out = `At your usage, this offer costs about ${money(yr)} a year for supply (${eff.toFixed(2)}¢ per kWh effective). ${util.name}'s default supply rate changes every month, so compare ${eff.toFixed(2)}¢ against your recent bills' supply rate.`;
         }
       } else {
         const cost = months.reduce((a, k, i) => a + (known[i] ? (k * c) / 100 + f : 0), 0);
@@ -875,7 +924,8 @@
       if (!c) return V.verdict({ offer: null, stay: stayName, noOffer: `No offer entered. ${st === 'IL' ? 'Illinois\'s offer list can\'t be read automatically' : NOLIST.has(st) ? `Offers aren't collected for ${s.name} (see ${SHOP[st].linkText || SHOP[st].name})` : `Supplier offers aren't collected for ${s.name} yet`}: enter one in "Check an offer" for a verdict.`, resets, aggregation: aggNote });
       let offerCost, stayCost, n;
       if (knownN) { offerCost = months.reduce((a, k, i) => a + (known[i] ? (k * c) / 100 + f : 0), 0); stayCost = ptcTotal; n = knownN; }
-      else { offerCost = (u.kwh * c) / 100 + 12 * f; stayCost = (u.kwh * latestCents) / 100; n = 12; }
+      else if (latestCents != null) { offerCost = (u.kwh * c) / 100 + 12 * f; stayCost = (u.kwh * latestCents) / 100; n = 12; }
+      else return V.verdict({ offer: null, stay: stayName, noOffer: `${util.name}'s default supply rate changes every month rather than sitting at one posted price. Compare your ${c}¢ offer against the supply rates on your past 12 bills.`, resets, aggregation: aggNote });
       let history = null;
       if (il && il.lastRows.length) {
         const cs = il.lastRows.map((r) => r.cents + (r.pea || 0));
@@ -951,18 +1001,18 @@
       shareHtml,
       supplierHtml: `You can change it: keep ${esc(util.name)}'s standard price (${SHORT[st]}), or pick a supplier${hasAgg ? ' or your town\'s program' : ''}. Delivery stays the same either way.`,
       options: () => {
-        const out = [{ title: `Stay on ${util.name}'s standard price (${SHORT[st]})`, amount: null, mine: true, text: `About ${money(ptcYear)} a year for supply at your usage${knownN < 12 ? ' (where the next price isn\'t posted, at the latest one)' : ''}.${ptcEnds ? (st === 'IL' ? ` It's set until ${ptcEnds}, plus a monthly adjustment.` : ` It holds until ${ptcEnds}, then changes.`) : ''} No contract.` }];
+        const out = [{ title: `Stay on ${util.name}'s standard price (${SHORT[st]})`, amount: null, mine: supplyC != null, text: supplyC != null ? `About ${money(ptcYear)} a year for supply at your usage${knownN < 12 ? ' (where the next price isn\'t posted, at the latest one)' : ''}.${ptcEnds ? (st === 'IL' ? ` It's set until ${ptcEnds}, plus a monthly adjustment.` : ` It holds until ${ptcEnds}, then changes.`) : ''} No contract.` : `${util.name}'s supply price changes every month based on wholesale market costs. No contract.` }];
         const eb = enteredBest();
         if (stepBest) out.push({ title: `A supplier contract: ${stepBest.name}`, amount: stepBest.save, unit: `over ${stepBest.months} months`, text: `${view.pick ? 'Your selection' : 'The cheapest fixed offer for your usage'}. Every offer, with its traps, is in the list below.` });
         else if (usesCalc) out.push({ title: 'A supplier contract', amount: eb ? eb.save : null, unit: eb ? `over ${eb.months} months, the offer you entered` : '', text: `Offers aren't collected here: compare them on ${SHOP[st].name} and check one in "Check an offer" above. Look at how long the price lasts and what it changes to.`, url: SHOP[st].url, linkText: SHOP[st].name });
         for (const e of G.entries(gopts, st, util.key, 'aggregation')) out.push({ title: e.name, text: e.text, url: e.url, linkText: 'More' });
         if (greenOpt) out.push({ title: `Green: ${greenOpt.name} (100% renewable)`, amount: greenOpt.save, unit: `over ${greenOpt.months} months`, text: 'The cheapest 100% renewable fixed offer listed.' });
         else if (SHOP[st]) out.push({ title: 'Green power', text: `Renewable offers are listed on ${SHOP[st].name}; check one the same way.`, url: SHOP[st].url, linkText: SHOP[st].name });
-        for (const e of G.entries(gopts, st, util.key, 'rate')) out.push({ title: e.name, amount: e.saveFromPtcPct ? (ptcYear * e.saveFromPtcPct) / 100 : null, text: e.text, url: e.url, linkText: 'More' });
+        for (const e of G.entries(gopts, st, util.key, 'rate')) out.push({ title: e.name, amount: e.saveFromPtcPct && supplyC != null ? (ptcYear * e.saveFromPtcPct) / 100 : null, text: e.text, url: e.url, linkText: 'More' });
         out.push(...helpOptions(st, util.key, gopts));
         const co = stayFb && stayFb.co, taxes = dr.states[st] ? dr.states[st].taxes : [];
-        const less = G.usingLess(months, supplyC, co ? (k, i) => { const b = C.monthBill(co, k, taxes, { month: order[i] + 1, supply: (k * supplyC) / 100 }); return b.delivery + b.taxes; } : null);
-        out.push({ title: 'Use less', amount: less.total, text: `Using 10% less would save about ${money(less.total)} a year: ${money(less.supply)} on supply${less.delivery != null ? ` and ${money(less.delivery)} on per-kWh delivery charges${taxes.length ? ' and tax' : ''}, which go down with use too` : '; per-kWh delivery charges go down too (not collected for this company)'}.` });
+        const less = supplyC != null ? G.usingLess(months, supplyC, co ? (k, i) => { const b = C.monthBill(co, k, taxes, { month: order[i] + 1, supply: (k * supplyC) / 100 }); return b.delivery + b.taxes; } : null) : { total: (u.kwh * (ALL_IN.cents[st] || 0) * 0.1) / 100, supply: null, delivery: null };
+        out.push({ title: 'Use less', amount: less.total, text: less.supply != null ? `Using 10% less would save about ${money(less.total)} a year: ${money(less.supply)} on supply${less.delivery != null ? ` and ${money(less.delivery)} on per-kWh delivery charges${taxes.length ? ' and tax' : ''}, which go down with use too` : '; per-kWh delivery charges go down too (not collected for this company)'}.` : `Using 10% less would save roughly ${money(less.total)} a year at ${s.name}'s average price.` });
         return out;
       },
       step: () => ({ st, util: util.key, utilName: util.name, answers, help: G.entries(gopts, st, util.key, 'help'), ptcCents: supplyC, ptcEnds, offerCheck: offerCheckG(), best: stepBest || enteredBest(), standardOffer: soEntry ? { save: (ptcYear * soEntry.saveFromPtcPct) / 100, url: soEntry.url } : null, stayCost: ptcYear, offersListed: !usesCalc, shopAt: SHOP[st], fixedAlt: fixedTop, calcWhere: st === 'OH' ? 'at the end of the list below' : 'above', ptcAdjusts: st === 'IL', ptcAbout: !!(curR && curR.tiers) }),
@@ -1017,6 +1067,7 @@
       shareHtml: '',
       supplierHtml: `Here you can't pick who sells it: ${esc(util.name)} does. What you can change is how you're billed and how much you use.`,
       options: () => [
+        ...G.entries(gopts, st, util.key, 'aggregation').map((e) => ({ title: e.name, amount: null, text: e.text, url: e.url, linkText: 'More' })),
         ...rates.map((e) => ({ title: e.name, amount: null, text: e.text, url: e.url, linkText: 'More' })),
         ...helpOptions(st, util.key, gopts),
         { title: 'Use less', amount: less, text: `Using 10% less would save roughly ${money(less)} a year at ${s.name}'s average price.` },
