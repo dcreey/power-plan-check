@@ -446,6 +446,7 @@
   const QUESTIONS = {
     best: 'Which option is best for my usage? Explain the trade-offs, and anything in the terms I should watch out for.',
     switch: 'Should I switch at all, or stay where I am? Use the price to compare where there is one, and consider how long offers last and what they renew at.',
+    discounts: 'Which discounts, bill-help programs, or shutoff protections could my household qualify for based on the income limits and details below? Tell me what to apply for first and watch out for any supplier-choice restrictions.',
     traps: 'Explain, for my month-by-month usage, how bill credits, minimum-usage fees, short terms, monthly fees and variable or introductory prices in these options change what I would actually pay.',
     contract: 'I may already be on a contract with a cancellation fee. Help me work out when and whether to switch to one of these. Ask me for my current plan\'s terms and end date first.',
   };
@@ -600,8 +601,9 @@
   }
 
   // ---------- What can I change? (lib/guide.js, DECISIONS 45) ----------
-  // The answers are personal: kept in this variable only, never in the address, storage or a link.
+  // The answers and household size are personal: kept in memory only, never in the address, storage or a link.
   const answers = { contract: null, fixed: null, help: null };
+  const household = { people: null, children: 0, young: false };
   let guide = null; // the current view's guide context
   const SHOP = {
     PA: { name: 'PAPowerSwitch', url: 'https://www.papowerswitch.com/' },
@@ -653,11 +655,32 @@
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
   const amountText = (x, unit) => (x == null ? '' : ` (${x >= 0 ? 'saves about' : 'costs about'} ${A.dollars(Math.abs(x))} ${unit || 'a year'})`);
   function discTag(e) {
-    if (e.kind === 'note') return '<span class="flag info">Protection / rule</span>';
-    const solar = /solar/i.test(e.name || '') || /solar/i.test(e.id || '');
-    const tags = [solar ? '<span class="flag good">Community solar</span>' : '<span class="flag good">Bill help</span>'];
-    if (e.blocksChoice) tags.push('<span class="flag bad">Can\'t use supplier</span>');
+    const tags = [];
+    if (e.kind === 'note') tags.push('<span class="flag info">Protection / rule</span>');
+    else {
+      const solar = /solar/i.test(e.name || '') || /solar/i.test(e.id || '');
+      tags.push(solar ? '<span class="flag good">Community solar</span>' : '<span class="flag good">Bill help</span>');
+      if (e.blocksChoice) tags.push('<span class="flag bad">Can\'t use supplier</span>');
+    }
+    const cm = G.childMatch(e, household.children, household.young);
+    if (cm) tags.push(`<span class="flag child">${esc(cm.label)}</span>`);
     return tags.join(' ');
+  }
+  function cardLimitsHtml(st, e) {
+    const lim = G.cardLimits(st, `${e.name || ''} ${e.text || ''}`, household.people);
+    if (!lim) return '';
+    return `<p class="disc-income"><b>In dollars (${esc(lim.who)}):</b> ${esc(lim.items.join(' · '))}</p>`;
+  }
+  function householdRefHtml(st) {
+    const bm = G.incomeBenchmarks(st, household.people);
+    const notes = [];
+    if (household.people && household.children >= household.people) {
+      notes.push('Count children in total people in your home (for example, 1 adult + 2 children = 3 people).');
+    }
+    if (household.children > 0 || household.young) {
+      notes.push('Programs with child/family badges below offer priority enrollment, extra shutoff protection, or categorical eligibility (WIC, TANF, school lunch).');
+    }
+    return `<p class="hh-ref note"><b>${esc(bm.text)}</b>${notes.length ? ' ' + esc(notes.join(' ')) : ''}</p>`;
   }
   function discountsHtml(g) {
     const helps = g.helpEntries || [];
@@ -670,22 +693,47 @@
     const countParts = [];
     if (helps.length) countParts.push(`${helps.length} ${helps.length === 1 ? 'program' : 'programs'}`);
     if (notes.length) countParts.push(`${notes.length} ${notes.length === 1 ? 'protection' : 'protections'}`);
+    const peopleOpts = [['', '1–2 people (default)'], ...Array.from({ length: 10 }, (_, k) => [String(k + 1), `${k + 1} ${k === 0 ? 'person' : 'people'}`])]
+      .map(([v, t]) => `<option value="${v}"${String(household.people || '') === v ? ' selected' : ''}>${t}</option>`).join('');
+    const childOpts = [['0', '0 (none)'], ['1', '1 child'], ['2', '2 children'], ['3', '3 children'], ['4', '4+ children']]
+      .map(([v, t]) => `<option value="${v}"${String(household.children) === v ? ' selected' : ''}>${t}</option>`).join('');
     const cards = items.map((e, i) => {
       const open = openAllHelp ? e.kind === 'help' : collapseAll ? false : i === 0 && e.kind === 'help';
       const primaryLabel = e.kind === 'note' ? 'Official rule / source' : 'Apply / program info';
       const srcLink = e.source && e.source !== e.url ? ` · ${ext(e.source, 'Official source')}` : '';
       const chk = e.checked ? ` <span class="note">· Checked ${esc(fmtDate(e.checked))}</span>` : '';
-      return `<details class="disc-item" data-kind="${esc(e.kind)}"${open ? ' open' : ''}>
+      return `<details class="disc-item" data-idx="${i}" data-kind="${esc(e.kind)}"${open ? ' open' : ''}>
         <summary><span class="disc-tags">${discTag(e)}</span> <b>${esc(e.name)}</b></summary>
-        <div class="disc-body"><p>${esc(e.text)}</p><p class="disc-links">${ext(e.url, esc(primaryLabel))}${srcLink}${chk}</p></div>
+        <div class="disc-body"><div class="disc-lim">${cardLimitsHtml(g.st, e)}</div><p>${esc(e.text)}</p><p class="disc-links">${ext(e.url, esc(primaryLabel))}${srcLink}${chk}</p></div>
       </details>`;
     }).join('');
     const allOpen = items.every((e, i) => (openAllHelp ? e.kind === 'help' : collapseAll ? false : i === 0 && e.kind === 'help'));
     return `<section class="discounts${openAllHelp ? ' focus' : ''}" id="discountsBox" aria-labelledby="discTitle">
       <div class="disc-head"><h3 id="discTitle">Discounts, bill help &amp; shutoff protections</h3><span class="note">${esc(countParts.join(' · '))}</span><button type="button" class="ghost small" id="toggleDiscounts">${allOpen ? 'Collapse all' : 'Expand all'}</button></div>
+      <div class="hh-bar" aria-label="Household size for income limits">
+        <label>People in home (total)<select id="hhPeople">${peopleOpts}</select></label>
+        <label>Children (under 18)<select id="hhChildren">${childOpts}</select></label>
+        <label class="inline hh-young"><input type="checkbox" id="hhYoung"${household.young ? ' checked' : ''}> Any child under age 6</label>
+        <span class="note hh-priv">Stays on this page only—never saved or put in the address.</span>
+      </div>
+      <div id="hhRefBox" aria-live="polite">${householdRefHtml(g.st)}</div>
       ${blocks ? `<p class="callout disc-bar"><b>Supplier restriction:</b> On ${esc(blocks.short || blocks.name)}, you can't choose a competitive supplier—apply before signing a supplier contract.</p>` : ''}
       <div class="disc-list">${cards}</div>
     </section>`;
+  }
+  function updateDiscounts() {
+    if (!guide) return;
+    const items = [...(guide.helpEntries || []), ...(guide.noteEntries || [])];
+    const refBox = $('#hhRefBox');
+    if (refBox) refBox.innerHTML = householdRefHtml(guide.st);
+    document.querySelectorAll('#discountsBox details.disc-item').forEach((el) => {
+      const e = items[+el.dataset.idx];
+      if (!e) return;
+      const tagsEl = el.querySelector('.disc-tags');
+      if (tagsEl) tagsEl.innerHTML = discTag(e);
+      const limEl = el.querySelector('.disc-lim');
+      if (limEl) limEl.innerHTML = cardLimitsHtml(guide.st, e);
+    });
   }
   function nextStepInner(step) {
     const helpSummary = answers.help === 'no' && guide && guide.noChoice ? ' (Bill-help programs remain collapsed below if you want to check them later.)' : '';
@@ -745,20 +793,47 @@
       }
     }
   }
+  // Dedicated Copy for AI block for discounts, bill help & shutoff protections (with dollar income limits).
+  function hasPersonalHousehold() { return household.people != null || household.children > 0 || household.young; }
+  function discountBlock(g) {
+    if (!g) return null;
+    const items = [...(g.helpEntries || []), ...(g.noteEntries || [])];
+    if (!items.length) return null;
+    const personal = hasPersonalHousehold();
+    const hhDesc = [];
+    if (household.people) hhDesc.push(`${household.people} ${household.people === 1 ? 'person' : 'people'} in household`);
+    if (household.children) hhDesc.push(`${household.children}${household.children >= 4 ? '+' : ''} ${household.children === 1 ? 'child' : 'children'} under 18${household.young ? ' (including under age 6)' : ''}`);
+    const bm = G.incomeBenchmarks(g.st, household.people);
+    const lines = [
+      personal ? { mine: true, text: `My household: ${hhDesc.join(', ')}.` } : '',
+      personal ? { mine: true, text: bm.text } : bm.text,
+    ];
+    for (const e of items) {
+      const lim = G.cardLimits(g.st, `${e.name || ''} ${e.text || ''}`, household.people);
+      const cm = G.childMatch(e, household.children, household.young);
+      const prefix = e.kind === 'note' ? 'Protection / rule' : 'Bill help';
+      const restrict = e.blocksChoice ? ' [Can\'t use competitive supplier while enrolled]' : '';
+      const base = `- ${prefix}: ${e.name}${restrict}: ${e.text}${e.url ? ' ' + e.url : ''}`;
+      if (personal) {
+        lines.push(base);
+        const extra = [lim ? lim.text : '', cm ? `Relevant to children: ${cm.label}.` : ''].filter(Boolean).join(' ');
+        if (extra) lines.push({ mine: true, text: `  ${extra}` });
+      } else {
+        lines.push(lim ? `${base} (${lim.text})` : base);
+      }
+    }
+    return { heading: 'Discounts, bill help & shutoff protections', lines };
+  }
   // For Copy for AI: everything worked out from usage or the answers is marked mine.
   function guideLines(g) {
-    if (g.statewideOnly) {
-      return [...(g.helpEntries || []), ...(g.noteEntries || [])].map((e) => `- ${e.kind === 'note' ? e.name : `Bill help: ${e.name}`}: ${e.text}${e.url ? ' ' + e.url : ''}`);
-    }
+    if (g.statewideOnly) return [];
     const step = G.nextStep(g.step());
     const said = Object.entries(answers).filter(([k, v]) => v && QS(g.st).some((q) => q[0] === k)).map(([k, v]) => `${QS(g.st).find((q) => q[0] === k)[1]} ${QS(g.st).find((q) => q[0] === k)[2].find((c) => c[0] === v)[1]}`);
-    const discLines = [...(g.helpEntries || []), ...(g.noteEntries || [])].map((e) => `- ${e.kind === 'note' ? e.name : `Bill help: ${e.name}`}: ${e.text}${e.url ? ' ' + e.url : ''}`);
     return [
       { mine: true, text: plain(`${g.noChoice ? 'Utility' : 'Delivery company'}: ${g.utilName} (can't be changed). ${g.shareHtml}`) },
       plain(`Supplier: ${g.supplierHtml}`),
       said.length ? { mine: true, text: `My answers: ${said.join(' ')}` } : '',
       ...g.options().map((o) => (o.amount != null || o.mine ? { mine: true, text: `- ${o.title}${amountText(o.amount, o.unit)}: ${o.text}${o.url ? ' ' + o.url : ''}` } : `- ${o.title}: ${o.text}${o.url ? ' ' + o.url : ''}`)),
-      ...discLines,
       { mine: true, text: `Best next step: ${step.text}${step.url ? ' ' + step.url : ''}` },
       ...g.jumps.map((j) => `Why the standard price changes: ${j.text} (${j.by}, ${j.source})`),
       g.rangeText ? { mine: false, text: g.rangeText } : '',
@@ -924,6 +999,7 @@
           rows: top.map((x, i) => [i + 1, x.p.rep, x.p.product, A.dollars(x.total), A.cents(x.avg, 1), x.p.csvCents.join('/'), txTerm(x.p), +x.p.cancelFee ? '$' + x.p.cancelFee : 'none', termsText(x.p.terms) + (x.p.rateType === 'Variable' ? '; variable rate' : '') + (x.p.renewablePct ? `; ${x.p.renewablePct}% renewable` : ''), flagText(txFlags(x)) || 'none', x.p.efl]),
           total: shown.length, noun: 'plans' } },
         ...(g ? [{ heading: 'What can I change? (the page\'s guide)', lines: guideLines(g) }] : []),
+        ...(g && discountBlock(g) ? [discountBlock(g)] : []),
       ],
       sources: [`Power to Choose plan list (Public Utility Commission of Texas), ${d.fetched}, https://www.powertochoose.org/`, `delivery charges: ${tdu.source}${tdu.asOf ? ', ' + tdu.asOf : ''}`, 'each plan\'s Electricity Facts Label (linked per plan)'],
       caveats: ['Costs exclude taxes and one-time fees.', 'Plans shorter than 12 months are priced as if the rate held all year; time-of-use plans at the share of use their label assumes.', 'Terms change: check the facts label before signing up.'],
@@ -1335,6 +1411,8 @@
       const cr = calcResult();
       const vNow = usesCalc ? calcVerdict() : v;
       const blocks = modelBlocks.map((b) => ({ ...b, lines: b.lines ? b.lines.flatMap((l) => (typeof l === 'function' ? l() : [l])) : b.lines }));
+      const db = discountBlock(g);
+      if (db) blocks.push(db);
       if (cr.lines.length) blocks.push({ heading: 'Offer check', lines: cr.lines });
       blocks.push({ heading: 'Selected offer and verdict (Should I switch?)', lines: [selLine || (usesCalc && calcSel() ? `Selected: ${calcSel().name} (entered in the offer check).` : 'No offer selected.'), ...verdictLines(vNow)] });
       blocks.push({ heading: 'Why most people who switch pay more (what this site says)', lines: [plain(switchText(st, extraSwitch))] });
@@ -1393,7 +1471,13 @@
       { heading: 'My bill, roughly', lines: [{ mine: true, text: roughLine }] },
       { heading: 'What can I change? (the page\'s guide)', lines: [() => guideLines(g)] },
     ];
-    const makeModel = () => ({ intro: `Electricity in ${s.name} for ${util.name} customers, who can't choose a supplier: the bill roughly, optional plans and help, from Power Plan Check.`, url: '', mine: [u.line], withheld: 'My usage, and the costs worked out from it, are left out.', blocks: modelBlocks.map((b) => ({ ...b, lines: b.lines.flatMap((l) => (typeof l === 'function' ? l() : [l])) })), sources: [...c.src.map(([t, h]) => `${t}: ${h}`), `average all-in price: EIA Electric Power Monthly Table 5.6.B, ${ALL_IN.period}, ${ALL_IN.src}`], caveats: ['The bill is a state average price times my usage, not the utility\'s own rates.'], question: 'I can\'t choose a supplier. Which of these plans or programs could lower my bill, given my usage? Ask me what I need to know.' });
+    const makeModel = () => {
+      const blocks = modelBlocks.map((b) => ({ ...b, lines: b.lines.flatMap((l) => (typeof l === 'function' ? l() : [l])) }));
+      const db = discountBlock(g);
+      if (db) blocks.push(db);
+      const q = view.q === 'discounts' ? QUESTIONS.discounts : 'I can\'t choose a supplier. Which of these plans or programs could lower my bill, given my usage? Ask me what I need to know.';
+      return { intro: `Electricity in ${s.name} for ${util.name} customers, who can't choose a supplier: the bill roughly, optional plans and help, from Power Plan Check.`, url: '', mine: [u.line], withheld: 'My usage, and the costs worked out from it, are left out.', blocks, sources: [...c.src.map(([t, h]) => `${t}: ${h}`), `average all-in price: EIA Electric Power Monthly Table 5.6.B, ${ALL_IN.period}, ${ALL_IN.src}`], caveats: ['The bill is a state average price times my usage, not the utility\'s own rates.'], question: q };
+    };
     return { answer: `<div class="side">${best}<div class="card switch">${kicker('Should I switch?')}<div id="verdictBody">${verdictBody(v)}</div></div></div>`, list: '', listSummary: '', makeModel, guide: g };
   }
 
@@ -1410,7 +1494,11 @@
     return {
       answer: `<div class="card best none">${kicker('No choice of supplier here')}<p>${esc(c.text)}</p><p class="note">Sources: ${c.src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</p></div>`,
       list: '', listSummary: '', guide: g,
-      makeModel: () => ({ intro: `Can I choose an electricity supplier? ${$('#state').selectedOptions[0].textContent}, served by: ${c.none.replace(/^Not listed: /, '')}. From Power Plan Check.`, url: '', blocks: [{ lines: [c.text, c.where] }, ...(g ? [{ heading: 'Statewide bill help & protections', lines: guideLines(g) }] : [])], sources: c.src.map(([t, h]) => `${t}: ${h}`), question: 'Can I choose who sells me electricity where I live, and if not, how can I lower my bill?' }),
+      makeModel: () => {
+        const db = discountBlock(g);
+        const q = view.q === 'discounts' ? QUESTIONS.discounts : 'Can I choose who sells me electricity where I live, and if not, how can I lower my bill?';
+        return { intro: `Can I choose an electricity supplier? ${$('#state').selectedOptions[0].textContent}, served by: ${c.none.replace(/^Not listed: /, '')}. From Power Plan Check.`, url: '', blocks: [{ lines: [c.text, c.where] }, ...(db ? [db] : [])], sources: c.src.map(([t, h]) => `${t}: ${h}`), question: q };
+      },
     };
   }
 
@@ -1455,7 +1543,7 @@
     const text = currentText();
     $('#copyText').textContent = text;
     $('#askBox').hidden = !text;
-    const mine = $('#includeMine').checked && view.area !== NONE;
+    const mine = $('#includeMine').checked && (view.area !== NONE || hasPersonalHousehold());
     document.querySelectorAll('#askBox a[data-ai]').forEach((a) => {
       const l = A.askLink(a.dataset.ai, text, { includesMine: mine, url: pageUrl(), question: QUESTIONS[view.q] });
       a.href = l.href;
@@ -1494,6 +1582,21 @@
   // The guide's questions: answers stay in memory (no syncUrl, no save); update in place without rebuilding DOM.
   $('#guide').addEventListener('submit', (e) => { e.preventDefault(); });
   $('#guide').addEventListener('change', (e) => {
+    const id = e.target.id;
+    if (id === 'hhPeople' || id === 'hhChildren' || id === 'hhYoung') {
+      if (id === 'hhPeople') household.people = e.target.value ? +e.target.value : null;
+      if (id === 'hhChildren') {
+        household.children = +e.target.value || 0;
+        if (!household.children) { household.young = false; if ($('#hhYoung')) $('#hhYoung').checked = false; }
+      }
+      if (id === 'hhYoung') {
+        household.young = !!e.target.checked;
+        if (household.young && !household.children) { household.children = 1; if ($('#hhChildren')) $('#hhChildren').value = '1'; }
+      }
+      updateDiscounts();
+      refreshAsk();
+      return;
+    }
     const m = /^g-(contract|fixed|help)$/.exec(e.target.name || '');
     if (!m) return;
     answers[m[1]] = e.target.value;

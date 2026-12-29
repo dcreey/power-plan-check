@@ -140,4 +140,14 @@ h2 { margin-top: 28px; }
 .disc-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
 .disc-body p { margin: 0 0 6px; overflow-wrap: anywhere; }
 .disc-body .disc-links { margin-bottom: 0; font-size: 13px; }
-@media (max-width: 760px) { .guide .two { grid-template-columns: 1fr; } .disc-head #toggleDiscounts { margin-left: 0; } }
+.hh-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin: 8px 0 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.hh-bar label { font-size: 13px; }
+.hh-bar select { font-size: 14px; padding: 5px 8px; }
+.hh-bar .hh-young { align-self: center; padding-top: 14px; font-size: 14px; }
+.hh-bar .hh-priv { flex: 1 1 100%; margin: 0; }
+.hh-ref { margin: 0 0 8px; line-height: 1.45; }
+.hh-ref b { color: var(--ink); font-weight: 600; }
+.disc-lim:empty { display: none; }
+.disc-income { margin: 0 0 6px; padding: 5px 9px; border-radius: 6px; background: var(--soft); border-left: 3px solid var(--accent); font-size: 13px; color: var(--ink); }
+.flag.child { color: var(--warn); border-color: var(--warn); }
+@media (max-width: 760px) { .guide .two { grid-template-columns: 1fr; } .disc-head #toggleDiscounts { margin-left: 0; } .hh-bar .hh-young { padding-top: 0; } }

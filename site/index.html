@@ -109,6 +109,7 @@
     <select id="question" aria-label="Question to ask">
       <option value="best">Which option is best for me, and what should I watch out for?</option>
       <option value="switch">Should I switch at all, or stay where I am?</option>
+      <option value="discounts">Which discounts or bill-help programs could I qualify for?</option>
       <option value="traps">Explain the traps in these plans for my usage</option>
       <option value="contract">I'm on a contract already: when and how should I switch?</option>
     </select>
@@ -119,7 +120,7 @@
     <a class="btn ghost" data-ai="perplexity" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Ask Perplexity</a>
     <span id="copyStatus" class="note" role="status" aria-live="polite"></span>
   </div>
-  <p class="note"><label class="inline"><input type="checkbox" id="includeMine" checked> Include my numbers</label> Your monthly kWh and the costs worked out from them; on by default, since the comparison means little without them. With them on, the Ask links carry only a short note and the data is copied for you to paste. Nothing is sent by this site. The Ask links open the AI's own site, where its terms apply.</p>
+  <p class="note"><label class="inline"><input type="checkbox" id="includeMine" checked> Include my numbers</label> Your monthly kWh, household size (if entered), and the costs worked out from them; on by default, since the comparison means little without them. With them on, the Ask links carry only a short note and the data is copied for you to paste. Nothing is sent by this site. The Ask links open the AI's own site, where its terms apply.</p>
   <details><summary class="note">See what's copied</summary><pre id="copyText"></pre></details>
 </section>
 
