@@ -1443,6 +1443,477 @@
    "noChoiceWhy": "Nebraska is the only 100% public-power state in the U.S. (0 investor-owned utilities; exclusive service areas under Neb. Rev. Stat. Ch. 70, Art. 10).",
    "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
    "antigravityWrong": []
+  },
+  {
+   "state": "NV",
+   "name": "Nevada",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "nv-energy-south",
+     "name": "NV Energy (Southern Nevada / Las Vegas)",
+     "source": "https://www.nvenergy.com/account-services/assistance-programs",
+     "periods": []
+    },
+    {
+     "key": "nv-energy-north",
+     "name": "NV Energy (Northern Nevada / Reno)",
+     "source": "https://www.nvenergy.com/account-services/assistance-programs",
+     "periods": []
+    }
+   ],
+   "source": "https://www.leg.state.nv.us/nrs/nrs-704.html",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Nevada regulates residential electricity as a monopoly under NRS Ch. 704 (retail exit under NRS Ch. 704B is limited to ≥1 MW commercial/government loads).",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "NM",
+   "name": "New Mexico",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "pnm",
+     "name": "PNM (Public Service Company of New Mexico)",
+     "source": "https://www.prc.nm.gov/pnm-rate-proposal-case/",
+     "periods": []
+    },
+    {
+     "key": "epe-nm",
+     "name": "El Paso Electric (New Mexico)",
+     "source": "https://www.prc.nm.gov/epe-rate-proposal-case/",
+     "periods": []
+    },
+    {
+     "key": "xcel-nm",
+     "name": "Xcel Energy / SPS (New Mexico)",
+     "source": "https://nm.my.xcelenergy.com/s/billing-payment/energy-assistance",
+     "periods": []
+    }
+   ],
+   "source": "https://www.prc.nm.gov/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "New Mexico repealed its 1999 electric restructuring law in 2003; households buy bundled power from their assigned utility, co-op or municipal system.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "NC",
+   "name": "North Carolina",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "duke-nc-carolinas",
+     "name": "Duke Energy Carolinas (merging with DEP Jan 1, 2027)",
+     "source": "https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section",
+     "periods": []
+    },
+    {
+     "key": "duke-nc-progress",
+     "name": "Duke Energy Progress (merging with DEC Jan 1, 2027)",
+     "source": "https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section",
+     "periods": []
+    },
+    {
+     "key": "dominion-nc",
+     "name": "Dominion Energy North Carolina",
+     "source": "https://www.dominionenergy.com/north-carolina/rates-and-tariffs/residential-rates",
+     "periods": []
+    }
+   ],
+   "source": "https://www.ncuc.gov/Industries/electric/electric.html",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "North Carolina grants exclusive electric territories under N.C.G.S. §§62-110 and 62-110.2 with no residential supplier choice, CCA or third-party community solar.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "ND",
+   "name": "North Dakota",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "xcel-nd",
+     "name": "Xcel Energy (North Dakota)",
+     "source": "https://www.xcelenergy.com/company/rates_and_regulations/rates/rate_books",
+     "periods": []
+    },
+    {
+     "key": "mdu-nd",
+     "name": "Montana-Dakota Utilities (MDU)",
+     "source": "https://www.montana-dakota.com/rates-services/rates-tariffs/",
+     "periods": []
+    },
+    {
+     "key": "otter-tail-nd",
+     "name": "Otter Tail Power (North Dakota)",
+     "source": "https://www.otpco.com/pricing/north-dakota-pricing/rates-rules-and-regulations-nd/",
+     "periods": []
+    }
+   ],
+   "source": "https://ndlegis.gov/cencode/t49c03.pdf",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "North Dakota's Territorial Integrity Act (N.D.C.C. ch. 49-03) establishes exclusive electric territories with no residential supplier choice.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "OK",
+   "name": "Oklahoma",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "oge-ok",
+     "name": "OG&E (Oklahoma Gas & Electric)",
+     "source": "https://www.oge.com/web/portal/label_ord/residential/pricing-options/rate-tariffs",
+     "periods": []
+    },
+    {
+     "key": "pso-ok",
+     "name": "Public Service Company of Oklahoma (PSO / AEP)",
+     "source": "https://www.psoklahoma.com/company/about/rates/",
+     "periods": []
+    }
+   ],
+   "source": "https://oklahoma.gov/occ/divisions/public-utility/energy/electric-utility.html",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Oklahoma's Certified Territory Act (17 O.S. §158.21) establishes exclusive electric territories and its 1997 restructuring law was indefinitely postponed in 2001.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "OR",
+   "name": "Oregon",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "pge-or",
+     "name": "Portland General Electric (PGE)",
+     "source": "https://portlandgeneral.com/income-qualified-bill-discount",
+     "periods": []
+    },
+    {
+     "key": "pacific-power-or",
+     "name": "Pacific Power (PacifiCorp Oregon)",
+     "source": "https://www.pacificpower.net/LID",
+     "periods": []
+    },
+    {
+     "key": "idaho-power-or",
+     "name": "Idaho Power (Oregon)",
+     "source": "https://www.idahopower.com/accounts-service/payment-assistance-paying-bill-help-oregon/",
+     "periods": []
+    }
+   ],
+   "source": "https://www.oregon.gov/ohcs/energy-weatherization/Pages/utility-bill-payment-assistance.aspx",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Oregon's Direct Access law (ORS 757.600–757.687) applies only to non-residential customers; households buy regulated service from their assigned utility or PUD/co-op/muni.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "SC",
+   "name": "South Carolina",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "desc-sc",
+     "name": "Dominion Energy South Carolina (DESC)",
+     "source": "https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric",
+     "periods": []
+    },
+    {
+     "key": "duke-sc",
+     "name": "Duke Energy (Carolinas & Progress SC)",
+     "source": "https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric",
+     "periods": []
+    },
+    {
+     "key": "santee-cooper",
+     "name": "Santee Cooper",
+     "source": "https://www.santeecooper.com/residential/payment-assistance/",
+     "periods": []
+    }
+   ],
+   "source": "https://www.scstatehouse.gov/code/t58c027.php",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "South Carolina assigns exclusive electric service territories under S.C. Code §§58-27-620 and -640 with no residential supplier choice or CCA.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "SD",
+   "name": "South Dakota",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "xcel-sd",
+     "name": "Xcel Energy (South Dakota)",
+     "source": "https://puc.sd.gov/consumer/help.aspx",
+     "periods": []
+    },
+    {
+     "key": "bhp-sd",
+     "name": "Black Hills Power (Black Hills Energy)",
+     "source": "https://www.blackhillsenergy.com/community/black-hills-cares",
+     "periods": []
+    },
+    {
+     "key": "northwestern-sd",
+     "name": "NorthWestern Energy (South Dakota)",
+     "source": "https://puc.sd.gov/consumer/help.aspx",
+     "periods": []
+    }
+   ],
+   "source": "https://puc.sd.gov/consumer/help.aspx",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "South Dakota assigns exclusive electric service territories under SDCL §49-34A-42 (limited ≥2 MW exception applies only to new large C&I loads).",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "TN",
+   "name": "Tennessee",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "nes-tn",
+     "name": "Nashville Electric Service (NES)",
+     "source": "https://energyright.com/residential/rebates/",
+     "periods": []
+    },
+    {
+     "key": "mlgw-tn",
+     "name": "Memphis Light, Gas and Water (MLGW)",
+     "source": "https://www.mlgw.com/residential/plus1",
+     "periods": []
+    },
+    {
+     "key": "mte-tn",
+     "name": "Middle Tennessee Electric (MTE)",
+     "source": "https://energyright.com/residential/rebates/",
+     "periods": []
+    },
+    {
+     "key": "kub-tn",
+     "name": "Knoxville Utilities Board (KUB)",
+     "source": "https://energyright.com/residential/rebates/",
+     "periods": []
+    },
+    {
+     "key": "epb-tn",
+     "name": "EPB (Chattanooga)",
+     "source": "https://epb.com/energy/home-uplift/",
+     "periods": []
+    }
+   ],
+   "source": "https://energyright.com/residential/rebates/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Nearly all of Tennessee is served by 85 public-power Local Power Companies (60 city utilities and 25 co-ops) distributing TVA wholesale power under the TVA Act, with no retail supplier choice.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "UT",
+   "name": "Utah",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "rmp-ut",
+     "name": "Rocky Mountain Power (Utah)",
+     "source": "https://www.rockymountainpower.net/my-account/payments/bill-payment-assistance.html",
+     "periods": []
+    }
+   ],
+   "source": "https://psc.utah.gov/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Utah regulates electric utilities as monopolies under Utah Code §54-4-25; Utah Renewable Communities (RMP Schedule 100) is an opt-out utility tariff, not retail supplier choice.",
+   "research": "Leads from Antigravity's batch-4 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "VT",
+   "name": "Vermont",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "gmp-vt",
+     "name": "Green Mountain Power (GMP)",
+     "source": "https://greenmountainpower.com/rates/",
+     "periods": []
+    },
+    {
+     "key": "bed-vt",
+     "name": "Burlington Electric Department (BED)",
+     "source": "https://www.burlingtonelectric.com/help/",
+     "periods": []
+    }
+   ],
+   "source": "https://legislature.vermont.gov/statutes/section/30/005/00203",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Vermont is the only New England state without retail electric supplier choice (30 V.S.A. §§203, 209, 249); households buy from their assigned utility.",
+   "research": "Leads from Antigravity's batch-5 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "WA",
+   "name": "Washington",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "pse-wa",
+     "name": "Puget Sound Energy (PSE)",
+     "source": "https://www.pse.com/en/pages/assistance-programs",
+     "periods": []
+    },
+    {
+     "key": "scl-wa",
+     "name": "Seattle City Light",
+     "source": "https://www.seattle.gov/city-light/residential-services/billing-information/rates",
+     "periods": []
+    },
+    {
+     "key": "avista-wa",
+     "name": "Avista Utilities (Washington)",
+     "source": "https://www.myavista.com/your-account/billing-and-payment/energy-assistance",
+     "periods": []
+    },
+    {
+     "key": "pacific-power-wa",
+     "name": "Pacific Power (Washington)",
+     "source": "https://www.pacificpower.net/my-account/payments/bill-payment-assistance.html",
+     "periods": []
+    }
+   ],
+   "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.28.010",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Washington has no residential retail electricity supplier choice (RCW 80.28); over half of homes are served by public utility districts, city utilities or co-ops, and the rest by three UTC-regulated IOUs.",
+   "research": "Leads from Antigravity's batch-5 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "WV",
+   "name": "West Virginia",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "aep-wv",
+     "name": "Appalachian Power / Wheeling Power (AEP WV)",
+     "source": "https://www.appalachianpower.com/lib/docs/ratesandtariffs/WestVirginia/12-1-26_Tariff_Sheets_APCo_WPCov1.pdf",
+     "periods": []
+    },
+    {
+     "key": "mon-power",
+     "name": "Mon Power (FirstEnergy WV)",
+     "source": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/west-virginia/tariffs/WVMPRetailTariff.pdf",
+     "periods": []
+    },
+    {
+     "key": "potomac-edison-wv",
+     "name": "Potomac Edison (FirstEnergy WV)",
+     "source": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/west-virginia/tariffs/WVPERetailTariff.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://code.wvlegislature.gov/24-2-1/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "West Virginia regulates electricity as a monopoly under W. Va. Code §24-2-1 (its 1998 deregulation plan was never triggered); two utility groups serve >95% of homes.",
+   "research": "Leads from Antigravity's batch-5 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "WI",
+   "name": "Wisconsin",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "we-energies",
+     "name": "We Energies",
+     "source": "https://www.we-energies.com/pdfs/etariffs/wisconsin/elecrateswi.pdf",
+     "periods": []
+    },
+    {
+     "key": "alliant-wi",
+     "name": "Alliant Energy (Wisconsin Power & Light)",
+     "source": "https://www.alliantenergy.com/-/media/alliant/documents/accountandbilling/ratesandtariffs/wisconsinelectricrates/wisconsinelectricscheduleofrates.pdf",
+     "periods": []
+    },
+    {
+     "key": "wps-wi",
+     "name": "Wisconsin Public Service (WPS)",
+     "source": "https://www.wisconsinpublicservice.com/company/wi-tariffs",
+     "periods": []
+    },
+    {
+     "key": "xcel-wi",
+     "name": "Xcel Energy (Wisconsin)",
+     "source": "https://wi.my.xcelenergy.com/s/billing-payment/residential-rates",
+     "periods": []
+    },
+    {
+     "key": "mge-wi",
+     "name": "Madison Gas and Electric (MGE)",
+     "source": "https://psc.wi.gov/",
+     "periods": []
+    }
+   ],
+   "source": "https://docs.legis.wisconsin.gov/statutes/statutes/196/495",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Wisconsin establishes exclusive electric service territories under Wis. Stat. §196.495 with no residential supplier choice or CCA.",
+   "research": "Leads from Antigravity's batch-5 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "WY",
+   "name": "Wyoming",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "rmp-wy",
+     "name": "Rocky Mountain Power (Wyoming)",
+     "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/Wyoming_Price_Summary.pdf",
+     "periods": []
+    },
+    {
+     "key": "clfp-wy",
+     "name": "Black Hills Energy (Cheyenne Light, Fuel & Power)",
+     "source": "https://www.blackhillsenergy.com/sites/blackhillsenergy.com/files/clfp_electric.pdf",
+     "periods": []
+    },
+    {
+     "key": "mdu-wy",
+     "name": "Montana-Dakota Utilities (MDU Wyoming)",
+     "source": "https://www.montana-dakota.com/wp-content/uploads/PDFs/Rates-Tariffs/Wyoming/Electric/WYElectricRateSummarySheet.pdf",
+     "periods": []
+    },
+    {
+     "key": "lve-wy",
+     "name": "Lower Valley Energy",
+     "source": "https://www.lvenergy.com/my-account/rates/",
+     "periods": []
+    }
+   ],
+   "source": "https://psc.wyo.gov/electric",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Wyoming assigns exclusive certificated electric territories under Wyo. Stat. §§37-2-112 and 37-2-205 (only narrow >1 MW industrial choice exists).",
+   "research": "Leads from Antigravity's batch-5 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
   }
  ]
 }

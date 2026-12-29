@@ -1726,6 +1726,468 @@
         "source": "https://www.oppd.com/residential/billing-payment/level-payment-plan/",
         "checked": "2026-12-28"
       }
+    ],
+    "NV": [
+      {
+        "id": "nv-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Nevada Energy Assistance Program (EAP / LIHEAP)",
+        "short": "Nevada's Energy Assistance Program (EAP)",
+        "text": "Targets a 1.48% household energy burden with annual utility grants and 0%-copay arrearage forgiveness (once per 5 years) through Nevada DWSS, plus NV Energy SAFE and Project REACH aid.",
+        "url": "https://dwss.nv.gov/programs/energy/apply-for-assistance/",
+        "source": "https://dwss.nv.gov/programs/energy/apply-for-assistance/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nv-esap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "NV Energy Expanded Solar Access Program (ESAP low-income discount)",
+        "text": "Income-qualified NV Energy households receive a $0.01/kWh (~8.7%) discount on energy charges from utility solar with no upfront cost.",
+        "url": "https://www.nvenergy.com/cleanenergy/solar/expanded-solar-access-program",
+        "source": "https://www.nvenergy.com/cleanenergy/solar/expanded-solar-access-program",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nv-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "NV Energy Time-of-Use, EV Charging & Powershift smart thermostat",
+        "short": "NV Energy's Time-of-Use or EV rate",
+        "text": "Optional Time-of-Use and EVRR rates cut overnight electricity costs, and Powershift rewards smart-thermostat summer peak reductions. Note: NV Energy South's proposed mandatory Daily Demand pricing is delayed until July 1, 2027.",
+        "url": "https://www.nvenergy.com/save-with-powershift/smart-thermostat",
+        "source": "https://www.nvenergy.com/save-with-powershift/smart-thermostat",
+        "checked": "2026-12-28"
+      }
+    ],
+    "NM": [
+      {
+        "id": "nm-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "New Mexico LIHEAP & Utility Good Neighbor Funds",
+        "short": "New Mexico LIHEAP",
+        "text": "Heating, cooling and crisis utility bill grants through New Mexico HCA (apply via YESNM), plus PNM Good Neighbor Fund and EPE/Xcel assistance.",
+        "url": "https://www.hca.nm.gov/lookingforassistance/low_income_home_energy_assistance_program/",
+        "source": "https://www.hca.nm.gov/lookingforassistance/low_income_home_energy_assistance_program/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nm-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "New Mexico Community Solar (30% low-income carve-out)",
+        "text": "New Mexico's 500 MW Community Solar program reserves at least 30% of capacity for low-income households (≤80% AMI) for guaranteed monthly solar bill credits with no rooftop panels required.",
+        "url": "https://www.prc.nm.gov/",
+        "source": "https://www.prc.nm.gov/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nm-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use, EV Charging & Budget Billing",
+        "short": "your utility's Time-of-Use or EV rate",
+        "text": "PNM's standard Rate 1A has steep summer usage tiers—switching to Time-of-Use (1B) or Whole Home EV (WHEV) can save if you shift usage out of evening peaks.",
+        "url": "https://www.pnm.com/budgetbilling",
+        "source": "https://www.pnm.com/budgetbilling",
+        "checked": "2026-12-28"
+      }
+    ],
+    "NC": [
+      {
+        "id": "nc-lieap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "North Carolina LIEAP & Crisis Intervention Program (CIP)",
+        "short": "North Carolina LIEAP and Crisis Intervention Program",
+        "text": "One-time winter heating grants (LIEAP, apply via ePASS) and year-round Crisis Intervention Program (CIP) emergency bill aid for income-eligible households through NC DHHS.",
+        "url": "https://www.ncdhhs.gov/divisions/social-services/energy-assistance/low-income-energy-assistance-lieap",
+        "source": "https://www.ncdhhs.gov/divisions/social-services/energy-assistance/low-income-energy-assistance-lieap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nc-duke-cap",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "duke-nc-carolinas",
+          "duke-nc-progress"
+        ],
+        "name": "Duke Energy Customer Assistance Program (check 2027 renewal)",
+        "text": "Duke Energy's $42/month low-income pilot runs through December 31, 2026 alongside the January 1, 2027 DEC+DEP merger—check Duke's assistance portal for 2027 successor credits.",
+        "url": "https://www.duke-energy.com/Home/Billing/Assistance/Customer-Assistance-Program",
+        "source": "https://www.duke-energy.com/Home/Billing/Assistance/Customer-Assistance-Program",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nc-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use rates",
+        "short": "your utility's Time-of-Use rate",
+        "text": "Duke Energy and Dominion Energy NC offer optional Time-of-Use schedules that lower off-peak costs for households that shift laundry, heating/cooling or EV charging.",
+        "url": "https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section",
+        "source": "https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section",
+        "checked": "2026-12-28"
+      }
+    ],
+    "ND": [
+      {
+        "id": "nd-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "North Dakota LIHEAP, Weatherization & Energy Share",
+        "short": "North Dakota LIHEAP",
+        "text": "Heating bill grants and free weatherization through North Dakota HHS (apply online via the Self-Service Portal), plus Energy Share emergency utility aid. Note: North Dakota has no statewide winter disconnection moratorium, so apply early.",
+        "url": "https://www.hhs.nd.gov/applyforhelp/liheap",
+        "source": "https://www.hhs.nd.gov/applyforhelp/liheap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "nd-offpeak",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Off-Peak / Dual-Fuel Electric Heat & Time-of-Use rates",
+        "short": "your utility's off-peak electric heat or TOU rate",
+        "text": "Otter Tail Power, Xcel Energy and MDU offer discounted off-peak/interruptible electric heating and Time-of-Use tariffs for homes with electric heat or EVs.",
+        "url": "https://www.otpco.com/pricing/north-dakota-pricing/rates-rules-and-regulations-nd/",
+        "source": "https://www.otpco.com/pricing/north-dakota-pricing/rates-rules-and-regulations-nd/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "OK": [
+      {
+        "id": "ok-oge-liap",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "oge-ok"
+        ],
+        "name": "OG&E Low-Income Assistance Program ($13/month) & Silver Energy ($5–$10/month)",
+        "short": "OG&E's $13/month Low-Income Assistance discount",
+        "text": "OG&E's LIAP provides a $13/month bill credit for 24 months for income-qualified households; Silver Energy adds $10/month (summer) / $5/month (winter) for seniors 65+ enrolled in SmartHours.",
+        "url": "https://www.oge.com/web/portal/label_ord/customer-service/financial-assistance",
+        "source": "https://www.oge.com/documents/d/portal/50-10-liap-stamped-approved",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ok-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Oklahoma LIHEAP (Winter Heating, Summer Cooling & Crisis)",
+        "short": "Oklahoma LIHEAP",
+        "text": "Winter heating, summer cooling and Energy Crisis Assistance grants through Oklahoma DHS (apply online via OKDHSLive), plus PSO payment assistance.",
+        "url": "https://oklahoma.gov/okdhs/services/liheap/utilityservicesliheapmain.html",
+        "source": "https://oklahoma.gov/okdhs/services/liheap/utilityservicesliheapmain.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ok-smarthours",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "OG&E SmartHours & PSO Time-of-Use rates",
+        "short": "your utility's SmartHours or Time-of-Use plan",
+        "text": "OG&E SmartHours (variable peak pricing / TOU with smart thermostat) and PSO optional Time-of-Use plans lower summer bills if you pre-cool and cut 2–7 p.m. peak use.",
+        "url": "https://www.oge.com/web/portal/label_ord/residential/pricing-options/rate-tariffs",
+        "source": "https://www.psoklahoma.com/company/about/rates/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "OR": [
+      {
+        "id": "or-hb2475",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Oregon Tiered Low-Income Bill Discounts (15%–80% off + arrears forgiveness)",
+        "short": "your utility's HB 2475 low-income bill discount (up to 80% off)",
+        "text": "Self-attest income directly with your utility: PGE IQBD gives 15%–80% off monthly bills (+ up to $500/yr arrears forgiveness), Pacific Power OLID gives 20% / 40% / 80% off (+ $250–$500/yr ARP), and Idaho Power OR gives 10% / 25% / 70% off (+ up to $500/yr AMP).",
+        "url": "https://portlandgeneral.com/income-qualified-bill-discount",
+        "source": "https://www.pacificpower.net/LID",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "or-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Oregon Community Solar (≥20%–40% guaranteed low-income savings)",
+        "text": "Stackable on top of your utility's bill discount: Oregon Community Solar guarantees at least 20%–40% bill-credit savings for income-qualified subscribers with no upfront cost or exit fee.",
+        "url": "https://www.oregoncsp.org/li/",
+        "source": "https://www.oregoncsp.org/li/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "or-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Oregon LIHEAP & OEAP (OHCS)",
+        "text": "Heating, cooling and crisis bill grants plus free weatherization through Oregon Housing and Community Services (OHCS) local agencies.",
+        "url": "https://www.oregon.gov/ohcs/energy-weatherization/Pages/utility-bill-payment-assistance.aspx",
+        "source": "https://www.oregon.gov/ohcs/energy-weatherization/Pages/utility-bill-payment-assistance.aspx",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "or-ptr",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use, Peak Time Rebates & Equal Pay",
+        "short": "your utility's Peak Time Rebates or Time-of-Use plan",
+        "text": "PGE Peak Time Rebates pays bill credits for reducing use during peak events without changing your base rate; PGE and Pacific Power also offer optional Time-of-Use and Equal Pay plans.",
+        "url": "https://portlandgeneral.com/save-money/save-money-home/peak-time-rebates",
+        "source": "https://portlandgeneral.com/equal-pay",
+        "checked": "2026-12-28"
+      }
+    ],
+    "SC": [
+      {
+        "id": "sc-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "South Carolina LIHEAP & Weatherization",
+        "short": "South Carolina LIHEAP",
+        "text": "Heating, cooling and crisis utility bill grants plus free weatherization for income-eligible households through the SC Office of Economic Opportunity and local Community Action Agencies.",
+        "url": "https://oeo.sc.gov/managedsites/prd/oeo/liheap.html",
+        "source": "https://oeo.sc.gov/managedsites/prd/oeo/liheap.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "sc-desc-cs",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "desc-sc"
+        ],
+        "name": "Dominion Energy SC Community Solar Select ($0 fee, ≤200% FPL)",
+        "text": "Income-qualified DESC customers (≤200% FPL) can enroll at $0 subscription fee for monthly solar bill credits ($0.01/kWh net credit).",
+        "url": "https://www.dominionenergy.com/south-carolina/paying-my-bill/energy-assistance",
+        "source": "https://ors.sc.gov/consumers/electric-natural-gas/electric",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "sc-tou-demand",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use & Santee Cooper Demand Charge warning",
+        "short": "your utility's Time-of-Use plan",
+        "text": "DESC Reward Hours and Duke TOU reward off-peak shifting. Note: Santee Cooper residential plans include a mandatory peak demand charge ($8.00/kW rising to $8.75/kW Feb 1, 2027), so avoiding running multiple large appliances at once during peak hours directly lowers the bill.",
+        "url": "https://www.dominionenergy.com/south-carolina/save-energy/reward-hours",
+        "source": "https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric",
+        "checked": "2026-12-28"
+      }
+    ],
+    "SD": [
+      {
+        "id": "sd-lieap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "South Dakota LIEAP, Weatherization & Winter Notice Extension",
+        "short": "South Dakota LIEAP",
+        "text": "Heating bill grants and free weatherization through South Dakota DSS (apply online via the SD Energy Assistance Portal), plus Black Hills Cares. Note: South Dakota's winter rule (Nov–Mar) adds 30 days to disconnection notice rather than banning shutoffs.",
+        "url": "https://dss.sd.gov/economicassistance/energy_weatherization_assistance.aspx",
+        "source": "https://dss.sd.gov/economicassistance/energy_weatherization_assistance.aspx",
+        "checked": "2026-12-28"
+      }
+    ],
+    "TN": [
+      {
+        "id": "tn-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Tennessee LIHEAP & Weatherization (THDA)",
+        "short": "Tennessee LIHEAP",
+        "text": "Heating, cooling and crisis utility bill grants plus free weatherization for income-eligible households through THDA local agencies, alongside local funds like MLGW Plus-1.",
+        "url": "https://www.thda.org/help-for-homeowners/liheap",
+        "source": "https://www.thda.org/help-for-homeowners/liheap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "tn-home-uplift",
+        "kind": "help",
+        "confirmed": true,
+        "name": "TVA Home Uplift (free major home energy upgrades)",
+        "text": "Income-qualified households in participating TVA Local Power Company areas receive thousands of dollars in free HVAC, insulation and air-sealing upgrades to permanently cut high Tennessee electric usage (1,154 kWh/mo state avg).",
+        "url": "https://energyright.com/residential/energy-upgrades-bill-assistance/home-uplift/",
+        "source": "https://energyright.com/residential/energy-upgrades-bill-assistance/home-uplift/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "UT": [
+      {
+        "id": "ut-heat-help",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Utah HEAT (LIHEAP) & RMP Schedule 3 HELP ($19/month + $10 Life Support)",
+        "short": "Utah HEAT and Rocky Mountain Power's HELP credit",
+        "text": "Utah HEAT grants unlock Rocky Mountain Power's Schedule 3 HELP ($19/month bill credit, plus $10/month extra for qualifying life-support medical equipment) and exempt you from Schedule 100's $4/month CCEP surcharge.",
+        "url": "https://jobs.utah.gov/community/scso/seal/heat.html",
+        "source": "https://jobs.utah.gov/community/scso/seal/help.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ut-tou-ccep",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "rmp-ut"
+        ],
+        "name": "RMP Schedule 1 Time-of-Use & Schedule 100 (Utah Renewable Communities) opt-out",
+        "short": "RMP's Schedule 1 Time-of-Use rate",
+        "text": "Rocky Mountain Power's Schedule 1 TOU includes a first-year 10% bill-increase guarantee if it doesn't save you money. Note: households in 16 participating Utah cities start Schedule 100 CCEP billing ($4/month, $0 for HELP) in January 2027 with opt-out rights.",
+        "url": "https://www.rockymountainpower.net/my-account/billing-options/equal-pay.html",
+        "source": "https://psc.utah.gov/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "VT": [
+      {
+        "id": "vt-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Vermont Electric Assistance Program (25% off GMP / 12.5% off BED)",
+        "short": "Vermont's Electric Assistance Program (up to 25% off)",
+        "text": "Households at or below 185% FPL receive a 25% monthly bill discount (plus 2× arrearage forgiveness match) at Green Mountain Power and 12.5% off at Burlington Electric, alongside Vermont DCF Seasonal and Crisis Fuel Assistance.",
+        "url": "https://dcf.vermont.gov/benefits/eap",
+        "source": "https://static.greenmountainpower.com/tariffs/add-ons/Residential-Electric-Assistance-Program-Rider.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "vt-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use, EV Charging & Battery (BYOD) rates",
+        "short": "your utility's Time-of-Use or EV charging rate",
+        "text": "Green Mountain Power (Rates 11/22 TOU, EV home charging and battery incentives) and Burlington Electric (Rate RT TOU and EV credits) offer strong off-peak savings.",
+        "url": "https://greenmountainpower.com/rates/",
+        "source": "https://static.greenmountainpower.com/tariffs/rates/Rate-11-Residential-Time-of-Use.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "WA": [
+      {
+        "id": "wa-discounts",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Washington Deep Tiered Utility Bill Discounts (up to 45%–95% off)",
+        "short": "your utility's low-income bill discount",
+        "text": "Washington utilities offer some of the deepest ongoing electric discounts in the nation: Seattle City Light UDP (60% off, expanding to 60% AMI Jan 1, 2027), PSE Bill Discount Rate (5%–45% off), Avista My Energy Discount (up to 90%–95% off), and Pacific Power LIBA (14%–85% off).",
+        "url": "https://www.utc.wa.gov/consumers/energy",
+        "source": "https://www.seattle.gov/human-services/services-and-programs/utility-discount-program",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "wa-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Washington LIHEAP & Community Solar low-income credits",
+        "text": "Annual heating/crisis bill grants through Washington Commerce local agencies, plus utility low-income community solar credits (such as PSE Community Solar).",
+        "url": "https://www.commerce.wa.gov/community-opportunities/liheap/",
+        "source": "https://www.commerce.wa.gov/community-opportunities/liheap/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "wa-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "scl-wa",
+          "pse-wa"
+        ],
+        "name": "Optional Time-of-Use rates (Seattle City Light & PSE)",
+        "short": "your utility's Time-of-Use rate",
+        "text": "Seattle City Light and PSE offer optional Time-of-Use schedules with lower overnight rates for EV charging and load shifting.",
+        "url": "https://www.seattle.gov/city-light/residential-services/billing-information/rates",
+        "source": "https://www.seattle.gov/city-light/residential-services/billing-information/rates",
+        "checked": "2026-12-28"
+      }
+    ],
+    "WV": [
+      {
+        "id": "wv-srrsr",
+        "kind": "help",
+        "confirmed": true,
+        "name": "20% Winter Electric Discount (Special Reduced Residential Service Rate)",
+        "short": "West Virginia's 20% winter electric discount",
+        "text": "Under W. Va. Code §24-2A-1, qualifying households receiving SSI (18+), WV WORKS or SNAP (60+) get a mandatory 20% discount on electric bills for November–March service (billed December–April).",
+        "url": "https://code.wvlegislature.gov/24-2A-1/",
+        "source": "https://code.wvlegislature.gov/24-2A-1/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "wv-lieap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "West Virginia LIEAP (up to $2,000) & Dollar Energy Fund",
+        "text": "Winter heating grants up to $2,000 (excluding Social Security and VA income from eligibility calculations) through WV DoHS, plus Dollar Energy Fund emergency utility grants.",
+        "url": "https://bfa.wv.gov/utility-assistancelieap",
+        "source": "https://bfa.wv.gov/utility-assistancelieap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "wv-aep-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "aep-wv"
+        ],
+        "name": "AEP West Virginia optional Time-of-Day & EV rates",
+        "short": "AEP's Time-of-Day or EV rate",
+        "text": "Appalachian Power and Wheeling Power offer optional Time-of-Day (RS-TOD), Residential Demand (R.S.D.) and Plug-In EV (P.E.V.) tariffs for off-peak savings.",
+        "url": "https://www.appalachianpower.com/lib/docs/ratesandtariffs/WestVirginia/12-1-26_Tariff_Sheets_APCo_WPCov1.pdf",
+        "source": "https://www.appalachianpower.com/lib/docs/ratesandtariffs/WestVirginia/12-1-26_Tariff_Sheets_APCo_WPCov1.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "WI": [
+      {
+        "id": "wi-wheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Wisconsin Home Energy Assistance Program (WHEAP) & Winter Moratorium",
+        "short": "Wisconsin WHEAP",
+        "text": "Combines federal LIHEAP and state Public Benefits Fund grants for households up to 60% SMI (heating, non-heat electric and crisis aid up to $1,600), backed by Wisconsin's strict November 1–April 15 winter shutoff moratorium.",
+        "url": "https://energybenefit.wi.gov/",
+        "source": "https://energyandhousing.wi.gov/Pages/AgencyResources/energy-assistance.aspx",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "wi-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use, EV Charging & Budget Billing",
+        "short": "your utility's Time-of-Use or EV charging rate",
+        "text": "We Energies, Alliant, WPS, Xcel and MGE all offer optional Time-of-Use and overnight EV rates plus Budget Billing. Note: since October 1, 2025 (2025 Wis. Act 15), primary-residence electricity is exempt from WI sales tax year-round.",
+        "url": "https://www.we-energies.com/payment-bill/budget-billing",
+        "source": "https://psc.wi.gov/Pages/ForConsumers/AssistancePrograms.aspx",
+        "checked": "2026-12-28"
+      }
+    ],
+    "WY": [
+      {
+        "id": "wy-lieap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Wyoming LIEAP, Weatherization & Energy Share of Wyoming",
+        "short": "Wyoming LIEAP",
+        "text": "Heating grants ($50–$2,252) and crisis aid (up to $750) for households up to 60% SMI through Wyoming DFS, plus Energy Share of Wyoming (≤225% FPL, up to $500) and Black Hills Cares.",
+        "url": "https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/low-income-energy-assistance-program-lieap/",
+        "source": "https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/low-income-energy-assistance-program-lieap/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "wy-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "rmp-wy"
+        ],
+        "name": "Rocky Mountain Power Time-of-Use Pilot (Schedule 19)",
+        "short": "Rocky Mountain Power's Time-of-Use rate",
+        "text": "Optional Time-of-Use pilot for Rocky Mountain Power Wyoming residential customers who can shift electricity usage out of peak hours.",
+        "url": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/rates/019_Residential_Service_Time-of-Use_Pilot.pdf",
+        "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/rates/019_Residential_Service_Time-of-Use_Pilot.pdf",
+        "checked": "2026-12-28"
+      }
     ]
   },
   "priceJumps": {

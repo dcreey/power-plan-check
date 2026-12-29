@@ -241,6 +241,96 @@
       where: 'OPPD, NPPD and Lincoln Electric System are the largest public utilities; ~150 local PPDs, co-ops and city utilities serve the rest.',
       src: [['Neb. Rev. Stat. §70-1001', 'https://nebraskalegislature.gov/laws/statutes.php?statute=70-1001']],
     },
+    NV: {
+      none: 'Not listed: a rural electric co-op (7), municipal utility (3) or power district (4)',
+      text: 'Nevada regulates residential electricity as a monopoly under NRS Ch. 704 (retail exit under Ch. 704B applies only to ≥1 MW non-residential loads). Households buy from their assigned utility.',
+      where: 'NV Energy (North and South) serves about 95% of Nevada homes; co-ops and local districts serve the rest.',
+      src: [['NRS Chapter 704', 'https://www.leg.state.nv.us/nrs/nrs-704.html']],
+    },
+    NM: {
+      none: 'Not listed: an electric co-op (19) or municipal utility (7)',
+      text: 'New Mexico repealed its 1999 electric restructuring law in 2003. Households cannot choose a competitive supplier, though New Mexico\'s 500 MW Community Solar program offers bill-credit discounts (with a 30% low-income carve-out).',
+      where: 'PNM, El Paso Electric and Xcel Energy (SPS) serve about 74% of New Mexico homes; 19 co-ops and 7 municipal utilities serve the rest.',
+      src: [['New Mexico PRC', 'https://www.prc.nm.gov/']],
+    },
+    NC: {
+      none: 'Not listed: an electric co-op (26) or municipal utility (76)',
+      text: 'North Carolina assigns exclusive electric service territories under N.C.G.S. §§62-110 and 62-110.2 with no residential supplier choice or CCA.',
+      where: 'Duke Energy Carolinas, Duke Energy Progress (merging Jan 1, 2027) and Dominion Energy NC serve about two-thirds of homes; 26 co-ops and 76 city utilities serve the rest.',
+      src: [['NC Utilities Commission: Electric', 'https://www.ncuc.gov/Industries/electric/electric.html'], ['NC Public Staff Electric Rates', 'https://publicstaff.nc.gov/public-staff-divisions/energy-division/electric-section']],
+    },
+    ND: {
+      none: 'Not listed: a rural electric co-op (16+) or municipal utility (6)',
+      text: 'North Dakota\'s Territorial Integrity Act (N.D.C.C. ch. 49-03) assigns exclusive electric territories with no residential retail supplier choice.',
+      where: 'Xcel Energy, MDU and Otter Tail Power are the three regulated utilities; rural electric cooperatives serve about 44% of North Dakota homes.',
+      src: [['N.D.C.C. Ch. 49-03', 'https://ndlegis.gov/cencode/t49c03.pdf']],
+    },
+    OK: {
+      none: 'Not listed: Liberty Utilities, an electric co-op (30) or municipal utility (61)',
+      text: 'Oklahoma\'s Certified Territory Act (17 O.S. §158.21) assigns exclusive electric territories, and the state indefinitely postponed retail restructuring in 2001.',
+      where: 'OG&E and PSO (AEP) serve about 65% of Oklahoma homes; 30 co-ops and 61 municipal utilities serve the rest.',
+      src: [['Oklahoma Corporation Commission: Electric', 'https://oklahoma.gov/occ/divisions/public-utility/energy/electric-utility.html']],
+    },
+    OR: {
+      none: 'Not listed: a PUD (6), electric co-op (19+) or municipal utility (12)',
+      text: 'Oregon restricts Direct Access to non-residential customers (ORS 757.600–757.687). Households buy regulated utility power, with deep tiered low-income bill discounts (15%–80% off) and stackable Oregon Community Solar.',
+      where: 'Portland General Electric, Pacific Power and Idaho Power are the three regulated utilities; ~38 consumer-owned utilities serve the rest.',
+      src: [['Oregon OHCS Energy Assistance', 'https://www.oregon.gov/ohcs/energy-weatherization/Pages/utility-bill-payment-assistance.aspx'], ['Oregon Community Solar Program', 'https://www.oregoncsp.org/li/']],
+    },
+    SC: {
+      none: 'Not listed: an electric co-op (22) or municipal utility (21)',
+      text: 'South Carolina assigns exclusive electric service territories under S.C. Code §§58-27-620 and -640 with no residential retail supplier choice.',
+      where: 'Dominion Energy SC, Duke Energy and state-owned Santee Cooper serve most South Carolina homes; 22 co-ops and 21 municipal utilities serve the rest.',
+      src: [['S.C. Code Title 58 Ch. 27', 'https://www.scstatehouse.gov/code/t58c027.php'], ['SC Office of Regulatory Staff', 'https://ors.sc.gov/regulated-utilities/electric-natural-gas/electric']],
+    },
+    SD: {
+      none: 'Not listed: Otter Tail, MDU, MidAmerican, a co-op (28) or city utility (35)',
+      text: 'South Dakota assigns exclusive electric service areas under SDCL §49-34A-42 (limited ≥2 MW exception applies only to new large commercial/industrial loads).',
+      where: 'Six regulated utilities serve just over half of South Dakota homes; 28 rural co-ops and 35 municipal utilities serve the rest.',
+      src: [['South Dakota PUC Consumer Help', 'https://puc.sd.gov/consumer/help.aspx']],
+    },
+    TN: {
+      none: 'Not listed: another TVA Local Power Company (85 total) or Kingsport Power',
+      text: 'Nearly all of Tennessee is served by 85 public-power Local Power Companies (60 city utilities and 25 co-ops) distributing TVA wholesale power under federal law, with no residential retail supplier choice.',
+      where: 'NES, MLGW, MTE, KUB and EPB are the five largest Local Power Companies; 80 smaller city and co-op utilities serve the rest.',
+      src: [['TVA EnergyRight', 'https://energyright.com/residential/rebates/'], ['THDA LIHEAP', 'https://www.thda.org/help-for-homeowners/liheap']],
+    },
+    UT: {
+      none: 'Not listed: a municipal utility (38) or electric co-op (8)',
+      text: 'Utah regulates electric service as a monopoly under Utah Code §54-4-25 with no residential retail supplier choice. Utah Renewable Communities (Schedule 100) is an opt-out utility green tariff, not a competitive supplier.',
+      where: 'Rocky Mountain Power serves about 74% of Utah homes; 38 city utilities and 8 electric co-ops serve the rest.',
+      src: [['Utah PSC', 'https://psc.utah.gov/']],
+    },
+    VT: {
+      none: 'Not listed: Vermont Electric Cooperative, Washington Electric Co-op or a municipal utility (14)',
+      text: 'Vermont is the only New England state without retail electricity supplier choice (30 V.S.A. §§203, 209, 249). Households buy from their assigned utility.',
+      where: 'Green Mountain Power and Burlington Electric Department serve about 80% of Vermont homes; 2 co-ops and 13 other municipal utilities serve the rest.',
+      src: [['30 V.S.A. §203', 'https://legislature.vermont.gov/statutes/section/30/005/00203'], ['Vermont PUC', 'https://puc.vermont.gov/']],
+    },
+    WA: {
+      none: 'Not listed: Snohomish PUD, another PUD, city utility or co-op (60+ total)',
+      text: 'Washington has no residential retail electricity supplier choice (RCW 80.28). Over half of households are served by public utility districts, city utilities or co-ops, and the rest by three UTC-regulated utilities.',
+      where: 'PSE, Seattle City Light, Avista and Pacific Power offer deep tiered low-income discounts (up to 45%–95% off) and optional Time-of-Use plans.',
+      src: [['RCW 80.28.010', 'https://app.leg.wa.gov/RCW/default.aspx?cite=80.28.010'], ['WA UTC Consumer Energy', 'https://www.utc.wa.gov/consumers/energy']],
+    },
+    WV: {
+      none: 'Not listed: an electric co-op or municipal utility',
+      text: 'West Virginia regulates electricity as a monopoly under W. Va. Code §24-2-1 with no residential retail supplier choice.',
+      where: 'Appalachian Power / Wheeling Power (AEP) and Mon Power / Potomac Edison (FirstEnergy) serve over 95% of West Virginia homes.',
+      src: [['W. Va. Code §24-2-1', 'https://code.wvlegislature.gov/24-2-1/'], ['WV PSC', 'https://www.psc.state.wv.us/']],
+    },
+    WI: {
+      none: 'Not listed: a municipal utility (~81) or electric co-op (~24)',
+      text: 'Wisconsin establishes exclusive electric service territories under Wis. Stat. §196.495 with no residential supplier choice or CCA.',
+      where: 'We Energies, Alliant Energy, WPS, Xcel Energy and MGE serve about 80% of Wisconsin homes; ~105 municipal utilities and co-ops serve the rest.',
+      src: [['Wis. Stat. §196.495', 'https://docs.legis.wisconsin.gov/statutes/statutes/196/495'], ['Wisconsin PSC', 'https://psc.wi.gov/']],
+    },
+    WY: {
+      none: 'Not listed: Black Hills Power, another electric co-op or a municipal utility',
+      text: 'Wyoming assigns exclusive certificated electric territories under Wyo. Stat. §§37-2-112 and 37-2-205 with no residential retail supplier choice.',
+      where: 'Rocky Mountain Power, Black Hills Energy (CLFP), MDU and Lower Valley Energy serve about two-thirds of Wyoming homes; co-ops and city utilities serve the rest.',
+      src: [['Wyoming PSC: Electric', 'https://psc.wyo.gov/electric']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -320,9 +410,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09, DE: 18.21, NH: 27.28, NY: 29.12, CA: 32.40, AL: 16.55, AK: 27.48, AZ: 15.32, AR: 13.85, CO: 16.93, FL: 15.26, GA: 15.54, HI: 46.97, ID: 13.15, IN: 17.13, IA: 14.58, KS: 15.34, KY: 14.12, LA: 13.30, MN: 16.48, MS: 15.01, MO: 14.41, MT: 14.35, NE: 13.08 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09, DE: 18.21, NH: 27.28, NY: 29.12, CA: 32.40, AL: 16.55, AK: 27.48, AZ: 15.32, AR: 13.85, CO: 16.93, FL: 15.26, GA: 15.54, HI: 46.97, ID: 13.15, IN: 17.13, IA: 14.58, KS: 15.34, KY: 14.12, LA: 13.30, MN: 16.48, MS: 15.01, MO: 14.41, MT: 14.35, NE: 13.08, NV: 13.38, NM: 15.59, NC: 15.14, ND: 12.68, OK: 14.06, OR: 15.56, SC: 16.05, SD: 14.83, TN: 13.68, UT: 13.18, VT: 24.17, WA: 14.52, WV: 15.72, WI: 19.08, WY: 14.22 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia', DE: 'Delaware', NH: 'New Hampshire', NY: 'New York', CA: 'California', AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia', DE: 'Delaware', NH: 'New Hampshire', NY: 'New York', CA: 'California', AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NM: 'New Mexico', NC: 'North Carolina', ND: 'North Dakota', OK: 'Oklahoma', OR: 'Oregon', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', UT: 'Utah', VT: 'Vermont', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -541,7 +631,7 @@
   // Calculator states whose official offer list can't be read politely (blocked or no feed): link out instead (DECISIONS 46).
   const NOLIST = new Set(['ME', 'CT', 'NJ', 'DE', 'NH', 'NY']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
-  const NOCHOICE = new Set(['MI', 'VA', 'CA', 'AL', 'AK', 'AZ', 'AR', 'CO', 'FL', 'GA', 'HI', 'ID', 'IN', 'IA', 'KS', 'KY', 'LA', 'MN', 'MS', 'MO', 'MT', 'NE']);
+  const NOCHOICE = new Set(['MI', 'VA', 'CA', 'AL', 'AK', 'AZ', 'AR', 'CO', 'FL', 'GA', 'HI', 'ID', 'IN', 'IA', 'KS', 'KY', 'LA', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NM', 'NC', 'ND', 'OK', 'OR', 'SC', 'SD', 'TN', 'UT', 'VT', 'WA', 'WV', 'WI', 'WY']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
   const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
