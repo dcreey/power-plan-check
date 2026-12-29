@@ -1051,6 +1051,681 @@
         "source": "https://www.cpuc.ca.gov/climatecredit",
         "checked": "2026-12-28"
       }
+    ],
+    "AL": [
+      {
+        "id": "al-ssi",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "alabama-power"
+        ],
+        "name": "Alabama Power SSI / Medicaid Base Charge Waiver (Rider SSI)",
+        "short": "Alabama Power's SSI/Medicaid waiver ($16/month)",
+        "text": "Waives the monthly base charge and NDR charge ($16/month) for Alabama Power households receiving SSI or Medicaid for Low Income Families.",
+        "url": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/ssi.pdf",
+        "source": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/ssi.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "al-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Alabama LIHEAP & Weatherization (ADECA)",
+        "short": "Alabama LIHEAP",
+        "text": "Heating, cooling and crisis bill grants plus free weatherization for income-eligible households, run through local Community Action Agencies for ADECA.",
+        "url": "https://adeca.alabama.gov/liheap/",
+        "source": "https://adeca.alabama.gov/liheap/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "al-pev",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "alabama-power"
+        ],
+        "name": "Alabama Power Plug-In Electric Vehicle (PEV) & Time-of-Use rates",
+        "short": "Alabama Power's overnight EV or time-of-use rate",
+        "text": "Discounted overnight charging hours for EV owners and optional time-of-use schedules (RTA) for households that can shift load out of peak hours.",
+        "url": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/fd.pdf",
+        "source": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/fd.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "AK": [
+      {
+        "id": "ak-pce",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Power Cost Equalization (PCE) rural credit",
+        "short": "Alaska's Power Cost Equalization credit",
+        "text": "Automatic state subsidy cutting rural electricity costs (56.3% average cut on the first 750 kWh/month across 81 eligible rural utilities, no income test; does not apply in Railbelt urban areas or Juneau).",
+        "url": "https://www.akenergyauthority.org/PCE",
+        "source": "https://www.akenergyauthority.org/PCE",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ak-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Alaska Heating Assistance Program (LIHEAP)",
+        "short": "Alaska Heating Assistance (LIHEAP)",
+        "text": "Annual heating bill grants for income-eligible Alaska households through the Division of Public Assistance.",
+        "url": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/heating-assistance/",
+        "source": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/heating-assistance/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ak-aelp-tax",
+        "kind": "note",
+        "confirmed": true,
+        "utilities": [
+          "aelp"
+        ],
+        "name": "Juneau residential sales tax exemption",
+        "text": "AEL&P customers in Juneau can exempt their primary residence electricity from local sales tax.",
+        "url": "https://www.aelp.com/Account-Management/Sales-Tax-Exemption",
+        "source": "https://www.aelp.com/Account-Management/Sales-Tax-Exemption",
+        "checked": "2026-12-28"
+      }
+    ],
+    "AZ": [
+      {
+        "id": "az-aps-support",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "aps"
+        ],
+        "name": "APS Energy Support (25%–60% off) & Medical Care Equipment",
+        "short": "APS's Energy Support discount",
+        "text": "Monthly bill discount of 25%–60% for income-qualified APS households (Schedule E-3), plus extra discounts for qualifying medical equipment (Schedule E-4) and crisis bill assistance.",
+        "url": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Energy-Support-Program",
+        "source": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Limited-Income-Plans/e3_ResidentialEnergySupportProgram.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "az-aps-solar",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "aps"
+        ],
+        "name": "APS Solar Communities ($49.99/month bill credit)",
+        "text": "Income-qualified APS homeowners and renters can receive a fixed monthly bill credit ($49.99/month for 20 years) from APS-owned solar systems with no upfront cost.",
+        "url": "https://www.aps.com/en/About/Sustainability-and-Innovation/Technology-and-Innovation/Solar-Communities",
+        "source": "https://www.aps.com/en/About/Sustainability-and-Innovation/Technology-and-Innovation/Solar-Communities",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "az-srp-help",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "srp"
+        ],
+        "name": "SRP Economy Price Plan (up to $35/month off)",
+        "short": "SRP's Economy Price Plan",
+        "text": "Monthly bill credit ($35/month for lowest-income tier) for income-qualified SRP households.",
+        "url": "https://www.srpnet.com/customer-service/residential-electric/limited-income-assistance-programs",
+        "source": "https://www.srpnet.com/customer-service/residential-electric/limited-income-assistance-programs",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "az-tep-help",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "tep"
+        ],
+        "name": "TEP Lifeline Discount (20%–50% off) & LIHEAP",
+        "short": "TEP's Lifeline discount",
+        "text": "TEP's Lifeline program offers tiered monthly discounts (20%–50% off eff. Dec 2026) for income-eligible households; federal LIHEAP is also available statewide through DES.",
+        "url": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Crisis-Bill-Assistance",
+        "source": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Crisis-Bill-Assistance",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "az-aps-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "aps"
+        ],
+        "name": "APS Time-of-Use (4–7 p.m.), Demand (R-3) & EV Overnight plans",
+        "short": "APS's Time-of-Use or EV Overnight plan",
+        "text": "Choosing between APS's Fixed Energy (R-1), Time-of-Use 4–7 p.m. (R-TOU-E), TOU with Demand (R-3) and EV Overnight (R-EV) plans can cut bills sharply if you avoid weekday 4–7 p.m. peaks.",
+        "url": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/Time-of-Use-4pm-7pmWeekdays_R-TOU-E.pdf",
+        "source": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/Time-of-Use-4pm-7pmWeekdays_R-TOU-E.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "AR": [
+      {
+        "id": "ar-tax-exempt",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Low-income sales tax exemption on first 500 kWh/month (Ark. Code §26-52-416)",
+        "short": "Arkansas's low-income electric sales tax exemption",
+        "text": "Households with annual income at or below $12,000 are exempt from Arkansas's 6.5% state sales tax (and local franchise taxes) on the first 500 kWh of electricity each month. File with your utility.",
+        "url": "https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-52/subchapter-4/section-26-52-416/",
+        "source": "https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-52/subchapter-4/section-26-52-416/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ar-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Arkansas LIHEAP & Weatherization",
+        "short": "Arkansas LIHEAP",
+        "text": "Winter heating, summer cooling and crisis utility bill grants plus free home weatherization through local Community Action Agencies.",
+        "url": "https://www.adeq.state.ar.us/energy/assistance/caad.aspx",
+        "source": "https://www.adeq.state.ar.us/energy/assistance/caad.aspx",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ar-entergy-wx",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "entergy-ar"
+        ],
+        "name": "Entergy Arkansas Low-Income Weatherization",
+        "text": "No-cost energy-efficiency upgrades and weatherization for qualifying low-income Entergy Arkansas households.",
+        "url": "https://www.entergyarkansas.com/energyefficiency/residential/weatherization",
+        "source": "https://www.entergyarkansas.com/energyefficiency/residential/weatherization",
+        "checked": "2026-12-28"
+      }
+    ],
+    "CO": [
+      {
+        "id": "co-leap-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "LEAP & Xcel/Black Hills Energy Affordability Program (PIPP)",
+        "short": "Colorado LEAP and Energy Affordability Program",
+        "text": "LEAP winter heating aid automatically unlocks utility affordability programs—including Xcel Energy's expanded Schedule EAP (1%–2.5% of income cap or 20%–25% discount + 100% upfront arrearage forgiveness) and Black Hills Energy Affordability Program.",
+        "url": "https://cdhs.colorado.gov/leap",
+        "source": "https://cdhs.colorado.gov/leap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "co-community-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Colorado Inclusive Community Solar (SB 24-207)",
+        "text": "Income-qualified Colorado households can subscribe to Inclusive Community Solar gardens for guaranteed bill-credit discounts (at least 25%–50% off credit value) with no upfront cost.",
+        "url": "https://leg.colorado.gov/bills/sb24-207",
+        "source": "https://leg.colorado.gov/bills/sb24-207",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "co-eoc",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Energy Outreach Colorado (bill help & CARE weatherization)",
+        "text": "Year-round bill payment grants and free CARE home energy upgrades for income-eligible Colorado households.",
+        "url": "https://energyoutreach.org/get-bill-payment-assistance/",
+        "source": "https://energyoutreach.org/get-bill-payment-assistance/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "co-xcel-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "xcel-co"
+        ],
+        "name": "Xcel Time-of-Use (default 5–9 p.m.) vs. Flat Opt-Out Rate (R-OO)",
+        "short": "Xcel's opt-out flat rate (R-OO) vs. Time-of-Use",
+        "text": "Xcel Energy's default residential plan charges higher prices weekdays 5–9 p.m. If you can't shift use out of evening peaks, you can opt out to Xcel's flat rate (Schedule R-OO).",
+        "url": "https://co.my.xcelenergy.com/s/billing-payment/residential-rates/time-of-use-pricing",
+        "source": "https://co.my.xcelenergy.com/s/billing-payment/residential-rates/time-of-use-pricing",
+        "checked": "2026-12-28"
+      }
+    ],
+    "FL": [
+      {
+        "id": "fl-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Florida LIHEAP & EHEAP (seniors 60+)",
+        "short": "Florida LIHEAP / EHEAP",
+        "text": "Heating, cooling and crisis electric bill assistance for income-eligible households through FloridaCommerce local agencies, plus EHEAP emergency energy help specifically for households with a member age 60+.",
+        "url": "https://www.floridajobs.org",
+        "source": "https://stage.elderaffairs.org/programs-and-services/emergency-home-energy-assistance-for-the-elderly-program/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "fl-fpl-sunassist",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "fpl"
+        ],
+        "name": "FPL SolarTogether SunAssist (guaranteed low-income savings)",
+        "text": "Income-qualified FPL customers can join SunAssist for day-one positive monthly solar bill credits with no upfront cost.",
+        "url": "https://www.fpl.com/energy-my-way/solar/solartogether-res/sun-assist/faq.html",
+        "source": "https://www.fpl.com/energy-my-way/solar/solartogether-res/sun-assist/faq.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "fl-duke-cec",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "duke-fl"
+        ],
+        "name": "Duke Energy Florida Clean Energy Connection (LMI credit)",
+        "text": "Income-qualified Duke Energy Florida customers receive guaranteed net monthly bill credits from shared solar subscriptions.",
+        "url": "https://www.duke-energy.com/Home/Products/Clean-Energy-Connection",
+        "source": "https://www.duke-energy.com/Home/Products/Clean-Energy-Connection",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "fl-budget",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Budget billing & optional Time-of-Use / load-management credits",
+        "text": "FPL, Duke and TECO offer budget billing (smooths summer AC peaks), optional TOU plans, and demand-response bill credits (such as FPL On Call and TECO Energy Planner).",
+        "url": "https://www.fpl.com/account/bill/budget-billing.html",
+        "source": "https://www.floridapsc.com/pscfiles/website-files/PDF/Utilities/Electricgas/BillingAdjustments/ba_total-2026.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "GA": [
+      {
+        "id": "ga-iqd",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "georgia-power"
+        ],
+        "name": "Georgia Power Income-Qualified Discount ($33.50/month)",
+        "short": "Georgia Power's $33.50/month Income-Qualified Discount",
+        "text": "$33.50 off every monthly electric bill (Schedule IQD-1) for Georgia Power customers age 65+ at or below 200% FPL, or receiving SSI, SSDI, or HUD Section 8 housing assistance.",
+        "url": "https://www.georgiapower.com/residential/assistance/income-qualified-discount.html",
+        "source": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/iqd.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ga-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Georgia LIHEAP & Project SHARE",
+        "short": "Georgia LIHEAP",
+        "text": "Heating and cooling bill grants for income-eligible households through Georgia DFCS local agencies, plus Georgia Power Project SHARE emergency aid.",
+        "url": "https://dfcs.georgia.gov/services/low-income-home-energy-assistance-program-liheap",
+        "source": "https://dfcs.georgia.gov/services/low-income-home-energy-assistance-program-liheap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ga-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "georgia-power"
+        ],
+        "name": "Georgia Power optional Time-of-Use & Overnight Advantage plans",
+        "short": "Georgia Power's TOU-REO or Overnight Advantage rate",
+        "text": "Compare Standard Rate R against Nights & Weekends (TOU-REO), Overnight Advantage (TOU-OA, cheap overnight EV charging), and Smart Usage (TOU-RD with demand charge).",
+        "url": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/tou-reo.pdf",
+        "source": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/tou-reo.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "HI": [
+      {
+        "id": "hi-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Hawaii LIHEAP (Energy Credit & Crisis)",
+        "short": "Hawaii LIHEAP",
+        "text": "Annual electric bill credits and disconnection crisis grants for income-eligible households through DHS and island Community Action Agencies (HCAP, MEO, HCEOC, KEO).",
+        "url": "https://humanservices.hawaii.gov/bessd/liheap/",
+        "source": "https://humanservices.hawaii.gov/bessd/liheap/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "hi-shared-solar",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Hawaii Shared Solar (CBRE) & GEM$ on-bill solar",
+        "text": "Low- and moderate-income homeowners and renters can lower Hawaii's nation-high electric bills (~47¢/kWh avg) through Hawaiian Electric / KIUC Shared Solar (CBRE LMI) and state GEM$ on-bill solar+storage financing/subsidies.",
+        "url": "https://gems.hawaii.gov/green-energy-money-saver-programs/",
+        "source": "https://www.hawaiianelectric.com/products-and-services/customer-renewable-programs/shared-solar",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "hi-kiuc-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "kiuc"
+        ],
+        "name": "KIUC Time-of-Use & EV charging discounts",
+        "short": "KIUC's Time-of-Use rate",
+        "text": "Kauaʻi members can enroll in optional TOU-S solar-daytime rates and residential EV charger rebates.",
+        "url": "https://kiuc.coop/ev",
+        "source": "https://kiuc.coop/sites/default/files/2025-03/tariff1-tou-s.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "ID": [
+      {
+        "id": "id-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Idaho LIHEAP & Weatherization",
+        "short": "Idaho LIHEAP",
+        "text": "Heating bill assistance and free weatherization for income-eligible households through Idaho Department of Health and Welfare and local agencies, plus utility winter shutoff protection (Dec–Feb for families with children, elderly or infirm).",
+        "url": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/home-heating-and-utility-assistance/apply-heating-assistance",
+        "source": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/home-heating-and-utility-assistance/apply-heating-assistance",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "id-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Day rates & A/C Cool Credit",
+        "short": "your utility's Time-of-Day rate",
+        "text": "Idaho Power (Schedule 5 TOU + A/C Cool Credit summer bill credits) and Rocky Mountain Power (Schedule 36 Time-of-Day) reward shifting usage away from afternoon peaks.",
+        "url": "https://www.idahopower.com/savings-rebates/savings-for-your-home/rebates-and-offers/ac-cool-credit/",
+        "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/idaho/rates/036_Optional_Time_of_Day_Residential_Service.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "id-bpa-note",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Automatic BPA Residential Exchange Credit",
+        "text": "Residential customers of Idaho Power, Rocky Mountain Power and Avista automatically receive federal Bonneville Power Administration Residential Exchange bill credits on every kWh.",
+        "url": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/idaho/ID_Price_Summary.pdf",
+        "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/idaho/ID_Price_Summary.pdf",
+        "checked": "2026-12-28"
+      }
+    ],
+    "IN": [
+      {
+        "id": "in-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Indiana Energy Assistance Program (EAP / LIHEAP) & Weatherization",
+        "short": "Indiana's Energy Assistance Program (LIHEAP)",
+        "text": "Heating bill grants and winter disconnection protection (Dec 1–Mar 15) plus free weatherization for income-eligible households through IHCDA local agencies.",
+        "url": "https://www.in.gov/ihcda/homeowners-and-renters/low-income-home-energy-assistance-program-liheap",
+        "source": "https://www.in.gov/ihcda/homeowners-and-renters/low-income-home-energy-assistance-program-liheap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "in-ev-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Time-of-Use, EV Charging & Levelized Billing",
+        "short": "your utility's Time-of-Use or EV charging rate",
+        "text": "Indiana utilities offer EV/off-peak charging rates (such as AES Indiana EV rates and I&M R.S.-TOD2 / PEV2) and budget/levelized billing to smooth winter and summer peaks.",
+        "url": "https://www.aesindiana.com/ev-rates",
+        "source": "https://www.aesindiana.com/levelized-billing",
+        "checked": "2026-12-28"
+      }
+    ],
+    "IA": [
+      {
+        "id": "ia-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Iowa LIHEAP & Winter Shutoff Moratorium (Nov 1 – Apr 1)",
+        "short": "Iowa LIHEAP",
+        "text": "One-time heating bill grants plus automatic winter disconnection protection (Nov 1–Apr 1) and free weatherization for income-eligible Iowa households.",
+        "url": "https://hhs.iowa.gov/programs/programs-and-services/liheap",
+        "source": "https://hhs.iowa.gov/programs/programs-and-services/liheap",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ia-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Time-of-Use / Smart Hours & SummerSaver credits",
+        "short": "your utility's Time-of-Use plan",
+        "text": "MidAmerican Energy offers Time-of-Use rates and SummerSaver AC cycling credits; Alliant Energy offers Smart Hours (Rate 427 with ~6¢ super off-peak overnight pricing) and Community Solar.",
+        "url": "https://www.alliantenergy.com/ways-to-save/smart-hours/iowa",
+        "source": "https://www.midamericanenergy.com/time-of-use-rates",
+        "checked": "2026-12-28"
+      }
+    ],
+    "KS": [
+      {
+        "id": "ks-lieap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Kansas LIEAP & Cold Weather Rule",
+        "short": "Kansas LIEAP",
+        "text": "Annual heating bill assistance grants through Kansas DCF (apply online via KEES) plus Cold Weather Rule payment plans (Nov 1–Mar 31 when temperatures drop below 35°F).",
+        "url": "https://www.dcf.ks.gov/services/ees/Pages/EnergyAssistance.aspx",
+        "source": "https://www.dcf.ks.gov/services/ees/Pages/EnergyAssistance.aspx",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ks-wx",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Kansas Weatherization & Utility Assistance",
+        "text": "Free home weatherization through Kansas Housing Resources Corporation plus local utility payment assistance (such as BPU assistance and Kansas CURB's consumer assistance directory).",
+        "url": "https://kshousingcorp.org/weatherization-assistance/",
+        "source": "https://curb.kansas.gov/consumer_assistance.php",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ks-bpu-solar",
+        "kind": "rate",
+        "confirmed": true,
+        "utilities": [
+          "bpu-ks"
+        ],
+        "name": "BPU Community Solar",
+        "text": "Kansas City BPU customers can subscribe to local community solar blocks directly on their utility bill.",
+        "url": "https://bpu.com/help-center/programs-resources/community-solar/",
+        "source": "https://bpu.com/help-center/programs-resources/community-solar/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "KY": [
+      {
+        "id": "ky-hea-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "LIHEAP & Utility Home Energy Assistance (HEA / HEART)",
+        "short": "Kentucky LIHEAP and utility HEA/HEART credits",
+        "text": "Federal LIHEAP subsidy and crisis grants plus utility-funded seasonal bill credits ($58–$115/month during peak heating/cooling months across LG&E, KU, Duke KY and Kentucky Power) through Community Action Kentucky.",
+        "url": "https://www.capky.org/network/",
+        "source": "https://www.capky.org/wp-content/uploads/2026/11/HEA-Fact-Sheet_LGE-26_27.pdf",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ky-domicile-tax",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Check your 6% primary-residence sales tax exemption (Form 51A380)",
+        "text": "Under KRS 139.470(7), electricity at your primary domicile is exempt from Kentucky's 6% sales tax—but secondary meters or unverified accounts are taxed 6%. Check your bill and file Form 51A380 with your utility if you are being charged sales tax on your home.",
+        "url": "https://psc.ky.gov/tariffs/electric/",
+        "source": "https://apps.legislature.ky.gov/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "LA": [
+      {
+        "id": "la-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Louisiana LIHEAP & Entergy Power to Care",
+        "short": "Louisiana LIHEAP",
+        "text": "Heating, cooling and crisis bill grants for income-eligible households through Louisiana Housing Corporation local agencies, plus Entergy Power to Care emergency grants for seniors and people with disabilities.",
+        "url": "https://www.lhc.la.gov/energy-assistance",
+        "source": "https://www.lhc.la.gov/energy-assistance",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "la-senior-discount",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "entergy-la",
+          "cleco"
+        ],
+        "name": "Entergy Senior Discount (RS-SC) & Cleco CARE",
+        "text": "Entergy Louisiana waives the customer charge and select riders (~$23/month) for seniors 65+ at or below 150% FPL (RS-SC); Cleco CARE cuts fuel charges 25% year-round for qualifying low-income customers.",
+        "url": "https://www.entergylouisiana.com/bill-tools",
+        "source": "https://www.entergylouisiana.com/ell-tariffs",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "la-nola-cs",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "entergy-nola"
+        ],
+        "name": "Entergy New Orleans Low-Income Community Solar (CSGF-2)",
+        "text": "New Orleans residents can subscribe to community solar with an extra 2.0¢/kWh low-income bill credit bonus.",
+        "url": "https://www.entergyneworleans.com/tariffs/",
+        "source": "https://www.entergyneworleans.com/tariffs/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "MN": [
+      {
+        "id": "mn-eap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Minnesota Energy Assistance Program (EAP / LIHEAP) & Utility Discounts",
+        "short": "Minnesota's Energy Assistance Program and utility discounts",
+        "text": "State EAP heating/crisis grants unlock deep utility discounts: Xcel Energy PowerON, Minnesota Power CARE ($20/month + ~3% burden cap + arrears forgiveness), and Otter Tail Uplift ($15–$60/month). Minnesota's Cold Weather Rule (Oct 1–Apr 30) and military protections also cap payments at 10% of income.",
+        "url": "https://mn.gov/commerce/energy/consumer-assistance/energy-assistance-program/",
+        "source": "https://mn.gov/commerce/energy/consumer-assistance/energy-assistance-program/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "mn-csg",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Minnesota LMI-Accessible Community Solar Gardens (≥10% guaranteed savings)",
+        "text": "Under Minn. Stat. §216B.1641, income-eligible households can subscribe to LMI-Accessible Community Solar Gardens for at least 10% guaranteed net bill savings with $0 upfront or cancellation fees.",
+        "url": "https://mn.gov/commerce/energy/solar-wind/community-solar-gardens/",
+        "source": "https://www.revisor.mn.gov/statutes/cite/216B.1641",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "mn-heat-tax",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Winter sales tax exemption for electric heat (Nov–Apr)",
+        "text": "Under Minn. Stat. §297A.67, subd. 15, homes whose primary heat source is electricity pay 0% state and local sales tax on electric bills from November through April (saving 6.875%+).",
+        "url": "https://www.revisor.mn.gov/statutes/cite/297A.67",
+        "source": "https://www.revisor.mn.gov/statutes/cite/297A.67",
+        "checked": "2026-12-28"
+      }
+    ],
+    "MS": [
+      {
+        "id": "ms-ssi",
+        "kind": "help",
+        "confirmed": true,
+        "utilities": [
+          "ms-power"
+        ],
+        "name": "Mississippi Power SSI / TANF Credit (~$34/month, Rider SSI-7)",
+        "short": "Mississippi Power's SSI/TANF credit (~$34/month)",
+        "text": "$1.14/day (~$34.20/month) off electric bills for Mississippi Power residential customers receiving SSI or TANF.",
+        "url": "https://www.mississippipower.com/residential/manage-your-account/payment-assistance.html",
+        "source": "https://www.mississippipower.com/residential/manage-your-account/payment-assistance.html",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ms-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Mississippi LIHEAP (up to $1,500) & Utility Hardship Aid",
+        "short": "Mississippi LIHEAP",
+        "text": "Heating, cooling and crisis bill grants (up to $1,500) through Mississippi DHS local agencies, plus Entergy Mississippi's Power to Care hardship fund.",
+        "url": "https://www.mdhs.ms.gov/community/liheap/",
+        "source": "https://www.mdhs.ms.gov/community/liheap/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "MO": [
+      {
+        "id": "mo-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Missouri LIHEAP & Utility Bill Credits (Keeping Current / ERPP)",
+        "short": "Missouri LIHEAP and utility bill credits",
+        "text": "Federal LIHEAP winter/summer crisis grants through Missouri DSS, plus deep utility monthly credits: Ameren Missouri Keeping Current ($35–$90/month + 1/12th monthly debt forgiveness) & Keeping Cool ($50/month May–Sep), and Evergy ERPP (up to $65/month).",
+        "url": "https://mydss.mo.gov",
+        "source": "https://mydss.mo.gov",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "mo-tou",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Compare your utility's 5–6 Time-of-Use & Standard Tier plans",
+        "short": "your utility's Time-of-Use or Standard Tier plan",
+        "text": "Ameren Missouri and Evergy Missouri offer menus of 5–6 competing residential plans (default Time-of-Use, Overnight Savers, Ultimate Saver demand, and Standard Tier). Picking the plan that fits when you use power is the biggest bill lever in Missouri.",
+        "url": "https://www.ameren.com/missouri/residential/rates",
+        "source": "https://www.ameren.com/missouri/residential/rates",
+        "checked": "2026-12-28"
+      }
+    ],
+    "MT": [
+      {
+        "id": "mt-liheap-usb",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Montana LIHEAP & Universal System Benefits (USB) Utility Discounts",
+        "short": "Montana LIHEAP and utility USB discounts",
+        "text": "LIHEAP (≤60% SMI for 1–9 members) unlocks ongoing utility USB bill discounts (including 20%–30% off on MDU and NorthWestern Energy USB discounts), plus Energy Share of Montana emergency grants.",
+        "url": "https://dphhs.mt.gov/hcsd/energyassistance/",
+        "source": "https://dphhs.mt.gov/hcsd/energyassistance/",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "mt-flathead-demand",
+        "kind": "note",
+        "confirmed": true,
+        "utilities": [
+          "flathead-mt"
+        ],
+        "name": "Flathead Electric peak demand charge ($4.93/kW)",
+        "text": "Flathead Electric includes a mandatory weekday peak demand charge ($4.93/kW) on residential bills—staggering large appliances (dryer, oven, water heater, EV charger) during peak hours directly lowers the bill.",
+        "url": "https://www.flatheadelectric.com/my-account-bill/my-bill/rates-service-fees/",
+        "source": "https://www.flatheadelectric.com/my-account-bill/my-bill/rates-service-fees/",
+        "checked": "2026-12-28"
+      }
+    ],
+    "NE": [
+      {
+        "id": "ne-liheap",
+        "kind": "help",
+        "confirmed": true,
+        "name": "Nebraska LIHEAP & Utility Energy Assistance (OPPD EAP / NPPD)",
+        "short": "Nebraska LIHEAP",
+        "text": "Heating, cooling and crisis utility bill grants through Nebraska DHHS (apply via iServe Nebraska), plus OPPD's Energy Assistance Program (EAP) and NPPD's Energy Assistance Fund.",
+        "url": "https://dhhs.ne.gov/Pages/Energy-Assistance.aspx",
+        "source": "https://dhhs.ne.gov/Pages/Energy-Assistance.aspx",
+        "checked": "2026-12-28"
+      },
+      {
+        "id": "ne-rates",
+        "kind": "rate",
+        "confirmed": true,
+        "name": "Optional Heat-Pump, Time-of-Use & Level Payment plans",
+        "short": "your utility's Time-of-Use or heat-pump rate",
+        "text": "OPPD offers lower winter heat-pump pricing (Rate 115) and Level Payment Plans; NPPD offers a Time-of-Use rate with 4.68¢ overnight super-off-peak pricing.",
+        "url": "https://www.oppd.com/residential/billing-payment/level-payment-plan/",
+        "source": "https://www.oppd.com/residential/billing-payment/level-payment-plan/",
+        "checked": "2026-12-28"
+      }
     ]
   },
   "priceJumps": {

@@ -842,6 +842,607 @@
    "noChoiceWhy": "California suspended private residential supplier choice (Direct Access) in 2001 (Cal. Pub. Util. Code §365.1). Inside PG&E, SCE and SDG&E territories, local public Community Choice Aggregators (CCAs, §366.2) offer opt-out generation alongside your utility.",
    "research": "Leads from Antigravity's batch-2 report (December 24, 2026), checked against CPUC and PG&E/SDG&E tariff PDFs.",
    "antigravityWrong": []
+  },
+  {
+   "state": "AL",
+   "name": "Alabama",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "alabama-power",
+     "name": "Alabama Power",
+     "source": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/fd.pdf",
+     "periods": []
+    },
+    {
+     "key": "huntsville-util",
+     "name": "Huntsville Utilities (TVA)",
+     "source": "https://www.hsvutil.org/residential_services/residential_rates.php",
+     "periods": []
+    },
+    {
+     "key": "baldwin-emc",
+     "name": "Baldwin EMC",
+     "source": "https://www.baldwinemc.com/rateadjustment/",
+     "periods": []
+    }
+   ],
+   "source": "https://psc.alabama.gov/electric/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Alabama assigns exclusive electric service territories by statute (Ala. Code §§37-14-1 to -40); households buy from their assigned utility.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "AK",
+   "name": "Alaska",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "chugach",
+     "name": "Chugach Electric Association",
+     "source": "https://www.chugachelectric.com/your-cooperative/regulatory-affairs/north-district",
+     "periods": []
+    },
+    {
+     "key": "mea-ak",
+     "name": "Matanuska Electric Association (MEA)",
+     "source": "https://www.mea.coop/co-op-benefits/current-rates",
+     "periods": []
+    },
+    {
+     "key": "gvea",
+     "name": "Golden Valley Electric Association (GVEA)",
+     "source": "https://www.gvea.com/rates-2/current/",
+     "periods": []
+    },
+    {
+     "key": "hea-ak",
+     "name": "Homer Electric Association (HEA)",
+     "source": "https://www.homerelectric.com/member-services/my-bill/rates/",
+     "periods": []
+    },
+    {
+     "key": "aelp",
+     "name": "Alaska Electric Light & Power (AEL&P)",
+     "source": "https://www.aelp.com/Customer-Service/Rates-Billing/Current-Rates",
+     "periods": []
+    }
+   ],
+   "source": "https://rca.alaska.gov/RCAWeb/Tariff/TariffSearch.aspx",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Alaska electric utilities operate as vertically integrated monopolies in exclusive territories under AS 42.05.221.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "AZ",
+   "name": "Arizona",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "aps",
+     "name": "Arizona Public Service (APS)",
+     "source": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/FixedEnergyChargePlan-R-1.pdf",
+     "periods": []
+    },
+    {
+     "key": "srp",
+     "name": "Salt River Project (SRP)",
+     "source": "https://www.srpnet.com/customer-service/residential-electric/limited-income-assistance-programs",
+     "periods": []
+    },
+    {
+     "key": "tep",
+     "name": "Tucson Electric Power (TEP)",
+     "source": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Energy-Support-Program",
+     "periods": []
+    }
+   ],
+   "source": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/FixedEnergyChargePlan-R-1.pdf",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Residential retail electricity competition in Arizona is legally suspended/inactive; households buy bundled service from their assigned utility.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "AR",
+   "name": "Arkansas",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "entergy-ar",
+     "name": "Entergy Arkansas",
+     "source": "https://www.entergyarkansas.com/ratecase2026",
+     "periods": []
+    },
+    {
+     "key": "swepco-ar",
+     "name": "SWEPCO (Southwestern Electric Power Co.)",
+     "source": "https://www.swepco.com/company/about/rates/ar",
+     "periods": []
+    },
+    {
+     "key": "oge-ar",
+     "name": "OG&E (Oklahoma Gas & Electric)",
+     "source": "https://www.oge.com/",
+     "periods": []
+    }
+   ],
+   "source": "https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-52/subchapter-4/section-26-52-416/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Arkansas repealed retail electricity competition in 2003 (Act 204); households buy from their assigned regulated utility, co-op or city utility.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "CO",
+   "name": "Colorado",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "xcel-co",
+     "name": "Xcel Energy (Public Service Co. of Colorado)",
+     "source": "https://www.xcelenergy.com/company/rates_and_regulations/rates/rate_books",
+     "periods": []
+    },
+    {
+     "key": "black-hills-co",
+     "name": "Black Hills Energy",
+     "source": "https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/colorado-rates-and-regulatory-information",
+     "periods": []
+    },
+    {
+     "key": "csu-co",
+     "name": "Colorado Springs Utilities",
+     "source": "https://www.csu.org/hubfs/Document%20Library/ResidentialRateSheet.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://puc.colorado.gov",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Colorado regulates electricity as a monopoly under C.R.S. §40-5-101 with no residential supplier choice or CCA.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "FL",
+   "name": "Florida",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "fpl",
+     "name": "Florida Power & Light (FPL)",
+     "source": "https://www.fpl.com/rates/pdf/electric-tariff-section8.pdf",
+     "periods": []
+    },
+    {
+     "key": "duke-fl",
+     "name": "Duke Energy Florida",
+     "source": "https://www.duke-energy.com/home/billing/rates/new-2024-rates-fl",
+     "periods": []
+    },
+    {
+     "key": "teco",
+     "name": "Tampa Electric (TECO)",
+     "source": "https://www.tampaelectric.com/4a264f/siteassets/files/tariff/tariffsection6.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://www.flsenate.gov/Laws/Statutes/2025/0366.04",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Florida grants exclusive electric service territories under Fla. Stat. Ch. 366 (§366.04) with no retail supplier choice or CCA.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "GA",
+   "name": "Georgia",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "georgia-power",
+     "name": "Georgia Power",
+     "source": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/r.pdf",
+     "periods": []
+    },
+    {
+     "key": "cobb-emc",
+     "name": "Cobb EMC",
+     "source": "https://www.cobbemc.com/rates",
+     "periods": []
+    }
+   ],
+   "source": "https://law.justia.com/codes/georgia/title-46/chapter-3/article-1/section-46-3-8/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Georgia's Territorial Electric Service Act (O.C.G.A. §46-3-1 et seq.) limits customer choice to new large commercial/industrial loads of 900 kW or more; households cannot choose a supplier.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "HI",
+   "name": "Hawaii",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "heco",
+     "name": "Hawaiian Electric (Oʻahu, Maui County, Hawaiʻi Island)",
+     "source": "https://www.hawaiianelectric.com/billing-and-payment/rates-and-regulations/hawaiian-electric-rates",
+     "periods": []
+    },
+    {
+     "key": "kiuc",
+     "name": "Kauaʻi Island Utility Cooperative (KIUC)",
+     "source": "https://kiuc.coop/billing-collections",
+     "periods": []
+    }
+   ],
+   "source": "https://puc.hawaii.gov",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Hawaii has six isolated island grids served by regulated utilities (Hawaiian Electric on Oʻahu, Hawaiʻi Island, Maui, Lānaʻi and Molokaʻi; KIUC co-op on Kauaʻi) with no residential retail supplier choice.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "ID",
+   "name": "Idaho",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "idaho-power",
+     "name": "Idaho Power",
+     "source": "https://docs.idahopower.com/pdfs/aboutus/ratesregulatory/tariffs/schedule-5.pdf",
+     "periods": []
+    },
+    {
+     "key": "rmp-id",
+     "name": "Rocky Mountain Power (Idaho)",
+     "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/idaho/ID_Price_Summary.pdf",
+     "periods": []
+    },
+    {
+     "key": "avista-id",
+     "name": "Avista Utilities (Idaho)",
+     "source": "https://www.myavista.com/-/media/myavista/content-documents/our-rates-and-tariffs/id/id_001.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://puc.idaho.gov/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Idaho's Electric Supplier Stabilization Act (Idaho Code §§61-332 to -334C) establishes exclusive service territories with no retail supplier choice.",
+   "research": "Leads from Antigravity's batch-2 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "IN",
+   "name": "Indiana",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "duke-in",
+     "name": "Duke Energy Indiana",
+     "source": "https://www.in.gov/iurc/files/2026-Electric-Residential-Bill-Survey_Update_7.28.26.pdf",
+     "periods": []
+    },
+    {
+     "key": "aes-in",
+     "name": "AES Indiana",
+     "source": "https://www.in.gov/iurc/files/2026-Electric-Residential-Bill-Survey_Update_7.28.26.pdf",
+     "periods": []
+    },
+    {
+     "key": "im-in",
+     "name": "Indiana Michigan Power (I&M)",
+     "source": "https://www.in.gov/iurc/files/2026-Electric-Residential-Bill-Survey_Update_7.28.26.pdf",
+     "periods": []
+    },
+    {
+     "key": "nipsco",
+     "name": "NIPSCO",
+     "source": "https://www.in.gov/iurc/files/2026-Electric-Residential-Bill-Survey_Update_7.28.26.pdf",
+     "periods": []
+    },
+    {
+     "key": "centerpoint-in",
+     "name": "CenterPoint Energy Indiana South",
+     "source": "https://www.in.gov/iurc/files/2026-Electric-Residential-Bill-Survey_Update_7.28.26.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://www.in.gov/iurc/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Indiana assigns exclusive electric service areas under IC 8-1-2.3; households buy from their assigned utility, REMC co-op or municipal system.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "IA",
+   "name": "Iowa",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "midamerican-ia",
+     "name": "MidAmerican Energy",
+     "source": "https://www.midamericanenergy.com/media/pdf/iowa-electric-tariffs.pdf",
+     "periods": []
+    },
+    {
+     "key": "alliant-ia",
+     "name": "Alliant Energy (Interstate Power & Light)",
+     "source": "https://www.alliantenergy.com/account-and-billing/understanding-bill-rates/iowa/electric",
+     "periods": []
+    }
+   ],
+   "source": "https://www.legis.iowa.gov/docs/code/476.25.pdf",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Iowa establishes exclusive electric service areas under Iowa Code §§476.22–476.26; households cannot choose a supplier.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "KS",
+   "name": "Kansas",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "evergy-ks-central",
+     "name": "Evergy Kansas Central",
+     "source": "https://curb.kansas.gov/curb_news/EKCE_Rates26_07072026.pdf",
+     "periods": []
+    },
+    {
+     "key": "evergy-ks-metro",
+     "name": "Evergy Kansas Metro",
+     "source": "https://curb.kansas.gov/curb_news/EKME_Rates26_07072026.pdf",
+     "periods": []
+    },
+    {
+     "key": "bpu-ks",
+     "name": "Kansas City Board of Public Utilities (BPU)",
+     "source": "https://bpu.com/wp-content/uploads/2026/08/JAN_2026_RATE_APPLICATION_MANUAL_Including_UG_Jan_1_2026_RATES.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://curb.kansas.gov/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Kansas assigns exclusive electric service territories under the Retail Electric Suppliers Act (K.S.A. 66-1,170 to -1,176); households cannot choose a supplier.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "KY",
+   "name": "Kentucky",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "ku",
+     "name": "Kentucky Utilities (KU)",
+     "source": "https://psc.ky.gov/tariffs/electric/Kentucky%20Utilities%20Company/Tariff.pdf",
+     "periods": []
+    },
+    {
+     "key": "lge",
+     "name": "Louisville Gas & Electric (LG&E)",
+     "source": "https://psc.ky.gov/tariffs/electric/Louisville%20Gas%20and%20Electric%20Company/Tariff.pdf",
+     "periods": []
+    },
+    {
+     "key": "ky-power",
+     "name": "Kentucky Power",
+     "source": "https://psc.ky.gov/tariffs/electric/Kentucky%20Power%20Company/Tariff.pdf",
+     "periods": []
+    },
+    {
+     "key": "duke-ky",
+     "name": "Duke Energy Kentucky",
+     "source": "https://psc.ky.gov/tariffs/electric/Duke%20Energy%20Kentucky/Tariff.pdf",
+     "periods": []
+    }
+   ],
+   "source": "https://psc.ky.gov/tariffs/electric/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Kentucky assigns exclusive certified electric territories under KRS 278.016–278.018; households cannot choose a supplier.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "LA",
+   "name": "Louisiana",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "entergy-la",
+     "name": "Entergy Louisiana",
+     "source": "https://www.entergylouisiana.com/ell-tariffs",
+     "periods": []
+    },
+    {
+     "key": "cleco",
+     "name": "Cleco Power",
+     "source": "https://www.cleco.com/rates",
+     "periods": []
+    },
+    {
+     "key": "swepco-la",
+     "name": "SWEPCO (Louisiana)",
+     "source": "https://www.swepco.com/company/about/rates/la",
+     "periods": []
+    },
+    {
+     "key": "entergy-nola",
+     "name": "Entergy New Orleans",
+     "source": "https://www.entergyneworleans.com/tariffs/",
+     "periods": []
+    }
+   ],
+   "source": "https://www.lpsc.louisiana.gov/Consumers",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Louisiana regulates electricity as a monopoly (La. Const. Art. IV, §21; La. R.S. 45:123) under the LPSC statewide and the New Orleans City Council for Entergy New Orleans.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "MN",
+   "name": "Minnesota",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "xcel-mn",
+     "name": "Xcel Energy (Minnesota)",
+     "source": "https://mn.my.xcelenergy.com/s/billing-payment/energy-assistance",
+     "periods": []
+    },
+    {
+     "key": "mn-power",
+     "name": "Minnesota Power",
+     "source": "https://www.mnpower.com/ProgramsRebates/RateDiscountForm",
+     "periods": []
+    },
+    {
+     "key": "otter-tail-mn",
+     "name": "Otter Tail Power (Minnesota)",
+     "source": "https://www.otpco.com/billing-and-payment/payment-assistance/",
+     "periods": []
+    }
+   ],
+   "source": "https://www.revisor.mn.gov/statutes/cite/216B.16",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Minnesota assigns exclusive electric service areas under Minn. Stat. §§216B.37–216B.40; households cannot choose a supplier.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "MS",
+   "name": "Mississippi",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "entergy-ms",
+     "name": "Entergy Mississippi",
+     "source": "https://www.entergymississippi.com/tariffs",
+     "periods": []
+    },
+    {
+     "key": "ms-power",
+     "name": "Mississippi Power",
+     "source": "https://www.mississippipower.com/residential/manage-your-account/payment-assistance.html",
+     "periods": []
+    }
+   ],
+   "source": "https://www.psc.ms.gov/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Mississippi assigns exclusive certificated electric territories under Miss. Code Ann. §§77-3-11 to -14; households cannot choose a supplier.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "MO",
+   "name": "Missouri",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "ameren-mo",
+     "name": "Ameren Missouri",
+     "source": "https://www.ameren.com/missouri/residential/rates",
+     "periods": []
+    },
+    {
+     "key": "evergy-mo",
+     "name": "Evergy Missouri (Metro & West)",
+     "source": "https://efis.psc.mo.gov",
+     "periods": []
+    },
+    {
+     "key": "liberty-mo",
+     "name": "Liberty Utilities (Empire District)",
+     "source": "https://efis.psc.mo.gov",
+     "periods": []
+    }
+   ],
+   "source": "https://psc.mo.gov",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Missouri's territorial laws (RSMo §§393.106, 394.315, 91.025) assign exclusive electric utilities with no residential supplier choice.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "MT",
+   "name": "Montana",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "northwestern-mt",
+     "name": "NorthWestern Energy",
+     "source": "https://www.northwesternenergy.com/billing-payment/payment-assistance",
+     "periods": []
+    },
+    {
+     "key": "flathead-mt",
+     "name": "Flathead Electric Cooperative",
+     "source": "https://www.flatheadelectric.com/my-account-bill/my-bill/rates-service-fees/",
+     "periods": []
+    },
+    {
+     "key": "mdu-mt",
+     "name": "Montana-Dakota Utilities (MDU)",
+     "source": "https://www.montana-dakota.com/customer-service/low-income-assistance-programs/",
+     "periods": []
+    }
+   ],
+   "source": "https://psc.mt.gov/",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Montana re-regulated residential and small-commercial electric service in 2007 (HB 25, MCA §69-8-201); choice is restricted to large loads ≥5 MW.",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
+  },
+  {
+   "state": "NE",
+   "name": "Nebraska",
+   "term": "Standard rate",
+   "choice": false,
+   "utilities": [
+    {
+     "key": "oppd",
+     "name": "Omaha Public Power District (OPPD)",
+     "source": "https://www.oppd.com/residential/billing-payment/level-payment-plan/",
+     "periods": []
+    },
+    {
+     "key": "nppd",
+     "name": "Nebraska Public Power District (NPPD)",
+     "source": "https://www.nppd.com/accounts-billing/payment-arrangement",
+     "periods": []
+    },
+    {
+     "key": "les",
+     "name": "Lincoln Electric System (LES)",
+     "source": "https://www.les.com",
+     "periods": []
+    }
+   ],
+   "source": "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1001",
+   "note": "No residential supplier choice: the utility's own rates apply. The page gives a rough bill from EIA's state average price, plus optional plans and bill help.",
+   "noChoiceWhy": "Nebraska is the only 100% public-power state in the U.S. (0 investor-owned utilities; exclusive service areas under Neb. Rev. Stat. Ch. 70, Art. 10).",
+   "research": "Leads from Antigravity's batch-3 report (December 2026), checked against official state and utility sources.",
+   "antigravityWrong": []
   }
  ]
 }

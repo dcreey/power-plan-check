@@ -127,6 +127,120 @@
       where: 'PG&E, SCE and SDG&E serve most California homes. Compare your utility\'s Time-of-Use, tiered and EV plans, check your local CCA\'s Joint Rate Comparison, and check CARE/FERA.',
       src: [['Cal. Pub. Util. Code §365.1 (Direct Access)', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=365.1'], ['§366.2 (CCAs)', 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=366.2']],
     },
+    AL: {
+      none: 'Not listed: another municipal utility or electric co-op (60 total)',
+      text: 'Alabama assigns exclusive electric service territories by statute (Ala. Code §§37-14-1 to -40). Households buy electricity from their assigned utility, co-op or city system.',
+      where: 'Alabama Power serves over half of Alabama homes; 36 municipal utilities and 24 co-ops (including 25 TVA distributors) serve the rest.',
+      src: [['Alabama PSC: Electric', 'https://psc.alabama.gov/electric/']],
+    },
+    AK: {
+      none: 'Not listed: another rural utility, co-op or city utility (68 total)',
+      text: 'Alaska electric utilities operate as regulated monopolies in isolated Railbelt, Southeast and rural village grids (AS 42.05.221). Households cannot choose a retail supplier.',
+      where: 'The five largest Railbelt/Southeast utilities serve over 82% of homes; 81 rural utilities participate in Alaska\'s Power Cost Equalization (PCE) subsidy.',
+      src: [['Regulatory Commission of Alaska', 'https://rca.alaska.gov/RCAWeb/Tariff/TariffSearch.aspx'], ['Alaska Energy Authority: PCE', 'https://www.akenergyauthority.org/PCE']],
+    },
+    AZ: {
+      none: 'Not listed: a rural electric co-op or municipal utility',
+      text: 'Residential retail electricity competition in Arizona is legally suspended/inactive. Households buy bundled electricity from their assigned utility (APS, SRP, TEP, co-op or city utility).',
+      where: 'APS, SRP and TEP serve most Arizona homes. Choosing the right Time-of-Use, Demand or EV rate plan and checking low-income discounts are the main ways to save.',
+      src: [['APS Residential Service Plans', 'https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Service-Plans/FixedEnergyChargePlan-R-1.pdf']],
+    },
+    AR: {
+      none: 'Not listed: an electric co-op (17) or municipal utility (15)',
+      text: 'Arkansas repealed retail electricity competition in 2003 (Act 204). Households buy bundled service from their assigned utility, electric co-op or city utility.',
+      where: 'Entergy Arkansas, SWEPCO and OG&E are the largest regulated utilities; 17 electric cooperatives and 15 city utilities serve the rest.',
+      src: [['Ark. Code §26-52-416 (low-income exemption)', 'https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-52/subchapter-4/section-26-52-416/']],
+    },
+    CO: {
+      none: 'Not listed: an electric co-op (22+) or city utility (28)',
+      text: 'Colorado regulates electricity as a monopoly under C.R.S. §40-5-101 with no residential supplier choice or CCA. Households buy from their assigned utility, co-op or city system.',
+      where: 'Xcel Energy, Black Hills Energy and Colorado Springs Utilities serve a majority of homes; compare default Time-of-Use vs. flat rates, Schedule EAP and Inclusive Community Solar.',
+      src: [['Colorado PUC', 'https://puc.colorado.gov'], ['SB 24-207 (Inclusive Community Solar)', 'https://leg.colorado.gov/bills/sb24-207']],
+    },
+    FL: {
+      none: 'Not listed: a municipal utility (35), co-op (18) or FPUC',
+      text: 'Florida assigns exclusive electric service territories under Fla. Stat. §366.04 with no residential supplier choice or CCA.',
+      where: 'FPL, Duke Energy Florida and Tampa Electric serve about three-quarters of Florida homes; 35 municipal utilities and 18 co-ops serve the rest.',
+      src: [['Fla. Stat. §366.04', 'https://www.flsenate.gov/Laws/Statutes/2025/0366.04'], ['Florida PSC Billing Adjustments', 'https://www.floridapsc.com/pscfiles/website-files/PDF/Utilities/Electricgas/BillingAdjustments/ba_total-2026.pdf']],
+    },
+    GA: {
+      none: 'Not listed: an Electric Membership Corporation (41 EMCs) or city utility (52)',
+      text: 'Georgia\'s Territorial Electric Service Act (O.C.G.A. §46-3-1 et seq.) allows customer choice only for new large commercial/industrial loads of 900 kW or more. Households buy from their assigned utility.',
+      where: 'Georgia Power serves over half of Georgia homes; 41 EMCs and 52 municipal utilities serve the rest.',
+      src: [['O.C.G.A. §46-3-8', 'https://law.justia.com/codes/georgia/title-46/chapter-3/article-1/section-46-3-8/'], ['Georgia PSC Electric', 'https://psc.ga.gov/utilities/electric/']],
+    },
+    HI: {
+      none: 'Not listed: another island system',
+      text: 'Hawaii has six isolated island electric grids served by regulated utilities (Hawaiian Electric and KIUC) with no residential retail supplier choice.',
+      where: 'Hawaiian Electric serves Oʻahu, Maui County and Hawaiʻi Island (~93% of homes); Kauaʻi Island Utility Cooperative serves Kauaʻi.',
+      src: [['Hawaii PUC', 'https://puc.hawaii.gov'], ['Hawaiian Electric Rates', 'https://www.hawaiianelectric.com/billing-and-payment/rates-and-regulations/hawaiian-electric-rates']],
+    },
+    ID: {
+      none: 'Not listed: a rural electric co-op (17) or city utility (10+)',
+      text: 'Idaho\'s Electric Supplier Stabilization Act establishes exclusive service territories with no retail electricity supplier choice.',
+      where: 'Idaho Power, Rocky Mountain Power and Avista serve over 80% of Idaho homes; ~27 co-ops and municipal utilities serve the rest.',
+      src: [['Idaho PUC', 'https://puc.idaho.gov/']],
+    },
+    IN: {
+      none: 'Not listed: a rural electric co-op (42 REMCs) or city utility (75)',
+      text: 'Indiana assigns exclusive electric service areas under IC 8-1-2.3 with no residential retail supplier choice.',
+      where: 'Five regulated utilities (Duke Energy Indiana, AES Indiana, I&M, NIPSCO and CenterPoint Indiana South) serve most homes; 42 co-ops and 75 city systems serve the rest.',
+      src: [['Indiana Utility Regulatory Commission', 'https://www.in.gov/iurc/']],
+    },
+    IA: {
+      none: 'Not listed: an electric co-op (44 RECs) or municipal utility (135)',
+      text: 'Iowa assigns exclusive electric service territories under Iowa Code §§476.22–476.26 with no residential retail supplier choice.',
+      where: 'MidAmerican Energy and Alliant Energy (IPL) serve about 73% of Iowa customers; 44 rural co-ops and 135 municipal utilities serve the rest.',
+      src: [['Iowa Code §476.25', 'https://www.legis.iowa.gov/docs/code/476.25.pdf'], ['Iowa Utilities Commission', 'https://iuc.iowa.gov/regulated-industries/electric']],
+    },
+    KS: {
+      none: 'Not listed: Liberty Utilities, a co-op or a city utility (~145 total)',
+      text: 'Kansas assigns exclusive electric service territories under the Retail Electric Suppliers Act (K.S.A. 66-1,170 to -1,176) with no retail supplier choice.',
+      where: 'Evergy Kansas (Central & Metro) and Kansas City BPU serve nearly three-quarters of Kansas homes; co-ops and municipal utilities serve the rest.',
+      src: [['Kansas CURB', 'https://curb.kansas.gov/']],
+    },
+    KY: {
+      none: 'Not listed: an electric co-op (24) or municipal utility (~30)',
+      text: 'Kentucky assigns exclusive certified territories under KRS 278.016–278.018 with no retail electricity supplier choice.',
+      where: 'KU, LG&E, Kentucky Power and Duke Energy Kentucky are the four investor-owned utilities; co-ops and municipal utilities serve the rest.',
+      src: [['Kentucky PSC Electric Tariffs', 'https://psc.ky.gov/tariffs/electric/']],
+    },
+    LA: {
+      none: 'Not listed: an electric co-op (12) or municipal utility (21)',
+      text: 'Louisiana regulates electricity as a monopoly (La. Const. Art. IV, §21; La. R.S. 45:123) with no residential retail supplier choice.',
+      where: 'Entergy Louisiana, Cleco, SWEPCO and Entergy New Orleans serve most Louisiana homes; 12 co-ops and 21 municipal utilities serve the rest.',
+      src: [['Louisiana PSC Consumers', 'https://www.lpsc.louisiana.gov/Consumers']],
+    },
+    MN: {
+      none: 'Not listed: an electric co-op (~50) or municipal utility (~120)',
+      text: 'Minnesota assigns exclusive electric service areas under Minn. Stat. §§216B.37–216B.40 with no residential retail supplier choice.',
+      where: 'Xcel Energy, Minnesota Power and Otter Tail Power are the three investor-owned utilities; ~50 co-ops and ~120 city utilities serve the rest.',
+      src: [['Minn. Stat. §216B.16', 'https://www.revisor.mn.gov/statutes/cite/216B.16'], ['MN Commerce Energy Assistance', 'https://mn.gov/commerce/energy/consumer-assistance/energy-assistance-program/']],
+    },
+    MS: {
+      none: 'Not listed: an electric co-op (25) or municipal utility (23)',
+      text: 'Mississippi assigns exclusive certificated electric territories under Miss. Code Ann. §§77-3-11 to -14 with no residential retail supplier choice.',
+      where: 'Entergy Mississippi and Mississippi Power are the two investor-owned utilities; 25 electric co-ops (including 14 TVA distributors) and 23 municipal utilities serve the rest.',
+      src: [['Mississippi PSC', 'https://www.psc.ms.gov/']],
+    },
+    MO: {
+      none: 'Not listed: an electric co-op (~40) or municipal utility (~72)',
+      text: 'Missouri assigns exclusive electric territories under RSMo §§393.106, 394.315 and 91.025 with no residential retail supplier choice.',
+      where: 'Ameren Missouri, Evergy Missouri and Liberty Utilities serve most Missouri homes. Picking the right Time-of-Use or Standard Tier plan is the main bill lever.',
+      src: [['Missouri PSC', 'https://psc.mo.gov']],
+    },
+    MT: {
+      none: 'Not listed: another rural electric co-op (25) or municipal utility',
+      text: 'Montana reversed residential electric deregulation in 2007 (HB 25, MCA §69-8-201); choice is limited to large loads of 5 MW or more.',
+      where: 'NorthWestern Energy, Flathead Electric and MDU serve over 70% of Montana homes; 25 co-ops serve most rural areas.',
+      src: [['Montana PSC', 'https://psc.mt.gov/']],
+    },
+    NE: {
+      none: 'Not listed: another public power district, co-op or municipal utility (155 total)',
+      text: 'Nebraska is the only 100% public-power state in the U.S. (zero investor-owned utilities; exclusive territories under Neb. Rev. Stat. Ch. 70, Art. 10). Households cannot choose a retail supplier.',
+      where: 'OPPD, NPPD and Lincoln Electric System are the largest public utilities; ~150 local PPDs, co-ops and city utilities serve the rest.',
+      src: [['Neb. Rev. Stat. §70-1001', 'https://nebraskalegislature.gov/laws/statutes.php?statute=70-1001']],
+    },
   };
   // How often a household can switch, and what can stop it, per state (docs/switching-limits.md; each rule read December 23, 2026; DECISIONS 39).
   // short goes in the "Should I switch?" card, text in the FAQ.
@@ -206,9 +320,9 @@
   };
   // What households paid per kWh, all in (supply, delivery, fees and the utility's taxes; suppliers' customers included),
   // EIA Electric Power Monthly Table 5.6.B (DECISIONS 40). The rough split of a bill subtracts a supply price from it.
-  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09, DE: 18.21, NH: 27.28, NY: 29.12, CA: 32.40 } };
+  const ALL_IN = { period: 'January to October 2026', src: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b', cents: { TX: 16.03, MA: 30.33, OH: 18.91, IL: 19.28, PA: 21.31, MD: 21.40, DC: 25.09, RI: 29.54, CT: 27.27, NJ: 24.09, ME: 30.34, MI: 21.95, VA: 17.09, DE: 18.21, NH: 27.28, NY: 29.12, CA: 32.40, AL: 16.55, AK: 27.48, AZ: 15.32, AR: 13.85, CO: 16.93, FL: 15.26, GA: 15.54, HI: 46.97, ID: 13.15, IN: 17.13, IA: 14.58, KS: 15.34, KY: 14.12, LA: 13.30, MN: 16.48, MS: 15.01, MO: 14.41, MT: 14.35, NE: 13.08 } };
   const TX_TAX = 'https://texas.public.law/statutes/tex._tax_code_section_151.317';
-  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia', DE: 'Delaware', NH: 'New Hampshire', NY: 'New York', CA: 'California' };
+  const STATE_NAMES = { TX: 'Texas', MA: 'Massachusetts', OH: 'Ohio', IL: 'Illinois', PA: 'Pennsylvania', MD: 'Maryland', DC: 'the District of Columbia', RI: 'Rhode Island', CT: 'Connecticut', NJ: 'New Jersey', ME: 'Maine', MI: 'Michigan', VA: 'Virginia', DE: 'Delaware', NH: 'New Hampshire', NY: 'New York', CA: 'California', AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska' };
   // Outside Texas: the whole bill, roughly, at a supply price (cents per kWh) and a year's kWh.
   function billHtml(st, supplyCents, kwh) {
     const head = 'Your bill is more than this: <b>delivery, taxes and fees are on top, and they\'re the same whoever you buy from.</b>';
@@ -427,7 +541,7 @@
   // Calculator states whose official offer list can't be read politely (blocked or no feed): link out instead (DECISIONS 46).
   const NOLIST = new Set(['ME', 'CT', 'NJ', 'DE', 'NH', 'NY']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
-  const NOCHOICE = new Set(['MI', 'VA', 'CA']);
+  const NOCHOICE = new Set(['MI', 'VA', 'CA', 'AL', 'AK', 'AZ', 'AR', 'CO', 'FL', 'GA', 'HI', 'ID', 'IN', 'IA', 'KS', 'KY', 'LA', 'MN', 'MS', 'MO', 'MT', 'NE']);
   // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
   const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
