@@ -100,3 +100,21 @@ test('low-income supplier-ban states warn households before signing a supplier c
     assert.match(step.text, /can't choose a supplier/, `${st}/${util} warns about supplier restriction`);
   }
 });
+
+test('all 51 jurisdictions have comprehensive, unique, uncorrupted discount entries in data/options.json', () => {
+  const seenIds = new Set();
+  for (const st of ALL_51) {
+    const list = opts.states[st] || [];
+    assert.ok(list.length >= 3, `${st} has at least 3 options (found ${list.length})`);
+    const statewideHelp = list.filter((e) => e.confirmed && e.kind === 'help' && !e.utilities);
+    assert.ok(statewideHelp.length >= 1, `${st} has at least 1 statewide confirmed help option`);
+    for (const e of list) {
+      assert.ok(!seenIds.has(e.id), `duplicate option id: ${e.id}`);
+      seenIds.add(e.id);
+      const blob = `${e.name || ''} ${e.text || ''}`;
+      assert.doesNotMatch(blob, /\bzsh\b/, `${e.id}: shell-expanded $0 artifact`);
+      assert.doesNotMatch(blob, /(?<![0-9$]),\d{3}\b/, `${e.id}: missing leading dollar digits`);
+      assert.doesNotMatch(blob, /\b(up to|at least|from|lost)\s{2,}/, `${e.id}: stripped dollar placeholder`);
+    }
+  }
+});
