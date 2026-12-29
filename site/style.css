@@ -44,6 +44,7 @@ table.mini { font-size: 12px; width: auto; }
 table.mini th, table.mini td { padding: 2px 6px; text-align: right; font-family: var(--mono); }
 details summary { cursor: pointer; }
 .flag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); margin: 1px 0; }
+.flag.good { color: var(--accent); border-color: var(--accent); }
 .flag.bad { color: var(--bad); border-color: var(--bad); }
 .flag.warn { color: var(--warn); border-color: var(--warn); }
 .flag.info { color: var(--muted); }
@@ -125,4 +126,18 @@ h2 { margin-top: 28px; }
 .guide b.save { color: var(--accent); }
 .guide b.cost { color: var(--bad); }
 .guide .card.next { border-color: var(--accent); font-size: 15px; margin: 10px 0; }
-@media (max-width: 760px) { .guide .two { grid-template-columns: 1fr; } }
+.discounts { margin: 16px 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.discounts.focus { border-color: var(--accent); }
+.disc-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 8px; }
+.disc-head h3 { margin: 0; }
+.disc-head #toggleDiscounts { margin-left: auto; }
+.disc-bar { margin: 8px 0; font-size: 14px; border-left-color: var(--bad); background: var(--paper); border-radius: 4px; }
+.disc-list { display: grid; gap: 6px; }
+.disc-item { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 8px 12px; }
+.disc-item[open] { border-color: var(--accent); }
+.disc-item > summary { font-size: 15px; line-height: 1.4; }
+.disc-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-right: 4px; vertical-align: 1px; }
+.disc-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+.disc-body p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.disc-body .disc-links { margin-bottom: 0; font-size: 13px; }
+@media (max-width: 760px) { .guide .two { grid-template-columns: 1fr; } .disc-head #toggleDiscounts { margin-left: 0; } }

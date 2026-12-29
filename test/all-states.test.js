@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const G = require('../lib/guide.js');
 const S = require('../tools/build-sitemap.js');
+const U = require('../lib/urlstate.js');
 const dflt = require('../data/default-rates.json');
 const opts = require('../data/options.json');
 
@@ -117,4 +118,23 @@ test('all 51 jurisdictions have comprehensive, unique, uncorrupted discount entr
       assert.doesNotMatch(blob, /\b(up to|at least|from|lost)\s{2,}/, `${e.id}: stripped dollar placeholder`);
     }
   }
+});
+
+test('DC and RI offer selections round-trip through urlstate without leaking offer params', () => {
+  const cfg = { states: { DC: {}, RI: {}, TX: {}, PA: {} }, questions: { best: 1 }, defaults: { short: false }, none: 'none' };
+  for (const st of ['DC', 'RI']) {
+    const q = U.encode({ st, area: st === 'DC' ? 'pepco-dc' : 'rie', opts: { short: false }, all: false, q: 'best', offerC: '10', offerF: '5', offerS: '', pick: 'abc-123' }, cfg);
+    assert.match(q, /pick=abc-123/, `${st} preserves pick in query`);
+    assert.doesNotMatch(q, /offer=|fee=/, `${st} omits calculator params`);
+    const dec = U.decode(new URLSearchParams(q), {}, cfg);
+    assert.equal(dec.pick, 'abc-123');
+  }
+});
+
+test('site/app.js places #guideNext directly below #guideQs, updates in place, and scales #annual after custom months', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'site/app.js'), 'utf8');
+  assert.match(app, /id="guideQs"[\s\S]*?<div class="card next" id="guideNext"[\s\S]*?id="guideOptions"[\s\S]*?\$\{discountsHtml\(g\)\}/, 'next-step box sits directly beneath #guideQs and above options/discounts');
+  assert.match(app, /\$\('#guide'\)\.addEventListener\('submit'/, '#guide prevents default form submit under CSP form-action none');
+  assert.match(app, /\$\('#annual'\)\.addEventListener\('input', \(\) => \{ scaleAnnual\(\)/, '#annual scales custom months instead of ignoring edits');
+  assert.match(app, /id="toggleDiscounts"/, 'discounts section includes Expand/Collapse all control');
 });

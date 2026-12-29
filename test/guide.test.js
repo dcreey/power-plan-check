@@ -130,3 +130,15 @@ test('delivery share and using less, Illuminating at the bill\'s 1,239 kWh: abou
   assert.ok(less.delivery > 5, 'a cut also lowers per-kWh delivery charges');
   assert.equal(G.usingLess([1000], 10, null).delivery, null);
 });
+
+test('New York (monthly variable supply, ptcCents=null): offer check never compares against 0.00¢', () => {
+  const nyBase = { st: 'NY', util: 'coned', utilName: 'Con Edison', ptcCents: null, ptcEnds: '', stayCost: 0, offersListed: false, shopAt: { name: 'NY DPS Power to Choose', url: 'https://documents.dps.ny.gov/PTC/home' }, help: G.entries(opts, 'NY', 'coned', 'help') };
+  const c = G.nextStep({ ...nyBase, answers: { contract: 'yes' }, offerCheck: { cents: 10.5, fee: 0, year: null } });
+  assert.equal(c.kind, 'contract-check');
+  assert.match(c.text, /10\.5¢.*changes every month/);
+  assert.doesNotMatch(c.text, /0\.00¢/);
+  const s = G.nextStep({ ...nyBase, answers: {} });
+  assert.equal(s.kind, 'shop');
+  assert.match(s.text, /recent Con Edison bills/);
+  assert.doesNotMatch(s.text, /0\.00¢/);
+});

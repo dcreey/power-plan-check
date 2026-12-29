@@ -512,8 +512,24 @@
   }
   function fillTypical() {
     const profile = view.st === 'TX' ? 'texas' : 'north';
-    writeMonths(C.profileMonths(Math.max(1200, +$('#annual').value || 12000), profile));
+    const raw = +$('#annual').value;
+    const total = raw > 0 ? Math.max(120, Math.min(60000, raw)) : 12000;
+    writeMonths(C.profileMonths(total, profile));
     store.kind = 'typical';
+  }
+  function scaleAnnual() {
+    const raw = +$('#annual').value;
+    if (!(raw > 0)) return;
+    const total = Math.max(120, Math.min(60000, raw));
+    if (store.kind === 'mine') {
+      const cur = readMonths();
+      const sum = cur.reduce((a, b) => a + b, 0);
+      if (sum > 0) {
+        writeMonths(cur.map((k) => Math.max(0, Math.round((k * total) / sum))));
+        return;
+      }
+    }
+    fillTypical();
   }
   function usageSummary(u) {
     $('#usageSummary').textContent = u.kind === 'mine' ? `Your 12 months (${u.kwh.toLocaleString('en-US')} kWh): edit` : 'Typical home: enter your 12 months instead';
@@ -636,7 +652,60 @@
   const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
   const amountText = (x, unit) => (x == null ? '' : ` (${x >= 0 ? 'saves about' : 'costs about'} ${A.dollars(Math.abs(x))} ${unit || 'a year'})`);
+  function discTag(e) {
+    if (e.kind === 'note') return '<span class="flag info">Protection / rule</span>';
+    const solar = /solar/i.test(e.name || '') || /solar/i.test(e.id || '');
+    const tags = [solar ? '<span class="flag good">Community solar</span>' : '<span class="flag good">Bill help</span>'];
+    if (e.blocksChoice) tags.push('<span class="flag bad">Can\'t use supplier</span>');
+    return tags.join(' ');
+  }
+  function discountsHtml(g) {
+    const helps = g.helpEntries || [];
+    const notes = g.noteEntries || [];
+    const items = [...helps, ...notes];
+    if (!items.length) return '';
+    const blocks = helps.find((e) => e.blocksChoice);
+    const openAllHelp = answers.help === 'yes' || answers.help === 'unsure';
+    const collapseAll = answers.help === 'no';
+    const countParts = [];
+    if (helps.length) countParts.push(`${helps.length} ${helps.length === 1 ? 'program' : 'programs'}`);
+    if (notes.length) countParts.push(`${notes.length} ${notes.length === 1 ? 'protection' : 'protections'}`);
+    const cards = items.map((e, i) => {
+      const open = openAllHelp ? e.kind === 'help' : collapseAll ? false : i === 0 && e.kind === 'help';
+      const primaryLabel = e.kind === 'note' ? 'Official rule / source' : 'Apply / program info';
+      const srcLink = e.source && e.source !== e.url ? ` · ${ext(e.source, 'Official source')}` : '';
+      const chk = e.checked ? ` <span class="note">· Checked ${esc(fmtDate(e.checked))}</span>` : '';
+      return `<details class="disc-item" data-kind="${esc(e.kind)}"${open ? ' open' : ''}>
+        <summary><span class="disc-tags">${discTag(e)}</span> <b>${esc(e.name)}</b></summary>
+        <div class="disc-body"><p>${esc(e.text)}</p><p class="disc-links">${ext(e.url, esc(primaryLabel))}${srcLink}${chk}</p></div>
+      </details>`;
+    }).join('');
+    const allOpen = items.every((e, i) => (openAllHelp ? e.kind === 'help' : collapseAll ? false : i === 0 && e.kind === 'help'));
+    return `<section class="discounts${openAllHelp ? ' focus' : ''}" id="discountsBox" aria-labelledby="discTitle">
+      <div class="disc-head"><h3 id="discTitle">Discounts, bill help &amp; shutoff protections</h3><span class="note">${esc(countParts.join(' · '))}</span><button type="button" class="ghost small" id="toggleDiscounts">${allOpen ? 'Collapse all' : 'Expand all'}</button></div>
+      ${blocks ? `<p class="callout disc-bar"><b>Supplier restriction:</b> On ${esc(blocks.short || blocks.name)}, you can't choose a competitive supplier—apply before signing a supplier contract.</p>` : ''}
+      <div class="disc-list">${cards}</div>
+    </section>`;
+  }
+  function nextStepInner(step) {
+    const helpSummary = answers.help === 'no' && guide && guide.noChoice ? ' (Bill-help programs remain collapsed below if you want to check them later.)' : '';
+    return `<p class="kicker">Your best next step</p><p><b>${esc(step.text)}</b>${step.url ? ` ${ext(step.url, esc(step.linkText || 'Go'))}` : ''}${helpSummary ? ` <span class="note">${esc(helpSummary)}</span>` : ''}</p>`;
+  }
+  function optionsListInner(opts) {
+    return opts.map((o) => `<li><b>${esc(o.title)}</b>${amountHtml(o.amount, o.unit)}${o.amountNote ? ` <span class="note">${esc(o.amountNote)}</span>` : ''}<br>${esc(o.text)}${o.url ? ` ${ext(o.url, esc(o.linkText || 'More'))}` : ''}</li>`).join('');
+  }
+  function syncToggleLabel() {
+    const btn = $('#toggleDiscounts');
+    if (!btn) return;
+    const items = [...document.querySelectorAll('#discountsBox details.disc-item')];
+    btn.textContent = items.length && items.every((d) => d.open) ? 'Collapse all' : 'Expand all';
+  }
   function guideHtml(g) {
+    if (g.statewideOnly) {
+      return `<h2 id="guideTitle">Statewide bill help &amp; protections</h2>
+        <p class="note">${esc(g.statewideIntro)}</p>
+        ${discountsHtml(g)}`;
+    }
     const step = G.nextStep(g.step());
     const opts = g.options();
     const qs = QS(g.st).map(([k, q, choices, hint]) => `<fieldset><legend>${esc(q)}</legend>${choices.map(([v, t]) => `<label class="inline"><input type="radio" name="g-${k}" value="${v}"${answers[k] === v ? ' checked' : ''}> ${esc(t)}</label>`).join(' ')}${hint ? `<span class="note">${esc(hint)}</span>` : ''}</fieldset>`).join('');
@@ -644,8 +713,9 @@
       <div class="two"><p><b>${g.noChoice ? 'Your utility' : 'The delivery company'}: ${esc(g.utilName)}.</b> ${g.noChoice ? 'It delivers the electricity and, here, sells it too.' : 'It owns the wires and meter and sends the delivery charges.'} You can't change it: it comes with your address (move, and it's whoever serves the new one). ${g.shareHtml}</p>
       <p><b>The supplier</b> sells the electricity itself. ${g.supplierHtml} ${esc(EXCEPT[g.st] || '')}</p></div>
       <form class="qs" id="guideQs">${qs}<p class="note">Your answers stay on this page: they aren't saved or put in the address.</p></form>
-      <h3>Your options</h3><ul class="options">${opts.map((o) => `<li><b>${esc(o.title)}</b>${amountHtml(o.amount, o.unit)}${o.amountNote ? ` <span class="note">${esc(o.amountNote)}</span>` : ''}<br>${esc(o.text)}${o.url ? ` ${ext(o.url, esc(o.linkText || 'More'))}` : ''}</li>`).join('')}</ul>
-      <div class="card next"><p class="kicker">Your best next step</p><p><b>${esc(step.text)}</b>${step.url ? ` ${ext(step.url, esc(step.linkText || 'Go'))}` : ''}</p></div>
+      <div class="card next" id="guideNext" aria-live="polite">${nextStepInner(step)}</div>
+      <h3>Your options</h3><ul class="options" id="guideOptions">${optionsListInner(opts)}</ul>
+      ${discountsHtml(g)}
       ${g.jumpsHtml ? `<details class="why-more"><summary>${g.st === 'TX' ? 'Why do month-to-month prices change?' : 'Why does the standard price jump?'}</summary>${g.jumpsHtml}</details>` : ''}`;
   }
   function guideRender() {
@@ -654,22 +724,48 @@
     box.hidden = false;
     box.innerHTML = guideHtml(guide);
   }
+  // In-place update for radio answers or calculator keystrokes: keeps open <details> and focus intact.
+  function guideUpdate(syncDiscounts) {
+    if (!guide || guide.statewideOnly) return;
+    const nextEl = $('#guideNext');
+    if (nextEl) nextEl.innerHTML = nextStepInner(G.nextStep(guide.step()));
+    const optsEl = $('#guideOptions');
+    if (optsEl) optsEl.innerHTML = optionsListInner(guide.options());
+    if (syncDiscounts) {
+      const dbox = $('#discountsBox');
+      if (dbox) {
+        const wantHelp = answers.help === 'yes' || answers.help === 'unsure';
+        dbox.classList.toggle('focus', wantHelp);
+        if (wantHelp) {
+          dbox.querySelectorAll('details.disc-item[data-kind="help"]').forEach((d) => { d.open = true; });
+        } else if (answers.help === 'no') {
+          dbox.querySelectorAll('details.disc-item[data-kind="help"]').forEach((d) => { d.open = false; });
+        }
+        syncToggleLabel();
+      }
+    }
+  }
   // For Copy for AI: everything worked out from usage or the answers is marked mine.
   function guideLines(g) {
+    if (g.statewideOnly) {
+      return [...(g.helpEntries || []), ...(g.noteEntries || [])].map((e) => `- ${e.kind === 'note' ? e.name : `Bill help: ${e.name}`}: ${e.text}${e.url ? ' ' + e.url : ''}`);
+    }
     const step = G.nextStep(g.step());
     const said = Object.entries(answers).filter(([k, v]) => v && QS(g.st).some((q) => q[0] === k)).map(([k, v]) => `${QS(g.st).find((q) => q[0] === k)[1]} ${QS(g.st).find((q) => q[0] === k)[2].find((c) => c[0] === v)[1]}`);
+    const discLines = [...(g.helpEntries || []), ...(g.noteEntries || [])].map((e) => `- ${e.kind === 'note' ? e.name : `Bill help: ${e.name}`}: ${e.text}${e.url ? ' ' + e.url : ''}`);
     return [
       { mine: true, text: plain(`${g.noChoice ? 'Utility' : 'Delivery company'}: ${g.utilName} (can't be changed). ${g.shareHtml}`) },
       plain(`Supplier: ${g.supplierHtml}`),
       said.length ? { mine: true, text: `My answers: ${said.join(' ')}` } : '',
       ...g.options().map((o) => (o.amount != null || o.mine ? { mine: true, text: `- ${o.title}${amountText(o.amount, o.unit)}: ${o.text}${o.url ? ' ' + o.url : ''}` } : `- ${o.title}: ${o.text}${o.url ? ' ' + o.url : ''}`)),
+      ...discLines,
       { mine: true, text: `Best next step: ${step.text}${step.url ? ' ' + step.url : ''}` },
       ...g.jumps.map((j) => `Why the standard price changes: ${j.text} (${j.by}, ${j.source})`),
       g.rangeText ? { mine: false, text: g.rangeText } : '',
     ];
   }
   const jumpsHtml = (js, range) => (js.length || range ? `<ul class="plain">${js.map((j) => `<li>${esc(j.text)} <span class="note">${ext(j.source, esc(j.by))}</span></li>`).join('')}</ul>${range ? `<p class="note">${esc(range)}</p>` : ''}` : '');
-  const helpOptions = (st, key, opts) => [...G.entries(opts, st, key, 'help'), ...G.entries(opts, st, key, 'note')].map((e) => ({ title: e.kind === 'note' ? e.name : `Bill help: ${e.name}`, text: e.text, url: e.url, linkText: e.kind === 'note' ? 'Source' : 'How to apply' }));
+  const helpSummaryOption = (helps) => (helps.length ? [{ title: `Discounts & bill help (${helps.length} ${helps.length === 1 ? 'program' : 'programs'})`, text: `Includes ${helps.slice(0, 2).map((e) => e.short || e.name).join(' and ')}${helps.length > 2 ? `, plus ${helps.length - 2} more` : ''}. See the full details and official links below.` }] : []);
   const fmtDate = (iso) => { const d = new Date(iso + 'T12:00:00'); return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
 
   // ---------- Texas ----------
@@ -788,8 +884,11 @@
       const green = cheapest((x) => x.p.renewablePct >= 100);
       const tou = shown.filter((x) => x.p.terms.tou && x !== best).sort((a, b) => a.total - b.total)[0];
       const vsBest = (x) => best.total - x.total;
+      const txHelps = G.entries(gopts, 'TX', area, 'help');
+      const txNotes = G.entries(gopts, 'TX', area, 'note');
       g = {
         st: 'TX', utilName: areaName, jumps: [], rangeText: '', jumpsHtml: '',
+        helpEntries: txHelps, noteEntries: txNotes,
         shareHtml: dlvB ? `At your usage its charges are about ${Math.round((dlvB / best.total) * 100)}% of your bill with the best plan: ${money(dlvB / 12)} of ${money(best.total / 12)} a month.` : '',
         supplierHtml: 'In Texas you must pick one (a retail electric provider): there\'s no utility price to fall back on.',
         options: () => {
@@ -797,13 +896,13 @@
           if (fallback && fallback !== best) out.push({ title: `No contract: ${txName(fallback)} (month to month)`, amount: vsBest(fallback), unit: 'a year vs the best plan', text: 'Its price can change any month. When a fixed contract ends and you do nothing, you roll to a month-to-month price, usually higher.' });
           if (green && green !== best) out.push({ title: `Green: ${txName(green)} (100% renewable)`, amount: vsBest(green), unit: 'a year vs the best plan', text: `${txTerm(green.p)}, ${txCancel(green.p)}.` });
           if (tou) out.push({ title: `Time of use: ${txName(tou)}`, amount: vsBest(tou), unit: 'a year vs the best plan', amountNote: '(at the share of use its label assumes)', text: 'Cheaper at some hours, dearer at others: it pays only if you can move your use to the cheap hours.' });
-          out.push(...helpOptions('TX', area, gopts));
+          out.push(...helpSummaryOption(txHelps));
           const less = C.yearCost(best.p.terms, months, tdu).total - C.yearCost(best.p.terms, months.map((k) => k * 0.9), tdu).total;
           const dl = (u.kwh * 0.1 * tdu.perKwh) / 100;
           out.push({ title: 'Use less', amount: less, text: less > 0 ? `Using 10% less would save about ${money(less)} a year on the best plan, about ${money(dl)} of it in per-kWh delivery charges, which go down with use too.` : 'On the best plan, using 10% less would cost more: it would miss a bill credit. Pick a plan without one if you plan to cut back.' });
           return out;
         },
-        step: () => ({ st: 'TX', answers, help: G.entries(gopts, 'TX', area, 'help'), tx: { best: { name: txName(best), total: best.total }, fallback: fallback && fallback !== best ? { name: txName(fallback), total: fallback.total } : null } }),
+        step: () => ({ st: 'TX', answers, help: txHelps, tx: { best: { name: txName(best), total: best.total }, fallback: fallback && fallback !== best ? { name: txName(fallback), total: fallback.total } : null } }),
       };
     }
     const makeModel = () => ({
@@ -1191,17 +1290,25 @@
       const when = (p) => (p.from && p.to ? `${fmtDate(p.from)} to ${fmtDate(p.to)}` : p.to ? `until ${fmtDate(p.to)}` : `from ${fmtDate(p.from)}`);
       return `${util.name}'s ${term} collected here: ${ps.map((p) => `${rateText(p)} (${when(p)})`).join('; ')}${ps.length > 1 ? `: low ${lo}¢, high ${hi}¢` : ''}. Earlier prices weren't collected, so there's no past-year range to show.`;
     })();
-    const offerCheckG = () => { const c = +view.offerC, f = +view.offerF || 0; return c > 0 ? { cents: c, fee: f, year: G.offerYear(months, c, f, ptcAtG) } : null; };
+    const offerCheckG = () => {
+      const c = +view.offerC, f = +view.offerF || 0;
+      if (!(c > 0)) return null;
+      if (supplyC == null) return { cents: c, fee: f, year: null };
+      return { cents: c, fee: f, year: G.offerYear(months, c, f, ptcAtG) };
+    };
     const enteredBest = () => {
-      if (!usesCalc || !(+view.offerC)) return null;
+      if (!usesCalc || !(+view.offerC) || (!knownN && latestCents == null)) return null;
       const vv = calcVerdict(), c = +view.offerC, f = +view.offerF || 0;
       const offerCost = knownN ? months.reduce((a, k, i) => a + (known[i] ? (k * c) / 100 + f : 0), 0) : (u.kwh * c) / 100 + 12 * f;
       const stayCost = knownN ? ptcTotal : (u.kwh * latestCents) / 100;
       return { name: `the offer you entered (${c}¢${f ? ` + $${f} a month` : ''})`, save: stayCost - offerCost, months: knownN || 12, kind: vv.kind, headline: vv.headline, entered: true };
     };
     const soEntry = G.entries(gopts, st, util.key, 'rate').find((e) => e.saveFromPtcPct);
+    const otherHelps = G.entries(gopts, st, util.key, 'help');
+    const otherNotes = G.entries(gopts, st, util.key, 'note');
     const g = {
       st, utilName: util.name, rangeText, jumps: G.jumps(gopts, st, util.key),
+      helpEntries: otherHelps, noteEntries: otherNotes,
       shareHtml,
       supplierHtml: `You can change it: keep ${esc(util.name)}'s standard price (${SHORT[st]}), or pick a supplier${hasAgg ? ' or your town\'s program' : ''}. Delivery stays the same either way.`,
       options: () => {
@@ -1213,13 +1320,13 @@
         if (greenOpt) out.push({ title: `Green: ${greenOpt.name} (100% renewable)`, amount: greenOpt.save, unit: `over ${greenOpt.months} months`, text: 'The cheapest 100% renewable fixed offer listed.' });
         else if (SHOP[st]) out.push({ title: 'Green power', text: `Renewable offers are listed on ${SHOP[st].name}; check one the same way.`, url: SHOP[st].url, linkText: SHOP[st].name });
         for (const e of G.entries(gopts, st, util.key, 'rate')) out.push({ title: e.name, amount: e.saveFromPtcPct && supplyC != null ? (ptcYear * e.saveFromPtcPct) / 100 : null, text: e.text, url: e.url, linkText: 'More' });
-        out.push(...helpOptions(st, util.key, gopts));
+        out.push(...helpSummaryOption(otherHelps));
         const co = stayFb && stayFb.co, taxes = dr.states[st] ? dr.states[st].taxes : [];
         const less = supplyC != null ? G.usingLess(months, supplyC, co ? (k, i) => { const b = C.monthBill(co, k, taxes, { month: order[i] + 1, supply: (k * supplyC) / 100 }); return b.delivery + b.taxes; } : null) : { total: (u.kwh * (ALL_IN.cents[st] || 0) * 0.1) / 100, supply: null, delivery: null };
         out.push({ title: 'Use less', amount: less.total, text: less.supply != null ? `Using 10% less would save about ${money(less.total)} a year: ${money(less.supply)} on supply${less.delivery != null ? ` and ${money(less.delivery)} on per-kWh delivery charges${taxes.length ? ' and tax' : ''}, which go down with use too` : '; per-kWh delivery charges go down too (not collected for this company)'}.` : `Using 10% less would save roughly ${money(less.total)} a year at ${s.name}'s average price.` });
         return out;
       },
-      step: () => ({ st, util: util.key, utilName: util.name, answers, help: G.entries(gopts, st, util.key, 'help'), ptcCents: supplyC, ptcEnds, offerCheck: offerCheckG(), best: stepBest || enteredBest(), standardOffer: soEntry ? { save: (ptcYear * soEntry.saveFromPtcPct) / 100, url: soEntry.url } : null, stayCost: ptcYear, offersListed: !usesCalc, shopAt: SHOP[st], fixedAlt: fixedTop, calcWhere: st === 'OH' ? 'at the end of the list below' : 'above', ptcAdjusts: st === 'IL', ptcAbout: !!(curR && curR.tiers) }),
+      step: () => ({ st, util: util.key, utilName: util.name, answers, help: otherHelps, ptcCents: supplyC, ptcEnds, offerCheck: offerCheckG(), best: stepBest || enteredBest(), standardOffer: soEntry ? { save: (ptcYear * soEntry.saveFromPtcPct) / 100, url: soEntry.url } : null, stayCost: ptcYear, offersListed: !usesCalc, shopAt: SHOP[st], fixedAlt: fixedTop, calcWhere: st === 'OH' ? 'at the end of the list below' : 'above', ptcAdjusts: st === 'IL', ptcAbout: !!(curR && curR.tiers) }),
     };
     g.jumpsHtml = jumpsHtml(g.jumps, rangeText);
     modelBlocks.push({ heading: 'What can I change? (the page\'s guide)', lines: [() => guideLines(g)] });
@@ -1246,7 +1353,7 @@
       $('#offerPast').textContent = r.past || '';
       $('#offerWarn').innerHTML = r.warnHtml || '';
       if (onChange) onChange();
-      guideRender();
+      guideUpdate(false);
       if (typing) { syncUrl(false); refreshAsk(); }
     };
     for (const id of ['#offerC', '#offerF', '#offerS']) if ($(id)) $(id).addEventListener('input', () => upd(true));
@@ -1266,17 +1373,20 @@
     const roughLine = `${s.name} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, EIA), so at your usage a bill is roughly ${money(year / 12)} a month, ${money(year)} a year. It's a state average, not ${util.name}'s own rates.`;
     const best = `<div class="card best none">${kicker('You can\'t choose a supplier here')}<p class="big"><b>${esc(util.name)}</b> delivers your electricity and sells it.</p><p>${esc(c.text)}</p><p class="note">${esc(s.name)} households paid ${a.toFixed(2)}¢ per kWh all in (${ALL_IN.period}, ${ext(ALL_IN.src, 'EIA')}), so at your usage a bill is roughly <b>${money(year / 12)} a month</b>, ${money(year)} a year. It's a state average, not ${esc(util.name)}'s own rates.</p><p class="note">Sources: ${c.src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</p></div>`;
     const v = { kind: 'stay', headline: `You can't switch suppliers: you buy from ${util.name}`, reasons: [s.noChoiceWhy || c.text, 'What you can change: your rate plan (when you use power), bill help if your income qualifies, and how much you use. See "What can I change?" below.'] };
+    const ncHelps = G.entries(gopts, st, util.key, 'help');
+    const ncNotes = G.entries(gopts, st, util.key, 'note');
     const g = {
       st, noChoice: true, utilName: util.name, rangeText: '', jumps: [], jumpsHtml: '',
+      helpEntries: ncHelps, noteEntries: ncNotes,
       shareHtml: '',
       supplierHtml: `Here you can't pick who sells it: ${esc(util.name)} does. What you can change is how you're billed and how much you use.`,
       options: () => [
         ...G.entries(gopts, st, util.key, 'aggregation').map((e) => ({ title: e.name, amount: null, text: e.text, url: e.url, linkText: 'More' })),
         ...rates.map((e) => ({ title: e.name, amount: null, text: e.text, url: e.url, linkText: 'More' })),
-        ...helpOptions(st, util.key, gopts),
+        ...helpSummaryOption(ncHelps),
         { title: 'Use less', amount: less, text: `Using 10% less would save roughly ${money(less)} a year at ${s.name}'s average price.` },
       ],
-      step: () => ({ st, noChoice: true, util: util.key, utilName: util.name, answers, help: G.entries(gopts, st, util.key, 'help'), plans: rates, useLess: less }),
+      step: () => ({ st, noChoice: true, util: util.key, utilName: util.name, answers, help: ncHelps, plans: rates, useLess: less }),
     };
     const modelBlocks = [
       { heading: `Can I choose? ${s.name}, ${util.name}`, lines: [c.text, c.where] },
@@ -1287,22 +1397,32 @@
     return { answer: `<div class="side">${best}<div class="card switch">${kicker('Should I switch?')}<div id="verdictBody">${verdictBody(v)}</div></div></div>`, list: '', listSummary: '', makeModel, guide: g };
   }
 
-  function renderNone(st) {
+  async function renderNone(st) {
     const c = CHOICE[st];
+    const gopts = await getJson('options.json');
+    const helps = G.entries(gopts, st, null, 'help');
+    const notes = G.entries(gopts, st, null, 'note');
+    const g = (helps.length || notes.length) ? {
+      st, statewideOnly: true,
+      statewideIntro: 'Even if your co-op or city utility sets its own rates, statewide assistance and weatherization programs below may still apply—check with your utility for local discounts too.',
+      helpEntries: helps, noteEntries: notes,
+    } : null;
     return {
       answer: `<div class="card best none">${kicker('No choice of supplier here')}<p>${esc(c.text)}</p><p class="note">Sources: ${c.src.map(([t, h]) => ext(h, esc(t))).join(' · ')}</p></div>`,
-      list: '', listSummary: '',
-      makeModel: () => ({ intro: `Can I choose an electricity supplier? ${$('#state').selectedOptions[0].textContent}, served by: ${c.none.replace(/^Not listed: /, '')}. From Power Plan Check.`, url: '', blocks: [{ lines: [c.text, c.where] }], sources: c.src.map(([t, h]) => `${t}: ${h}`), question: 'Can I choose who sells me electricity where I live, and if not, how can I lower my bill?' }),
+      list: '', listSummary: '', guide: g,
+      makeModel: () => ({ intro: `Can I choose an electricity supplier? ${$('#state').selectedOptions[0].textContent}, served by: ${c.none.replace(/^Not listed: /, '')}. From Power Plan Check.`, url: '', blocks: [{ lines: [c.text, c.where] }, ...(g ? [{ heading: 'Statewide bill help & protections', lines: guideLines(g) }] : [])], sources: c.src.map(([t, h]) => `${t}: ${h}`), question: 'Can I choose who sells me electricity where I live, and if not, how can I lower my bill?' }),
     };
   }
 
+  let renderSeq = 0;
   async function render() {
+    const seq = ++renderSeq;
     const u = usage();
     usageSummary(u);
     const st = view.st;
     let r;
     try {
-      if (view.area === NONE) r = renderNone(st);
+      if (view.area === NONE) r = await renderNone(st);
       else if (u.kwh <= 0) r = { answer: '<p class="muted">Enter your monthly use, or a yearly total for a typical home.</p>', list: '', listSummary: '', makeModel: null };
       else if (st === 'TX') r = await renderTexas(u);
       else if (NOCHOICE.has(st)) r = await renderNoChoice(u, st);
@@ -1310,6 +1430,7 @@
     } catch (e) {
       r = { answer: `<p class="unk">Couldn't load the plan data (${esc(e.message)}).</p>`, list: '', listSummary: '', makeModel: null };
     }
+    if (seq !== renderSeq) return;
     $('#answer').innerHTML = `<div class="answer">${r.answer}</div>`;
     guide = r.guide || null;
     guideRender();
@@ -1370,16 +1491,26 @@
     copy(currentText()).then((ok) => status(ok ? `Copied. Paste it into ${A.AI[a.dataset.ai].name}.` : 'Couldn\'t copy: select the text under "See what\'s copied".'));
   });
   $('#includeMine').addEventListener('change', refreshAsk);
-  // The guide's questions: answers stay in memory (no syncUrl, no save).
+  // The guide's questions: answers stay in memory (no syncUrl, no save); update in place without rebuilding DOM.
+  $('#guide').addEventListener('submit', (e) => { e.preventDefault(); });
   $('#guide').addEventListener('change', (e) => {
     const m = /^g-(contract|fixed|help)$/.exec(e.target.name || '');
     if (!m) return;
     answers[m[1]] = e.target.value;
-    guideRender();
-    const el = document.querySelector(`#guide input[name="${e.target.name}"][value="${e.target.value}"]`);
-    if (el) el.focus();
+    guideUpdate(m[1] === 'help');
     refreshAsk();
   });
+  $('#guide').addEventListener('click', (e) => {
+    if (e.target.id === 'toggleDiscounts') {
+      const items = [...document.querySelectorAll('#discountsBox details.disc-item')];
+      const openAll = !items.every((d) => d.open);
+      items.forEach((d) => { d.open = openAll; });
+      syncToggleLabel();
+    }
+  });
+  $('#guide').addEventListener('toggle', (e) => {
+    if (e.target.classList && e.target.classList.contains('disc-item')) syncToggleLabel();
+  }, true);
   $('#question').addEventListener('change', () => { view.q = $('#question').value; syncUrl(false); refreshAsk(); });
 
   // ---------- wiring ----------
@@ -1409,7 +1540,7 @@
   });
   $('#area').addEventListener('change', async () => { view.area = $('#area').value; view.pick = ''; await setupArea(); syncUrl(true); save(); render(); });
   $('#months').addEventListener('input', () => { store.kind = 'mine'; $('#annual').value = readMonths().reduce((a, b) => a + b, 0); save(); debounce(render); });
-  $('#annual').addEventListener('input', () => { if (store.kind !== 'mine') fillTypical(); save(); debounce(render); });
+  $('#annual').addEventListener('input', () => { scaleAnnual(); save(); debounce(render); });
   $('#fillTypical').addEventListener('click', () => { fillTypical(); save(); render(); });
   // "How to use this site" is open on a first visit and closed after. Only that fact is stored.
   const howto = $('#howto');
