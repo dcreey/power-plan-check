@@ -71,10 +71,11 @@ test('Texas: where the label and the state\'s list give different fees, the labe
   assert.equal(O.feeForVerdict(O.texasFee(p)).cancelFee, 150);
   assert.equal(O.feeText(O.texasFee({ cancelFee: '0.00', labelCancelFee: '100.00' })), '$100 to cancel (from the plan\'s label; the state\'s list says none)');
   assert.equal(O.feeText(O.texasFee({ cancelFee: '125.00', termMonths: 12 })), '$125 to cancel');
+  assert.match(O.feeCell(O.texasFee({ cancelFee: '20/remaining month.', labelCancelFee: '20.00', termMonths: 4 })), /^\$20 \(from the plan's label; the state's list says \$20 for each month left/);
   const { render } = require('./helpers/page.js');
-  const differ = tx.plans.filter((x) => x.labelCancelFee && x.terms);
-  assert.ok(differ.length);
-  const x = differ[0], r = await render(`?st=TX&area=${x.tdu}&all=1&short=1&pick=${x.id}`);
+  // A made-up difference on a real plan: the state may correct its list any week.
+  const x = tx.plans.find((p) => p.terms && p.termMonths >= 12 && !p.prepaid);
+  const r = await render(`?st=TX&area=${x.tdu}&all=1&short=1&pick=${x.id}`, { change: (f, j) => { if (f === 'texas-plans.json') Object.assign(j.plans.find((p) => p.id === x.id), { cancelFee: '125.00', labelCancelFee: '150.00' }); } });
   assert.match(r.answer, /to cancel \(from the plan&#39;s label; the state&#39;s list says \$|to cancel \(from the plan's label; the state's list says \$/);
   assert.match(r.copy, /from the plan's label; the state's list says \$/);
 });

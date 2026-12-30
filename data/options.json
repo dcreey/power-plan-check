@@ -40,7 +40,7 @@
         "kind": "note",
         "confirmed": true,
         "name": "No shutoff in extreme weather, or while an aid agency is paying",
-        "text": "In a county with an extreme weather emergency, a provider can't have your power cut off for not paying. That means a day when the day before never got above 32°F and it's forecast to stay at or below that for the next 24 hours, or when the National Weather Service has a heat advisory for the county that day or had one on either of the 2 days before. For bills that come due during the emergency, ask for a deferred payment plan: the provider must offer one. The provider also can't cut you off for a billing period when an energy assistance agency pledges enough to keep the power on, if the pledge reaches the provider by the due date on the disconnection notice and, by that same date, you pay or arrange to pay whatever the agency doesn't cover. It must give the agency at least 45 days to pay; if the agency's payment doesn't come or you don't pay your part, it can go ahead (16 TAC §25.483(i)-(j)).",
+        "text": "In a county with an extreme weather emergency, a provider can't have your power cut off for not paying. That means a day when the day before never got above 32°F and it's forecast to stay at or below that for the next 24 hours, or when the National Weather Service has a heat advisory for the county that day or had one on either of the 2 days before. For bills that come due during the emergency, ask for a deferred payment plan: the provider must offer one. The provider also can't cut you off for a billing period when an energy assistance agency pledges enough to keep the power on, if the pledge reaches the provider by the due date on the disconnection notice and, by that same date, you pay or arrange to pay whatever the agency doesn't cover. It must give the agency at least 45 days to pay; if the agency's payment doesn't come or you don't pay your part, it can go ahead (16 TAC §25.483(i)-(j)). Problems with your provider: Public Utility Commission of Texas, 888-782-8477.",
         "url": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483",
         "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483",
         "checked": "2026-12-30",
@@ -759,7 +759,7 @@
         "name": "Overnight Savers (D1.13)",
         "text": "Power used from 1 to 7 a.m. costs much less (2.549¢ + 4.303¢ power supply and 4.892¢ distribution, vs 3.240¢ + 5.469¢ and 9.726¢ off-peak on the standard rate), but weekday 3 to 7 p.m. costs more. It pays if you charge an electric car or run big loads overnight.",
         "url": "https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/overnight-savers.html",
-        "source": "https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/overnight-savers.html",
+        "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
         "checked": "2026-12-30"
       },
       {
@@ -1815,7 +1815,7 @@
         ],
         "name": "Georgia Power Income-Qualified Discount ($33.50/month, Schedule IQD-1)",
         "short": "Georgia Power's $33.50/month discount",
-        "text": "$33.50 a month off for Georgia Power customers with household income at or below 200% of the federal poverty level who are 65 or older, get SSI or Social Security Disability Insurance, or have a Section 8 housing voucher. It works with the main home rate plans, including prepaid, FlatBill and time-of-use.",
+        "text": "Up to $33.50 a month off for Georgia Power customers in any one of these groups: 65 or older with household income at or below 200% of the federal poverty level; getting SSI or Social Security Disability Insurance; or with a Section 8 housing voucher. It works with the main home rate plans, including prepaid, FlatBill and time-of-use.",
         "url": "https://www.georgiapower.com/residential/assistance/income-qualified-discount.html",
         "source": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/iqd.pdf",
         "checked": "2026-12-30"

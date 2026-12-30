@@ -754,7 +754,7 @@
       ${unchecked ? `<p class="callout">"${D.NONE}" means nobody has confirmed that entry with its official source. Open its link or call before you rely on it.</p>` : ''}
       <h3>What protects you in ${esc(name)}</h3>
       ${util ? '' : '<p class="note">These rules may not cover a co-op or city utility. Ask yours what it follows.</p>'}
-      ${h.rules.length ? `<ul class="plain">${h.rules.map((e) => `<li><b>${esc(e.name)}</b>${asof(D.line(e))}${esc(e.text)} ${ext(e.source || e.url, 'The official rule')}</li>`).join('')}</ul>` : `<p>We don't have ${esc(name)}'s shutoff rules yet. That doesn't mean there are none: ask the company, or your state's utility commission.</p>`}
+      ${h.rules.length ? `<ul class="plain">${h.rules.map((e) => `<li><b>${esc(e.name)}</b>${asof(D.line(e))}${esc(e.text)} ${e.checked ? ext(e.source || e.url, 'The official rule') : ext(e.url, 'Official site')}</li>`).join('')}</ul>` : `<p>We don't have ${esc(name)}'s shutoff rules yet. That doesn't mean there are none: ask the company, or your state's utility commission.</p>`}
       <h3>Help paying in ${esc(name)}</h3>
       ${h.help.length ? `<ul class="plain">${h.help.map((e) => `<li><b>${esc(e.name)}</b>${asof(D.line(e))}${esc(e.text)} ${ext(e.url, 'How to apply')}</li>`).join('')}</ul>` : '<p>We have no program listed for urgent bills here.</p>'}
       ${wordsHtml(...h.rules, ...h.help)}
