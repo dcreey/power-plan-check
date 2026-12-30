@@ -5,6 +5,7 @@
 'use strict';
 const path = require('node:path');
 const C = require('../lib/cost.js');
+const O = require('../lib/offers.js');
 const d = require(path.join(__dirname, '..', 'data', 'texas-plans.json'));
 const r = require(path.join(__dirname, '..', 'data', 'parse-report.json'));
 
@@ -32,7 +33,6 @@ out.push('**Check these against their facts labels before merging:**', '');
 for (const p of pick) out.push(`- [ ] ${p.rep}, ${p.product} (${p.tdu}): ${JSON.stringify(p.terms)}${p.check.direct ? '' : ` (${p.check.notes.join('; ')})`} [EFL](${p.efl})`);
 
 // Ohio: each chart's price to compare, and how many offers cost more at household A's usage.
-const O = require('../lib/offers.js');
 const oh = require(path.join(__dirname, '..', 'data', 'oh-offers.json'));
 out.push('', `**Ohio (PUCO charts, ${oh.fetched}):**`, '', '| Utility | Price to compare | Offers | More than it for A | Price lasts under a year |', '| --- | --- | --- | --- | --- |');
 for (const u of oh.utilities) {
@@ -42,5 +42,5 @@ for (const u of oh.utilities) {
 }
 const ohPick = shuffle(oh.utilities.flatMap((u) => u.offers.map((x) => ({ u, x })))).slice(0, 5);
 out.push('', '**Check these Ohio offers against the chart:**', '');
-for (const { u, x } of ohPick) out.push(`- [ ] ${x.supplier} (${u.name}): ${x.cents}¢ ${x.rateType}, ${x.termMonths} mo.${x.introMonths ? `, intro ${x.introMonths} mo.` : ''}, fee $${x.monthlyFee || 0}/mo, cancel $${x.cancelFee || 0}${x.flat ? `, flat $${x.flat.amount} up to ${x.flat.upTo} kWh` : ''} [chart](${u.source})`);
+for (const { u, x } of ohPick) out.push(`- [ ] ${x.supplier} (${u.name}): ${x.cents}¢ ${x.rateType}, ${x.termMonths} mo.${x.introMonths ? `, intro ${x.introMonths} mo.` : ''}, fee $${x.monthlyFee || 0}/mo, cancel fee ${O.feeCell(O.ohioFee(x))}${x.flat ? `, flat $${x.flat.amount} up to ${x.flat.upTo} kWh` : ''} [chart](${u.source})`);
 console.log(out.join('\n'));

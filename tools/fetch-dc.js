@@ -32,7 +32,7 @@ function offer(o, d) {
     structure: o.rateTypeName,
     term: `${o.termMonths} month${o.termMonths === 1 ? '' : 's'}`,
     newCustomerOnly: false,
-    earlyTermination: !fees ? 'not listed' : etf.length ? etf.map((f) => `$${f.feeAmt.toFixed(2)}`).join(' + ') : 'none',
+    earlyTermination: !fees ? 'not listed' : etf.length ? etf.map((f) => `$${f.feeAmt.toFixed(2)}${/remaining months|month(?:s)? (?:remaining|left)|(?:per|each) (?:remaining )?month/i.test(f.feeDescription || '') ? ' for each month left' : ''}`).join(' + ') : 'none',
     etfUnknown: !fees,
     renewablePct: o.renewablePct == null ? 0 : o.renewablePct,
     validTo: o.validToDate.slice(0, 10),

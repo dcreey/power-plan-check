@@ -53,4 +53,4 @@ jobs:
           git commit -m "Weekly data $(date -u +%Y-%m-%d)"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
           node tools/market-report.js > "$RUNNER_TEMP/body.md"
-          gh pr create --title "Weekly data $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"
+          gh pr create --head "$branch" --title "Weekly data $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"

@@ -558,24 +558,6 @@
   // ---------- shared pieces ----------
   const flagHtml = (fs) => fs.map(([cls, text, title]) => `<span class="flag ${cls}"${title ? ` title="${esc(title)}"` : ''}>${esc(text)}</span>`).join(' ');
   const flagText = (fs) => fs.map((f) => f[1]).join('; ');
-  // Up to three alternatives to the best option, each different from it in a way a shopper cares about.
-  function pickAlts(list, tr) {
-    if (!list.length) return [];
-    const b = tr(list[0]), out = [], used = new Set([0]);
-    const take = (pred, why) => {
-      if (out.length >= 3) return;
-      const i = list.findIndex((x, j) => j < 60 && !used.has(j) && pred(tr(x)));
-      if (i > 0) { used.add(i); out.push({ x: list[i], why: typeof why === 'function' ? why(tr(list[i])) : why }); }
-    };
-    if (b.cancel > 0) take((t) => !t.cancel, 'No cancellation fee');
-    if (b.fee > 0) take((t) => !t.fee, 'No monthly fee');
-    if (b.term && b.term < 24) take((t) => t.term >= 24, (t) => `Price fixed for ${t.term} months`);
-    else if (b.term >= 24) take((t) => t.term >= 12 && t.term < b.term, (t) => `Shorter commitment: ${t.term} months`);
-    if (b.renew < 100) take((t) => t.renew >= 100, '100% renewable');
-    if (b.credit) take((t) => !t.credit, 'Simple pricing: no bill credit to miss');
-    for (let j = 1; out.length < 3 && j < list.length; j++) if (!used.has(j)) { used.add(j); out.push({ x: list[j], why: 'Next cheapest' }); }
-    return out;
-  }
   const kicker = (t) => `<p class="kicker">${t}</p>`;
   function switchText(st, extra) {
     if (st === 'TX') return 'In most of Texas you must pick a supplier (a retail electric provider); there\'s no utility price to fall back on. So the question is which plan, and when. On a fixed contract, leaving early usually costs its cancellation fee: check your end date (on your bill) and switch near it. If you do nothing when it ends, you move to a month-to-month price that\'s usually higher. ' + OFTEN.TX.short;
@@ -650,8 +632,9 @@
   const NOLIST = new Set(['ME', 'CT', 'NJ', 'DE', 'NH', 'NY']);
   // States where households can't choose a supplier: the utility's own price, its optional plans and help (DECISIONS 46).
   const NOCHOICE = new Set(['MI', 'VA', 'CA', 'AL', 'AK', 'AZ', 'AR', 'CO', 'FL', 'GA', 'HI', 'ID', 'IN', 'IA', 'KS', 'KY', 'LA', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NM', 'NC', 'ND', 'OK', 'OR', 'SC', 'SD', 'TN', 'UT', 'VT', 'WA', 'WV', 'WI', 'WY']);
-  // An offer's cancellation fee as a short phrase ("$150.00 to cancel"; "cancel fee not listed: check the terms").
-  const cancelText = (x) => (x.etfUnknown ? 'cancel fee not listed: check the terms' : `${x.earlyTermination} to cancel`);
+  // An offer's cancellation fee (MA, DC, RI), and as a short phrase.
+  const maFee = (x) => O.parseFee(x.earlyTermination, +String(x.term || '').replace(/\D+/g, '') || 0);
+  const cancelText = (x) => O.feeText(maFee(x), 'terms');
   const amountHtml = (x, unit) => (x == null ? '' : `: <b class="${x >= 0 ? 'save' : 'cost'}">${x >= 0 ? 'saves about' : 'costs about'} ${money(Math.abs(x))} ${unit || 'a year'}</b>`);
   const amountText = (x, unit) => (x == null ? '' : ` (${x >= 0 ? 'saves about' : 'costs about'} ${A.dollars(Math.abs(x))} ${unit || 'a year'})`);
   function discTag(e) {
@@ -867,7 +850,7 @@
     for (const f of x.feeMonths) out.push(['bad', `$${f.amount} minimum-usage fee in ${f.months} month(s)`]);
     if (p.termMonths && p.termMonths < 12) out.push(['warn', `Only ${p.termMonths}-month term`, `Priced as if this rate held all year. After ${p.termMonths} months the rate is unknown.`]);
     if (p.rateType === 'Variable') out.push(['warn', 'Variable rate', 'The price can change any month.']);
-    if (p.terms.tou) out.push(['info', 'Time of use', 'Priced at the share of use in each time period that the facts label assumes. Your own share may differ.']);
+    if (p.terms.tou) out.push(['warn', 'Time-of-use plan: the price depends on the hour', 'Priced at the share of use in each time period that the facts label assumes. Your own share may differ.']);
     if (p.prepaid) out.push(['info', 'Prepaid']);
     if (p.check && p.check.weak) out.push(['info', 'Weaker check', 'This label prints no delivery charges; its terms were checked with fitted ones, a weaker check.']);
     for (const c of p.terms.credits || []) if (!c.min && c.condition) out.push(['info', `Needs ${c.condition} for $${c.amount} credit`, `The price includes a $${c.amount} monthly credit that you get only with ${c.condition}.`]);
@@ -885,8 +868,10 @@
     return parts.join('; ');
   }
   const txTerm = (p) => (p.termMonths ? p.termMonths + ' months' : 'month to month');
-  const txCancel = (p) => (p.cancelFee && +p.cancelFee ? '$' + p.cancelFee + ' to cancel' : 'no cancellation fee');
-  const txTraits = (x) => ({ cancel: +x.p.cancelFee || 0, term: x.p.termMonths || 0, renew: x.p.renewablePct || 0, credit: (x.p.terms.credits || []).some((c) => c.min) });
+  const txFee = (p) => O.parseFee(p.cancelFee, p.termMonths);
+  const txCancel = (p) => O.feeText(txFee(p));
+  const txTou = (p) => (p.terms.tou ? ', time-of-use plan (the price depends on the hour)' : '');
+  const txTraits = (x) => ({ noFee: txFee(x.p).kind === 'none', term: x.p.termMonths || 0, renew: x.p.renewablePct || 0, credit: (x.p.terms.credits || []).some((c) => c.min) });
 
   async function renderTexas(u) {
     const d = await getJson('texas-plans.json');
@@ -903,6 +888,7 @@
     // The answer
     let ans = '';
     const best = shown[0], adBest = ad[0];
+    const age = O.listAge(d.fetched, new Date());
     // The selected plan (default: the best for this usage), and the fallback with no contract: the cheapest month-to-month plan.
     const sel = best ? (view.pick && priced.find((x) => x.p.id === view.pick)) || best : null;
     const fallback = priced.filter((x) => !(x.p.termMonths > 1) && !x.p.prepaid && x.p.rateType !== 'Prepaid').sort((a, b) => a.total - b.total)[0] || null;
@@ -912,7 +898,7 @@
       const catches = [];
       for (const c of sel.p.terms.credits || []) if (c.min && !sel.missed.length) catches.push(`your use stays at ${c.min.toLocaleString()}${c.max ? '–' + c.max.toLocaleString() : '+'} kWh every month: a month outside that loses its $${c.amount} bill credit`);
       if (sel.p.termMonths && sel.p.termMonths < 12) catches.push(`you shop again after ${sel.p.termMonths} months: the price after that is unknown`);
-      v = V.texas({ sel: { name: txName(sel), total: sel.total, cancelFee: +sel.p.cancelFee || 0, termMonths: sel.p.termMonths, catches }, best: { name: txName(best), total: best.total }, fallback: fallback && { name: txName(fallback), total: fallback.total }, start: monthDates[0] });
+      v = V.texas({ sel: { name: txName(sel), total: sel.total, ...O.feeForVerdict(txFee(sel.p)), termMonths: sel.p.termMonths, catches }, best: { name: txName(best), total: best.total }, fallback: fallback && { name: txName(fallback), total: fallback.total }, start: monthDates[0] });
       for (const m of sel.missed) v.reasons.push(`At your usage it misses its $${m.amount} bill credit in ${m.months} of 12 months; that's counted in its cost.`);
       for (const f of sel.feeMonths) v.reasons.push(`Its $${f.amount} minimum-usage fee applies in ${f.months} month(s) at your usage; that's counted.`);
       v.reasons.push(OFTEN.TX.short);
@@ -923,19 +909,20 @@
       const txSplit = dlv ? `<b>A month on average: about ${money(sel.total / 12)}</b> = ${money((sel.total - dlv) / 12)} the plan's own price + ${money(dlv / 12)} ${esc(areaName)}'s delivery charges, <b>the same whichever plan you pick</b>.${isBest ? '' : ` The best plan for you: about ${money(best.total / 12)} a month.`}${fallback && fallback !== sel ? ` The cheapest month-to-month plan: about ${money(fallback.total / 12)}.` : ''} No state sales tax on a home's electricity (${ext(TX_TAX, 'Tax Code §151.317')}); city taxes and fees vary and aren't included.` : '';
       ans += `<div class="side"><div class="card best">${kicker(isBest ? `Best for you in the ${esc(areaName)} area` : 'Your selection')}<p class="big"><b>${esc(p.rep)}</b> · ${esc(p.product)}</p>
         <p><b class="price">${money(sel.total)}</b> a year · ${sel.avg.toFixed(1)}¢ per kWh all in · ${txTerm(p)} · ${txCancel(p)}${p.renewablePct ? ` · ${p.renewablePct}% renewable` : ''}</p>
+        <p id="listDate"${age.old ? ' class="unk"' : ' class="note"'}>${esc(age.text)}${age.old ? ` <b>${esc(age.warning)}</b>` : ''}</p>
         ${f.length ? `<p>${flagHtml(f)}</p>` : ''}${isBest ? '' : `<p class="note">Best for you: ${esc(best.p.rep)} · ${esc(best.p.product)}, ${money(best.total)} a year. ${pickBtn(best.p.id, false)}</p>`}<p class="note">${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Sign up with ' + esc(p.rep)) : ''} · delivery and its charges included, taxes not</p>${txSplit ? `<p class="note">${txSplit}</p>` : ''}</div>${verdictHtml(v, 'TX')}</div>`;
-      const alts = pickAlts(shown, txTraits);
-      ans += `<div class="side"><div class="card">${kicker('Other good options')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.p.rep)} · ${esc(a.x.p.product)}, ${money(a.x.total)} a year <span class="note">(+${money(a.x.total - best.total)}; ${txTerm(a.x.p)}, ${txCancel(a.x.p)})</span> ${pickBtn(a.x.p.id, a.x === sel)}</li>`).join('')}</ul>
+      const alts = O.pickAlts(shown, txTraits);
+      ans += `<div class="side"><div class="card">${kicker('Other good options')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.p.rep)} · ${esc(a.x.p.product)}, ${money(a.x.total)} a year <span class="note">(+${money(a.x.total - best.total)}; ${txTerm(a.x.p)}, ${txCancel(a.x.p)}${txTou(a.x.p)})</span> ${pickBtn(a.x.p.id, a.x === sel)}</li>`).join('')}</ul>
         ${adBest && adBest.p.id !== best.p.id ? `<p class="note"><b>Careful:</b> the plan that looks cheapest on Power to Choose, ${esc(adBest.p.rep)} · ${esc(adBest.p.product)} (${adBest.p.csvCents[1]}¢ at exactly 1,000 kWh), would cost you ${money(adBest.total)} a year: <b>${money(adBest.total - best.total)} more</b>. ${pickBtn(adBest.p.id, adBest === sel)}</p>` : ''}</div></div>`;
     } else ans += `<div class="card">${kicker('No plans')}<p>No plans match these filters. Open the list below and include more kinds of plan.</p></div>`;
     // The list
-    let html = `<p class="note">${shown.length} plans priced at ${u.kwh.toLocaleString()} kWh a year. Delivery for everyone: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${esc(tdu.source)}${tdu.asOf ? ', ' + esc(tdu.asOf) : ''}). Taxes not included. Plan list from Power to Choose, ${esc(d.fetched)}.</p>`;
+    let html = `<p class="note">${shown.length} plans priced at ${u.kwh.toLocaleString()} kWh a year. Delivery for everyone: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${esc(tdu.source)}${tdu.asOf ? ', ' + esc(tdu.asOf) : ''}). Taxes not included. Plan list from Power to Choose, ${esc(fmtDate(d.fetched))}.</p>`;
     html += `<div class="filters">${[['short', 'Include terms under 12 months'], ['variable', 'Include variable rates'], ['prepaid', 'Include prepaid'], ['tou', 'Include time-of-use']].map(([k, t]) => `<label><input type="checkbox" data-o="${k}" ${o[k] ? 'checked' : ''}> ${t}</label>`).join('')}</div>`;
     const list = view.all ? shown : shown.slice(0, 25);
     html += '<div class="scroll-x"><table class="plans"><thead><tr><th>#</th><th>Plan</th><th class="n">Your year</th><th class="n">For you</th><th class="n">Advertised<br>at 1,000 kWh</th><th>Watch out</th></tr></thead><tbody>';
     list.forEach((x, i) => {
       const p = x.p;
-      html += `<tr${x === sel ? ' class="sel"' : ''}><td class="n">${i + 1}<br>${pickBtn(p.id, x === sel)}</td><td><details><summary><b>${esc(p.rep)}</b> · ${esc(p.product)}<br><span class="note">${txTerm(p)}${p.cancelFee && +p.cancelFee ? ' · $' + esc(p.cancelFee) + ' to cancel' : ''}${p.renewablePct ? ' · ' + p.renewablePct + '% renewable' : ''}</span></summary>
+      html += `<tr${x === sel ? ' class="sel"' : ''}><td class="n">${i + 1}<br>${pickBtn(p.id, x === sel)}</td><td><details><summary><b>${esc(p.rep)}</b> · ${esc(p.product)}<br><span class="note">${txTerm(p)} · ${esc(txCancel(p))}${p.renewablePct ? ' · ' + p.renewablePct + '% renewable' : ''}</span></summary>
         <p class="note">${esc(termsText(p.terms))}. ${ext(p.efl, 'Facts label')}${p.enroll ? ' · ' + ext(p.enroll, 'Provider\'s sign-up page') : ''}</p>
         <div class="scroll-x"><table class="mini"><tr>${months.map((_, j) => `<th>${MONTHS[monthDates[j].getMonth()]}</th>`).join('')}</tr><tr>${months.map((k) => `<td>${k}</td>`).join('')}</tr><tr>${x.per.map((c) => `<td>${money(c)}</td>`).join('')}</tr></table></div>
         <p class="note">Checked: these terms give ${p.check.recomputed.join('¢, ')}¢ at 500, 1,000 and 2,000 kWh; the label says ${p.eflCents.join('¢, ')}¢.${p.csvMatchesEfl ? '' : ' The label differs from the price listed on Power to Choose, so one of them may be out of date.'}${p.tduGap1000 >= 0.05 ? ` This label uses older delivery charges than today's, so its advertised prices are about ${p.tduGap1000.toFixed(2)}¢ per kWh too low; it's priced here with today's.` : ''}${p.eflDate ? ` Label dated ${esc(p.eflDate)}.` : ''}</p></details></td>
@@ -967,9 +954,9 @@
         shareHtml: dlvB ? `At your usage its charges are about ${Math.round((dlvB / best.total) * 100)}% of your bill with the best plan: ${money(dlvB / 12)} of ${money(best.total / 12)} a month.` : '',
         supplierHtml: 'In Texas you must pick one (a retail electric provider): there\'s no utility price to fall back on.',
         options: () => {
-          const out = [{ title: `The best plan for your usage: ${txName(best)}`, amount: null, mine: true, text: `About ${money(best.total)} a year, delivery included; ${txTerm(best.p)}, ${txCancel(best.p)}.` }];
+          const out = [{ title: `The best plan for your usage: ${txName(best)}`, amount: null, mine: true, text: `About ${money(best.total)} a year, delivery included; ${txTerm(best.p)}, ${txCancel(best.p)}${txTou(best.p)}.` }];
           if (fallback && fallback !== best) out.push({ title: `No contract: ${txName(fallback)} (month to month)`, amount: vsBest(fallback), unit: 'a year vs the best plan', text: 'Its price can change any month. When a fixed contract ends and you do nothing, you roll to a month-to-month price, usually higher.' });
-          if (green && green !== best) out.push({ title: `Green: ${txName(green)} (100% renewable)`, amount: vsBest(green), unit: 'a year vs the best plan', text: `${txTerm(green.p)}, ${txCancel(green.p)}.` });
+          if (green && green !== best) out.push({ title: `Green: ${txName(green)} (100% renewable)`, amount: vsBest(green), unit: 'a year vs the best plan', text: `${txTerm(green.p)}, ${txCancel(green.p)}${txTou(green.p)}.` });
           if (tou) out.push({ title: `Time of use: ${txName(tou)}`, amount: vsBest(tou), unit: 'a year vs the best plan', amountNote: '(at the share of use its label assumes)', text: 'Cheaper at some hours, dearer at others: it pays only if you can move your use to the cheap hours.' });
           out.push(...helpSummaryOption(txHelps));
           const less = C.yearCost(best.p.terms, months, tdu).total - C.yearCost(best.p.terms, months.map((k) => k * 0.9), tdu).total;
@@ -986,6 +973,7 @@
       withheld: 'My usage, and the costs worked out from it, are left out; the plans are still in the order of what they would cost me.',
       blocks: [
         { heading: 'Summary', lines: [
+          `${age.text}${age.old ? ' ' + age.warning : ''}`,
           `${shown.length} plans priced (filters: ${filterText}); ${unpriced.length} more in this area couldn't be priced and are left out.`,
           'Texas has no utility price to compare: in areas open to choice everyone picks a supplier (retail electric provider). The delivery company stays the same either way.',
           `Delivery charges, the same for every plan and included in the costs: ${money2(tdu.monthly)} a month + ${tdu.perKwh}¢ per kWh (${tdu.source}${tdu.asOf ? ', ' + tdu.asOf : ''}).`,
@@ -993,10 +981,10 @@
           adBest && best && adBest.p.id !== best.p.id ? `The plan that looks cheapest on Power to Choose (sorted at exactly 1,000 kWh): ${adBest.p.rep} "${adBest.p.product}", advertised ${adBest.p.csvCents[1]}¢; it ranks #${shown.indexOf(adBest) + 1} of ${shown.length} for my usage.` : '',
           adBest && best && adBest.p.id !== best.p.id ? { mine: true, text: `At my usage it would cost ${A.dollars(adBest.total)} a year, ${A.dollars(adBest.total - best.total)} more than the best plan.` } : '',
         ] },
-        ...(sel ? [{ heading: 'Selected plan and verdict (Should I switch?)', lines: [`Selected: ${sel.p.rep} "${sel.p.product}"${sel === best ? ' (the cheapest for my usage)' : ''}: ${txTerm(sel.p)}, ${txCancel(sel.p)}; ${termsText(sel.p.terms)}.`, { mine: true, text: `At my usage about ${A.dollars(sel.total)} a year (${A.cents(sel.avg, 1)} per kWh all in), delivery included, taxes not.` }, fallback ? { mine: true, text: `Cheapest month-to-month plan, for comparison: ${fallback.p.rep} "${fallback.p.product}", ${A.dollars(fallback.total)} a year.` } : '', ...verdictLines(v)] }] : []),
+        ...(sel ? [{ heading: 'Selected plan and verdict (Should I switch?)', lines: [`Selected: ${sel.p.rep} "${sel.p.product}"${sel === best ? ' (the cheapest for my usage)' : ''}: ${txTerm(sel.p)}, ${txCancel(sel.p)}${txTou(sel.p)}; ${termsText(sel.p.terms)}.`, { mine: true, text: `At my usage about ${A.dollars(sel.total)} a year (${A.cents(sel.avg, 1)} per kWh all in), delivery included, taxes not.` }, fallback ? { mine: true, text: `Cheapest month-to-month plan, for comparison: ${fallback.p.rep} "${fallback.p.product}", ${A.dollars(fallback.total)} a year.` } : '', ...verdictLines(v)] }] : []),
         { heading: 'Plans, cheapest for my usage first', table: {
           cols: [{ h: '#' }, { h: 'Supplier' }, { h: 'Plan' }, { h: 'My year (taxes not incl.)', mine: true }, { h: '¢/kWh all in for me', mine: true }, { h: 'Advertised ¢ at 500/1,000/2,000 kWh' }, { h: 'Term' }, { h: 'Cancel fee' }, { h: 'Terms' }, { h: 'Watch out (at my usage)', mine: true }, { h: 'Facts label' }],
-          rows: top.map((x, i) => [i + 1, x.p.rep, x.p.product, A.dollars(x.total), A.cents(x.avg, 1), x.p.csvCents.join('/'), txTerm(x.p), +x.p.cancelFee ? '$' + x.p.cancelFee : 'none', termsText(x.p.terms) + (x.p.rateType === 'Variable' ? '; variable rate' : '') + (x.p.renewablePct ? `; ${x.p.renewablePct}% renewable` : ''), flagText(txFlags(x)) || 'none', x.p.efl]),
+          rows: top.map((x, i) => [i + 1, x.p.rep, x.p.product, A.dollars(x.total), A.cents(x.avg, 1), x.p.csvCents.join('/'), txTerm(x.p), O.feeCell(txFee(x.p)), termsText(x.p.terms) + (x.p.rateType === 'Variable' ? '; variable rate' : '') + (x.p.renewablePct ? `; ${x.p.renewablePct}% renewable` : ''), flagText(txFlags(x)) || 'none', x.p.efl]),
           total: shown.length, noun: 'plans' } },
         ...(g ? [{ heading: 'What can I change? (the page\'s guide)', lines: guideLines(g) }] : []),
         ...(g && discountBlock(g) ? [discountBlock(g)] : []),
@@ -1033,7 +1021,8 @@
     else if (c && c.changesAfter) f.push(['warn', `Fixed for only ${c.changesAfter} month${c.changesAfter > 1 ? 's' : ''}`]);
     if (x.monthlyFee) f.push(['warn', `$${x.monthlyFee}/month fee`]);
     if (x.flat) f.push(['warn', `$${x.flat.amount} a month covers up to ${x.flat.upTo} kWh`]);
-    if (x.cancelFee) f.push(['warn', `$${x.cancelFee}${x.cancelFeePerMonthLeft ? ' per month left' : ''} to cancel`]);
+    const fee = O.ohioFee(x);
+    if (fee.kind !== 'none') f.push(['warn', O.feeText(fee, 'terms')]);
     if (x.gasBundle) f.push(['warn', 'Only if you also buy gas from them']);
     if (x.newCustomerOnly) f.push(['info', 'New customers only']);
     if (x.promo) f.push(['info', 'Promotion (not counted)']);
@@ -1051,7 +1040,7 @@
     });
     return h + '</tbody></table></div>';
   }
-  const ohRow = (r, i) => [i + 1, r.x.supplier, A.cents(r.x.cents, 2), A.cents(r.c.cents), r.c.ptcCents == null ? '?' : A.cents(r.c.ptcCents) + (r.c.allPosted ? '' : ' (latest posted)'), ohLasts(r.x), r.x.monthlyFee ? '$' + r.x.monthlyFee : 'none', r.x.cancelFee ? '$' + r.x.cancelFee + (r.x.cancelFeePerMonthLeft ? ' per month left' : '') : 'none', flagText(ohNotes(r.x, r.c)) || 'none', r.c.above ? 'more' + (r.c.diff != null ? ` (+${A.dollars(r.c.diff)})` : '') : 'less', r.x.terms || ''];
+  const ohRow = (r, i) => [i + 1, r.x.supplier, A.cents(r.x.cents, 2), A.cents(r.c.cents), r.c.ptcCents == null ? '?' : A.cents(r.c.ptcCents) + (r.c.allPosted ? '' : ' (latest posted)'), ohLasts(r.x), r.x.monthlyFee ? '$' + r.x.monthlyFee : 'none', O.feeCell(O.ohioFee(r.x)), flagText(ohNotes(r.x, r.c)) || 'none', r.c.above ? 'more' + (r.c.diff != null ? ` (+${A.dollars(r.c.diff)})` : '') : 'less', r.x.terms || ''];
   const OH_COLS = [{ h: '#' }, { h: 'Supplier' }, { h: 'Listed ¢/kWh' }, { h: '¢/kWh for me, fees incl.', mine: true }, { h: 'Price to compare ¢', mine: true }, { h: 'Price lasts' }, { h: 'Monthly fee' }, { h: 'Cancel fee' }, { h: 'Notes' }, { h: 'vs price to compare for me', mine: true }, { h: 'Terms of service' }];
 
   // Illinois: the past 12 months of the price to compare with each month's adjustment (what utility customers
@@ -1150,29 +1139,28 @@
       const beats = top && top.diff < -1;
       const picked = view.pick ? offers.find((o) => o.id === view.pick) : null;
       const selO = picked || top;
-      const maCancel = (x) => { const m = String(x.earlyTermination || '').match(/\$\s?([\d,]+(?:\.\d+)?)/); return m ? +m[1].replace(/,/g, '') : 0; };
       const maName = (o) => `${o.x.supplier}, ${o.x.cents}¢ ${o.fixed ? 'fixed' : `(${(o.x.structure || 'not fixed').toLowerCase()})`} for ${o.x.term}`;
-      v = selO ? V.verdict({ offer: maName(selO), stay: stayName, offerCost: selO.cost, stayCost: ptcTotal, months: knownN, cancelFee: maCancel(selO.x), termMonths: maTerm(selO.x), variable: !selO.fixed, rollsTo: selO.x.autoRenew ? 'renews automatically, often at a higher variable price' : '', start: monthDates[0], resets, aggregation: aggNote })
+      v = selO ? V.verdict({ offer: maName(selO), stay: stayName, offerCost: selO.cost, stayCost: ptcTotal, months: knownN, ...O.feeForVerdict(maFee(selO.x)), termMonths: maTerm(selO.x), variable: !selO.fixed, rollsTo: selO.x.autoRenew ? 'renews automatically, often at a higher variable price' : '', start: monthDates[0], resets, aggregation: aggNote })
         : V.verdict({ offer: null, stay: stayName, noOffer: 'No supplier offer is listed for this utility.', resets, aggregation: aggNote });
       const showO = picked || (v.kind !== 'stay' ? top : null);
       if (selO) stepBest = { name: maName(selO), save: ptcTotal - selO.cost, months: knownN, kind: v.kind, headline: v.headline };
       if (top) fixedTop = { name: maName(top), save: ptcTotal - top.cost, months: knownN };
       const gO = fixed.find((o) => o.x.renewablePct >= 100);
       if (gO) greenOpt = { name: maName(gO), save: ptcTotal - gO.cost, months: knownN };
-      if (selO) { sel = { name: selO.x.supplier, cents: selO.x.cents, fee: selO.x.monthlyFee || 0 }; selLine = `Selected offer${picked ? '' : ' (the cheapest fixed one)'}: ${maName(selO)}; cancel fee ${selO.x.earlyTermination || 'none'}; monthly fee ${selO.x.monthlyFee ? '$' + selO.x.monthlyFee : 'none'}; renews automatically: ${selO.x.autoRenew ? 'yes' : 'no'}.`; }
+      if (selO) { sel = { name: selO.x.supplier, cents: selO.x.cents, fee: selO.x.monthlyFee || 0 }; selLine = `Selected offer${picked ? '' : ' (the cheapest fixed one)'}: ${maName(selO)}; cancel fee ${O.feeCell(maFee(selO.x))}; monthly fee ${selO.x.monthlyFee ? '$' + selO.x.monthlyFee : 'none'}; renews automatically: ${selO.x.autoRenew ? 'yes' : 'no'}.`; }
       best = `<div class="card best">${kicker(picked ? 'Your selection' : showO ? (v.kind === 'switch' ? 'Best for you' : 'Best for you, with a catch') : `Best for you: stay on ${bs}`)}`;
-      if (showO) best += `<p class="big"><b>${esc(showO.x.supplier)}</b> · ${showO.x.cents}¢ ${showO.fixed ? 'fixed' : esc(showO.x.structure || '')}, ${esc(showO.x.term)}</p><p>About <b class="price">${money(Math.abs(showO.diff))} ${showO.diff > 0 ? 'more' : 'less'}</b> than ${bs} over the ${knownN} months with a posted price (${money(showO.cost)} vs ${money(ptcTotal)})${showO.x.earlyTermination && showO.x.earlyTermination !== 'none' ? ` · ${esc(cancelText(showO.x))}` : ''}${showO.x.renewablePct ? ` · ${showO.x.renewablePct}% renewable` : ''}</p><p>${flagHtml(maFlags(showO))}</p>${picked && top && picked !== top ? `<p class="note">Cheapest fixed offer: ${esc(top.x.supplier)}, ${top.x.cents}¢. ${pickBtn(top.id, false)}</p>` : ''}`;
+      if (showO) best += `<p class="big"><b>${esc(showO.x.supplier)}</b> · ${showO.x.cents}¢ ${showO.fixed ? 'fixed' : esc(showO.x.structure || '')}, ${esc(showO.x.term)}</p><p>About <b class="price">${money(Math.abs(showO.diff))} ${showO.diff > 0 ? 'more' : 'less'}</b> than ${bs} over the ${knownN} months with a posted price (${money(showO.cost)} vs ${money(ptcTotal)})${maFee(showO.x).kind !== 'none' ? ` · ${esc(cancelText(showO.x))}` : ''}${showO.x.renewablePct ? ` · ${showO.x.renewablePct}% renewable` : ''}</p><p>${flagHtml(maFlags(showO))}</p>${picked && top && picked !== top ? `<p class="note">Cheapest fixed offer: ${esc(top.x.supplier)}, ${top.x.cents}¢. ${pickBtn(top.id, false)}</p>` : ''}`;
       else best += `<p class="big"><b>${esc(util.name)} ${esc(bs)}</b></p><p>No fixed supplier offer listed for ${esc(util.name)} saves enough at your usage over the ${knownN} months with a posted price${top ? ` (the cheapest fixed one, ${esc(top.x.supplier)} at ${top.x.cents}¢, would cost ${money(Math.abs(top.diff))} ${top.diff > 0 ? 'more' : 'less'})` : ''}.</p>`;
       best += `<p class="note">${ptcSummary}</p></div>`;
-      const alts = beats ? pickAlts(fixed, (o) => ({ cancel: o.x.earlyTermination && o.x.earlyTermination !== 'none' ? 1 : 0, fee: o.x.monthlyFee || 0, term: maTerm(o.x), renew: o.x.renewablePct || 0 })) : fixed.slice(0, 3).map((o) => ({ x: o, why: 'Fixed offer' }));
+      const alts = beats ? O.pickAlts(fixed, (o) => ({ noFee: maFee(o.x).kind === 'none', fee: o.x.monthlyFee || 0, term: maTerm(o.x), renew: o.x.renewablePct || 0 })) : fixed.slice(0, 3).map((o) => ({ x: o, why: 'Fixed offer' }));
       side = `<div class="card">${kicker(beats ? 'Other good options' : 'Cheapest fixed offers')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.x.supplier)}, ${a.x.x.cents}¢, ${esc(a.x.x.term)} <span class="note">(${a.x.diff > 0 ? '+' : '−'}${money(Math.abs(a.x.diff))} vs ${esc(bs)})</span> ${pickBtn(a.x.id, a.x === selO)}</li>`).join('')}</ul><p class="note">${offers.length} offers listed on ${ext(os.url, esc(os.site))} (checked ${esc(ma.fetched)}). ${esc(os.reset)}</p></div>`;
       list += `<p class="note">${offers.length} supplier offers listed on ${ext(os.url, esc(os.site))} for this utility (checked ${esc(ma.fetched)}). ${esc(os.listNote || '')}</p>`;
       list += '<div class="scroll-x"><table class="plans"><thead><tr><th>Supplier</th><th class="n">Price</th><th>Term</th><th class="n">Known months</th><th class="n">vs standard price</th><th>Watch out</th></tr></thead><tbody>';
-      for (const o of offers) list += `<tr${o === selO ? ' class="sel"' : ''}><td>${pickBtn(o.id, o === selO)} ${esc(o.x.supplier)}${o.x.renewablePct ? ` <span class="note">${o.x.renewablePct}% renewable</span>` : ''}</td><td class="n">${o.x.cents}¢</td><td>${esc(o.x.term)}${o.x.earlyTermination && o.x.earlyTermination !== 'none' ? `<br><span class="note">${esc(cancelText(o.x))}</span>` : ''}</td><td class="n">${money(o.cost)}</td><td class="n ${o.diff > 0 ? 'unk' : ''}">${o.diff > 0 ? '+' : ''}${money(o.diff)}</td><td>${flagHtml(maFlags(o))}</td></tr>`;
+      for (const o of offers) list += `<tr${o === selO ? ' class="sel"' : ''}><td>${pickBtn(o.id, o === selO)} ${esc(o.x.supplier)}${o.x.renewablePct ? ` <span class="note">${o.x.renewablePct}% renewable</span>` : ''}</td><td class="n">${o.x.cents}¢</td><td>${esc(o.x.term)}${maFee(o.x).kind !== 'none' ? `<br><span class="note">${esc(cancelText(o.x))}</span>` : ''}</td><td class="n">${money(o.cost)}</td><td class="n ${o.diff > 0 ? 'unk' : ''}">${o.diff > 0 ? '+' : ''}${money(o.diff)}</td><td>${flagHtml(maFlags(o))}</td></tr>`;
       list += '</tbody></table></div>';
       modelBlocks.push({ heading: `Supplier offers for ${util.name}, cheapest for my usage first`, lines: [`${offers.length} offers listed; ${fixed.length} fixed.`, { mine: true, text: beats ? `The cheapest fixed offer is below ${bs} at my usage.` : `No fixed offer is below ${bs} at my usage over the months with a posted price.` }], table: {
         cols: [{ h: '#' }, { h: 'Supplier' }, { h: '¢/kWh' }, { h: 'Price type' }, { h: 'Term' }, { h: 'Cancel fee' }, { h: 'Monthly fee' }, { h: 'Renews automatically' }, { h: 'New customers only' }, { h: 'Renewable %' }, { h: 'Cost over the posted months for me', mine: true }, { h: `vs ${bs} for me`, mine: true }],
-        rows: offers.slice(0, 25).map((o, i) => [i + 1, o.x.supplier, o.x.cents, o.x.structure, o.x.term, o.x.earlyTermination || 'none', o.x.monthlyFee ? '$' + o.x.monthlyFee : 'none', o.x.autoRenew ? 'yes' : 'no', o.x.newCustomerOnly ? 'yes' : 'no', o.x.renewablePct || 0, A.dollars(o.cost), (o.diff > 0 ? '+' : '') + A.dollars(o.diff)]),
+        rows: offers.slice(0, 25).map((o, i) => [i + 1, o.x.supplier, o.x.cents, o.x.structure, o.x.term, O.feeCell(maFee(o.x)), o.x.monthlyFee ? '$' + o.x.monthlyFee : 'none', o.x.autoRenew ? 'yes' : 'no', o.x.newCustomerOnly ? 'yes' : 'no', o.x.renewablePct || 0, A.dollars(o.cost), (o.diff > 0 ? '+' : '') + A.dollars(o.diff)]),
         total: offers.length, noun: 'offers' } });
       sources.push(`supplier offers: ${os.site} (${os.by}), checked ${ma.fetched}, ${os.url}`);
       model = { intro: `Electricity supply options in ${s.name} for ${util.name} customers: supplier offers compared with the utility's ${bs} at my usage, from Power Plan Check.`, caveats: ['Supply only: delivery, taxes and fees are on top and the same whoever you buy from.', `${os.reset} Months without a posted price are left out of the comparison.`, ...(os.caveats || [])] };
@@ -1198,10 +1186,10 @@
         if (x.gasBundle) catches.push('you also buy gas from them');
         if (x.rateType === 'variable' && x.introMonths) catches.push(`you switch again after ${x.introMonths} month${x.introMonths > 1 ? 's' : ''}, before it becomes a variable price`);
         const stayCost = c.diff != null ? c.cost - c.diff : (c.ptcCents * c.kwh) / 100;
-        v = V.verdict({ offer: ohName(selR), stay: stayName, offerCost: c.cost, stayCost, months: c.months, cancelFee: x.cancelFee ? (x.cancelFeePerMonthLeft ? x.cancelFee * Math.max(1, (x.termMonths || 12) - 1) : x.cancelFee) : 0, termMonths: x.rateType === 'fixed' ? x.termMonths : x.introMonths, variable: x.rateType === 'variable' && !x.introMonths, start: monthDates[0], catches, fee: x.monthlyFee || 0, offerCents: x.cents, ptcCents: c.ptcCents, resets, aggregation: aggNote });
+        v = V.verdict({ offer: ohName(selR), stay: stayName, offerCost: c.cost, stayCost, months: c.months, ...O.feeForVerdict(O.ohioFee(x)), termMonths: x.rateType === 'fixed' ? x.termMonths : x.introMonths, variable: x.rateType === 'variable' && !x.introMonths, start: monthDates[0], catches, fee: x.monthlyFee || 0, offerCents: x.cents, ptcCents: c.ptcCents, resets, aggregation: aggNote });
         if (!c.allPosted) v.reasons.unshift('The standard price isn\'t posted yet for some of these months; they\'re compared with the latest one.');
         sel = { name: x.supplier, cents: c.cents, fee: 0 };
-        selLine = `Selected offer${picked ? '' : ' (the cheapest fixed for a year)'}: ${ohName(selR)}; monthly fee ${x.monthlyFee ? '$' + x.monthlyFee : 'none'}; cancel fee ${x.cancelFee ? '$' + x.cancelFee + (x.cancelFeePerMonthLeft ? ' per month left' : '') : 'none'}; ${c.cents.toFixed(2)}¢ per kWh for me, fees included, vs ${c.ptcCents == null ? '?' : c.ptcCents.toFixed(2)}¢ price to compare.`;
+        selLine = `Selected offer${picked ? '' : ' (the cheapest fixed for a year)'}: ${ohName(selR)}; monthly fee ${x.monthlyFee ? '$' + x.monthlyFee : 'none'}; cancel fee ${O.feeCell(O.ohioFee(x))}; ${c.cents.toFixed(2)}¢ per kWh for me, fees included, vs ${c.ptcCents == null ? '?' : c.ptcCents.toFixed(2)}¢ price to compare.`;
       } else v = V.verdict({ offer: null, stay: stayName, noOffer: 'No offer fixed for a year is listed.', resets, aggregation: aggNote });
       const showR = picked || (v.kind !== 'stay' ? top : null);
       const rSave = (r) => (r.c.diff != null ? -r.c.diff : r.c.ptcCents == null ? 0 : ((r.c.ptcCents - r.c.cents) * r.c.kwh) / 100);
@@ -1213,7 +1201,7 @@
       if (showR) best += `<p class="big"><b>${esc(showR.x.supplier)}</b> · ${showR.x.cents}¢, ${ohLasts(showR.x)}</p><p><b class="price">${showR.c.cents.toFixed(2)}¢</b> per kWh for you vs ${showR.c.ptcCents == null ? '?' : showR.c.ptcCents.toFixed(2) + '¢'} ${showR.c.allPosted ? '' : '(latest posted) '}price to compare: ${ddText(showR)}.</p><p>${flagHtml(ohNotes(showR.x, showR.c))}</p>${showR.x.terms ? `<p class="note">${ext(showR.x.terms, 'Supplier\'s terms of service')}</p>` : ''}${picked && top && picked !== top ? `<p class="note">Cheapest offer fixed for a year: ${esc(top.x.supplier)}, ${top.x.cents}¢. ${pickBtn(top.id, false)}</p>` : ''}`;
       else best += `<p class="big"><b>${esc(util.name)}'s standard price</b></p><p>No offer fixed for a year saves enough at your usage${top ? ` (the cheapest, ${esc(top.x.supplier)} at ${top.c.cents.toFixed(2)}¢, is ${ddText(top)})` : ''}.</p>`;
       best += `<p class="note">${ptcSummary}${!knownN ? ' Offers are compared with it per kWh until the next one is posted.' : ''}</p></div>`;
-      const alts = beats ? pickAlts(pickable, (r) => ({ cancel: r.x.cancelFee || 0, fee: r.x.monthlyFee || 0, term: r.x.termMonths || 0, renew: r.x.renewablePct || 0 })) : pickable.slice(1, 4).map((r) => ({ x: r, why: 'Next cheapest' }));
+      const alts = beats ? O.pickAlts(pickable, (r) => ({ noFee: O.ohioFee(r.x).kind === 'none', fee: r.x.monthlyFee || 0, term: r.x.termMonths || 0, renew: r.x.renewablePct || 0 })) : pickable.slice(1, 4).map((r) => ({ x: r, why: 'Next cheapest' }));
       side = `<div class="card">${kicker(beats ? 'Other good options' : 'Cheapest offers fixed for a year')}<ul class="alts">${alts.map((a) => `<li><b>${esc(a.why)}:</b> ${esc(a.x.x.supplier)}, ${a.x.x.cents}¢, ${ohLasts(a.x.x)} <span class="note">(${a.x.c.cents.toFixed(2)}¢ for you${a.x.c.above ? ', above the price to compare' : ''})</span> ${pickBtn(a.x.id, a.x === selR)}</li>`).join('')}</ul><p class="note">Offers that need you to buy gas too aren't picked here. ${short.length} prices that last under a year are in the list, compared only over their months.</p></div>`;
       list += `<h3>${priced.length} supplier offers</h3><p class="note">From PUCO's ${ext(oh.source, 'Apples to Apples chart')} (checked ${esc(ohFetched)}). Each offer is priced at your usage for the months its price is known, with its monthly fee. Rewards and rebates aren't counted.</p>`;
       list += `<h4>Fixed for a year or more (${yearLong.length})</h4>` + offerTable(yearLong, selR);

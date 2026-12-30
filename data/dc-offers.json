@@ -281,7 +281,7 @@
      "structure": "Fixed",
      "term": "24 months",
      "newCustomerOnly": false,
-     "earlyTermination": "$10.00",
+     "earlyTermination": "$10.00 for each month left",
      "etfUnknown": false,
      "renewablePct": 5,
      "validTo": "2027-01-14",
