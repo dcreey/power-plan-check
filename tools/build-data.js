@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { parseCsv } = require('../lib/csv.js');
 const { toText } = require('../lib/totext.js');
-const { parseEfl, resolve, check } = require('../lib/efl.js');
+const { parseEfl, labelFee, resolve, check } = require('../lib/efl.js');
 const { idFor } = require('./fetch.js');
 const { averageCents } = require('../lib/cost.js');
 
@@ -192,6 +192,9 @@ function main() {
       enroll: (r.EnrollURL || '').trim(),
       website: (r.Website || '').trim(),
     };
+    // The label is the binding document: its fee is kept when its amount isn't the list's.
+    const onLabel = labelFee(w.got.text);
+    if (onLabel && parseFloat(onLabel) !== parseFloat(String(p.cancelFee).replace(/[$,]/g, ''))) p.labelCancelFee = onLabel;
     if (w.res && w.res.ok) {
       byHost[host].ok++;
       if (w.res.weak) counts.weak++; else if (w.res.direct) counts.direct++; else counts.resolved++;

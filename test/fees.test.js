@@ -58,6 +58,27 @@ test('no Texas plan with a fee, or an unreadable one, is picked as "No cancellat
   assert.equal(alts.find((a) => a.why === 'No cancellation fee').x, '0.00', 'a best plan with an unknown fee still gets a no-fee alternative');
 });
 
+test('Texas: where the label and the state\'s list give different fees, the label\'s is used and the list\'s is named', async () => {
+  const { labelFee } = require('../lib/efl.js');
+  const row = (a) => `Contract Term 12 months ${a} associated with terminating service? Can my price change during the contract period? Yes`;
+  assert.equal(labelFee(row('Yes; $150.00 Do I have a termination fee or any fee')), '150.00');
+  assert.equal(labelFee('Contract Term 36 Month Do I have a termination fee Yes, in the amount of $20.00 (twenty dollars) for each whole month remaining in service? Can my price change'), '20.00 per month remaining');
+  // Nothing readable, a blank amount, or two amounts: no guess.
+  for (const t of ['', null, row('Do I have a termination fee Yes - $'), row('Do I have a termination fee $150 or $200'), row('No fee: $10')]) assert.equal(labelFee(t), null, String(t));
+  const p = { cancelFee: '125.00', labelCancelFee: '150.00', termMonths: 12 };
+  assert.equal(O.feeText(O.texasFee(p)), '$150 to cancel (from the plan\'s label; the state\'s list says $125)');
+  assert.equal(O.feeCell(O.texasFee(p)), '$150 (from the plan\'s label; the state\'s list says $125)');
+  assert.equal(O.feeForVerdict(O.texasFee(p)).cancelFee, 150);
+  assert.equal(O.feeText(O.texasFee({ cancelFee: '0.00', labelCancelFee: '100.00' })), '$100 to cancel (from the plan\'s label; the state\'s list says none)');
+  assert.equal(O.feeText(O.texasFee({ cancelFee: '125.00', termMonths: 12 })), '$125 to cancel');
+  const { render } = require('./helpers/page.js');
+  const differ = tx.plans.filter((x) => x.labelCancelFee && x.terms);
+  assert.ok(differ.length);
+  const x = differ[0], r = await render(`?st=TX&area=${x.tdu}&all=1&short=1&pick=${x.id}`);
+  assert.match(r.answer, /to cancel \(from the plan&#39;s label; the state&#39;s list says \$|to cancel \(from the plan's label; the state's list says \$/);
+  assert.match(r.copy, /from the plan's label; the state's list says \$/);
+});
+
 test('Ohio: $0 on the chart, but the supplier\'s own note speaks of a fee: not known', () => {
   assert.equal(O.ohioFee({ cancelFee: 0, cancelDetails: 'An early termination fee allows us to secure this low rate for you for the full length of the term. No other fees apply!' }).kind, 'unknown');
   assert.equal(O.ohioFee({ cancelFee: 0, cancelDetails: 'To cancel, write or call us. If you cancel, you may be subject to a fee.' }).kind, 'unknown');

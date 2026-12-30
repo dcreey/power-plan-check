@@ -873,7 +873,7 @@
     return parts.join('; ');
   }
   const txTerm = (p) => (p.termMonths ? p.termMonths + ' months' : 'month to month');
-  const txFee = (p) => O.parseFee(p.cancelFee, p.termMonths);
+  const txFee = O.texasFee;
   const txCancel = (p) => O.feeText(txFee(p));
   const txTou = (p) => (p.terms.tou ? ', time-of-use plan (the price depends on the hour)' : '');
   const txTraits = (x) => ({ noFee: txFee(x.p).kind === 'none', term: x.p.termMonths || 0, renew: x.p.renewablePct || 0, credit: (x.p.terms.credits || []).some((c) => c.min) });
