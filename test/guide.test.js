@@ -202,3 +202,10 @@ test('childMatch flags young-child priority, minor protections, and family benef
   assert.equal(G.childMatch(idWinter, 2, false).kind, 'minor');
   assert.equal(G.childMatch(caCare, 1, false).kind, 'family');
 });
+
+test('corrected entries stay corrected: Penelec has no Standard Offer, and links that returned 404 are gone', () => {
+  for (const u of ['peco', 'met-ed', 'penn-power', 'west-penn']) assert.ok(G.entries(opts, 'PA', u, 'rate').some((e) => e.saveFromPtcPct === 7), u);
+  for (const u of ['penelec', 'ppl', 'duquesne']) assert.ok(!G.entries(opts, 'PA', u, 'rate').some((e) => e.saveFromPtcPct), u);
+  const dead = ['https://psc.ga.gov/consumer-corner/', 'https://www.puc.texas.gov/consumer/lowincome/assistance/', 'https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/time-of-day.html'];
+  for (const e of Object.values(opts.states).flat()) for (const u of dead) assert.ok(e.url !== u && e.source !== u, `${e.id}: ${u}`);
+});

@@ -29,10 +29,10 @@
         "kind": "note",
         "confirmed": true,
         "name": "Deposit waivers, switch-hold warning and Critical Care",
-        "text": "Providers must waive security deposits for customers 65+ (not past due) and survivors of family violence (16 TAC §25.478), and waive cancellation fees when you move out with a forwarding address (§25.475). Critical Care and Chronic Condition designations (§25.497) give disconnect protections, not a rate discount. Watch out: a deferred payment plan, or level/average billing started while past due, can put a switch-hold on your account until paid in full (§25.480).",
-        "url": "https://www.puc.texas.gov/consumer/lowincome/assistance/",
+        "text": "You don't need to pay a deposit to prove your credit if you're 65 or older and nothing is past due, or if you're a certified survivor of family violence (16 TAC §25.478). There's no cancellation fee when you move out and give a forwarding address (§25.475). If someone at home depends on electric medical equipment, a doctor can apply for Critical Care or Chronic Condition status, which adds protection from shutoffs but isn't a discount (§25.497). Watch out: a plan to pay a past-due bill over time can put a switch-hold on your account. You then can't move to another company until it's paid (§25.480).",
+        "url": "https://www.puc.texas.gov/consumer-help/complaints/rights/",
         "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-478",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "tx-shutoff-bans",
@@ -281,16 +281,15 @@
         "utilities": [
           "peco",
           "met-ed",
-          "penelec",
           "penn-power",
           "west-penn"
         ],
         "saveFromPtcPct": 7,
         "name": "Standard Offer Program",
-        "text": "7% below the price to compare on the day you enroll, fixed for 12 months, and you can leave any time with no fee (non-CAP customers). Active at PECO through May 2029; FirstEnergy PA's program runs through May 31, 2027 (PPL and Duquesne ended theirs in 2025). Ask your utility.",
+        "text": "7% below the price to compare on the day you enroll, fixed for 12 months, and you can leave any time with no fee. On December 30, 2026 the state listed it for PECO, Met-Ed, Penn Power and West Penn Power only. It isn't always available: ask your utility. When the year ends the price is likely to change, so check it then.",
         "url": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/",
         "source": "https://www.papowerswitch.com/understanding-energy/about-rates-terms/standard-offer-program/",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "pa-tou",
@@ -729,9 +728,9 @@
         ],
         "name": "Your standard rate is time of day (D1.11)",
         "text": "DTE's standard residential rate charges more for power used on weekdays from 3 to 7 p.m., most of all from June through September (5.360¢ + 9.047¢ for power supply then, vs 3.240¢ + 5.469¢ off-peak, before surcharges and taxes). Moving laundry, dishwashing and charging out of those hours lowers the bill.",
-        "url": "https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/time-of-day.html",
-        "source": "https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/time-of-day.html",
-        "checked": null
+        "url": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "source": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pricing/residential-pricing-options/ResidentialElectricRateCard.pdf",
+        "checked": "2026-12-30"
       },
       {
         "id": "mi-dte-overnight",
@@ -744,7 +743,7 @@
         "text": "Power used from 1 to 7 a.m. costs much less (2.549¢ + 4.303¢ power supply and 4.892¢ distribution, vs 3.240¢ + 5.469¢ and 9.726¢ off-peak on the standard rate), but weekday 3 to 7 p.m. costs more. It pays if you charge an electric car or run big loads overnight.",
         "url": "https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/overnight-savers.html",
         "source": "https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/overnight-savers.html",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "mi-ce-standard",
@@ -1820,11 +1819,11 @@
         "id": "ga-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Extreme Cold/Heat & Medical Shutoff Protections (GPSC Ch. 515-3-2)",
-        "text": "Georgia Power cannot disconnect during NWS Heat Advisories/Excessive Heat Warnings, or from Nov 15 – Mar 15 when lows are forecast <32°F (with an installment agreement). Physician-certified serious illness delays shutoff up to 1 month (renewable once). GPSC Consumer Affairs: 800-282-5813.",
-        "url": "https://psc.ga.gov/consumer-corner/",
-        "source": "https://psc.ga.gov/consumer-corner/",
-        "checked": null
+        "name": "No shutoff in extreme heat, or in a cold spell if you agree to a payment plan",
+        "text": "Georgia Power can't cut off a home for an unpaid bill while a National Weather Service heat advisory or excessive heat warning is in effect or forecast for the county. From November 15 to March 15 it also can't on a day forecast to go below 32°F, if you agree in writing to pay what you owe in installments and to pay new bills on time, and you keep to it. If a serious illness at home would get worse without power, tell the company, and send a doctor's statement within 10 days: the shutoff waits up to a month, renewable once. It must send written notice at least 5 days before. Problems: Georgia Public Service Commission, 800-282-5813.",
+        "url": "https://rules.sos.ga.gov/gac/515-3-2",
+        "source": "https://rules.sos.ga.gov/gac/515-3-2",
+        "checked": "2026-12-30"
       }
     ],
     "HI": [
