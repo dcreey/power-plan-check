@@ -30,7 +30,7 @@ sh build.sh                  # site into dist/
 python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932/
 ```
 
-`data/delivery-rates.json` is maintained by hand too: each value is entered only after a person reads it in the tariff. `node tools/check-delivery.js` (weekly, in the data workflow) downloads every tariff and confirms each value still appears; the tests fail 14 days after a company's next scheduled change (from the calendar in `docs/delivery-costs.md`) or when the file is 12 months old. `data/default-rates.json` is maintained by hand from the official sources listed in it and in [SOURCES.md](SOURCES.md).
+`data/delivery-rates.json` is maintained by hand too: each value is entered only after a person reads it in the tariff. `node tools/check-delivery.js` (weekly, in the data workflow) downloads every tariff and confirms each value still appears; the tests fail 14 days after a company's next scheduled change (from the calendar in `docs/delivery-costs.md`) or when its values were last checked more than 12 months ago. `data/default-rates.json` is maintained by hand from the official sources listed in it and in [SOURCES.md](SOURCES.md).
 
 ## Files
 
@@ -39,16 +39,31 @@ python3 -m http.server 8932 --directory dist   # then open http://127.0.0.1:8932
 | `lib/efl.js` | EFL parser: finds every price, classifies it, and resolves the reading against the EFL's own averages |
 | `lib/cost.js` | Cost math, shared by the build, the tests and the website |
 | `lib/verdict.js`, `lib/urlstate.js` | The "Should I switch?" verdict for the selected offer, and the choices kept in the address; shared by the website and the tests |
-| `lib/guide.js`, `data/options.json` | "What can I change?": the options open in each state, priced at the household's usage, and one next step from three answers kept only on the page; help programs, town programs and optional rates, each with its official source and checked date |
+| `lib/guide.js`, `data/options.json` | "What can I change?": the options open in each state, priced at the household's usage, and one next step from three answers kept only on the page; help programs, town programs and optional rates, each with its official source and the date it was checked, if it was |
+| `lib/dates.js` | The date line every entry carries (see [Dates](#dates)), shared by the website, Copy for AI and the tests |
 | `lib/aicopy.js` | The Copy for AI text and the Ask links (size cap, personal-data toggle, link-length rule), shared by the website and the tests |
 | `tools/` | Fetchers and the data build |
 | `data/texas-plans.json` | Every Texas plan: Power to Choose's facts, the terms read from its EFL, the check, and flags |
+| `data/state-averages.json` | Each state's average all-in price (EIA), for rough bills |
 | `data/parse-report.json` | Counts and every failure, with its reason and host |
 | `data/tdu.json`, `data/tdu-puct.json` | Delivery charges: today's (PUCT) and every value seen on EFLs |
 | `data/delivery-rates.json` | Delivery charges and statewide taxes per delivery company outside Texas, read from each tariff (checked by `tools/check-delivery.js`; the tests fail once a company is past its next scheduled rate change) |
 | `data/default-rates.json`, `data/ma-offers.json`, `data/dc-offers.json`, `data/ri-offers.json`, `data/oh-offers.json`, `data/il-ptc-history.json`, `data/il-enforcement.json` | Other states: default rates, Massachusetts and Ohio offers, Illinois price history and Attorney General actions |
 | `site/` | The website: plain HTML, CSS and JavaScript, no outside scripts |
 | `test/` | `node:test` tests; `test/fixtures/` holds the price sections of real EFLs |
+
+## Dates
+
+Every entry on the page shows its own date (lab rule 38). The fields are the same in every data file, all `YYYY-MM-DD`:
+
+| Field | Page says | Means |
+| --- | --- | --- |
+| `updated` | "Updated Dec 23, 2026" | A script last copied it from the source. It's on the file when one download filled the whole file (`texas-plans`, `*-offers`, `il-ptc-history`, `tdu-puct`); an entry's own `updated` or `checked` is shown as well. |
+| `checked` | "Checked Dec 30, 2026" | Someone or something opened the source and found this fact there. Always on the entry, never on the file: `options.json` (each program), `default-rates.json` (each utility's price, or one of its `periods` read on another day), `delivery-rates.json` (each company), `state-averages.json` (each state), `il-enforcement.json` (each action). |
+| `linkChecked` | "Link checked Dec 28, 2026" | Only that the link opened. No entry has one yet. |
+| none, or `null` | "Not checked yet" | No record. Never filled in from the file, the build or another entry. |
+
+`reviewed` on a file is when it was last gone through (`refresh.yml` reads it); it's never shown as an entry's date. A price's own period (`from`, `to`, `validTo`) is shown beside its date. Offer lists are downloaded weekly, so one more than 7 days old carries a warning.
 
 ## Cost
 

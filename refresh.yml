@@ -19,8 +19,8 @@
   schedule: { yearly: "01-15" }
   lead_days: 10
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, run node tools/check-delivery.js and list every company whose nextChange is January 1 or whose value no longer appears. For each, read the new tariff or rate summary named in its sources (the calendar is in docs/delivery-costs.md, section 3.3), update the charges, effective and nextChange in data/delivery-rates.json, set checked to today, run npm test, and commit. Don't push."
-  done_when: { path: data/delivery-rates.json, field: checked }
+  agent_prompt: "In ~/dev/power-plan-check, run node tools/check-delivery.js and list every company whose nextChange is January 1 or whose value no longer appears. For each, read the new tariff or rate summary named in its sources (the calendar is in docs/delivery-costs.md, section 3.3), update the charges, effective and nextChange in data/delivery-rates.json, set checked on each company whose values you read and reviewed to today, run npm test, and commit. Don't push."
+  done_when: { path: data/delivery-rates.json, field: reviewed }
   est_time: 2h
   est_cost: $0
 
@@ -30,8 +30,8 @@
   schedule: { months: [3, 4], day: 15 }
   lead_days: 10
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, run node tools/check-delivery.js. For pepco-dc and rie, read the new rates in the sources named in data/delivery-rates.json (DC PSC bill calculator and the D.C. Code amounts; RI Energy's A-16 Summary of Retail Delivery Rates), update the values, effective and nextChange, set checked to today, run npm test, and commit. Don't push."
-  done_when: { path: data/delivery-rates.json, field: checked }
+  agent_prompt: "In ~/dev/power-plan-check, run node tools/check-delivery.js. For pepco-dc and rie, read the new rates in the sources named in data/delivery-rates.json (DC PSC bill calculator and the D.C. Code amounts; RI Energy's A-16 Summary of Retail Delivery Rates), update the values, effective and nextChange, set checked on each company whose values you read and reviewed to today, run npm test, and commit. Don't push."
+  done_when: { path: data/delivery-rates.json, field: reviewed }
   est_time: 45m
   est_cost: $0
 
@@ -41,8 +41,8 @@
   schedule: { yearly: "07-15" }
   lead_days: 10
   who: owner+agent
-  agent_prompt: "In ~/dev/power-plan-check, ask the owner to open the Maine PUC delivery-rate pages for CMP and Versant (both districts) in a browser and paste the Rate A figures. Don't fetch www.maine.gov with a script or pose as a browser. Update cmp, versant-bhd and versant-mpd in data/delivery-rates.json (values, effective, nextChange), set checked to today, check the worked bills still match the PUC's 550 kWh examples (npm test), and commit. Don't push."
-  done_when: { path: data/delivery-rates.json, field: checked }
+  agent_prompt: "In ~/dev/power-plan-check, ask the owner to open the Maine PUC delivery-rate pages for CMP and Versant (both districts) in a browser and paste the Rate A figures. Don't fetch www.maine.gov with a script or pose as a browser. Update cmp, versant-bhd and versant-mpd in data/delivery-rates.json (values, effective, nextChange), set checked on each company whose values you read and reviewed to today, check the worked bills still match the PUC's 550 kWh examples (npm test), and commit. Don't push."
+  done_when: { path: data/delivery-rates.json, field: reviewed }
   est_time: 30m
   est_cost: $0
 
@@ -52,7 +52,7 @@
   schedule: { yearly: "12-01" }
   lead_days: 14
   who: owner+agent
-  agent_prompt: "In ~/dev/power-plan-check, ask the owner to open www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates in a browser and paste the residential Standard Offer for CMP, Versant (Bangor Hydro District) and Versant (Maine Public District) for next year. Add a period for each utility in the ME entry of data/default-rates.json, rewrite the ME note to say when and how it was read, set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, ask the owner to open www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates in a browser and paste the residential Standard Offer for CMP, Versant (Bangor Hydro District) and Versant (Maine Public District) for next year. Add a period for each utility in the ME entry of data/default-rates.json, rewrite the ME note to say when and how it was read, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'maine\.gov' }
   est_time: 20m
   est_cost: $0
@@ -64,7 +64,7 @@
   schedule: { months: [1, 7], day: 10 }
   lead_days: 10
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, find the Connecticut Office of Consumer Counsel's latest Standard Service alert (portal.ct.gov/occ) and PURA's decision. In the CT entry of data/default-rates.json, drop the 'pending PURA approval' note from periods now approved (correcting the figure if PURA changed it), add the next period (July to December or January to June) when filed, update the source, set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, find the Connecticut Office of Consumer Counsel's latest Standard Service alert (portal.ct.gov/occ) and PURA's decision. In the CT entry of data/default-rates.json, drop the 'pending PURA approval' note from periods now approved (correcting the figure if PURA changed it), add the next period (July to December or January to June) when filed, update the source, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'portal\.ct\.gov/-/media/occ|pending PURA approval' }
   est_time: 20m
   est_cost: $0
@@ -76,7 +76,7 @@
   schedule: { months: [6, 10], day: 1 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read PSE&G's and JCP&L's current price-to-compare PDFs (the sources in the NJ entry of data/default-rates.json) and add the new Rate RS period (summer June to September is tiered; winter October to May), with energy, transmission and the BGS reconciliation charge including sales tax, as DECISIONS 54 describes. Update each utility's source and note, set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read PSE&G's and JCP&L's current price-to-compare PDFs (the sources in the NJ entry of data/default-rates.json) and add the new Rate RS period (summer June to September is tiered; winter October to May), with energy, transmission and the BGS reconciliation charge including sales tax, as DECISIONS 54 describes. Update each utility's source and note, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'electric-ptc-website|Rate RS (winter|summer)' }
   est_time: 30m
   est_cost: $0
@@ -87,7 +87,7 @@
   schedule: { months: [6, 12], day: 1 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read the PA PUC's current price-to-compare table and add the new period for every utility in the PA entry of data/default-rates.json (a few utilities change more often). Update the PA note's date ('PA PUC, <date>'), set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read the PA PUC's current price-to-compare table and add the new period for every utility in the PA entry of data/default-rates.json (a few utilities change more often). Update the PA note's date ('PA PUC, <date>'), set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'PA PUC, ' }
   est_time: 30m
   est_cost: $0
@@ -98,7 +98,7 @@
   schedule: { months: [6, 12], day: 15 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read the next basic service period (February to July or August to January) for Eversource East and West, National Grid (and Nantucket) and Unitil from energyswitchma.gov or each utility's basic service page, add it to the MA entry of data/default-rates.json, set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read the next basic service period (February to July or August to January) for Eversource East and West, National Grid (and Nantucket) and Unitil from energyswitchma.gov or each utility's basic service page, add it to the MA entry of data/default-rates.json, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: '"to": "[0-9]{4}-(07-31|01-31)"' }
   est_time: 30m
   est_cost: $0
@@ -110,7 +110,7 @@
   schedule: { months: [1, 6], day: 10 }
   lead_days: 10
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read each Ohio utility's price to compare from PUCO's Apples to Apples charts (sources in the OH entry of data/default-rates.json; data/oh-offers.json from the weekly fetch may already have them), add the new periods, update the OH note's 'read <date>', set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read each Ohio utility's price to compare from PUCO's Apples to Apples charts (sources in the OH entry of data/default-rates.json; data/oh-offers.json from the weekly fetch may already have them), add the new periods, update the OH note's 'read <date>', set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'Apples to Apples charts, read' }
   est_time: 30m
   est_cost: $0
@@ -122,7 +122,7 @@
   schedule: { months: [6, 10], day: 1 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read ComEd's and Ameren Illinois's new price to compare on plugin.illinois.gov, add the period and update each utility's note (supply + transmission) in the IL entry of data/default-rates.json, set collected to today, run node tools/fetch-il.js and npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read ComEd's and Ameren Illinois's new price to compare on plugin.illinois.gov, add the period and update each utility's note (supply + transmission) in the IL entry of data/default-rates.json, set checked on each utility whose price you read and reviewed to today, run node tools/fetch-il.js and npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'plugin\.illinois\.gov|Supply [0-9.]+¢' }
   est_time: 20m
   est_cost: $0
@@ -133,7 +133,7 @@
   schedule: { months: [6, 10], day: 1 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read Potomac Edison Maryland's residential SOS price for the new period (firstenergycorp.com customer choice page, source in the MD entry of data/default-rates.json), add the period, rewrite the utility's note for the new period, set collected to today, run npm test, and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read Potomac Edison Maryland's residential SOS price for the new period (firstenergycorp.com customer choice page, source in the MD entry of data/default-rates.json), add the period, rewrite the utility's note for the new period, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'current SOS price|customer_choice/maryland' }
   est_time: 20m
   est_cost: $0
@@ -144,7 +144,7 @@
   schedule: { months: [6, 11], day: 1 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, find Pepco's Rider SOS for Schedule R for the new season on the DC PSC eDocket, add the period (generation, administrative and transmission, in the two blocks) to the DC entry of data/default-rates.json, update its source and note, set collected to today, run npm test (the Attachment C bill check), and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, find Pepco's Rider SOS for Schedule R for the new season on the DC PSC eDocket, add the period (generation, administrative and transmission, in the two blocks) to the DC entry of data/default-rates.json, update its source and note, set checked on each utility whose price you read and reviewed to today, run npm test (the Attachment C bill check), and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'edocket\.dcpsc\.org' }
   est_time: 30m
   est_cost: $0
@@ -155,19 +155,19 @@
   schedule: { months: [4, 10], day: 1 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read RI Energy's new Summary of Rates for residential Last Resort Service (A-16, A-60), add the period to the RI entry of data/default-rates.json with the new source PDF, set collected to today, run npm test (it compares with Empower RI), and commit. Don't push."
+  agent_prompt: "In ~/dev/power-plan-check, read RI Energy's new Summary of Rates for residential Last Resort Service (A-16, A-60), add the period to the RI entry of data/default-rates.json with the new source PDF, set checked on each utility whose price you read and reviewed to today, run npm test (it compares with Empower RI), and commit. Don't push."
   done_when: { path: data/default-rates.json, match: 'Summary-of-Rates' }
   est_time: 20m
   est_cost: $0
 
 - id: eia-all-in-average
-  what: "Update the EIA average all-in prices (ALL_IN in site/app.js) used for rough bills"
+  what: "Update the EIA average all-in prices (data/state-averages.json) used for rough bills"
   why_manual: "Hard-coded from EIA Electric Power Monthly Table 5.6.B; used for every state without collected delivery charges, including Michigan and Virginia"
   schedule: { yearly: "03-15" }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read EIA Electric Power Monthly Table 5.6.B (residential average price by state) for the latest full year, update ALL_IN's period and cents for every state in site/app.js, run npm test, and commit. Don't push."
-  done_when: { path: site/app.js, match: 'const ALL_IN' }
+  agent_prompt: "In ~/dev/power-plan-check, read EIA Electric Power Monthly Table 5.6.B (residential average price by state) for the latest full year, update period, each state's cents and checked, and reviewed in data/state-averages.json, run npm test, and commit. Don't push."
+  done_when: { path: data/state-averages.json, field: reviewed }
   est_time: 20m
   est_cost: $0
   confirm: "When EIA publishes the full prior year (assumed late February in the Electric Power Monthly)"
@@ -178,8 +178,8 @@
   schedule: { months: [6, 12], day: 15 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, re-read each program and plan in data/options.json at its official source (Michigan and Virginia plans and bill help, NJ income limits, the Texas, MA, OH, IL, PA, MD, DC, RI, ME and CT help programs). Fix what changed, update each entry's checked date and the file's checked, run npm test, and commit. Don't push. Don't get around a site that refuses scripts; list those for the owner."
-  done_when: { path: data/options.json, field: checked }
+  agent_prompt: "In ~/dev/power-plan-check, re-read each program and plan in data/options.json at its official source (Michigan and Virginia plans and bill help, NJ income limits, the Texas, MA, OH, IL, PA, MD, DC, RI, ME and CT help programs). Fix what changed, set checked only on the entries whose page you opened and whose text you found there, set the file's reviewed to today, run npm test, and commit. Don't push. Don't get around a site that refuses scripts; list those for the owner."
+  done_when: { path: data/options.json, field: reviewed }
   est_time: 2h
   est_cost: $0
 
@@ -200,8 +200,8 @@
   schedule: { months: [2, 8], day: 5 }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, read the new February 1 or August 1 residential Default Service / Co-op Power rates for Eversource NH, Liberty Utilities, Unitil and NHEC, update the NH periods in data/default-rates.json, set collected to today, run npm test, and commit. Don't push."
-  done_when: { path: data/default-rates.json, field: collected }
+  agent_prompt: "In ~/dev/power-plan-check, read the new February 1 or August 1 residential Default Service / Co-op Power rates for Eversource NH, Liberty Utilities, Unitil and NHEC, update the NH periods in data/default-rates.json, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
+  done_when: { path: data/default-rates.json, field: reviewed }
   est_time: 30m
   est_cost: $0
 
@@ -211,8 +211,8 @@
   schedule: { yearly: "06-05" }
   lead_days: 14
   who: agent
-  agent_prompt: "In ~/dev/power-plan-check, check Delmarva Power's Delaware residential Price to Compare for June–September (summer) and October–May (winter) via Delmarva's tariff/content API, update the DE periods in data/default-rates.json, set collected to today, run npm test, and commit. Don't push."
-  done_when: { path: data/default-rates.json, field: collected }
+  agent_prompt: "In ~/dev/power-plan-check, check Delmarva Power's Delaware residential Price to Compare for June–September (summer) and October–May (winter) via Delmarva's tariff/content API, update the DE periods in data/default-rates.json, set checked on each utility whose price you read and reviewed to today, run npm test, and commit. Don't push."
+  done_when: { path: data/default-rates.json, field: reviewed }
   est_time: 20m
   est_cost: $0
 
@@ -223,6 +223,6 @@
   lead_days: 7
   who: agent
   agent_prompt: "In ~/dev/power-plan-check, check: (1) MD PSC final RCAP tier/cap sheets and HB 1532 CY 2027 monthly EmPOWER credits; (2) whether MA H.5175/S.3166 passed banning competitive supply for Rate R-2 customers (if so, add blocksChoice: true to ma-discount-rate); (3) TX Oncor and TNMP Rider IS expiration in tdu-puct.json; (4) NC Duke DEC+DEP merger and CAP successor. Update data/options.json, run npm test, and commit. Don't push."
-  done_when: { path: data/options.json, field: checked }
+  done_when: { path: data/options.json, field: reviewed }
   est_time: 1h
   est_cost: $0

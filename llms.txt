@@ -22,7 +22,7 @@ Money is in dollars; energy and delivery prices are in cents per kWh. A credit {
 - [Ohio offers](data/oh-offers.json): every residential supplier offer per utility from PUCO's Apples to Apples charts (rate, fixed or variable, term, introductory months, monthly fee, cancellation fee, promotions), with each chart's price to compare.
 - [Illinois price history](data/il-ptc-history.json): ComEd and Ameren price to compare and monthly Purchased Electricity Adjustment since January 2017, from Plug In Illinois.
 - [Illinois Attorney General actions](data/il-enforcement.json): settlements, consent judgments and pending lawsuits against electricity suppliers, each with its press release.
-- [Options](data/options.json): per state, bill help for lower incomes, town programs (aggregation), the delivery company's optional rates and billing plans, each with its official source and checked date (`confirmed: false` entries aren't shown), and what each state's sources say about why the standard price changes.
+- [Options](data/options.json): per state, bill help for lower incomes, town programs (aggregation), the delivery company's optional rates and billing plans, each with its official source and `checked`, the day someone found it there (null: not checked yet) (`confirmed: false` entries aren't shown), and what each state's sources say about why the standard price changes.
 - [Parse report](data/parse-report.json): how many EFLs were read, and every failure with its reason.
 
 ## Notes
