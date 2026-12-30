@@ -4,22 +4,21 @@
  "built": "2026-12-30",
  "counts": {
   "plans": 881,
-  "direct": 749,
+  "direct": 752,
   "resolved": 73,
   "weak": 0,
   "failed": 14,
-  "fetchFailed": 10,
+  "fetchFailed": 7,
   "noText": 35,
-  "parsedShare": 0.933,
+  "parsedShare": 0.936,
   "parsedShareOfFetched": 0.983,
-  "withWeakShare": 0.933
+  "withWeakShare": 0.936
  },
  "reasons": {
   "HTTP 403": 7,
   "no energy charge found": 4,
   "page built by JavaScript, no text": 35,
-  "no average prices found": 10,
-  "HTTP 429": 3
+  "no average prices found": 10
  },
  "hosts": [
   {
@@ -59,12 +58,6 @@
    "failed": 4
   },
   {
-   "host": "artemis-api.apge.com",
-   "plans": 30,
-   "ok": 27,
-   "failed": 3
-  },
-  {
    "host": "www.cirroenergy.com",
    "plans": 30,
    "ok": 30,
@@ -86,6 +79,12 @@
    "host": "api.paylesspower.com",
    "plans": 25,
    "ok": 25,
+   "failed": 0
+  },
+  {
+   "host": "artemis-api.apge.com",
+   "plans": 30,
+   "ok": 30,
    "failed": 0
   },
   {
@@ -625,15 +624,6 @@
    "efl": "https://pronto-gridlink.smartgridcis.net//Documents/Download.aspx?ProductDocumentID=1088"
   },
   {
-   "id": "33352",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "TrueClassic 24",
-   "tdu": "oncor",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_ONC_NA_NA_RES_FPR_SD0_T24_NEW"
-  },
-  {
    "id": "31494",
    "host": "shopping.trieagleenergy.com",
    "rep": "TRIEAGLE ENERGY LP",
@@ -677,24 +667,6 @@
    "tdu": "tnmp",
    "error": "no energy charge found",
    "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN2437&state=TX&language=EN"
-  },
-  {
-   "id": "20525",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "SimpleSaver 12",
-   "tdu": "tnmp",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_TNM_NA_NA_RES_F125M_SD0_T12_NEW"
-  },
-  {
-   "id": "20526",
-   "host": "artemis-api.apge.com",
-   "rep": "AP GAS & ELECTRIC (TX) LLC",
-   "product": "True Classic 14",
-   "tdu": "tnmp",
-   "error": "HTTP 429",
-   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_TNM_NA_NA_RES_FPR_SD0_T14_NEW"
   },
   {
    "id": "31492",
