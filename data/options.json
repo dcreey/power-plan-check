@@ -35,6 +35,16 @@
         "checked": "2026-12-28"
       },
       {
+        "id": "tx-shutoff-bans",
+        "kind": "note",
+        "confirmed": true,
+        "name": "No shutoff in extreme weather, or while an aid agency is paying",
+        "text": "In a county with an extreme weather emergency, a provider can't have your power cut off for not paying. That means a day when the day before never got above 32°F and it's forecast to stay at or below that for the next 24 hours, or when the National Weather Service has a heat advisory for the county that day or had one on either of the 2 days before. For bills that come due during the emergency, ask for a deferred payment plan: the provider must offer one. The provider also can't cut you off for a billing period when an energy assistance agency pledges enough to keep the power on, if the pledge reaches the provider by the due date on the disconnection notice and, by that same date, you pay or arrange to pay whatever the agency doesn't cover. It must give the agency at least 45 days to pay; if the agency's payment doesn't come or you don't pay your part, it can go ahead (16 TAC §25.483(i)-(j)).",
+        "url": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483",
+        "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483",
+        "checked": "2026-12-30"
+      },
+      {
         "id": "tx-liteup-ended",
         "kind": "note",
         "confirmed": true,
@@ -449,10 +459,10 @@
         "kind": "note",
         "confirmed": true,
         "name": "Deposit/late-fee waivers and extreme-weather shutoff bans",
-        "text": "Households at or below 80% AMI, 150% FPL, or on LIHEAP/PIPP/Lifeline pay $0 deposits and $0 late fees (220 ILCS 5/8-201.7, 8-201.8). Disconnections are barred when temperatures are ≤32°F or ≥90°F / under an NWS heat advisory (220 ILCS 5/8-205).",
-        "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=022000050K8-205",
-        "source": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=022000050K8-201.7",
-        "checked": "2026-12-28"
+        "text": "Households at or below 80% AMI, 150% FPL, or on LIHEAP/PIPP/Lifeline pay $0 deposits and $0 late fees (220 ILCS 5/8-201.7, 8-201.8). If electricity is your home's only heating, or runs its only heating equipment (such as a furnace fan), it can't be cut off for not paying when the forecast for the next 24 hours is 32°F or below. If it runs your only cooling, the same goes for a forecast of 90°F or above, or a heat advisory, excessive heat watch or excessive heat warning. Both also cover the day before a weekend or holiday with such a forecast (220 ILCS 5/8-205).",
+        "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/022000050K8-205.htm",
+        "source": "https://www.ilga.gov/documents/legislation/ilcs/documents/022000050K8-201.7.htm",
+        "checked": "2026-12-30"
       }
     ],
     "MD": [
@@ -767,10 +777,10 @@
         "kind": "note",
         "confirmed": true,
         "name": "Winter Protection Plan (Nov 1 – Mar 31), Medical & Active Military protections",
-        "text": "MPSC's Winter Protection Plan protects seniors (65+, no winter minimum payment) and low-income households (≤150% FPL or SNAP/SSI/Medicaid) from shutoff November 1 – March 31 (R 460.131/132). Medical certificates postpone shutoff up to 21 days (up to 63 days/person, 126 days/household/year, R 460.130); Critical Care life-support accounts get person-to-person protection (R 460.130a); deployed active military receive 90-day shutoff protection, extendable to 180 days (R 460.133).",
+        "text": "From November 1 to March 31, Michigan's Winter Protection Plan stops shutoffs for seniors who tell the utility they're 65 or older (no minimum payment in winter; the bill is still owed, R 460.132). Low-income households (≤150% FPL or SNAP/SSI/Medicaid) are protected only if they pay 7% of their estimated annual bill every month and show, within 14 days of asking for protection, that they've applied for state or federal heating help; miss the payments and the utility can shut off service after notice (R 460.131). Medical certificates postpone shutoff up to 21 days (up to 63 days/person, 126 days/household/year, R 460.130); Critical Care life-support accounts get person-to-person protection (R 460.130a); deployed active military receive 90-day shutoff protection, extendable to 180 days (R 460.133).",
         "url": "https://www.michigan.gov/mpsc/consumer/energy-assistance",
-        "source": "https://www.michigan.gov/mpsc/consumer/energy-assistance",
-        "checked": "2026-12-28"
+        "source": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-460-131",
+        "checked": "2026-12-30"
       }
     ],
     "ME": [
@@ -1228,9 +1238,9 @@
         "kind": "note",
         "confirmed": true,
         "name": "HEFPA Shutoff Protections, Deferred Payment Agreements & CCA Status",
-        "text": "Under NY's HEFPA (PSL §§30–53), any customer in financial hardship has a right to a written Deferred Payment Agreement (down to $10/month if unable to pay), 30+ day Medical Emergency holds, continuous Life-Support protection, Elderly/Blind/Disabled (62+) safeguards, and Nov 1 – Apr 15 cold-weather holds (DPS Helpline: 1-800-342-3355). Active NY municipal CCA programs fell to zero by 2026.",
-        "url": "https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=14-M-0224",
-        "source": "https://documents.dps.ny.gov/public/MatterManagement/CaseMaster.aspx?MatterCaseNo=14-M-0224",
+        "text": "Under NY's HEFPA (PSL §§30–53), any customer in financial hardship has a right to a written Deferred Payment Agreement (down to $10/month if unable to pay), 30+ day Medical Emergency holds, continuous Life-Support protection, and extra steps before a shutoff when everyone in the home is 62 or older, 18 or younger, blind or disabled (DPS Helpline: 1-800-342-3355). Winter isn't a ban on shutoffs: from Nov 1 to Apr 15, if the service heats your home or runs its heating, the utility must try to reach you at least 72 hours before a shutoff to ask whether losing it would seriously harm anyone's health or safety. If it likely would, the utility must refer you to social services and keep the service on while they look into it; if it hears nothing within 15 business days, it may decide for itself (16 NYCRR 11.5). Tell the utility about any illness, disability or age that puts someone at risk. Active NY municipal CCA programs fell to zero by 2026 (state case 14-M-0224).",
+        "url": "https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5",
+        "source": "https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5",
         "checked": "2026-12-28"
       }
     ],

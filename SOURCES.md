@@ -38,6 +38,8 @@ Every source is public and needs no account. Downloads are cached (`cache/`, not
 | Energy Choice Ohio, [FAQs](https://energychoice.ohio.gov/Pages/FAQs.aspx) and [aggregation](https://energychoice.ohio.gov/Pages/What%20is%20Aggregation.aspx) | Co-op, city power system and PIPP Plus customers aren't eligible for choice; government aggregation exists. |
 | Illinois Power Agency, [customer electric choice](https://ipa.illinois.gov/electricity-procurement/customer-electric-choice.html) | Choice is open to ComEd, Ameren Illinois and MidAmerican customers. |
 | [16 TAC §25.475](https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-475) | No cancellation fee in Texas when a customer moves and gives a forwarding address (FAQ). |
+| [16 TAC §25.483](https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483) (i)-(j) | Texas: no shutoff in an extreme weather emergency, or while an aid agency's pledge is being paid (read December 30, 2026). | Public law. |
+| Mich. Admin. Code [R 460.130](https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-460-130) to [460.133](https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-460-133); [220 ILCS 5/8-205](https://www.ilga.gov/documents/legislation/ilcs/documents/022000050K8-205.htm); [16 NYCRR 11.5](https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5) | Shutoff rules in Michigan, Illinois and New York (read December 30, 2026). | Public law. |
 
 ## How often you can switch (cited on the site, read December 23, 2026)
 
