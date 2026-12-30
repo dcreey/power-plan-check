@@ -1,26 +1,25 @@
 {
  "source": "https://www.powertochoose.org/en-us/Plan/ExportToCsv",
- "fetched": "2026-12-23",
- "built": "2026-12-23",
+ "fetched": "2026-12-30",
+ "built": "2026-12-30",
  "counts": {
-  "plans": 944,
-  "direct": 773,
-  "resolved": 49,
-  "weak": 12,
-  "failed": 19,
-  "fetchFailed": 56,
+  "plans": 881,
+  "direct": 749,
+  "resolved": 73,
+  "weak": 0,
+  "failed": 14,
+  "fetchFailed": 10,
   "noText": 35,
-  "parsedShare": 0.871,
-  "parsedShareOfFetched": 0.964,
-  "withWeakShare": 0.883
+  "parsedShare": 0.933,
+  "parsedShareOfFetched": 0.983,
+  "withWeakShare": 0.933
  },
  "reasons": {
   "HTTP 403": 7,
-  "no energy charge found": 9,
+  "no energy charge found": 4,
   "page built by JavaScript, no text": 35,
-  "fetch failed: fetch failed": 36,
-  "HTTP 522": 13,
-  "no average prices found": 10
+  "no average prices found": 10,
+  "HTTP 429": 3
  },
  "hosts": [
   {
@@ -28,24 +27,6 @@
    "plans": 20,
    "ok": 0,
    "failed": 20
-  },
-  {
-   "host": "webs.amigoenergy.com",
-   "plans": 18,
-   "ok": 0,
-   "failed": 18
-  },
-  {
-   "host": "webs.taraenergy.com",
-   "plans": 18,
-   "ok": 0,
-   "failed": 18
-  },
-  {
-   "host": "webs.justenergydeals.com",
-   "plans": 13,
-   "ok": 0,
-   "failed": 13
   },
   {
    "host": "pronto-gridlink.smartgridcis.net",
@@ -66,12 +47,6 @@
    "failed": 7
   },
   {
-   "host": "bit.ly",
-   "plans": 65,
-   "ok": 60,
-   "failed": 5
-  },
-  {
    "host": "shopping.trieagleenergy.com",
    "plans": 5,
    "ok": 0,
@@ -82,6 +57,12 @@
    "plans": 16,
    "ok": 12,
    "failed": 4
+  },
+  {
+   "host": "artemis-api.apge.com",
+   "plans": 30,
+   "ok": 27,
+   "failed": 3
   },
   {
    "host": "www.cirroenergy.com",
@@ -108,15 +89,9 @@
    "failed": 0
   },
   {
-   "host": "artemis-api.apge.com",
-   "plans": 30,
-   "ok": 30,
-   "failed": 0
-  },
-  {
    "host": "justenergy-shared-ux-api.us-e1.cloudhub.io",
-   "plans": 38,
-   "ok": 38,
+   "plans": 87,
+   "ok": 87,
    "failed": 0
   },
   {
@@ -235,8 +210,8 @@
   },
   {
    "host": "signup.texanschoicepower.com",
-   "plans": 18,
-   "ok": 18,
+   "plans": 20,
+   "ok": 20,
    "failed": 0
   },
   {
@@ -299,51 +274,6 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TCEXSPDYVBC12AD&tdsp=AEPTCC&lang=en&custClass=Residential"
   },
   {
-   "id": "24334",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Power Perks - 12",
-   "tdu": "aep-central",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=sgF65r4YM3I=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24344",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Value Choice - 12",
-   "tdu": "aep-central",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=BHXcf9ee7oA=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24623",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "aep-central",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=CKis5l54v4Q=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24646",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Smart Choice - 12",
-   "tdu": "aep-central",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=zGBBqBsStak=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "27805",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "aep-central",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=z53lHZPGRUg=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
    "id": "31497",
    "host": "shopping.trieagleenergy.com",
    "rep": "TRIEAGLE ENERGY LP",
@@ -351,33 +281,6 @@
    "tdu": "aep-central",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.trieagleenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TCXTESMSAVC12AA&tdsp=AEPTCC&lang=en&custClass=Residential"
-  },
-  {
-   "id": "31959",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 60",
-   "tdu": "aep-central",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=QG8KHv864bs=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31971",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "aep-central",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=P/8RJayq+FA=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31983",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "aep-central",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=ik4SlTGPA6o=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
    "id": "33673",
@@ -515,33 +418,6 @@
    "efl": "https://pronto-gridlink.smartgridcis.net/Documents/Download.aspx?ProductDocumentID=1188"
   },
   {
-   "id": "31980",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "aep-north",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=zdVg5Zt/4FY=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31970",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "aep-north",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=KoZWbD3dNI4=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31958",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 60",
-   "tdu": "aep-north",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=JeLj3Asxp+g=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
    "id": "31496",
    "host": "shopping.trieagleenergy.com",
    "rep": "TRIEAGLE ENERGY LP",
@@ -549,51 +425,6 @@
    "tdu": "aep-north",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.trieagleenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TNXTESMSAVC12AA&tdsp=AEPTNC&lang=en&custClass=Residential"
-  },
-  {
-   "id": "27804",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "aep-north",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=pJNCMM5RNHQ=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24645",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Smart Choice - 12",
-   "tdu": "aep-north",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=xzHEKmkXD0A=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24622",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "aep-north",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=lQWxZCCORvQ=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24342",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Value Choice - 12",
-   "tdu": "aep-north",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=BZ7/2cP8Zs8=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24330",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Power Perks - 12",
-   "tdu": "aep-north",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=1tFJk6jBoZw=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
   },
   {
    "id": "620",
@@ -632,51 +463,6 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPEXSPDYVBC12AD&tdsp=CENTERP&lang=en&custClass=Residential"
   },
   {
-   "id": "24328",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Power Perks - 12",
-   "tdu": "centerpoint",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=eb1t1wIDNjY=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24340",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Value Choice - 12",
-   "tdu": "centerpoint",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=9Drkhe8qmnI=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24621",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "centerpoint",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=eAhGgfwqGU8=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24644",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Smart Choice - 12",
-   "tdu": "centerpoint",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=Pnb1YDLgCDU=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "27803",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "centerpoint",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=XNXhI5oJzC8=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
    "id": "31495",
    "host": "shopping.trieagleenergy.com",
    "rep": "TRIEAGLE ENERGY LP",
@@ -684,33 +470,6 @@
    "tdu": "centerpoint",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.trieagleenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPXTESMSAVC12AA&tdsp=CENTERP&lang=en&custClass=Residential"
-  },
-  {
-   "id": "31957",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 60",
-   "tdu": "centerpoint",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=F8VRfORJhdo=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31969",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "centerpoint",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=A273rW86gpk=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31979",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "centerpoint",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=iNRG+F19+3M=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
    "id": "33670",
@@ -776,51 +535,6 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPEXFLASHCC18AA&tdsp=CENTERP&lang=en&custClass=Residential"
   },
   {
-   "id": "24643",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Smart Choice - 12",
-   "tdu": "lubbock",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=BHXZlePVhiw=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24620",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "lubbock",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=S8UvhovVo/k=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "22775",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Power Perks - 12",
-   "tdu": "lubbock",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=c+WwLiGtG8g=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "22765",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Value Choice - 12",
-   "tdu": "lubbock",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=oJ6//wWTPmg=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "27802",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "lubbock",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=px8nNPR0SyU=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
    "id": "33663",
    "host": "neccoopenergy.com",
    "rep": "NEC Co-op Energy",
@@ -830,60 +544,6 @@
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-LUBBOCK.pdf"
   },
   {
-   "id": "33239",
-   "host": "bit.ly",
-   "rep": "SOUTHERN FEDERAL POWER LLC",
-   "product": "SoFed Easy Out Fixed - 6",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://bit.ly/3VsswAk"
-  },
-  {
-   "id": "31978",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "lubbock",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=9go1u2iCjqo=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "32953",
-   "host": "bit.ly",
-   "rep": "SOUTHERN FEDERAL POWER LLC",
-   "product": "SoFed Better Rate - 18",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://bit.ly/3WTD4c1"
-  },
-  {
-   "id": "32954",
-   "host": "bit.ly",
-   "rep": "SOUTHERN FEDERAL POWER LLC",
-   "product": "SoFed Try Us Out - 3",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://bit.ly/4AvMk4L"
-  },
-  {
-   "id": "32955",
-   "host": "bit.ly",
-   "rep": "SOUTHERN FEDERAL POWER LLC",
-   "product": "SoFed Digital Saver Plus - 12",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://bit.ly/4fzcGdV"
-  },
-  {
-   "id": "32956",
-   "host": "bit.ly",
-   "rep": "SOUTHERN FEDERAL POWER LLC",
-   "product": "SoFed Better Rate - 36",
-   "tdu": "lubbock",
-   "error": "no energy charge found",
-   "efl": "https://bit.ly/3XdE4aR"
-  },
-  {
    "id": "32969",
    "host": "docs.championenergyservices.com",
    "rep": "CHAMPION ENERGY SERVICES LLC",
@@ -891,24 +551,6 @@
    "tdu": "lubbock",
    "error": "no energy charge found",
    "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN6176&state=TX&language=EN"
-  },
-  {
-   "id": "31968",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "lubbock",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=FmU1axfKZP4=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31956",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 60",
-   "tdu": "lubbock",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=ffiZbWf+Qi8=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
   },
   {
    "id": "12090",
@@ -983,31 +625,13 @@
    "efl": "https://pronto-gridlink.smartgridcis.net//Documents/Download.aspx?ProductDocumentID=1088"
   },
   {
-   "id": "31977",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 24",
+   "id": "33352",
+   "host": "artemis-api.apge.com",
+   "rep": "AP GAS & ELECTRIC (TX) LLC",
+   "product": "TrueClassic 24",
    "tdu": "oncor",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=jbDVWLK5VfU=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31967",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "oncor",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=X+DerimDMy8=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "31955",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 60",
-   "tdu": "oncor",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=1pgisBt1Zfg=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
+   "error": "HTTP 429",
+   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_ONC_NA_NA_RES_FPR_SD0_T24_NEW"
   },
   {
    "id": "31494",
@@ -1026,51 +650,6 @@
    "tdu": "oncor",
    "error": "HTTP 403",
    "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-Oncor.pdf"
-  },
-  {
-   "id": "24642",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Smart Choice - 12",
-   "tdu": "oncor",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=QieiW0b85Ow=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24348",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "oncor",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=ZLQfjOoVTQc=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24338",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "oncor",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=BfnIuuEZljQ=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "22774",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Power Perks - 12",
-   "tdu": "oncor",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=cjKwZCUAdx8=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "22764",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Value Choice - 12",
-   "tdu": "oncor",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=rK2y5sPrSWk=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
   },
   {
    "id": "21211",
@@ -1100,76 +679,22 @@
    "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN2437&state=TX&language=EN"
   },
   {
-   "id": "22763",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Value Choice - 12",
+   "id": "20525",
+   "host": "artemis-api.apge.com",
+   "rep": "AP GAS & ELECTRIC (TX) LLC",
+   "product": "SimpleSaver 12",
    "tdu": "tnmp",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=1H6L2MrwSIE=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
+   "error": "HTTP 429",
+   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_TNM_NA_NA_RES_F125M_SD0_T12_NEW"
   },
   {
-   "id": "22773",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Power Perks - 12",
+   "id": "20526",
+   "host": "artemis-api.apge.com",
+   "rep": "AP GAS & ELECTRIC (TX) LLC",
+   "product": "True Classic 14",
    "tdu": "tnmp",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=mFeFgerGRqA=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24336",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "tnmp",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=iKbu8oNVhHg=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24346",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 36",
-   "tdu": "tnmp",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=bhlhtD45O98=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24624",
-   "host": "webs.amigoenergy.com",
-   "rep": "AMIGO ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "tnmp",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.amigoenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=Oxim7uXg5Ag=&RCID=rv5fvOkFHh4=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24641",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Smart Choice - 12",
-   "tdu": "tnmp",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=Ba5zvyMb9IA=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "24647",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 60",
-   "tdu": "tnmp",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=IIbX7HYX5+A=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
-  },
-  {
-   "id": "27806",
-   "host": "webs.taraenergy.com",
-   "rep": "TARA ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "tnmp",
-   "error": "fetch failed: fetch failed",
-   "efl": "https://webs.taraenergy.com/Generate_Docs/Generate_EflLinks.aspx?RID=a6q2yx0OMmM=&RCID=cacW2cvK/I0=&L=6f+Ch9flI7k="
+   "error": "HTTP 429",
+   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_TNM_NA_NA_RES_FPR_SD0_T14_NEW"
   },
   {
    "id": "31492",
@@ -1179,15 +704,6 @@
    "tdu": "tnmp",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.trieagleenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=NMXTESMSAVC12AA&tdsp=TNMPOWER&lang=en&custClass=Residential"
-  },
-  {
-   "id": "33605",
-   "host": "webs.justenergydeals.com",
-   "rep": "JUST ENERGY",
-   "product": "Basics PTC - 24",
-   "tdu": "tnmp",
-   "error": "HTTP 522",
-   "efl": "https://webs.justenergydeals.com/Generate_Docs/Generate_EflLinks.aspx?RID=NHOcd2Hkv3E=&RCID=gNASPlhlupI=&L=6f+Ch9flI7k="
   },
   {
    "id": "33672",
