@@ -170,26 +170,26 @@ test('verified State Median Income (SMI) scaling matches official 1-person, 2-pe
 test('cardLimits translates % FPL and % SMI for 1–2 people by default and exact size when chosen', () => {
   const def = G.cardLimits('OH', 'Caps bills at 175% of federal poverty guidelines.', null);
   assert.equal(def.who, 'for 1–2 people');
-  assert.match(def.text, /175% FPL: \$27,930 \(1 person\) or \$37,870 \(2 people\)\/yr/);
+  assert.match(def.text, /175% of the poverty level: \$27,930 \(1 person\) or \$37,870 \(2 people\)\/yr/);
 
   const four = G.cardLimits('OH', 'Caps bills at 175% of federal poverty guidelines.', 4);
   assert.equal(four.who, 'for 4 people');
-  assert.match(four.text, /175% FPL: \$57,750\/yr \(\$4,813\/mo\)/);
+  assert.match(four.text, /175% of the poverty level: \$57,750\/yr \(\$4,813\/mo\)/);
 
   // Ranges and decimals (AZ APS 0%–75.99% FPL & 76%–200% FPL; CA FERA between 200% and 250% FPL; MA 60%–80% SMI)
   const az = G.cardLimits('AZ', '60% off at 0%–75.99% FPL and 25% off at 76%–200% FPL.', null);
-  assert.match(az.text, /up to 75\.99% FPL: \$12,128 \(1 person\) or \$16,444 \(2 people\)\/yr/);
-  assert.match(az.text, /76%–200% FPL: \$12,130–\$31,920 \(1 person\) or \$16,446–\$43,280 \(2 people\)\/yr/);
+  assert.match(az.text, /up to 75\.99% of the poverty level: \$12,128 \(1 person\) or \$16,444 \(2 people\)\/yr/);
+  assert.match(az.text, /76%–200% of the poverty level: \$12,130–\$31,920 \(1 person\) or \$16,446–\$43,280 \(2 people\)\/yr/);
 
   const ca = G.cardLimits('CA', 'households between 200% and 250% of federal poverty guidelines', null);
-  assert.match(ca.text, /200%–250% FPL: \$31,920–\$39,900 \(1 person\) or \$43,280–\$54,100 \(2 people\)\/yr/);
+  assert.match(ca.text, /200%–250% of the poverty level: \$31,920–\$39,900 \(1 person\) or \$43,280–\$54,100 \(2 people\)\/yr/);
 
   const ma = G.cardLimits('MA', '60%–80% of state median income', 2);
-  assert.match(ma.text, /60%–80% SMI: \$70,073–\$93,431\/yr/);
+  assert.match(ma.text, /60%–80% of the state's median income: \$70,073–\$93,431\/yr/);
 
   // AMI note without inventing county-level numbers
   const dc = G.cardLimits('DC', 'Up to 80% of area median income.', null);
-  assert.match(dc.text, /AMI limits vary by county\/metro/);
+  assert.match(dc.text, /area's median income vary by county/);
 });
 
 test('childMatch flags young-child priority, minor protections, and family benefits only when children entered', () => {
@@ -208,4 +208,15 @@ test('corrected entries stay corrected: Penelec has no Standard Offer, and links
   for (const u of ['penelec', 'ppl', 'duquesne']) assert.ok(!G.entries(opts, 'PA', u, 'rate').some((e) => e.saveFromPtcPct), u);
   const dead = ['https://psc.ga.gov/consumer-corner/', 'https://www.puc.texas.gov/consumer/lowincome/assistance/', 'https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/time-of-day.html'];
   for (const e of Object.values(opts.states).flat()) for (const u of dead) assert.ok(e.url !== u && e.source !== u, `${e.id}: ${u}`);
+});
+
+test('no unexplained initials in any entry, and the harder words that stay get a plain meaning', () => {
+  for (const e of Object.values(opts.states).flat()) {
+    const t = `${e.name} ${e.short || ''} ${e.text}`;
+    assert.doesNotMatch(t, /% FPL|\bFPG\b|\bSMI\b|\bAMI\b|\bIOUs?\b|(?<![-\w])TOU\b(?!-)|\barrears\b/, e.id);
+    const terms = G.words(t).map((w) => w.term);
+    if (/\bRiders?\b/.test(t)) assert.ok(terms.includes('Rider'), e.id);
+    if (/arrearage/i.test(t)) assert.ok(terms.includes('Arrearage'), e.id);
+  }
+  assert.deepEqual(G.words('Free help with your bill.'), []);
 });

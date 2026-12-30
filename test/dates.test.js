@@ -136,3 +136,31 @@ test('the Texas data build writes the day each area\'s delivery charges were dow
   assert.equal(c.lubbock.updated, '2027-01-04');
   for (const [k, t] of Object.entries(require('../data/texas-plans.json').tdu)) assert.notEqual(D.line(t, null, new Date(NOW)), D.NONE, k);
 });
+
+test('the shutoff help: every rule, program and phone number shows its date, for every state', async () => {
+  for (const [st, area] of [...VIEWS, ...['TX', ...dflt.states.map((s) => s.state)].map((s) => [s, 'none'])]) {
+    const r = await render(url(st, area), { now: NOW });
+    const h = G.shutoffHelp(opts, st, area === 'none' ? null : area);
+    for (const e of [...h.rules, ...h.help]) {
+      assert.ok(r.shutoff.includes(`<b>${esc(e.name)}</b><span class="asof">${D.line(e, null, new Date(NOW))}</span>`), `${st} ${e.id}`);
+    }
+    assert.equal((r.shutoff.match(/href="tel:/g) || []).length, h.phones.length, st);
+    for (const p of h.phones) assert.ok(r.shutoff.includes(`</span><span class="asof">${D.line(p.e, null, new Date(NOW))}</span>`), `${st} ${p.number}`);
+    if (!h.rules.length) assert.match(r.shutoff, /We don't have/, st);
+    assert.equal(/nobody has confirmed that entry/.test(r.shutoff), [...h.rules, ...h.help].some((e) => D.line(e, null, new Date(NOW)) === D.NONE), st);
+  }
+});
+
+test('dates on the page are written in words, never 2026-10-01', async () => {
+  for (const [st, area] of VIEWS) {
+    const r = await render(url(st, area), { now: NOW });
+    for (const part of ['answer', 'guide', 'shutoff', 'list', 'copy']) {
+      const t = r[part].replace(/<[^>]+>/g, ' ').replace(/https?:\/\/\S+/g, ''), m = /.{0,60}\b20\d\d-\d\d-\d\d\b/.exec(t);
+      assert.ok(!m, `${st} ${area} ${part}: ${m && m[0]}`);
+    }
+  }
+  assert.equal(D.range('2026-10-01', '2026-12-31'), 'Oct 1 to Dec 31, 2026');
+  assert.equal(D.range('2026-12-01', '2027-01-31'), 'Dec 1, 2026 to Jan 31, 2027');
+  assert.equal(D.range('', '2026-12-31'), 'until Dec 31, 2026');
+  assert.equal(D.range('2027-01-01', null), 'Jan 1, 2027 onward');
+});

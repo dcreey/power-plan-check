@@ -32,7 +32,8 @@
         "text": "You don't need to pay a deposit to prove your credit if you're 65 or older and nothing is past due, or if you're a certified survivor of family violence (16 TAC §25.478). There's no cancellation fee when you move out and give a forwarding address (§25.475). If someone at home depends on electric medical equipment, a doctor can apply for Critical Care or Chronic Condition status, which adds protection from shutoffs but isn't a discount (§25.497). Watch out: a plan to pay a past-due bill over time can put a switch-hold on your account. You then can't move to another company until it's paid (§25.480).",
         "url": "https://www.puc.texas.gov/consumer-help/complaints/rights/",
         "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-478",
-        "checked": "2026-12-30"
+        "checked": "2026-12-30",
+        "shutoff": true
       },
       {
         "id": "tx-shutoff-bans",
@@ -42,7 +43,8 @@
         "text": "In a county with an extreme weather emergency, a provider can't have your power cut off for not paying. That means a day when the day before never got above 32°F and it's forecast to stay at or below that for the next 24 hours, or when the National Weather Service has a heat advisory for the county that day or had one on either of the 2 days before. For bills that come due during the emergency, ask for a deferred payment plan: the provider must offer one. The provider also can't cut you off for a billing period when an energy assistance agency pledges enough to keep the power on, if the pledge reaches the provider by the due date on the disconnection notice and, by that same date, you pay or arrange to pay whatever the agency doesn't cover. It must give the agency at least 45 days to pay; if the agency's payment doesn't come or you don't pay your part, it can go ahead (16 TAC §25.483(i)-(j)).",
         "url": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483",
         "source": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-483",
-        "checked": "2026-12-30"
+        "checked": "2026-12-30",
+        "shutoff": true
       },
       {
         "id": "tx-liteup-ended",
@@ -155,7 +157,7 @@
         "confirmed": true,
         "name": "PIPP Plus (Percentage of Income Payment Plan)",
         "short": "PIPP Plus",
-        "text": "For households at or below 175% of the federal poverty guidelines (60% of state median income for 8+): caps electric payments at 5% of gross monthly income (10% if all-electric; $10 minimum) and forgives the remaining bill plus 1/24th of pre-PIPP arrears with each on-time payment. Administered by ODJFS. Households on PIPP Plus cannot choose a supplier or join government aggregation.",
+        "text": "For households at or below 175% of the federal poverty guidelines (60% of state median income for 8+): caps electric payments at 5% of gross monthly income (10% if all-electric; $10 minimum) and forgives the remaining bill plus 1/24th of debt from before PIPP with each on-time payment. Administered by ODJFS. Households on PIPP Plus cannot choose a supplier or join government aggregation.",
         "url": "https://energyhelp.ohio.gov/",
         "source": "https://codes.ohio.gov/ohio-revised-code/section-4928.54",
         "checked": null,
@@ -232,7 +234,7 @@
         ],
         "name": "Your utility's Customer Assistance Program (CAP)",
         "short": "your utility's Customer Assistance Program (CAP)",
-        "text": "Caps electric bills at 2%–4% of household income for non-heating electric service (6%–10% for electric heating) and forgives pre-program arrears over 12–24 months for households at or below 150% of federal poverty guidelines (52 Pa. Code §69.265). All four major PA utilities (PECO, PPL OnTrack, Duquesne Light and FirstEnergy PCAP) prohibit CAP customers from shopping with competitive suppliers.",
+        "text": "Caps electric bills at 2%–4% of household income for non-heating electric service (6%–10% for electric heating) and forgives debt from before the program over 12–24 months for households at or below 150% of federal poverty guidelines (52 Pa. Code §69.265). All four major PA utilities (PECO, PPL OnTrack, Duquesne Light and FirstEnergy PCAP) prohibit CAP customers from shopping with competitive suppliers.",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter69/s69.265.html",
         "checked": null,
@@ -249,7 +251,7 @@
         ],
         "name": "Your utility's Customer Assistance Program (CAP)",
         "short": "your utility's Customer Assistance Program (CAP)",
-        "text": "A lower monthly bill based on household income (generally at or below 150% of federal poverty guidelines) plus arrearage forgiveness. Call your utility to apply and confirm supplier rules.",
+        "text": "A lower monthly bill based on household income (generally at or below 150% of federal poverty guidelines) plus past-due debt forgiveness. Call your utility to apply and confirm supplier rules.",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "checked": null
@@ -259,7 +261,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "LIHEAP (Cash and Crisis grants)",
-        "text": "Open November 2, 2026 to April 23, 2027 for households at or below 150% of federal poverty guidelines ($23,940 for 1 person, $49,500 for 4): Cash grants of $200–$1,000 and Crisis grants up to $1,000. Winter shutoff moratorium runs December 1 through March 31 for households up to 250% FPL (52 Pa. Code §56.100).",
+        "text": "Open November 2, 2026 to April 23, 2027 for households at or below 150% of federal poverty guidelines ($23,940 for 1 person, $49,500 for 4): Cash grants of $200–$1,000 and Crisis grants up to $1,000. Winter shutoff moratorium runs December 1 through March 31 for households up to 250% of the federal poverty level (52 Pa. Code §56.100).",
         "url": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
         "source": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
         "checked": null
@@ -269,7 +271,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Utility hardship funds and free weatherization (LIURP)",
-        "text": "Hardship grants (PECO MEAF, PPL Operation HELP, Duquesne Light and FirstEnergy Dollar Energy Fund, generally up to 200% FPL) plus free low-income weatherization (LIURP) and Pennsylvania Veterans Temporary Assistance (up to $1,600 per 12 months for eligible veterans).",
+        "text": "Hardship grants (PECO MEAF, PPL Operation HELP, Duquesne Light and FirstEnergy Dollar Energy Fund, generally up to 200% of the federal poverty level) plus free low-income weatherization (LIURP) and Pennsylvania Veterans Temporary Assistance (up to $1,600 per 12 months for eligible veterans).",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "checked": null
@@ -378,7 +380,7 @@
           "ameren-il"
         ],
         "name": "Ameren Illinois Arrearage Reduction (SARP) & Warm Neighbors Cool Friends",
-        "text": "SARP forgives up to $1,000/year in electric arrears (plus $1,000/year gas) for LIHEAP-qualified customers on Budget Billing Rollover or ESD. Warm Neighbors Cool Friends offers up to $500 for households at 200%–300% FPL (or ≤80% AMI).",
+        "text": "SARP forgives up to $1,000/year in electric past-due debt (plus $1,000/year gas) for LIHEAP-qualified customers on Budget Billing Rollover or ESD. Warm Neighbors Cool Friends offers up to $500 for households at 200%–300% of the federal poverty level (or up to 80% of area median income).",
         "url": "https://www.ameren.com/illinois/account/customer-service/bill/assistance",
         "source": "https://www.ameren.com/illinois/account/customer-service/bill/assistance",
         "checked": null
@@ -458,10 +460,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Deposit/late-fee waivers and extreme-weather shutoff bans",
-        "text": "Households at or below 80% AMI, 150% FPL, or on LIHEAP/PIPP/Lifeline pay $0 deposits and $0 late fees (220 ILCS 5/8-201.7, 8-201.8). If electricity is your home's only heating, or runs its only heating equipment (such as a furnace fan), it can't be cut off for not paying when the forecast for the next 24 hours is 32°F or below. If it runs your only cooling, the same goes for a forecast of 90°F or above, or a heat advisory, excessive heat watch or excessive heat warning. Both also cover the day before a weekend or holiday with such a forecast (220 ILCS 5/8-205).",
+        "text": "Households at or below 80% of area median income, 150% of the federal poverty level, or on LIHEAP/PIPP/Lifeline pay $0 deposits and $0 late fees (220 ILCS 5/8-201.7, 8-201.8). If electricity is your home's only heating, or runs its only heating equipment (such as a furnace fan), it can't be cut off for not paying when the forecast for the next 24 hours is 32°F or below. If it runs your only cooling, the same goes for a forecast of 90°F or above, or a heat advisory, excessive heat watch or excessive heat warning. Both also cover the day before a weekend or holiday with such a forecast (220 ILCS 5/8-205).",
         "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/022000050K8-205.htm",
         "source": "https://www.ilga.gov/documents/legislation/ilcs/documents/022000050K8-201.7.htm",
-        "checked": "2026-12-30"
+        "checked": "2026-12-30",
+        "shutoff": true
       }
     ],
     "MD": [
@@ -471,7 +474,7 @@
         "confirmed": true,
         "name": "Residential Customer Assistance Program (RCAP) & OHEP (EUSP / MEAP)",
         "short": "Maryland's OHEP energy assistance and Jan 2027 RCAP discount",
-        "text": "Starting January 1, 2027 (MD PSC Order No. 92190), OHEP recipients at BGE, Pepco, Delmarva Power, Potomac Edison and SMECO are auto-enrolled for 18 months in tiered monthly bill credits targeting ~6% combined energy burden. OHEP (≤200% FPL for 1–10 members) also provides annual EUSP grants ($325–$1,125 electric heat / $160–$560 non-heat) and MEAP/Winter Crisis aid. Under Pub. Util. §4-308, retail suppliers need PSC approval to serve OHEP customers—and zero suppliers are approved statewide, so stay on Standard Offer Service.",
+        "text": "Starting January 1, 2027 (MD PSC Order No. 92190), OHEP recipients at BGE, Pepco, Delmarva Power, Potomac Edison and SMECO are auto-enrolled for 18 months in tiered monthly bill credits targeting ~6% combined energy burden. OHEP (up to 200% of the federal poverty level for 1–10 members) also provides annual EUSP grants ($325–$1,125 electric heat / $160–$560 non-heat) and MEAP/Winter Crisis aid. Under Pub. Util. §4-308, retail suppliers need PSC approval to serve OHEP customers—and zero suppliers are approved statewide, so stay on Standard Offer Service.",
         "url": "https://mymdthink.maryland.gov/",
         "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
         "checked": null,
@@ -483,7 +486,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Arrearage Retirement Assistance (ARA)",
-        "text": "Up to $2,000 toward a past-due electric bill (plus up to $1,000 gas) of at least $300 for OHEP-eligible households (≤200% FPL), once every five fiscal years.",
+        "text": "Up to $2,000 toward a past-due electric bill (plus up to $1,000 gas) of at least $300 for OHEP-eligible households (up to 200% of the federal poverty level), once every five fiscal years.",
         "url": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
         "source": "https://dhs.maryland.gov/office-of-home-energy-programs/about-energy-assistance/",
         "checked": null
@@ -492,8 +495,8 @@
         "id": "md-community-solar",
         "kind": "help",
         "confirmed": true,
-        "name": "Maryland Permanent Community Solar (LMI discount)",
-        "text": "Projects reserve at least 40% of capacity for low- and moderate-income households (≤200% FPL or ≤80% state median income) with at least 10% guaranteed bill-credit savings (25%–100% with MEA LMI-PPA grants) on utility consolidated bills (Pub. Util. §7-306.2). Explicitly compatible with Standard Offer Service, OHEP and RCAP.",
+        "name": "Maryland Permanent Community Solar (lower-income discount)",
+        "text": "Projects reserve at least 40% of capacity for low- and moderate-income households (up to 200% of the federal poverty level or up to 80% state median income) with at least 10% guaranteed bill-credit savings (25%–100% with MEA LMI-PPA grants) on utility consolidated bills (Pub. Util. §7-306.2). Explicitly compatible with Standard Offer Service, OHEP and RCAP.",
         "url": "https://energy.maryland.gov/residential/Pages/CommunitySolar.aspx",
         "source": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-306.2&enactments=false",
         "checked": null
@@ -526,7 +529,7 @@
         "confirmed": true,
         "name": "Residential Aid Discount (RAD — Pepco / DOEE UDP)",
         "short": "the Residential Aid Discount (RAD)",
-        "text": "Covers 100% of Pepco's $18.09/month customer charge and distribution energy charges plus exemptions from RADS, SETF, EATF and UPC surcharges—roughly 25%–32% off a typical bill (~$300–$517/year). FY27 income limits (Oct 2026–Sep 2027, ~80% AMI): up to $93,050 (1 person) to $132,900 (4) to $175,450 (8). Works with a supplier, though DOEE found assistance customers on suppliers paid 80% more for supply on average—so compare carefully against Pepco SOS.",
+        "text": "Covers 100% of Pepco's $18.09/month customer charge and distribution energy charges plus exemptions from RADS, SETF, EATF and UPC surcharges—roughly 25%–32% off a typical bill (~$300–$517/year). FY27 income limits (Oct 2026–Sep 2027, ~80% of area median income): up to $93,050 (1 person) to $132,900 (4) to $175,450 (8). Works with a supplier, though DOEE found assistance customers on suppliers paid 80% more for supply on average—so compare carefully against Pepco SOS.",
         "url": "https://doee.dc.gov/udp",
         "source": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
         "checked": null
@@ -556,7 +559,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Pepco Arrearage Management Program (AMP) & DCSEU Efficiency",
-        "text": "RAD customers who owe $300 or more that is at least 60 days past due can enroll in Pepco's AMP to forgive 1/12th of eligible arrears with each on-time monthly payment over 12 months (call 202-833-7500). Income-qualified households (≤80% AMI) can also get free home efficiency upgrades through DCSEU.",
+        "text": "RAD customers who owe $300 or more that is at least 60 days past due can enroll in Pepco's AMP to forgive 1/12th of eligible past-due debt with each on-time monthly payment over 12 months (call 202-833-7500). Income-qualified households (up to 80% of area median income) can also get free home efficiency upgrades through DCSEU.",
         "url": "https://www.pepco.com/",
         "source": "https://www.dcseu.com/",
         "checked": null
@@ -579,7 +582,8 @@
         "text": "Pepco cannot disconnect residential power when DC's forecast is ≤32°F or ≥95°F (including wind chill/heat index), nor between 5 p.m. Thursday and 8 a.m. Monday or on holidays (15 DCMR §310.3, §311.7). A physician's medical certificate delays disconnection for 21 days (renewable once, §311.1). Budget Billing averages 12 months of usage into level payments.",
         "url": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
         "source": "https://dcpsc.org/Consumers-Corner/Programs/Utility-discount-programs,-bill-credits-and-other.aspx",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "RI": [
@@ -589,7 +593,7 @@
         "confirmed": true,
         "name": "Low-Income Rate A-60 & 5-Tier Enhanced Electric Discount Rate",
         "short": "the A-60 low-income discount",
-        "text": "25% off bills for LIHEAP/SNAP/SSI households and 30% off for Medicaid, RI Works, or GPA households—transitioning in January 2027 (RIPUC Docket 25-45-GE) to a 5-tier FPL-scaled discount of 10%, 38%, 56%, 66%, or 75% off discountable delivery + supply charges ($20 minimum charge). Covers competitive supplier and town aggregation supply on RI Energy's consolidated bill. Call RI Energy at 1-855-743-1101.",
+        "text": "25% off bills for LIHEAP/SNAP/SSI households and 30% off for Medicaid, RI Works, or GPA households—transitioning in January 2027 (RIPUC Docket 25-45-GE) to a 5-step discount set by income against the federal poverty level of 10%, 38%, 56%, 66%, or 75% off discountable delivery + supply charges ($20 minimum charge). Covers competitive supplier and town aggregation supply on RI Energy's consolidated bill. Call RI Energy at 1-855-743-1101.",
         "url": "https://www.rienergy.com/site/ways-to-save/rates-and-shopping/service-rates/residential-service-rates",
         "source": "https://ripuc.ri.gov/Docket-25-45-GE",
         "checked": null
@@ -609,7 +613,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Arrearage Management Program (AMP — up to $1,500/year forgiveness)",
-        "text": "For LIHEAP-eligible Rate A-60 customers owing $300+ that is >60 days past due and facing or under shutoff: each on-time monthly payment forgives 1/12th of eligible past-due balances, up to $1,500 per 12 months (extendable if arrears exceed $1,500). Apply through RI Energy or your local CAP agency.",
+        "text": "For LIHEAP-eligible Rate A-60 customers owing $300+ that is >60 days past due and facing or under shutoff: each on-time monthly payment forgives 1/12th of eligible past-due balances, up to $1,500 per 12 months (extendable if past-due debt exceed $1,500). Apply through RI Energy or your local CAP agency.",
         "url": "https://www.rienergy.com/site/ways-to-save/rates-and-shopping/service-rates/residential-service-rates",
         "source": "https://ripuc.ri.gov/Docket-25-45-GE",
         "checked": null
@@ -619,7 +623,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Community Remote Net Metering (Community Solar)",
-        "text": "Rhode Island community solar projects allocate ≥50% of LMI project credits to low- and moderate-income households, typically passing through 10%–15% bill-credit savings on your RI Energy bill (compatible with competitive supply and town aggregation).",
+        "text": "Rhode Island community solar projects allocate ≥50% of lower-income project credits to low- and moderate-income households, typically passing through 10%–15% bill-credit savings on your RI Energy bill (compatible with competitive supply and town aggregation).",
         "url": "https://energy.ri.gov/",
         "source": "https://energy.ri.gov/",
         "checked": null
@@ -642,7 +646,8 @@
         "text": "Every RI Energy residential account receives an automatic -$14.51/month Hold Harmless credit (Oct 2026–Sep 2027, $174.12 total) plus an automatic -$20.45/month RGGI Winter Credit in Jan–Mar 2027 ($61.35 total). Protected Status households—seniors (all adults 62+), disabled residents, certified serious illness/medical equipment, hardship homes with a child under 2, and LIHEAP recipients—cannot be disconnected November 1 through May 1 (R.I. Gen. Laws §39-1-63).",
         "url": "https://ripuc.ri.gov/Docket-26-28-EL",
         "source": "https://ripuc.ri.gov/Docket-25-45-GE",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "MI": [
@@ -652,7 +657,7 @@
         "confirmed": true,
         "name": "Michigan Energy Assistance Program (MEAP) & State Emergency Relief (SER)",
         "short": "Michigan Energy Assistance (MEAP) and State Emergency Relief",
-        "text": "MEAP (expanded to 60% of state median income) funds direct bill grants and 24-month affordable payment plans with arrears forgiveness (DTE LSP, Consumers CARE). MDHHS State Emergency Relief (SER, ≤150% FPL: $1,995/mo for 1 person, $4,125/mo for 4) provides one heat and one non-heat electric crisis grant per year. Apply on MI Bridges and call 2-1-1.",
+        "text": "MEAP (expanded to 60% of state median income) funds direct bill grants and 24-month affordable payment plans with past-due debt forgiveness (DTE LSP, Consumers CARE). MDHHS State Emergency Relief (SER, up to 150% of the federal poverty level: $1,995/mo for 1 person, $4,125/mo for 4) provides one heat and one non-heat electric crisis grant per year. Apply on MI Bridges and call 2-1-1.",
         "url": "https://www.michigan.gov/mpsc/consumer/energy-assistance",
         "source": "https://newmibridges.michigan.gov/",
         "checked": null
@@ -675,7 +680,7 @@
           "dte"
         ],
         "name": "DTE Low-Income Self-Sufficiency Plan (LSP), LIA ($50/mo) & RIA ($8.50/mo)",
-        "text": "LSP sets a 24-month fixed affordable bill and forgives up to $3,000 in past-due balances. Low-income DTE customers (≤150% FPL or HHC/SER/SNAP/Medicaid) can also get the Low-Income Assistance Credit ($50/month, $600/year; capped at 32,000 accounts) or the Residential Income Assistance credit ($8.50/month, 100% service-charge waiver). Call DTE at 800-477-4747 or 2-1-1.",
+        "text": "LSP sets a 24-month fixed affordable bill and forgives up to $3,000 in past-due balances. Low-income DTE customers (up to 150% of the federal poverty level or HHC/SER/SNAP/Medicaid) can also get the Low-Income Assistance Credit ($50/month, $600/year; capped at 32,000 accounts) or the Residential Income Assistance credit ($8.50/month, 100% service-charge waiver). Call DTE at 800-477-4747 or 2-1-1.",
         "url": "https://www.dteenergy.com/",
         "source": "https://www.michigan.gov/mpsc/consumer/energy-assistance",
         "checked": null
@@ -701,7 +706,7 @@
           "consumers"
         ],
         "name": "Consumers Energy CARE, LIAC ($42/mo) & RIA ($8/mo)",
-        "text": "CARE provides a 24-month affordable fixed bill with monthly credits and gradual past-due balance forgiveness (apply via SER + 2-1-1). Consumers also offers the Low-Income Assistance Credit ($42/month, $504/year for highest-need ≤150% FPL accounts) and Residential Income Assistance ($8/month, 100% System Access Charge waiver, ≤150% FPL or HHC/SER/MEAP/Medicaid). Call 800-477-5050.",
+        "text": "CARE provides a 24-month affordable fixed bill with monthly credits and gradual past-due balance forgiveness (apply via SER + 2-1-1). Consumers also offers the Low-Income Assistance Credit ($42/month, $504/year for highest-need up to 150% of the federal poverty level accounts) and Residential Income Assistance ($8/month, 100% System Access Charge waiver, up to 150% of the federal poverty level or HHC/SER/MEAP/Medicaid). Call 800-477-5050.",
         "url": "https://www.consumersenergy.com/Assistance",
         "source": "https://www.consumersenergy.com/Assistance",
         "checked": null
@@ -714,7 +719,7 @@
           "consumers"
         ],
         "name": "Consumers Energy Senior Citizen Credit ($4/month) & Solar Gardens Sunrise",
-        "text": "$4.00/month ($48/year) credit plus exemption from 2% late fees for an account holder age 65 or older at their primary home (cannot combine with RIA). Consumers also offers Solar Gardens Sunrise (3-year blocks of no-cost solar bill credits for income-qualified customers via nonprofit partners) and free Helping Neighbors weatherization (≤250% FPL).",
+        "text": "$4.00/month ($48/year) credit plus exemption from 2% late fees for an account holder age 65 or older at their primary home (cannot combine with RIA). Consumers also offers Solar Gardens Sunrise (3-year blocks of no-cost solar bill credits for income-qualified customers via nonprofit partners) and free Helping Neighbors weatherization (up to 250% of the federal poverty level).",
         "url": "https://www.consumersenergy.com/Assistance",
         "source": "https://www.consumersenergy.com/Assistance",
         "checked": null
@@ -776,10 +781,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Winter Protection Plan (Nov 1 – Mar 31), Medical & Active Military protections",
-        "text": "From November 1 to March 31, Michigan's Winter Protection Plan stops shutoffs for seniors who tell the utility they're 65 or older (no minimum payment in winter; the bill is still owed, R 460.132). Low-income households (≤150% FPL or SNAP/SSI/Medicaid) are protected only if they pay 7% of their estimated annual bill every month and show, within 14 days of asking for protection, that they've applied for state or federal heating help; miss the payments and the utility can shut off service after notice (R 460.131). Medical certificates postpone shutoff up to 21 days (up to 63 days/person, 126 days/household/year, R 460.130); Critical Care life-support accounts get person-to-person protection (R 460.130a); deployed active military receive 90-day shutoff protection, extendable to 180 days (R 460.133).",
+        "text": "From November 1 to March 31, Michigan's Winter Protection Plan stops shutoffs for seniors who tell the utility they're 65 or older (no minimum payment in winter; the bill is still owed, R 460.132). Low-income households (up to 150% of the federal poverty level or SNAP/SSI/Medicaid) are protected only if they pay 7% of their estimated annual bill every month and show, within 14 days of asking for protection, that they've applied for state or federal heating help; miss the payments and the utility can shut off service after notice (R 460.131). Medical certificates postpone shutoff up to 21 days (up to 63 days/person, 126 days/household/year, R 460.130); Critical Care life-support accounts get person-to-person protection (R 460.130a); deployed active military receive 90-day shutoff protection, extendable to 180 days (R 460.133).",
         "url": "https://www.michigan.gov/mpsc/consumer/energy-assistance",
         "source": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-460-131",
-        "checked": "2026-12-30"
+        "checked": "2026-12-30",
+        "shutoff": true
       }
     ],
     "ME": [
@@ -789,7 +795,7 @@
         "confirmed": true,
         "name": "Low-Income Assistance Program (LIAP — 5% to 83% monthly bill discount)",
         "short": "the Low-Income Assistance Program (LIAP)",
-        "text": "Redesigned for late 2026 (bills starting December 1, 2026): monthly percentage discounts with no usage cap for HEAP-eligible (≤60% SMI) or DHHS-enrolled (SNAP, TANF, MaineCare ≤150% FPL) customers—5%–74% off at CMP, 5%–75% at Versant BHD, and 32%–83% at Versant MPD, plus 100% Maine sales tax exemption. SNAP/TANF/MaineCare households are auto-enrolled via SupportLink. Under 35-A M.R.S. §3203(4-D), a competitive supplier cannot charge a LIAP customer more than the Standard Offer rate.",
+        "text": "Redesigned for late 2026 (bills starting December 1, 2026): monthly percentage discounts with no usage cap for HEAP-eligible (up to 60% of state median income) or DHHS-enrolled (SNAP, TANF, MaineCare up to 150% of the federal poverty level) customers—5%–74% off at CMP, 5%–75% at Versant BHD, and 32%–83% at Versant MPD, plus 100% Maine sales tax exemption. SNAP/TANF/MaineCare households are auto-enrolled via SupportLink. Under 35-A M.R.S. §3203(4-D), a competitive supplier cannot charge a LIAP customer more than the Standard Offer rate.",
         "url": "https://www.maine.gov/mpuc/consumer-assistance/programs",
         "source": "https://me.accessgov.com/mpuc/Forms/Page/mpuc/mpuc-authorization",
         "checked": null
@@ -799,7 +805,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Arrearage Management Program (AMP — up to $6,000/year forgiveness)",
-        "text": "For HEAP/LIAP-eligible CMP and Versant customers owing at least $500 (with part 90+ days past due): each on-time monthly payment forgives 1/12th of enrolled arrears, up to $500/month ($6,000/year), plus a free Efficiency Maine assessment and 100% sales tax exemption. Apply via your Community Action Agency (call 2-1-1).",
+        "text": "For HEAP/LIAP-eligible CMP and Versant customers owing at least $500 (with part 90+ days past due): each on-time monthly payment forgives 1/12th of enrolled past-due debt, up to $500/month ($6,000/year), plus a free Efficiency Maine assessment and 100% sales tax exemption. Apply via your Community Action Agency (call 2-1-1).",
         "url": "https://www.maine.gov/mpuc/consumer-assistance/programs",
         "source": "https://www.maine.gov/mpuc/consumer-assistance/programs",
         "checked": null
@@ -809,7 +815,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Home Energy Assistance Program (HEAP / LIHEAP) & ECIP Crisis Aid",
-        "text": "2026–2027 season open August 3, 2026 – May 29, 2027 for households up to 60% SMI ($38,070 for 1 person, $73,213 for 4): annual heating grants plus ECIP crisis aid up to $800 (Nov 1 – Apr 30) to prevent disconnection. Apply online at MaineHousing or call 2-1-1.",
+        "text": "2026–2027 season open August 3, 2026 – May 29, 2027 for households up to 60% of state median income ($38,070 for 1 person, $73,213 for 4): annual heating grants plus ECIP crisis aid up to $800 (Nov 1 – Apr 30) to prevent disconnection. Apply online at MaineHousing or call 2-1-1.",
         "url": "https://www.mainehousing.org/programs-services/energy/energydetails/home-energy-assistance-program",
         "source": "https://ecos.mainehousing.org/",
         "checked": null
@@ -832,7 +838,8 @@
         "text": "From November 15 to April 15, utilities cannot disconnect residential electric service without prior written MPUC authorization (Ch. 815 §10). Physician-certified medical emergencies stay shutoff for 30 days (renewable up to 90 days/year). Cities and towns also offer monthly Municipal General Assistance for utility emergencies (1-800-442-6003).",
         "url": "https://www.maine.gov/mpuc/consumer-assistance/programs",
         "source": "https://www.maine.gov/mpuc/consumer-assistance/programs",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "VA": [
@@ -842,7 +849,7 @@
         "confirmed": true,
         "name": "Percentage of Income Payment Program (PIPP — expanding Jan 1, 2027)",
         "short": "Virginia's Percentage of Income Payment Program",
-        "text": "Effective January 1, 2027 (Va. Code §56-585.6 / HB 884), Dominion Energy and Appalachian Power households up to 200% FPL have electric bills capped at 3% of income (5% for electric heat), down from 6%/10% through Dec 2026. On-time PIPP payments also forgive 1/12th of past-due balances each month (100% forgiven after 12 months) plus free energy audits. Apply on CommonHelp or call 855-635-4370.",
+        "text": "Effective January 1, 2027 (Va. Code §56-585.6 / HB 884), Dominion Energy and Appalachian Power households up to 200% of the federal poverty level have electric bills capped at 3% of income (5% for electric heat), down from 6%/10% through Dec 2026. On-time PIPP payments also forgive 1/12th of past-due balances each month (100% forgiven after 12 months) plus free energy audits. Apply on CommonHelp or call 855-635-4370.",
         "url": "https://www.dss.virginia.gov/relief/pipp/",
         "source": "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-585.6/",
         "checked": null
@@ -852,7 +859,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Virginia Energy Assistance Program (LIHEAP — Fuel, Crisis & Cooling) & Weatherization",
-        "text": "For households up to 150% FPL (statewide, including co-ops and munis): Fuel Assistance (Oct–Nov), Crisis Assistance (Nov 1 – Mar 15), and Cooling Assistance (Jun 15 – Aug 17 for homes with age 60+, disabled, or child under 6)—plus a 25%-of-arrears cap on restoration security deposits (Va. Code §56-245.1:4). DHCD Weatherization offers free insulation and HVAC upgrades up to the higher of 60% SMI or 200% FPL.",
+        "text": "For households up to 150% of the federal poverty level (statewide, including co-ops and city utilities): Fuel Assistance (Oct–Nov), Crisis Assistance (Nov 1 – Mar 15), and Cooling Assistance (Jun 15 – Aug 17 for homes with age 60+, disabled, or child under 6)—plus a cap of 25% of the past-due debt on restoration security deposits (Va. Code §56-245.1:4). DHCD Weatherization offers free insulation and HVAC upgrades up to the higher of 60% of state median income or 200% of the federal poverty level.",
         "url": "https://www.dss.virginia.gov/relief/ea/",
         "source": "https://www.dhcd.virginia.gov/wx",
         "checked": null
@@ -911,11 +918,12 @@
         "id": "va-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Extreme-weather, Medical & 60-day Arrearage shutoff protections + Budget Billing",
+        "name": "Extreme-weather, Medical & 60-day past-due shutoff protections + Budget Billing",
         "text": "Utilities cannot disconnect power when forecasts are ≤32°F or ≥92°F, on Fridays/weekends/holidays, or until an account is 60 days past due (Va. Code §56-245.1:3, §56-245.1:4). A Serious Medical Condition Certification (20VAC5-330-40) delays shutoff 30 days (usable twice/year, or reconnects within 14 days without upfront payment). Protected Budget Billing caps payment increases to once per 12 months with 60 days' notice (§56-247.2).",
         "url": "https://law.lis.virginia.gov/admincode/title20/agency5/chapter330/section40/",
         "source": "https://law.lis.virginia.gov/vacode/title56/chapter10/section56-245.1:3/",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "CT": [
@@ -925,7 +933,7 @@
         "confirmed": true,
         "name": "Low-Income Discount Rate (LIDR — 5% to 50% off)",
         "short": "the Low-Income Discount Rate",
-        "text": "Five-tier monthly discount of 5%, 15%, 20%, 40%, or 50% off electric bills for Eversource and United Illuminating residential customers with a financial hardship designation (income ≤60% of state median income, or receiving CEAP, SNAP, TANF, SSI/SSDI, HUSKY/Medicaid, Medicare Savings Program, WIC, or qualifying VA benefits). Under C.G.S. §16-245o(m), hardship-coded customers may only enroll with a competitive supplier if its rate is at or below Standard Service for the entire contract. Call Eversource (800-286-2828) or UI (800-722-5584).",
+        "text": "Five-tier monthly discount of 5%, 15%, 20%, 40%, or 50% off electric bills for Eversource and United Illuminating residential customers with a financial hardship designation (income up to 60% of state median income, or receiving CEAP, SNAP, TANF, SSI/SSDI, HUSKY/Medicaid, Medicare Savings Program, WIC, or qualifying VA benefits). Under C.G.S. §16-245o(m), hardship-coded customers may only enroll with a competitive supplier if its rate is at or below Standard Service for the entire contract. Call Eversource (800-286-2828) or UI (800-722-5584).",
         "url": "https://portal.ct.gov/pura/consumer-services/payment-assistance-programs",
         "source": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
         "checked": null
@@ -944,8 +952,8 @@
         "id": "ct-mpp",
         "kind": "help",
         "confirmed": true,
-        "name": "Matching Payment Program (MPP — arrearage forgiveness)",
-        "text": "For Eversource and UI financial-hardship customers with at least $100 past due for over 60 days (C.G.S. §16-262c): utilities match dollar-for-dollar every payment you make under a 12-month affordable plan plus every dollar of CEAP or other energy aid, reducing arrears down to $0 with year-round shutoff protection. Replaced legacy New Start and BFP for new enrollments.",
+        "name": "Matching Payment Program (MPP — past-due debt forgiveness)",
+        "text": "For Eversource and UI financial-hardship customers with at least $100 past due for over 60 days (C.G.S. §16-262c): utilities match dollar-for-dollar every payment you make under a 12-month affordable plan plus every dollar of CEAP or other energy aid, reducing past-due debt down to $0 with year-round shutoff protection. Replaced legacy New Start and BFP for new enrollments.",
         "url": "https://portal.ct.gov/pura/consumer-services/payment-assistance-programs",
         "source": "https://portal.ct.gov/heatinghelp/utility-assistance-information",
         "checked": null
@@ -968,7 +976,8 @@
         "text": "Financial-hardship accounts—including households whose sole income is Social Security, VA benefits, or unemployment (C.G.S. §16-262c)—are protected from shutoff November 1 through May 1 (renew annually). Physician-certified life-threatening medical conditions carry year-round shutoff protection. Non-hardship customers can also get up to an 18-month Flexible Payment Arrangement or 12-month Budget Billing.",
         "url": "https://portal.ct.gov/pura/consumer-services/payment-assistance-programs",
         "source": "https://portal.ct.gov/pura/consumer-services/payment-assistance-programs",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NJ": [
@@ -978,7 +987,7 @@
         "confirmed": true,
         "name": "Universal Service Fund (USF) & Fresh Start Arrearage Forgiveness",
         "short": "New Jersey's Universal Service Fund (USF)",
-        "text": "Monthly bill credits of $20 to $200/month ($240–$2,400/year combined electric and gas) capping energy burden at 2% electric / 2% gas / 4% all-electric for regulated utility customers up to 60% SMI ($51,273 for 1 person, $98,602 for 4 in FY27; no SSN required). Newly enrolled USF customers owing $60+ are auto-enrolled in Fresh Start, forgiving 100% of pre-USF arrears at 1/12th per on-time monthly payment. Works with competitive suppliers; apply year-round at DCAid or call 1-800-510-3102.",
+        "text": "Monthly bill credits of $20 to $200/month ($240–$2,400/year combined electric and gas) capping energy burden at 2% electric / 2% gas / 4% all-electric for regulated utility customers up to 60% of state median income ($51,273 for 1 person, $98,602 for 4 in FY27; no SSN required). Newly enrolled USF customers owing $60+ are auto-enrolled in Fresh Start, forgiving 100% of debt from before USF at 1/12th per on-time monthly payment. Works with competitive suppliers; apply year-round at DCAid or call 1-800-510-3102.",
         "url": "https://dcaid.dca.nj.gov/en-US/",
         "source": "https://www.nj.gov/dca/dhcr/offices/usf.shtml",
         "checked": null
@@ -988,7 +997,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "LIHEAP (Heating, Medically Necessary Cooling & Emergency Aid)",
-        "text": "Seasonal heating, medically necessary cooling, and March 16 – June 30 shutoff-aversion grants for households at or below 60% SMI ($51,273 for 1 person, $98,602 for 4 in FY27; shares application with USF). Open October 1 – June 30 at DCAid or 1-800-510-3102. Works with competitive suppliers.",
+        "text": "Seasonal heating, medically necessary cooling, and March 16 – June 30 shutoff-aversion grants for households at or below 60% of state median income ($51,273 for 1 person, $98,602 for 4 in FY27; shares application with USF). Open October 1 – June 30 at DCAid or 1-800-510-3102. Works with competitive suppliers.",
         "url": "https://dcaid.dca.nj.gov/en-US/",
         "source": "https://www.nj.gov/bpu/assistance/programs/",
         "checked": null
@@ -998,7 +1007,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "New Jersey Community Solar (≥15%–25% guaranteed bill savings)",
-        "text": "Open to renters and homeowners in PSE&G, JCP&L, ACE and RECO territories: NJBPU requires every project to reserve ≥51% capacity for low- and moderate-income households (≤80% AMI, or USF/LIHEAP/SNAP/Medicaid, or self-attestation) and guarantee at least 15% bill-credit savings (many LMI projects offer 20%–25%+) on your consolidated utility bill. Stacks with USF, LIHEAP and suppliers.",
+        "text": "Open to renters and homeowners in PSE&G, JCP&L, ACE and RECO territories: NJBPU requires every project to reserve ≥51% capacity for low- and moderate-income households (up to 80% of area median income, or USF/LIHEAP/SNAP/Medicaid, or self-attestation) and guarantee at least 15% bill-credit savings (many lower-income projects offer 20%–25%+) on your consolidated utility bill. Stacks with USF, LIHEAP and suppliers.",
         "url": "https://cleanenergy.nj.gov/programs/solar/community-solar-for-subscribers",
         "source": "https://www.nj.gov/bpu/newsroom/2022/approved/20230816.html",
         "checked": null
@@ -1018,7 +1027,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Lifeline ($225/year for Seniors 65+ & Disabled) & Comfort Partners",
-        "text": "Lifeline pays $225/year toward electric/gas bills for NJ seniors (65+) and disabled residents (18+ on SSDI) with income under $54,943 single / $62,390 married (or on SSI); apply via NJSAVE or 1-800-792-9745. NJ Comfort Partners provides free weatherization and efficiency upgrades up to 250% FPL (1-866-378-4345).",
+        "text": "Lifeline pays $225/year toward electric/gas bills for NJ seniors (65+) and disabled residents (18+ on SSDI) with income under $54,943 single / $62,390 married (or on SSI); apply via NJSAVE or 1-800-792-9745. NJ Comfort Partners provides free weatherization and efficiency upgrades up to 250% of the federal poverty level (1-866-378-4345).",
         "url": "https://www.nj.gov/bpu/assistance/programs/",
         "source": "https://www.nj.gov/bpu/assistance/programs/",
         "checked": null
@@ -1041,7 +1050,8 @@
         "text": "Under N.J.A.C. 14:3-3A.5, households on USF, LIHEAP, Lifeline, PAAD, SSI, TANF, or General Assistance—or self-certifying inability to pay due to unemployment, illness, or hardship—cannot be shut off November 15 through March 15. Disconnected customers can also request reconnection once per year with proof of assistance application and up to 25% down. Call your utility or NJBPU at 1-800-624-0241.",
         "url": "https://www.nj.gov/bpu/assistance/programs/",
         "source": "https://www.nj.gov/bpu/assistance/complaints/",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "DE": [
@@ -1064,7 +1074,7 @@
           "delmarva-de"
         ],
         "name": "Delmarva Power Arrearage Forgiveness (Rider R-AMP)",
-        "text": "Effective December 2, 2026 (Order No. 11157): up to $6,000 in direct forgiveness of past-due Delmarva Power delivery and Standard Offer balances (not third-party supplier arrears) for residential customers at or below 60% of state median income, including leaseholders and medical-certificate holders. Call 1-800-375-7117.",
+        "text": "Effective December 2, 2026 (Order No. 11157): up to $6,000 in direct forgiveness of past-due Delmarva Power delivery and Standard Offer balances (not debt to another supplier) for residential customers at or below 60% of state median income, including leaseholders and medical-certificate holders. Call 1-800-375-7117.",
         "url": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de",
         "source": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de",
         "checked": null
@@ -1076,8 +1086,8 @@
         "utilities": [
           "delmarva-de"
         ],
-        "name": "Delaware Community Solar (20% LMI / 10% standard guaranteed savings)",
-        "text": "Open to all Delmarva Power homeowners and renters: projects certified on or after September 3, 2026 guarantee at least 20% net bill-credit savings for low- and moderate-income households (≤350% FPL or ≤80% SMI) and at least 10% for standard subscribers, with $0 credit checks, $0 upfront fees and $0 exit fees (26 Del. C. §1022). Explicitly compatible with competitive suppliers.",
+        "name": "Delaware Community Solar (20% lower-income / 10% standard guaranteed savings)",
+        "text": "Open to all Delmarva Power homeowners and renters: projects certified on or after September 3, 2026 guarantee at least 20% net bill-credit savings for low- and moderate-income households (up to 350% of the federal poverty level or up to 80% of state median income) and at least 10% for standard subscribers, with $0 credit checks, $0 upfront fees and $0 exit fees (26 Del. C. §1022). Explicitly compatible with competitive suppliers.",
         "url": "https://depsc.delaware.gov/consumer-information/",
         "source": "https://www.delmarva.com/smart-energy/my-green-power-connection/community-solar",
         "checked": null
@@ -1116,7 +1126,8 @@
         "text": "Under 26 Del. C. §117 (Delmarva Power and DEC), disconnections are barred when the 8 a.m. NWS temperature is ≤35°F, when the Heat Index forecast is ≥95°F, and from December 21 through January 1. A signed physician/PA/APRN medical certificate blocks shutoff for 120 days (renewable). Budget billing averages bills over 12 months.",
         "url": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de",
         "source": "https://depsc.delaware.gov/consumer-information/",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NH": [
@@ -1148,8 +1159,8 @@
         "utilities": [
           "eversource-nh"
         ],
-        "name": "Eversource New Start (arrearage forgiveness)",
-        "text": "For income-eligible Eversource NH residential customers with past-due balances: sets a manageable monthly payment plan and forgives a portion of historical arrears with each on-time monthly payment, eliminating arrears in as little as 12 months.",
+        "name": "Eversource New Start (past-due debt forgiveness)",
+        "text": "For income-eligible Eversource NH residential customers with past-due balances: sets a manageable monthly payment plan and forgives a portion of historical past-due debt with each on-time monthly payment, eliminating past-due debt in as little as 12 months.",
         "url": "https://www.eversource.com/residential/account-billing/payment-assistance/new-start",
         "source": "https://www.eversource.com/residential/account-billing/payment-assistance/new-start",
         "checked": null
@@ -1168,8 +1179,8 @@
         "id": "nh-budget",
         "kind": "rate",
         "confirmed": true,
-        "name": "Budget billing, NHSaves Weatherization & LMI Community Solar",
-        "text": "Utilities offer 12-month budget billing (smooths bills, no total discount). Income-eligible households (≤60% SMI) qualify for no-cost NHSaves weatherization (≥20% of SBC efficiency funds), and NHDOE allocates ≥15% of the Renewable Energy Fund to LMI community solar (≤300% FPG or ≤80% AMI).",
+        "name": "Budget billing, NHSaves Weatherization & lower-income Community Solar",
+        "text": "Utilities offer 12-month budget billing (smooths bills, no total discount). Income-eligible households (up to 60% of state median income) qualify for no-cost NHSaves weatherization (≥20% of SBC efficiency funds), and NHDOE allocates ≥15% of the Renewable Energy Fund to lower-income community solar (up to 300% of the federal poverty level or up to 80% of area median income).",
         "url": "https://nhsaves.com/",
         "source": "https://gc.nh.gov/rsa/html/XXXIV/362-F/362-F-10.htm",
         "checked": null
@@ -1179,10 +1190,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Winter (Nov 15 – Mar 31) & Medical Emergency shutoff protections",
-        "text": "For regulated IOUs (Eversource, Liberty, Unitil; NHEC sets co-op policies), winter rules (N.H. Admin. R. En 1204) bar shutoff notices from November 15 to March 31 unless arrears exceed $225 ($450 electric heat) and require NHDOE review for hardship. Physician/APRN/PA medical certifications (valid 90 days to 1 year, unlimited renewals) paired with a payment plan prohibit disconnection (En 1205).",
+        "text": "For regulated investor-owned utilities (Eversource, Liberty, Unitil; NHEC sets co-op policies), winter rules (N.H. Admin. R. En 1204) bar shutoff notices from November 15 to March 31 unless past-due debt exceed $225 ($450 electric heat) and require NHDOE review for hardship. Physician/APRN/PA medical certifications (valid 90 days to 1 year, unlimited renewals) paired with a payment plan prohibit disconnection (En 1205).",
         "url": "https://gc.nh.gov/rules/state_agencies/en1200.html",
         "source": "https://gc.nh.gov/rules/state_agencies/en1200.html",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NY": [
@@ -1204,7 +1216,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Home Energy Assistance Program (HEAP)",
-        "text": "2026–2027 regular heating grants up to $496 (electric/gas heat), emergency shutoff grants up to $585 (electric heat) or $185 (heat-related domestic electric), and cooling aid up to $800–$1,000 for households up to 60% SMI ($3,563/mo for 1 person, $6,852/mo for 4) or on SNAP/SSI/TA. Receiving HEAP auto-enrolls you in your utility's monthly EAP discount.",
+        "text": "2026–2027 regular heating grants up to $496 (electric/gas heat), emergency shutoff grants up to $585 (electric heat) or $185 (heat-related domestic electric), and cooling aid up to $800–$1,000 for households up to 60% of state median income ($3,563/mo for 1 person, $6,852/mo for 4) or on SNAP/SSI/TA. Receiving HEAP auto-enrolls you in your utility's monthly EAP discount.",
         "url": "https://otda.ny.gov/programs/heap/",
         "source": "https://otda.ny.gov/programs/heap/",
         "checked": null
@@ -1240,7 +1252,8 @@
         "text": "Under NY's HEFPA (PSL §§30–53), any customer in financial hardship has a right to a written Deferred Payment Agreement (down to $10/month if unable to pay), 30+ day Medical Emergency holds, continuous Life-Support protection, and extra steps before a shutoff when everyone in the home is 62 or older, 18 or younger, blind or disabled (DPS Helpline: 1-800-342-3355). Winter isn't a ban on shutoffs: from Nov 1 to Apr 15, if the service heats your home or runs its heating, the utility must try to reach you at least 72 hours before a shutoff to ask whether losing it would seriously harm anyone's health or safety. If it likely would, the utility must refer you to social services and keep the service on while they look into it; if it hears nothing within 15 business days, it may decide for itself (16 NYCRR 11.5). Tell the utility about any illness, disability or age that puts someone at risk. Active NY municipal CCA programs fell to zero by 2026 (state case 14-M-0224).",
         "url": "https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5",
         "source": "https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "CA": [
@@ -1280,7 +1293,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Disadvantaged Communities Green Tariff (extra 20% off)",
-        "text": "CARE or FERA-eligible households in top-25% CalEnviroScreen disadvantaged communities get an extra 20% total electric bill discount (stacked on top of CARE/FERA) plus 100% solar power with no rooftop panels. Available via IOUs and participating CCAs.",
+        "text": "CARE or FERA-eligible households in top-25% CalEnviroScreen disadvantaged communities get an extra 20% total electric bill discount (stacked on top of CARE/FERA) plus 100% solar power with no rooftop panels. Available via investor-owned utilities and participating CCAs.",
         "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/solar-in-disadvantaged-communities",
         "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/solar-in-disadvantaged-communities",
         "checked": null
@@ -1290,7 +1303,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Medical Baseline Allowance, CA LIHEAP & Utility Crisis Funds",
-        "text": "Medical Baseline (no income limit) adds 16.5 kWh/day (~500 kWh/mo) at the lowest baseline price plus priority outage alerts for qualifying medical equipment or heating/cooling conditions. CA LIHEAP (≤60% SMI: $3,332/mo 1 person, $6,407/mo 4) provides bill/crisis grants and weatherization; utility charity funds add up to $800 (PG&E REACH), $200–$300 (SCE EAF), or $150 (SDG&E Neighbor-to-Neighbor), plus free ESA weatherization.",
+        "text": "Medical Baseline (no income limit) adds 16.5 kWh/day (~500 kWh/mo) at the lowest baseline price plus priority outage alerts for qualifying medical equipment or heating/cooling conditions. CA LIHEAP (up to 60% of state median income: $3,332/mo 1 person, $6,407/mo 4) provides bill/crisis grants and weatherization; utility charity funds add up to $800 (PG&E REACH), $200–$300 (SCE EAF), or $150 (SDG&E Neighbor-to-Neighbor), plus free ESA weatherization.",
         "url": "https://www.csd.ca.gov/pages/liheapprogram.aspx",
         "source": "https://www.pge.com/medicalbaseline",
         "checked": null
@@ -1323,7 +1336,8 @@
         "text": "Every PG&E ($72.36), SCE ($72.00) and SDG&E ($98.72) household automatically receives two electric Climate Credits a year (Aug & Sep in 2026; no income limit, works with CCAs). CPUC D.20-06-003 also permanently bans shutoffs above 100°F or below 32°F and guarantees 12-month payment plans before disconnection.",
         "url": "https://www.cpuc.ca.gov/climatecredit",
         "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/infrastructure/disconnection",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "AL": [
@@ -1347,7 +1361,7 @@
         "confirmed": true,
         "name": "Alabama LIHEAP (Heating, Cooling & Crisis) & Weatherization (ADECA)",
         "short": "Alabama LIHEAP energy assistance",
-        "text": "For households at or below 150% FPL ($1,995/mo for 1 person, $4,125/mo for 4 in FY27): Heating grants of $280–$580 (Oct–Apr), Cooling grants of $320–$520 (May–Sep), plus Crisis Aid (+$50 add-on for seniors 60+, disabled, or children under 18; 18-hr life-threatening response). Free ADECA Weatherization is open up to 200% FPL. Apply via your county Community Action Agency.",
+        "text": "For households at or below 150% of the federal poverty level ($1,995/mo for 1 person, $4,125/mo for 4 in FY27): Heating grants of $280–$580 (Oct–Apr), Cooling grants of $320–$520 (May–Sep), plus Crisis Aid (+$50 add-on for seniors 60+, disabled, or children under 18; 18-hr life-threatening response). Free ADECA Weatherization is open up to 200% of the federal poverty level. Apply via your county Community Action Agency.",
         "url": "https://adeca.alabama.gov/liheap/",
         "source": "https://adeca.alabama.gov/wp-content/uploads/FY-2027-LIHEAP-State-Plan.pdf",
         "checked": null
@@ -1399,7 +1413,8 @@
         "text": "Under APSC General Rule 12 and Alabama Power rules, residential disconnections are paused when NWS forecasts ≤32°F or ≥98°F / a Heat Advisory, and delayed for physician-verified 24-hour electrical life-support equipment. Alabama Power also offers Alternate Due Dates for government-check recipients and Third-Party Notification.",
         "url": "https://www.alabamapower.com/residential/billing-and-payment-options/payment-assistance-programs.html",
         "source": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/APSC%20GENERAL%20RULES.pdf",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "AK": [
@@ -1418,9 +1433,9 @@
         "id": "ak-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "Alaska Heating Assistance Program (LIHEAP & State AAHP — up to 225% AK FPL)",
+        "name": "Alaska Heating Assistance Program (LIHEAP & State AAHP — up to 225% of the federal poverty level)",
         "short": "Alaska's Heating Assistance Program",
-        "text": "One application covers federal LIHEAP (≤150% AK FPL), state-funded Alaska Affordable Heating Program (AAHP, 151%–225% AK FPL: $3,739/mo for 1 person, $7,733/mo for 4 in 2026–27), 48-hour Crisis Aid, and subsidized housing deposit aid (SRHUD) for households with ≥$200/yr heating costs. Tribal LIHEAP grantees serve designated rural areas. Apply Oct 1 – Apr 30 via Alaska Connect or call 1-800-470-3058.",
+        "text": "One application covers federal LIHEAP (up to 150% of the federal poverty level), state-funded Alaska Affordable Heating Program (AAHP, 151%–225% of the federal poverty level: $3,739/mo for 1 person, $7,733/mo for 4 in 2026–27), 48-hour Crisis Aid, and subsidized housing deposit aid (SRHUD) for households with ≥$200/yr heating costs. Tribal LIHEAP grantees serve designated rural areas. Apply Oct 1 – Apr 30 via Alaska Connect or call 1-800-470-3058.",
         "url": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/heating-assistance/",
         "source": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/heating-assistance/",
         "checked": null
@@ -1459,7 +1474,8 @@
         "text": "Under 3 AAC 52.450, RCA-regulated utilities must give 30 days' written notice (vs. 15 days standard) for elderly, disabled, seriously ill, or life-support households, and cannot disconnect on Fridays/weekends/holidays—note Alaska has no blanket statewide winter shutoff ban. Chugach, MEA, GVEA, HEA and AEL&P offer budget/levelized billing, and co-op members receive periodic patronage Capital Credit retirements.",
         "url": "https://rca.alaska.gov/",
         "source": "https://www.chugachelectric.com/services/med-electric-alert-program",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "AZ": [
@@ -1472,7 +1488,7 @@
         ],
         "name": "APS Energy Support (25%–60% off), Medical Equipment (35%–60% off) & Crisis Aid",
         "short": "APS Energy Support",
-        "text": "Rider E-3 cuts monthly bills 60% (up to $165/bill) at 0%–75.99% FPL and 25% (up to $95/bill) at 76%–200% FPL (or SNAP/TANF/LIHEAP/AHCCCS). Rider E-4 raises Tier 2 to 35% off (up to $95/bill) for qualifying life-sustaining medical equipment. APS Crisis Bill Assistance adds up to $1,000/year for ≤200% FPL hardships.",
+        "text": "Rider E-3 cuts monthly bills 60% (up to $165/bill) at 0%–75.99% of the federal poverty level and 25% (up to $95/bill) at 76%–200% of the federal poverty level (or SNAP/TANF/LIHEAP/AHCCCS). Rider E-4 raises Tier 2 to 35% off (up to $95/bill) for qualifying life-sustaining medical equipment. APS Crisis Bill Assistance adds up to $1,000/year for up to 200% of the federal poverty level hardships.",
         "url": "https://www.aps.com/en/Residential/Account/Assistance-Programs/Energy-Support-Program",
         "source": "https://www.aps.com/-/media/APS/APSCOM-PDFs/Utility/Regulatory-and-Legal/Regulatory-Plan-Details-Tariffs/Residential/Limited-Income-Plans/e3_ResidentialEnergySupportProgram.pdf",
         "checked": null
@@ -1499,7 +1515,7 @@
         ],
         "name": "SRP Income-Qualified Discount ($10–$35/month), Medical Rider & Project SHARE",
         "short": "SRP's Income-Qualified Discount",
-        "text": "Effective November 2025, SRP's Income-Qualified Discount gives $35/month off at 0%–150% FPL and $10/month off at 151%–200% FPL. SRP also offers a Medical Life Support Equipment Discount Rider (FDA Class III devices; cannot combine with Income-Qualified) and matches Project SHARE crisis donations up to $5M/year.",
+        "text": "Effective November 2025, SRP's Income-Qualified Discount gives $35/month off at 0%–150% of the federal poverty level and $10/month off at 151%–200% of the federal poverty level. SRP also offers a Medical Life Support Equipment Discount Rider (FDA Class III devices; cannot combine with Income-Qualified) and matches Project SHARE crisis donations up to $5M/year.",
         "url": "https://www.srpnet.com/customer-service/residential-electric/limited-income-assistance-programs",
         "source": "https://www.srpnet.com/customer-service/residential-electric/medical-preparedness",
         "checked": null
@@ -1513,7 +1529,7 @@
         ],
         "name": "TEP Lifeline Discount (20%–50% off) & HEERO Crisis Aid",
         "short": "TEP's Lifeline discount",
-        "text": "Restructured December 1, 2026 (ACC Decision 82251): TEP Lifeline Plus gives 50% off monthly bills at ≤100% FPL and Lifeline Standard gives 20% off at ≤200% FPL. TEP also funds HEERO / The Power to Care crisis grants via local agencies.",
+        "text": "Restructured December 1, 2026 (ACC Decision 82251): TEP Lifeline Plus gives 50% off monthly bills at or below 100% of the federal poverty level and Lifeline Standard gives 20% off at or below 200% of the federal poverty level. TEP also funds HEERO / The Power to Care crisis grants via local agencies.",
         "url": "https://www.tep.com/payment-assistance/",
         "source": "https://www.tep.com/payment-assistance/",
         "checked": null
@@ -1537,7 +1553,7 @@
           "aps"
         ],
         "name": "APS Time-of-Use (4–7 p.m.), Demand (R-3), EV Overnight & Budget Billing",
-        "text": "Choosing between APS's Fixed Energy (R-1), Time-of-Use 4–7 p.m. (R-TOU-E), TOU with Demand (R-3) and EV Overnight (R-EV) plans can cut bills sharply if you avoid weekday 4–7 p.m. cooling peaks. APS, SRP and TEP also offer 12-month Budget Billing to smooth summer A/C spikes.",
+        "text": "Choosing between APS's Fixed Energy (R-1), Time-of-Use 4–7 p.m. (R-TOU-E), Time-of-Use with Demand (R-3) and EV Overnight (R-EV) plans can cut bills sharply if you avoid weekday 4–7 p.m. cooling peaks. APS, SRP and TEP also offer 12-month Budget Billing to smooth summer A/C spikes.",
         "url": "https://www.aps.com/en/Residential/Service-Plans/Compare-Service-Plans",
         "source": "https://www.aps.com/en/Residential/Billing-and-Payment/Billing-Options/Budget-Billing",
         "checked": null
@@ -1547,10 +1563,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Summer Heat & Extreme-Weather Shutoff Moratoriums",
-        "text": "ACC rules (A.A.C. R14-2-211) ban IOU disconnections June 1 – October 15 or when NWS forecasts >95°F / <32°F (APS enforces both, with no late fees during the summer hold). SRP bans all residential disconnections in July–August and during any NWS Extreme Heat Warning (including M-Power prepay).",
+        "text": "ACC rules (A.A.C. R14-2-211) ban investor-owned utility disconnections June 1 – October 15 or when NWS forecasts >95°F / <32°F (APS enforces both, with no late fees during the summer hold). SRP bans all residential disconnections in July–August and during any NWS Extreme Heat Warning (including M-Power prepay).",
         "url": "https://www.aps.com/en/Residential/Save-Money-and-Energy/Disconnections",
         "source": "https://www.srpnet.com/price-plans/residential-electric/m-power/heat-warnings",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "AR": [
@@ -1560,7 +1577,7 @@
         "confirmed": true,
         "name": "Arkansas LIHEAP (Heating, Cooling & Crisis) & Weatherization",
         "short": "Arkansas LIHEAP energy assistance",
-        "text": "For households at or below 60% of state median income (150% FPL for 8+): Regular Heating ($60–$570), Regular Cooling ($60–$344), Winter Crisis (up to $600), and Summer Crisis (up to $600) paid directly to your utility. Free Weatherization is open up to 200% FPL. Apply via your county CAA or call 1-888-233-0326 / 2-1-1.",
+        "text": "For households at or below 60% of state median income (150% of the federal poverty level for 8+): Regular Heating ($60–$570), Regular Cooling ($60–$344), Winter Crisis (up to $600), and Summer Crisis (up to $600) paid directly to your utility. Free Weatherization is open up to 200% of the federal poverty level. Apply via your county CAA or call 1-888-233-0326 / 2-1-1.",
         "url": "https://www.adeq.state.ar.us/energy/assistance/caad.aspx",
         "source": "https://liheapch.acf.hhs.gov/profiles/Arkansas.htm",
         "checked": null
@@ -1583,7 +1600,7 @@
           "entergy-ar"
         ],
         "name": "Entergy Arkansas Power to Care, Weatherization & Low/Level Use Provision",
-        "text": "The Power to Care offers emergency utility grants for Entergy AR customers age 60+ or with disabilities (≤150% FPL) via local partner agencies, alongside free Low-Income Solutions weatherization. Households using ≤6,000 kWh/year with steady seasonal usage also get an automatic 0.40¢–0.61¢/kWh base energy reduction on Rate RS.",
+        "text": "The Power to Care offers emergency utility grants for Entergy AR customers age 60+ or with disabilities (up to 150% of the federal poverty level) via local partner agencies, alongside free Low-Income Solutions weatherization. Households using ≤6,000 kWh/year with steady seasonal usage also get an automatic 0.40¢–0.61¢/kWh base energy reduction on Rate RS.",
         "url": "https://www.entergyarkansas.com/energyefficiency/residential/weatherization",
         "source": "https://www.entergy.com/communities/low-income",
         "checked": null
@@ -1622,7 +1639,8 @@
         "text": "APSC General Service Rules ban residential shutoffs when NWS forecasts ≤32°F (all residential) or ≥95°F (registered elderly 65+ and disabled accounts, who also get third-party notice and 72-hr contact). Physician-certified medical emergencies delay shutoff 30 days (renewable once to 60 days).",
         "url": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=23&chapterID=40&subChapterID=52&partID=913&subPartID=4138&sectionID=25687",
         "source": "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=23&chapterID=40&subChapterID=52&partID=913&subPartID=4138&sectionID=25687",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "CO": [
@@ -1630,9 +1648,9 @@
         "id": "co-leap-eap",
         "kind": "help",
         "confirmed": true,
-        "name": "CO LEAP & Xcel/Black Hills Affordability Programs (PIPP & 100% Arrears Forgiveness)",
+        "name": "CO LEAP & Xcel/Black Hills Affordability Programs (PIPP & 100% Past-Due Debt Forgiveness)",
         "short": "Colorado LEAP and utility affordability programs",
-        "text": "Colorado LEAP (≤60% SMI, Nov 1 – Apr 30; call 1-866-432-8435) pays winter heating grants and unlocks utility PIPP caps: Xcel Schedule EAP (≤200% FPL, ≤80% AMI, or LEAP, incl. self-attestation) caps electric bills at 1%–2.5% of income (or 20%–25% Step Bill Discount) with 100% upfront arrearage forgiveness for new enrollees. Black Hills BHEAP (≤200% FPL + LEAP) caps bills by income and forgives 1/24th of arrears monthly.",
+        "text": "Colorado LEAP (up to 60% of state median income, Nov 1 – Apr 30; call 1-866-432-8435) pays winter heating grants and unlocks utility PIPP caps: Xcel Schedule EAP (up to 200% of the federal poverty level, up to 80% of area median income, or LEAP, incl. self-attestation) caps electric bills at 1%–2.5% of income (or 20%–25% Step Bill Discount) with 100% upfront past-due debt forgiveness for new enrollees. Black Hills BHEAP (up to 200% of the federal poverty level + LEAP) caps bills by income and forgives 1/24th of past-due debt monthly.",
         "url": "https://cdhs.colorado.gov/leap",
         "source": "https://energyoutreach.org/",
         "checked": null
@@ -1642,7 +1660,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Colorado Inclusive Community Solar (≥25%–50% guaranteed savings, SB 24-207)",
-        "text": "Income-qualified Xcel and Black Hills households (≤80% AMI / ≤200% FPL / LEAP; renters eligible; $0 credit check, deposit, or exit fee) receive guaranteed ≥25% bill-credit savings on new 2026 gardens—rising to ≥30% or ≥50% with federal low-income adders. Energy Outreach Colorado also offers free low-income solar subscriptions that stack with LEAP and EAP.",
+        "text": "Income-qualified Xcel and Black Hills households (up to 80% of area median income / up to 200% of the federal poverty level / LEAP; renters eligible; $0 credit check, deposit, or exit fee) receive guaranteed ≥25% bill-credit savings on new 2026 gardens—rising to ≥30% or ≥50% with federal low-income adders. Energy Outreach Colorado also offers free low-income solar subscriptions that stack with LEAP and EAP.",
         "url": "https://energyoutreach.org/community-solar/",
         "source": "https://leg.colorado.gov/bills/sb24-207",
         "checked": null
@@ -1652,7 +1670,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Energy Outreach Colorado (Bill Help & Free CARE Weatherization) + State WAP",
-        "text": "EOC offers bill-payment grants and 100% free CARE home energy upgrades (insulation, furnaces/heat pumps) for renters and owners up to 80% AMI (1-866-432-8435). Colorado Energy Office WAP provides free weatherization up to 60% SMI (200% FPL for 8+).",
+        "text": "EOC offers bill-payment grants and 100% free CARE home energy upgrades (insulation, furnaces/heat pumps) for renters and owners up to 80% of area median income (1-866-432-8435). Colorado Energy Office WAP provides free weatherization up to 60% of state median income (200% of the federal poverty level for 8+).",
         "url": "https://energyoutreach.org/get-bill-payment-assistance/",
         "source": "https://energyoffice.colorado.gov/weatherization-assistance-program",
         "checked": null
@@ -1661,8 +1679,8 @@
         "id": "co-medical-ptc",
         "kind": "help",
         "confirmed": true,
-        "name": "Medical Exemption Rate (≤400% FPL) & Senior PTC Heat Rebate (up to $1,178/yr)",
-        "text": "Households up to 400% FPL with physician-certified heat-sensitive conditions or essential medical equipment get flat reduced rates on Xcel Schedule MEP ($0.07749/kWh base) and Black Hills CO864 ($0.13509/kWh base). Seniors (65+) and surviving spouses (58+) with income <$19,094 single / <$25,788 joint qualify for Colorado's PTC Rebate up to $1,178/year.",
+        "name": "Medical Exemption Rate (up to 400% of the federal poverty level) & Senior PTC Heat Rebate (up to $1,178/yr)",
+        "text": "Households up to 400% of the federal poverty level with physician-certified heat-sensitive conditions or essential medical equipment get flat reduced rates on Xcel Schedule MEP ($0.07749/kWh base) and Black Hills CO864 ($0.13509/kWh base). Seniors (65+) and surviving spouses (58+) with income <$19,094 single / <$25,788 joint qualify for Colorado's PTC Rebate up to $1,178/year.",
         "url": "https://tax.colorado.gov/PTC-rebate",
         "source": "https://www.blackhillsenergy.com/billing-and-payments/energy-assistance-programs/colorado-medical-exemption-program",
         "checked": null
@@ -1688,7 +1706,8 @@
         "text": "Under 4 CCR 723-3 Rule 3407, COPUC-regulated utilities must postpone disconnection for 90 days (once per 12 months, no income cap) with licensed medical certification and cannot disconnect on any day NWS forecasts ≤32°F within 24 hours. Colorado Springs Utilities customers facing hardship can also apply for Project COPE (719-448-4800).",
         "url": "https://www.csu.org/customer-assistance/",
         "source": "https://www.blackhillsenergy.com/billing-and-payments/energy-assistance-programs/colorado-medical-exemption-program",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "FL": [
@@ -1698,7 +1717,7 @@
         "confirmed": true,
         "name": "Florida LIHEAP & EHEAP (Emergency Energy Aid for Seniors 60+)",
         "short": "Florida LIHEAP and senior EHEAP assistance",
-        "text": "Florida LIHEAP pays regular heating/cooling and crisis electric bills for households up to 60% of state median income or 150% FPL (auto-eligible with SNAP/TANF/SSI; apply via local county agencies or 2-1-1). Households with a member age 60+ facing an energy emergency also qualify for EHEAP (call Florida's Elder Helpline: 1-800-963-5337).",
+        "text": "Florida LIHEAP pays regular heating/cooling and crisis electric bills for households up to 60% of state median income or 150% of the federal poverty level (auto-eligible with SNAP/TANF/SSI; apply via local county agencies or 2-1-1). Households with a member age 60+ facing an energy emergency also qualify for EHEAP (call Florida's Elder Helpline: 1-800-963-5337).",
         "url": "https://www.floridajobs.org/",
         "source": "https://stage.elderaffairs.org/programs-and-services/emergency-home-energy-assistance-for-the-elderly-program/",
         "checked": null
@@ -1711,7 +1730,7 @@
           "fpl"
         ],
         "name": "FPL SolarTogether SunAssist ($0.70/kW-mo guaranteed net savings) & Care To Share",
-        "text": "FPL renters and homeowners at ≤200% FPL (or on LIHEAP/EHEAP/WAP) can join SunAssist for guaranteed day-one net monthly savings ($6.27/kW credit vs. $5.57/kW fee = $0.70/kW-mo net, $0 upfront). FPL Care To Share also offers emergency crisis bill grants through local agencies.",
+        "text": "FPL renters and homeowners at or below 200% of the federal poverty level (or on LIHEAP/EHEAP/WAP) can join SunAssist for guaranteed day-one net monthly savings ($6.27/kW credit vs. $5.57/kW fee = $0.70/kW-mo net, $0 upfront). FPL Care To Share also offers emergency crisis bill grants through local agencies.",
         "url": "https://www.fpl.com/energy-my-way/solar/solartogether-res/sun-assist/faq.html",
         "source": "https://www.fpl.com/assistance/care-to-share.html",
         "checked": null
@@ -1723,7 +1742,7 @@
         "utilities": [
           "duke-fl"
         ],
-        "name": "Duke Energy Florida Clean Energy Connection (LMI) & Share the Light",
+        "name": "Duke Energy Florida Clean Energy Connection (lower-income) & Share the Light",
         "text": "Income-qualified Duke Energy FL customers (SSI, Medicaid, TANF, SNAP-EBT, LIHEAP, or Neighborhood Energy Saver) get guaranteed month-one net solar bill savings ($9.03/kW credit vs. $8.35/kW fee = $0.68/kW-mo net; $0 upfront, cancel anytime after month 1). Share the Light provides emergency crisis grants via local agencies.",
         "url": "https://www.duke-energy.com/Home/Products/Clean-Energy-Connection",
         "source": "https://www.duke-energy.com/Home/Billing/Rates/Minimum-Bill-Florida",
@@ -1747,7 +1766,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Budget billing & optional Time-of-Use / load-management credits",
-        "text": "FPL, Duke and TECO offer 12-month budget billing (smooths summer A/C spikes, $0 annual discount), optional TOU plans, and demand-response bill credits (such as FPL On Call and TECO Energy Planner).",
+        "text": "FPL, Duke and TECO offer 12-month budget billing (smooths summer A/C spikes, $0 annual discount), optional time-of-use plans, and demand-response bill credits (such as FPL On Call and TECO Energy Planner).",
         "url": "https://www.fpl.com/account/bill/budget-billing.html",
         "source": "https://www.duke-energy.com/home/billing/options/budget-billing",
         "checked": null
@@ -1760,7 +1779,8 @@
         "text": "Customers certified annually by a FL physician as dependent on electric life-support equipment receive no extra security deposit, ≥24-hour phone/in-person notice before shutoff, scheduled-outage alerts, and agency funding referrals (note: not a bill discount and does not guarantee uninterrupted power during storms).",
         "url": "https://www.flsenate.gov/Laws/Statutes/2025/0366.15",
         "source": "https://www.fpl.com/support/medically-essential-service.html",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "GA": [
@@ -1773,7 +1793,7 @@
         ],
         "name": "Georgia Power Income-Qualified Discount ($33.50/month, Schedule IQD-1)",
         "short": "Georgia Power's $33.50/month discount",
-        "text": "Up to $33.50/month ($402/year pre-tax, ~$36.50–$37.60/mo after MFF and tax) plus waived reconnection fees for Georgia Power customers age 65+ at ≤200% FPL, OR receiving SSI, SSDI, or HUD Section 8 housing vouchers (works with all Georgia Power rate plans, but cannot combine with Community Solar IQCS).",
+        "text": "Up to $33.50/month ($402/year pre-tax, ~$36.50–$37.60/mo after MFF and tax) plus waived reconnection fees for Georgia Power customers age 65+ at or below 200% of the federal poverty level, OR receiving SSI, SSDI, or HUD Section 8 housing vouchers (works with all Georgia Power rate plans, but cannot combine with Community Solar IQCS).",
         "url": "https://www.georgiapower.com/residential/assistance/income-qualified-discount.html",
         "source": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/iqd.pdf",
         "checked": null
@@ -1784,7 +1804,7 @@
         "confirmed": true,
         "name": "Georgia LIHEAP (Heating $400–$810 & Cooling $400–$500) + Crisis Aid",
         "short": "Georgia LIHEAP energy assistance",
-        "text": "For households at or below 60% of Georgia state median income (all utilities, EMCs and munis): one-time grants of $400–$810 for Heating AND $400–$500 for Cooling (seniors 65+ and homebound residents get a 1-month priority window in Dec/Apr), plus 18-hour life-threatening crisis aid. Apply via county CAA or 1-877-423-4746.",
+        "text": "For households at or below 60% of Georgia state median income (all utilities, EMCs and city utilities): one-time grants of $400–$810 for Heating AND $400–$500 for Cooling (seniors 65+ and homebound residents get a 1-month priority window in Dec/Apr), plus 18-hour life-threatening crisis aid. Apply via county CAA or 1-877-423-4746.",
         "url": "https://dfcs.georgia.gov/services/low-income-home-energy-assistance-program-liheap",
         "source": "https://dfcs.georgia.gov/services/low-income-home-energy-assistance-program-liheap",
         "checked": null
@@ -1797,7 +1817,7 @@
           "georgia-power"
         ],
         "name": "Georgia Power EASE Free Weatherization (up to $10,000), Project SHARE & IQCS",
-        "text": "EASE provides up to $10,000 in free attic insulation, duct sealing, and HVAC upgrades for Georgia Power households up to 300% FPL (includes EASE for Seniors 60+ and EASE Prefab for mobile homes). Project SHARE (Salvation Army, 150% utility match) and St. Vincent de Paul offer emergency bill grants; Income-Qualified Community Solar (≤200% FPL on Rate R) offers subsidized solar blocks (note: IQD-1 saves more if eligible).",
+        "text": "EASE provides up to $10,000 in free attic insulation, duct sealing, and HVAC upgrades for Georgia Power households up to 300% of the federal poverty level (includes EASE for Seniors 60+ and EASE Prefab for mobile homes). Project SHARE (Salvation Army, 150% utility match) and St. Vincent de Paul offer emergency bill grants; Income-Qualified Community Solar (up to 200% of the federal poverty level on Rate R) offers subsidized solar blocks (note: IQD-1 saves more if eligible).",
         "url": "https://www.georgiapower.com/residential/assistance/ease.html",
         "source": "https://www.georgiapower.com/residential/assistance.html",
         "checked": null
@@ -1823,7 +1843,8 @@
         "text": "Georgia Power can't cut off a home for an unpaid bill while a National Weather Service heat advisory or excessive heat warning is in effect or forecast for the county. From November 15 to March 15 it also can't on a day forecast to go below 32°F, if you agree in writing to pay what you owe in installments and to pay new bills on time, and you keep to it. If a serious illness at home would get worse without power, tell the company, and send a doctor's statement within 10 days: the shutoff waits up to a month, renewable once. It must send written notice at least 5 days before. Problems: Georgia Public Service Commission, 800-282-5813.",
         "url": "https://rules.sos.ga.gov/gac/515-3-2",
         "source": "https://rules.sos.ga.gov/gac/515-3-2",
-        "checked": "2026-12-30"
+        "checked": "2026-12-30",
+        "shutoff": true
       }
     ],
     "HI": [
@@ -1833,7 +1854,7 @@
         "confirmed": true,
         "name": "Hawaiʻi LIHEAP (H-HEAP: $375–$1,400 Credit / $700 Crisis) + HECO Tier Waiver",
         "short": "Hawaii LIHEAP (H-HEAP) assistance",
-        "text": "For households at or below 60% of Hawaii state median income (150% HI FPL for 11+, or SNAP/TANF/SSI): one-time Energy Credit of $375–$1,400 (apply June 1–30 ONLY) OR year-round Crisis Aid up to $700 (one payment per year). Receiving H-HEAP also auto-enrolls Hawaiian Electric accounts in a 12-month Schedule R Tier Waiver (all kWh billed at Tier 1) and free Hawaii Energy Smart 4 Homes upgrades (>$340 value). Apply via island CAA (HCAP, MEO, HCEOC, KEO).",
+        "text": "For households at or below 60% of Hawaii state median income (150% of the federal poverty level for 11+, or SNAP/TANF/SSI): one-time Energy Credit of $375–$1,400 (apply June 1–30 ONLY) OR year-round Crisis Aid up to $700 (one payment per year). Receiving H-HEAP also auto-enrolls Hawaiian Electric accounts in a 12-month Schedule R Tier Waiver (all kWh billed at Tier 1) and free Hawaii Energy Smart 4 Homes upgrades (>$340 value). Apply via island CAA (HCAP, MEO, HCEOC, KEO).",
         "url": "https://humanservices.hawaii.gov/bessd/liheap/",
         "source": "https://liheapch.acf.hhs.gov/profiles/Hawaii.htm",
         "checked": null
@@ -1842,8 +1863,8 @@
         "id": "hi-shared-solar",
         "kind": "help",
         "confirmed": true,
-        "name": "Shared Solar (CBRE LMI) & GEM$ On-Bill Solar ($5,000–$10,000 State Subsidy)",
-        "text": "Hawaiian Electric households at ≤80% AMI (or SNAP/Med-QUEST/LIHEAP/Section 8) can subscribe to CBRE Shared Solar starting at 0.5 kW. Under GEM$ (<140% HHFDC AMI, renters and owners, no credit score check), on-bill solar/storage loans must deliver ≥5%–15% immediate net bill savings—plus effective Oct 2026, owner-occupied solar+storage gets a $10,000 state subsidy (<80% AMI) or $5,000 subsidy (80%–140% AMI).",
+        "name": "Shared Solar (CBRE lower-income) & GEM$ On-Bill Solar ($5,000–$10,000 State Subsidy)",
+        "text": "Hawaiian Electric households at or below 80% of area median income (or SNAP/Med-QUEST/LIHEAP/Section 8) can subscribe to CBRE Shared Solar starting at 0.5 kW. Under GEM$ (under 140% of area median income, renters and owners, no credit score check), on-bill solar/storage loans must deliver ≥5%–15% immediate net bill savings—plus effective Oct 2026, owner-occupied solar+storage gets a $10,000 state subsidy (under 80% of area median income) or $5,000 subsidy (80%–140% of area median income).",
         "url": "https://gems.hawaii.gov/green-energy-money-saver-programs/",
         "source": "https://www.hawaiianelectric.com/products-and-services/customer-renewable-programs/shared-solar",
         "checked": null
@@ -1856,7 +1877,7 @@
           "heco"
         ],
         "name": "Hawaiian Electric Special Medical Needs ($0.04/kWh off first 500 kWh) & Maui Moratorium",
-        "text": "Physician-certified life-support or medical heating/cooling accounts on Schedule R (no income limit; 2,000-account cap, currently waitlisting) save $0.04/kWh on the first 500 kWh/month (~$22.85–$24.18/mo effective; stacks with H-HEAP, not TOU). Hawaiian Electric has also suspended Maui disconnections, late fees and interest through February 13, 2027.",
+        "text": "Physician-certified life-support or medical heating/cooling accounts on Schedule R (no income limit; 2,000-account cap, currently waitlisting) save $0.04/kWh on the first 500 kWh/month (~$22.85–$24.18/mo effective; stacks with H-HEAP, not time-of-use). Hawaiian Electric has also suspended Maui disconnections, late fees and interest through February 13, 2027.",
         "url": "https://www.hawaiianelectric.com/billing-and-payment/payment-assistance/special-medical-needs",
         "source": "https://www.hawaiianelectric.com/billing-and-payment/payment-assistance/payment-arrangement-options",
         "checked": null
@@ -1869,7 +1890,7 @@
           "kiuc"
         ],
         "name": "KIUC Catholic Charities Aid ($300), Medical Backup Rebate ($200) & Senior Appliances",
-        "text": "Kauaʻi KIUC households up to 300% FPL can get up to $300/year via Catholic Charities (808-241-4673) or KEO aid (808-245-4077 x242). Enrolled Elderly & Life Support members get a $200 battery/generator backup rebate (eff. Jan 2026), and qualifying seniors 60+ can replace old refrigerators/water heaters (808-241-4470).",
+        "text": "Kauaʻi KIUC households up to 300% of the federal poverty level can get up to $300/year via Catholic Charities (808-241-4673) or KEO aid (808-245-4077 x242). Enrolled Elderly & Life Support members get a $200 battery/generator backup rebate (eff. Jan 2026), and qualifying seniors 60+ can replace old refrigerators/water heaters (808-241-4470).",
         "url": "https://kiuc.coop/payment-assistance",
         "source": "https://kiuc.coop/medical-device-power-backup",
         "checked": null
@@ -1915,7 +1936,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Optional Time-of-Day rates, A/C Cool Credit & Budget Billing",
-        "text": "Idaho Power (Schedule 5 TOU + A/C Cool Credit summer bill credits) and Rocky Mountain Power (Schedule 36 Time-of-Day) reward shifting usage away from afternoon peaks. All three IOUs offer 12-month Budget/Equal Pay billing.",
+        "text": "Idaho Power (Schedule 5 time-of-use + A/C Cool Credit summer bill credits) and Rocky Mountain Power (Schedule 36 Time-of-Day) reward shifting usage away from afternoon peaks. All three investor-owned utilities offer 12-month Budget/Equal Pay billing.",
         "url": "https://www.idahopower.com/accounts-service/understand-your-bill/pricing/",
         "source": "https://www.rockymountainpower.net/savings-energy-choices/time-of-use.html",
         "checked": null
@@ -1928,7 +1949,8 @@
         "text": "All residential customers automatically receive the federal BPA Residential Exchange credit (RMP Sch. 34: -1.2545¢/kWh, ~$11.84/mo at 944 kWh; Avista Sch. 59: -0.252¢/kWh; Idaho Power Sch. 98: -0.0305¢/kWh). Under IDAPA 31.21.01, declaring inability to pay protects households with children ≤18, seniors ≥62, or infirm residents from shutoff Dec–Mar (or Nov–Mar on the 1/2-level-pay Winter Payment Plan), and medical certificates postpone shutoff 30 days (renewable once).",
         "url": "https://adminrules.idaho.gov/rules/current/31/312101.pdf",
         "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/idaho/ID_Price_Summary.pdf",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "IN": [
@@ -1938,7 +1960,7 @@
         "confirmed": true,
         "name": "Indiana Energy Assistance Program (EAP / LIHEAP) & Weatherization",
         "short": "Indiana's Energy Assistance Program (LIHEAP)",
-        "text": "Open October 1, 2026 – April 30, 2027 for households at or below 60% of state median income ($34,635 for 1 person, $66,607 for 4 in PY2027; no asset test): one-time heating and crisis grants paid to your utility, unlocking winter shutoff protection and auto-enrollment in Levelized Billing. Free IHCDA Weatherization is open up to 200% FPL (or with EAP approval).",
+        "text": "Open October 1, 2026 – April 30, 2027 for households at or below 60% of state median income ($34,635 for 1 person, $66,607 for 4 in PY2027; no asset test): one-time heating and crisis grants paid to your utility, unlocking winter shutoff protection and auto-enrollment in Levelized Billing. Free IHCDA Weatherization is open up to 200% of the federal poverty level (or with EAP approval).",
         "url": "https://www.in.gov/ihcda/homeowners-and-renters/low-income-home-energy-assistance-program-liheap",
         "source": "https://www.in.gov/ihcda/homeowners-and-renters/weatherizationenergy-conservation",
         "checked": null
@@ -1968,10 +1990,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Winter (Dec 1 – Mar 15), Extreme-Heat & Medical Shutoff Protections",
-        "text": "Under IC 8-1-2-121, EAP-eligible households who submit proof of application cannot be disconnected December 1 – March 15 (all electric utilities), nor during extreme heat events at IOUs and REMCs (HEA 1002). A physician/public-health statement delays shutoff 10 days, extendable once for another 10 days (170 IAC 4-1-16).",
+        "text": "Under IC 8-1-2-121, EAP-eligible households who submit proof of application cannot be disconnected December 1 – March 15 (all electric utilities), nor during extreme heat events at investor-owned utilities and REMCs (HEA 1002). A physician/public-health statement delays shutoff 10 days, extendable once for another 10 days (170 IAC 4-1-16).",
         "url": "https://www.in.gov/oucc/electric/",
         "source": "https://www.aesindiana.com/medical-support",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "IA": [
@@ -1979,9 +2002,9 @@
         "id": "ia-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "Iowa LIHEAP (≤200% FPL), Crisis Aid & Weatherization",
+        "name": "Iowa LIHEAP (up to 200% of the federal poverty level), Crisis Aid & Weatherization",
         "short": "Iowa LIHEAP energy assistance",
-        "text": "For homeowners and renters at or below 200% FPL ($31,920 for 1 person, $66,000 for 4 in FY27; priority Oct 1 for age 60+ or disabled, Nov 1 – Apr 30 general): annual heating grants, ECIP crisis/furnace aid, and free Weatherization—plus automatic protection under Iowa's Nov 1 – Apr 1 Winter Disconnection Moratorium across all IOUs, RECs and munis. Apply online or dial 2-1-1.",
+        "text": "For homeowners and renters at or below 200% of the federal poverty level ($31,920 for 1 person, $66,000 for 4 in FY27; priority Oct 1 for age 60+ or disabled, Nov 1 – Apr 30 general): annual heating grants, ECIP crisis/furnace aid, and free Weatherization—plus automatic protection under Iowa's Nov 1 – Apr 1 Winter Disconnection Moratorium across all investor-owned utilities, RECs and city utilities. Apply online or dial 2-1-1.",
         "url": "https://hhs.iowa.gov/programs/programs-and-services/liheap",
         "source": "https://iuc.iowa.gov/customer-assistance/how-do-i-apply-energy-assistance-liheap",
         "checked": null
@@ -2001,7 +2024,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Time-of-Use / Smart Hours, SummerSaver & Budget Billing",
-        "text": "MidAmerican Energy offers Time-of-Use rates and SummerSaver A/C cycling credits; Alliant Energy offers Smart Hours (Rate 427 with ~6¢ super off-peak overnight pricing). Both IOUs offer $0-fee 12-month Budget Billing.",
+        "text": "MidAmerican Energy offers Time-of-Use rates and SummerSaver A/C cycling credits; Alliant Energy offers Smart Hours (Rate 427 with ~6¢ super off-peak overnight pricing). Both investor-owned utilities offer $0-fee 12-month Budget Billing.",
         "url": "https://www.midamericanenergy.com/budget-billing",
         "source": "https://www.alliantenergy.com/account-and-billing/payment-options/budget-billing",
         "checked": null
@@ -2011,10 +2034,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "20°F Cold Rule, 30-Day Medical Hold, Military Deployment & 12-Month Payment Plans",
-        "text": "Iowa bars all residential shutoffs when temperatures or 24-hour forecasts are ≤20°F (199 IAC 20.4/27.4), delays shutoff 30 days for certified health hazards (or reconnects within 14 days), and bans shutoff for deployed military service members during deployment plus 90 days after at IOUs (Iowa Code §476.20). IOUs must also offer an initial ≥12-month payment plan.",
+        "text": "Iowa bars all residential shutoffs when temperatures or 24-hour forecasts are ≤20°F (199 IAC 20.4/27.4), delays shutoff 30 days for certified health hazards (or reconnects within 14 days), and bans shutoff for deployed military service members during deployment plus 90 days after at investor-owned utilities (Iowa Code §476.20). investor-owned utilities must also offer an initial ≥12-month payment plan.",
         "url": "https://www.legis.iowa.gov/docs/iac/rule/199.20.4.pdf",
         "source": "https://www.midamericanenergy.com/life-support-equipment",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "KS": [
@@ -2022,9 +2046,9 @@
         "id": "ks-lieap",
         "kind": "help",
         "confirmed": true,
-        "name": "Kansas LIEAP (≤150% FPL) & Weatherization (≤200% FPL)",
+        "name": "Kansas LIEAP (up to 150% of the federal poverty level) & Weatherization (up to 200% of the federal poverty level)",
         "short": "Kansas LIEAP heating assistance",
-        "text": "Kansas LIEAP (open November 30, 2026 – March 31, 2027) pays an annual heating grant directly to your utility for households at or below 150% FPL ($1,995/mo for 1 person, $4,125/mo for 4; apply online via KEES or call 1-888-369-4777). KHRC Weatherization offers free insulation and HVAC upgrades up to 200% FPL (or SSI/TANF/LIEAP).",
+        "text": "Kansas LIEAP (open November 30, 2026 – March 31, 2027) pays an annual heating grant directly to your utility for households at or below 150% of the federal poverty level ($1,995/mo for 1 person, $4,125/mo for 4; apply online via KEES or call 1-888-369-4777). KHRC Weatherization offers free insulation and HVAC upgrades up to 200% of the federal poverty level (or SSI/TANF/LIEAP).",
         "url": "https://www.dcf.ks.gov/services/ees/Pages/EnergyAssistance.aspx",
         "source": "https://kshousingcorp.org/weatherization-assistance/",
         "checked": null
@@ -2057,10 +2081,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Kansas Cold Weather Rule (Nov 1 – Mar 31, <35°F) & Budget Billing",
-        "text": "From November 1 through March 31, KCC-regulated utilities cannot disconnect service when NWS forecasts <35°F within 48 hours—and any customer (no income cap) can keep or restore service by paying 1/12th of arrears plus 1/12th of the current bill and spreading the rest over 11 months (KCC: 1-800-662-0027). Evergy also offers Average Payment Plan budget billing and Special Friend third-party alerts for seniors 60+ or disabled customers.",
+        "text": "From November 1 through March 31, KCC-regulated utilities cannot disconnect service when NWS forecasts <35°F within 48 hours—and any customer (no income cap) can keep or restore service by paying 1/12th of past-due debt plus 1/12th of the current bill and spreading the rest over 11 months (KCC: 1-800-662-0027). Evergy also offers Average Payment Plan budget billing and Special Friend third-party alerts for seniors 60+ or disabled customers.",
         "url": "https://curb.kansas.gov/consumer_assistance.php",
         "source": "https://curb.kansas.gov/consumer_assistance.php",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "KY": [
@@ -2070,7 +2095,7 @@
         "confirmed": true,
         "name": "Utility HEA / HEART Monthly Credits ($58–$115/mo) & Federal LIHEAP",
         "short": "Kentucky HEA/HEART monthly credits and LIHEAP",
-        "text": "Slot-based utility HEA programs (≤200% FPL, apply via local CAA / 1-800-456-3452) pay peak-month electric bill credits: LG&E $71/mo electric or $110/mo combo (7 mos, $497–$770/yr); KU $88/mo (7 mos, $616/yr); Duke Energy KY $99/mo (7 mos, $693/yr) + Crisis up to $400; Kentucky Power HEART $115/mo electric heat or $58/mo non-heat (Jan–Apr, $232–$460/yr) + THAW hardship up to $175/yr. Federal LIHEAP (≤150% FPL) adds Fall/Summer Subsidy and Winter Crisis grants plus a 12-month late-fee waiver at KU/LG&E.",
+        "text": "Slot-based utility HEA programs (up to 200% of the federal poverty level, apply via local CAA / 1-800-456-3452) pay peak-month electric bill credits: LG&E $71/mo electric or $110/mo combo (7 mos, $497–$770/yr); KU $88/mo (7 mos, $616/yr); Duke Energy KY $99/mo (7 mos, $693/yr) + Crisis up to $400; Kentucky Power HEART $115/mo electric heat or $58/mo non-heat (Jan–Apr, $232–$460/yr) + THAW hardship up to $175/yr. Federal LIHEAP (up to 150% of the federal poverty level) adds Fall/Summer Subsidy and Winter Crisis grants plus a 12-month late-fee waiver at KU/LG&E.",
         "url": "https://www.capky.org/network/",
         "source": "https://www.capky.org/wp-content/uploads/2026/11/HEA-Fact-Sheet_LGE-26_27.pdf",
         "checked": null
@@ -2079,8 +2104,8 @@
         "id": "ky-wx-duke",
         "kind": "help",
         "confirmed": true,
-        "name": "Kentucky Weatherization (≤200% FPL) & Duke KY Payment Plus (up to $500)",
-        "text": "Kentucky Housing Corporation Weatherization provides free insulation, air sealing, and HVAC repairs for homeowners and renters at ≤200% FPL. Duke Energy KY Payment Plus (≤200% FPL) adds up to $500 in energy/budget counseling bill credits plus up to $800–$4,500 in weatherization and appliance replacement.",
+        "name": "Kentucky Weatherization (up to 200% of the federal poverty level) & Duke KY Payment Plus (up to $500)",
+        "text": "Kentucky Housing Corporation Weatherization provides free insulation, air sealing, and HVAC repairs for homeowners and renters at or below 200% of the federal poverty level. Duke Energy KY Payment Plus (up to 200% of the federal poverty level) adds up to $500 in energy/budget counseling bill credits plus up to $800–$4,500 in weatherization and appliance replacement.",
         "url": "https://www.kyhousing.org/",
         "source": "https://www.capky.org/network/",
         "checked": null
@@ -2090,10 +2115,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "6% Primary-Residence Sales Tax Exemption (Form 51A380) & Winter Hardship Reconnect",
-        "text": "Under KRS 139.470(7), electricity at your primary domicile is exempt from Kentucky's 6% sales tax—verify Form 51A380 is on file with your utility so you aren't taxed 6%. From Nov 1 – Mar 31, disconnected PSC-regulated utility customers with a CHFS/CAA Certificate of Need (≤130% FPL or LIHEAP-eligible) must be reconnected with no new deposit by paying the lesser of 1/3 of arrears or $200 (807 KAR 5:006 §16); medical certificates delay shutoff up to 30 days.",
+        "text": "Under KRS 139.470(7), electricity at your primary domicile is exempt from Kentucky's 6% sales tax—verify Form 51A380 is on file with your utility so you aren't taxed 6%. From Nov 1 – Mar 31, disconnected PSC-regulated utility customers with a CHFS/CAA Certificate of Need (up to 130% of the federal poverty level or LIHEAP-eligible) must be reconnected with no new deposit by paying the lesser of 1/3 of past-due debt or $200 (807 KAR 5:006 §16); medical certificates delay shutoff up to 30 days.",
         "url": "https://apps.legislature.ky.gov/law/kar/titles/807/005/006/",
         "source": "https://www.capky.org/network/",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "LA": [
@@ -2116,7 +2142,7 @@
           "entergy-la"
         ],
         "name": "Entergy Louisiana Senior Discount (RS-SC, ~$23/month) & Power to Care",
-        "text": "Schedule RS-SC waives the $10/month customer charge plus proportional riders (~$23/month total savings) for Entergy Louisiana seniors age 65+ with annual income ≤150% FPL (2-person guideline). The Power to Care adds emergency grants for low-income elderly and disabled customers via local agencies.",
+        "text": "Schedule RS-SC waives the $10/month customer charge plus proportional riders (~$23/month total savings) for Entergy Louisiana seniors age 65+ with annual income up to 150% of the federal poverty level (2-person guideline). The Power to Care adds emergency grants for low-income elderly and disabled customers via local agencies.",
         "url": "https://www.entergylouisiana.com/ell-tariffs",
         "source": "https://www.entergy.com/power-to-care",
         "checked": null
@@ -2129,7 +2155,7 @@
           "cleco"
         ],
         "name": "Cleco CARE (25% off Fuel Charges Year-Round)",
-        "text": "Cleco Alternative Rate for Electricity (LPSC Order U-36923) cuts the fuel portion of monthly electric bills by 25% across all 12 months for LIHEAP-aligned households (≤60% SMI, certified through local Community Action Agencies).",
+        "text": "Cleco Alternative Rate for Electricity (LPSC Order U-36923) cuts the fuel portion of monthly electric bills by 25% across all 12 months for LIHEAP-aligned households (up to 60% of state median income, certified through local Community Action Agencies).",
         "url": "https://www.lhc.la.gov/energy-assistance",
         "source": "https://www.lpsc.louisiana.gov/Consumers",
         "checked": null
@@ -2165,10 +2191,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Extreme-Weather Ban, Energy Emergency Deferred Billing & Levelized Billing",
-        "text": "LPSC rules (Order R-29706) prohibit IOU shutoffs during parish NWS Heat Advisories/Excessive Heat Warnings or when temps stay ≤32°F (no blanket calendar moratorium). Pre-enrolling in EEDBP (age 65+ at ≤150% FPL, SNAP/TANF, sole Social Security income, or life-support medical equipment) defers bills during LPSC-declared emergencies. All 4 IOUs offer levelized/budget billing.",
+        "text": "LPSC rules (Order R-29706) prohibit investor-owned utility shutoffs during parish NWS Heat Advisories/Excessive Heat Warnings or when temps stay ≤32°F (no blanket calendar moratorium). Pre-enrolling in EEDBP (age 65+ at or below 150% of the federal poverty level, SNAP/TANF, sole Social Security income, or life-support medical equipment) defers bills during LPSC-declared emergencies. All 4 investor-owned utilities offer levelized/budget billing.",
         "url": "https://www.lpsc.louisiana.gov/Consumers",
         "source": "https://www.entergylouisiana.com/wp-content/uploads/ell_elec_eedbp.pdf",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "MN": [
@@ -2178,7 +2205,7 @@
         "confirmed": true,
         "name": "Minnesota Energy Assistance (EAP / LIHEAP) & Utility Affordability Discounts",
         "short": "Minnesota Energy Assistance and utility bill discounts",
-        "text": "MN EAP (≤50% SMI; call 1-800-657-3710) provides heating/crisis grants, furnace repair, and free Weatherization—and unlocks major IOU discounts: Xcel PowerON (statutory ≥$15/mo for seniors 62+ or disabled + income-based bill cap & arrears forgiveness), Minnesota Power CARE ($20/mo for seniors 62+/disabled, ~3% income-burden cap, 4.329¢/kWh off first 600 kWh, and On Track arrears forgiveness), and Otter Tail Uplift ($15, $25, or $40/mo fixed credits by usage tier).",
+        "text": "MN EAP (up to 50% of state median income; call 1-800-657-3710) provides heating/crisis grants, furnace repair, and free Weatherization—and unlocks major investor-owned utility discounts: Xcel PowerON (statutory ≥$15/mo for seniors 62+ or disabled + income-based bill cap & past-due debt forgiveness), Minnesota Power CARE ($20/mo for seniors 62+/disabled, ~3% income-burden cap, 4.329¢/kWh off first 600 kWh, and On Track past-due debt forgiveness), and Otter Tail Uplift ($15, $25, or $40/mo fixed credits by usage tier).",
         "url": "https://mn.gov/commerce/energy/consumer-assistance/energy-assistance-program/",
         "source": "https://www.revisor.mn.gov/statutes/cite/216B.16",
         "checked": null
@@ -2201,10 +2228,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Cold Weather Rule (10% Income Cap), 6–12 Mo Medical & Military Shutoff Protections",
-        "text": "From October 1 to April 30, Minnesota's Cold Weather Rule bars heating-related shutoffs (including electricity needed to run a gas furnace) and caps IOU payment plans at 10% of household income for homes ≤50% SMI (§216B.096). Medical/life-support certifications protect service 6–12 months (§216B.098, no income cap), and active-duty/deployed/PCS military households <100% SMI get shutoff protection capped at 10% of income (§325E.028). Mandatory Budget Billing is also available.",
+        "text": "From October 1 to April 30, Minnesota's Cold Weather Rule bars heating-related shutoffs (including electricity needed to run a gas furnace) and caps investor-owned utility payment plans at 10% of household income for homes up to 50% of state median income (§216B.096). Medical/life-support certifications protect service 6–12 months (§216B.098, no income cap), and active-duty/deployed/PCS military households under 100% of state median income get shutoff protection capped at 10% of income (§325E.028). Mandatory Budget Billing is also available.",
         "url": "https://mn.gov/puc/consumers/shut-off-protection/",
         "source": "https://www.revisor.mn.gov/statutes/cite/216B.096",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       },
       {
         "id": "mn-heat-tax",
@@ -2236,9 +2264,9 @@
         "id": "ms-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "Mississippi LIHEAP (up to $1,500/year) & Weatherization (≤200% FPL)",
+        "name": "Mississippi LIHEAP (up to $1,500/year) & Weatherization (up to 200% of the federal poverty level)",
         "short": "Mississippi LIHEAP energy assistance",
-        "text": "Year-round heating, cooling and crisis grants up to $1,500/year ($1,000–$1,500 for all-electric homes; covers bills, arrears, reconnect fees and deposits, plus 18-hr life-threatening crisis response) for households ≤60% SMI ($26,740 for 1 person, $51,424 for 4 in FY26). Free MDHS Weatherization is open up to 200% FPL. Pre-apply online via Access MS.",
+        "text": "Year-round heating, cooling and crisis grants up to $1,500/year ($1,000–$1,500 for all-electric homes; covers bills, past-due debt, reconnect fees and deposits, plus 18-hr life-threatening crisis response) for households up to 60% of state median income ($26,740 for 1 person, $51,424 for 4 in FY26). Free MDHS Weatherization is open up to 200% of the federal poverty level. Pre-apply online via Access MS.",
         "url": "https://www.mdhs.ms.gov/community/liheap/",
         "source": "https://www.access.ms.gov/consumer/home",
         "checked": null
@@ -2261,10 +2289,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Freeze/Heat Moratorium, 60-Day Medical Hold & Fixed-Income Due Dates",
-        "text": "MPSC rules prohibit IOU disconnections when NWS issues a county Freeze Warning or Excessive Heat Warning by 8 a.m. (Rule 8.125) and provide Dec–Mar Mid-Winter payment plans for extreme hardship (Rule 8.120). Physician-certified life-threatening medical emergencies delay shutoff for 60 days. MS Power's Bill Extender moves due dates to the 5th for fixed-income recipients.",
+        "text": "MPSC rules prohibit investor-owned utility disconnections when NWS issues a county Freeze Warning or Excessive Heat Warning by 8 a.m. (Rule 8.125) and provide Dec–Mar Mid-Winter payment plans for extreme hardship (Rule 8.120). Physician-certified life-threatening medical emergencies delay shutoff for 60 days. MS Power's Bill Extender moves due dates to the 5th for fixed-income recipients.",
         "url": "https://www.psc.ms.gov/",
         "source": "https://billtoolkit.entergy.com/mississippi/something-else/",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "MO": [
@@ -2286,8 +2315,8 @@
         "utilities": [
           "ameren-mo"
         ],
-        "name": "Ameren Missouri Keeping Current ($35–$90/mo + Arrears Forgiveness) & Keeping Cool",
-        "text": "Keeping Current (≤200% FPL via local CAAs, $10 min bill) gives $90/mo (0–150% FPL) or $60/mo (151–200% FPL) for electric heat, and $40/mo or $35/mo for non-heat, PLUS forgives 1/12th of past-due arrears every month with on-time payments. Keeping Cool (≤250% FPL with elderly, disabled, chronic medical, or child ≤5) gives $50/mo May–Sep ($250/summer). Call 1-800-552-7583.",
+        "name": "Ameren Missouri Keeping Current ($35–$90/mo + Past-Due Debt Forgiveness) & Keeping Cool",
+        "text": "Keeping Current (up to 200% of the federal poverty level via local CAAs, $10 min bill) gives $90/mo (0–150% of the federal poverty level) or $60/mo (151–200% of the federal poverty level) for electric heat, and $40/mo or $35/mo for non-heat, PLUS forgives 1/12th of past-due debt every month with on-time payments. Keeping Cool (up to 250% of the federal poverty level with elderly, disabled, chronic medical, or child ≤5) gives $50/mo May–Sep ($250/summer). Call 1-800-552-7583.",
         "url": "https://www.ameren.com/missouri/residential/rates",
         "source": "https://www.ameren.com/missouri",
         "checked": null
@@ -2300,7 +2329,7 @@
           "evergy-mo"
         ],
         "name": "Evergy Missouri ERPP (up to $65/mo), Dollar-Aide & Low-Income Solar (Schedule LIS)",
-        "text": "Evergy's Economic Relief Pilot Program (ERPP, ≤200% FPL via Salvation Army / 2-1-1) pays up to $65/month ($780/year, renewable annually). Dollar-Aide provides crisis grants via local MAAC agencies, and Low-Income Solar (Schedule LIS) locks a 12.44¢/kWh solar block rate for up to 50% of annual usage.",
+        "text": "Evergy's Economic Relief Pilot Program (ERPP, up to 200% of the federal poverty level via Salvation Army / 2-1-1) pays up to $65/month ($780/year, renewable annually). Dollar-Aide provides crisis grants via local MAAC agencies, and Low-Income Solar (Schedule LIS) locks a 12.44¢/kWh solar block rate for up to 50% of annual usage.",
         "url": "https://efis.psc.mo.gov/Tariff/Display/23216",
         "source": "https://efis.psc.mo.gov/Tariff/Display/23216",
         "checked": null
@@ -2310,7 +2339,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Compare your utility's 5–6 Time-of-Use, Standard Tier & Budget Billing plans",
-        "text": "Ameren Missouri and Evergy Missouri offer menus of 5–6 competing residential plans (default Time-of-Use, Overnight Savers, Ultimate Saver demand, and Standard Tiered). Comparing plans against your hours of use can save meaningfully, and all IOUs offer 12-month Budget Billing.",
+        "text": "Ameren Missouri and Evergy Missouri offer menus of 5–6 competing residential plans (default Time-of-Use, Overnight Savers, Ultimate Saver demand, and Standard Tiered). Comparing plans against your hours of use can save meaningfully, and all investor-owned utilities offer 12-month Budget Billing.",
         "url": "https://psc.mo.gov/CMSInternetData/ConsumerInformation/Questions%20About%20Budget%20Billing.pdf",
         "source": "https://www.ameren.com/missouri/residential/rates",
         "checked": null
@@ -2320,10 +2349,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "72-Hour Cold & Hot Weather Shutoff Rules (SB 4) & Medical Protections",
-        "text": "Expanded in August 2025 (RSMo §§393.108–393.109), Missouri PSC-regulated IOUs cannot disconnect residential power when the 72-hour NWS forecast predicts <32°F (Nov 1 – Mar 31) or >95°F / >105°F heat index (Jun 1 – Sep 30), and must offer 12-month Cold Weather payment plans (enhanced terms for elderly 65+ and disabled). Medical protections (e.g., Liberty's 30-day CMNP hold) also apply.",
+        "text": "Expanded in August 2025 (RSMo §§393.108–393.109), Missouri PSC-regulated investor-owned utilities cannot disconnect residential power when the 72-hour NWS forecast predicts <32°F (Nov 1 – Mar 31) or >95°F / >105°F heat index (Jun 1 – Sep 30), and must offer 12-month Cold Weather payment plans (enhanced terms for elderly 65+ and disabled). Medical protections (e.g., Liberty's 30-day CMNP hold) also apply.",
         "url": "https://revisor.mo.gov/main/OneSection.aspx?section=393.109",
         "source": "https://revisor.mo.gov/main/OneSection.aspx?section=393.108",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "MT": [
@@ -2333,7 +2363,7 @@
         "confirmed": true,
         "name": "Montana LIHEAP, Weatherization & Utility USB Discounts (MDU 20%–30% / NorthWestern)",
         "short": "Montana LIHEAP and utility USB bill discounts",
-        "text": "Montana LIHEAP (Oct 1 – Apr 30; ≤60% SMI for 1–9 people: $36,120 for 1, $69,463 for 4 in 2026–27, or SNAP/SSI/TANF) pays winter heating grants and automatically unlocks utility Universal System Benefits (USB) discounts—including MDU's 20%–30% off billed amounts (30% at 0–60% FPL, 25% at 61–90%, 20% above) and NorthWestern Energy's low-income discount. Free Weatherization is open year-round up to 200% FPL.",
+        "text": "Montana LIHEAP (Oct 1 – Apr 30; up to 60% of state median income for 1–9 people: $36,120 for 1, $69,463 for 4 in 2026–27, or SNAP/SSI/TANF) pays winter heating grants and automatically unlocks utility Universal System Benefits (USB) discounts—including MDU's 20%–30% off billed amounts (30% at 0–60% of the federal poverty level, 25% at 61–90%, 20% above) and NorthWestern Energy's low-income discount. Free Weatherization is open year-round up to 200% of the federal poverty level.",
         "url": "https://dphhs.mt.gov/hcsd/energyassistance/",
         "source": "https://www.montana-dakota.com/customer-service/low-income-assistance-programs/",
         "checked": null
@@ -2366,10 +2396,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Winter Moratorium (Nov 1 – Apr 1), Medical Protections & Balanced Billing",
-        "text": "For PSC-regulated IOUs (NorthWestern, MDU; co-ops set their own rules), winter disconnections November 1 – April 1 require MT PSC approval (ARM 38.5.1410) and physician-certified medical emergencies receive shutoff holds (ARM 38.5.1411; PSC 1-800-646-6150). NWE, MDU and Flathead Electric all offer Budget/Balanced Billing.",
+        "text": "For PSC-regulated investor-owned utilities (NorthWestern, MDU; co-ops set their own rules), winter disconnections November 1 – April 1 require MT PSC approval (ARM 38.5.1410) and physician-certified medical emergencies receive shutoff holds (ARM 38.5.1411; PSC 1-800-646-6150). NWE, MDU and Flathead Electric all offer Budget/Balanced Billing.",
         "url": "https://psc.mt.gov/",
         "source": "https://www.northwesternenergy.com/billing-payment/payment-assistance",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NE": [
@@ -2425,10 +2456,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Statutory 30-Day Medical Hold, Installment Rights & Notice Rules (Neb. Rev. Stat. §70-1605)",
-        "text": "Nebraska public utilities (except village-owned munis) must give 7 business days' notice before shutoff, postpone shutoff at least 30 days upon physician/PA/APRN medical certification filed within 5 business days, and offer installment payment plans, third-party notice, and dispute conferences (note: Nebraska has no statewide statutory winter shutoff moratorium).",
+        "text": "Nebraska public utilities (except village-owned city utilities) must give 7 business days' notice before shutoff, postpone shutoff at least 30 days upon physician/PA/APRN medical certification filed within 5 business days, and offer installment payment plans, third-party notice, and dispute conferences (note: Nebraska has no statewide statutory winter shutoff moratorium).",
         "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1605",
         "source": "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1605",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NV": [
@@ -2438,7 +2470,7 @@
         "confirmed": true,
         "name": "Nevada Energy Assistance Program (EAP — LIHEAP + UEC) & Arrearage Forgiveness",
         "short": "Nevada's Energy Assistance Program (EAP)",
-        "text": "For households at or below 150% FPL ($23,940 for 1 person, $49,500 for 4 in FY27): Fixed Annual Credit targeting a 1.48% energy burden (caps of $1,152–$2,000 for 1 person and $1,344–$2,333 for 4, plus +$100 for seniors, disabled, or children under 6), expedited Fast-Track crisis aid, medical-expense crisis relief above 150% FPL, and a 0%-copay Arrearage Payment eliminating past-due balances once every 5 years. Apply via Access Nevada.",
+        "text": "For households at or below 150% of the federal poverty level ($23,940 for 1 person, $49,500 for 4 in FY27): Fixed Annual Credit targeting a 1.48% energy burden (caps of $1,152–$2,000 for 1 person and $1,344–$2,333 for 4, plus +$100 for seniors, disabled, or children under 6), expedited Fast-Track crisis aid, medical-expense crisis relief above 150% of the federal poverty level, and a 0%-copay Arrearage Payment eliminating past-due balances once every 5 years. Apply via Access Nevada.",
         "url": "https://dwss.nv.gov/programs/energy/apply-for-assistance/",
         "source": "https://dwss.nv.gov/programs/energy/apply-for-assistance/",
         "checked": null
@@ -2448,7 +2480,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "NV Energy Expanded Solar Access (ESAP) & Nevada Weatherization (WAP)",
-        "text": "ESAP (≤80% AMI, or SNAP/TANF/Medicaid/WIC/EAP, periodic enrollment windows) cuts energy charges by $0.01/kWh (~8.7%–8.8% off) with $0 upfront cost for renters and homeowners. Nevada Housing Division Weatherization (≤200% FPL) provides 100% free insulation, solar screens, and HVAC/appliance upgrades.",
+        "text": "ESAP (up to 80% of area median income, or SNAP/TANF/Medicaid/WIC/EAP, periodic enrollment windows) cuts energy charges by $0.01/kWh (~8.7%–8.8% off) with $0 upfront cost for renters and homeowners. Nevada Housing Division Weatherization (up to 200% of the federal poverty level) provides 100% free insulation, solar screens, and HVAC/appliance upgrades.",
         "url": "https://www.nvenergy.com/cleanenergy/solar/expanded-solar-access-program",
         "source": "https://housing.nv.gov/programs/Weatherization/",
         "checked": null
@@ -2458,7 +2490,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "NV Energy Project REACH (South, 62+) & SAFE (North)",
-        "text": "Project REACH (Southern NV) provides past-due bill grants once per 12 months for seniors age 62+ at ≤200% FPL ($31,920 for 1 person, $66,000 for 4). SAFE (Northern NV) provides emergency past-due grants (≥30 days past due) for customers who have not received EAP/LIHEAP in the past 12 months.",
+        "text": "Project REACH (Southern NV) provides past-due bill grants once per 12 months for seniors age 62+ at or below 200% of the federal poverty level ($31,920 for 1 person, $66,000 for 4). SAFE (Northern NV) provides emergency past-due grants (≥30 days past due) for customers who have not received EAP/LIHEAP in the past 12 months.",
         "url": "https://www.nvenergy.com/account-services/assistance-programs/project-reach",
         "source": "https://www.nvenergy.com/account-services/assistance-programs/safe",
         "checked": null
@@ -2478,10 +2510,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Extreme-Heat/Cold Bans, Green Cross Life-Support & Senior (62+) Protections",
-        "text": "Under NAC 704.375, NV Energy cannot disconnect for AMI balances ≤$100, on weekends/holidays, or during extreme heat (≥100°F–105°F South; ≥95°F–105°F North) or cold (≤20°F elderly/disabled; ≤15°F all). Life-support households cannot be disconnected (register via Green Cross), medical certificates delay shutoff 30 days (renewable +30 days), and seniors 62+/disabled get 48-hr in-person notice.",
+        "text": "Under NAC 704.375, NV Energy cannot disconnect for balances on a smart meter of ≤$100, on weekends/holidays, or during extreme heat (≥100°F–105°F South; ≥95°F–105°F North) or cold (≤20°F elderly/disabled; ≤15°F all). Life-support households cannot be disconnected (register via Green Cross), medical certificates delay shutoff 30 days (renewable +30 days), and seniors 62+/disabled get 48-hr in-person notice.",
         "url": "https://www.nvenergy.com/account-services/assistance-programs/green-cross",
         "source": "https://www.nvenergy.com/account-services/assistance-programs/senior-disabled",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NM": [
@@ -2491,7 +2524,7 @@
         "confirmed": true,
         "name": "New Mexico LIHEAP ($80–$560) & Energy$mart Free Weatherization",
         "short": "New Mexico LIHEAP energy assistance",
-        "text": "NM HCA LIHEAP (≤150% FPG: $1,995/mo for 1 person, $4,125/mo for 4 in FFY27; apply via YESNM or 1-800-283-4465) pays point-based grants of $80–$560 (+$80 each for age 60+, disabled, or child ≤5) plus crisis processing and winter shutoff protection. Housing NM Energy$mart Weatherization (≤200% FPG or SSI/TANF) provides free upgrades averaging 27% energy savings ($210–$250/yr).",
+        "text": "NM HCA LIHEAP (up to 150% of the federal poverty level: $1,995/mo for 1 person, $4,125/mo for 4 in FFY27; apply via YESNM or 1-800-283-4465) pays point-based grants of $80–$560 (+$80 each for age 60+, disabled, or child ≤5) plus crisis processing and winter shutoff protection. Housing NM Energy$mart Weatherization (up to 200% of the federal poverty level or SSI/TANF) provides free upgrades averaging 27% energy savings ($210–$250/yr).",
         "url": "https://www.hca.nm.gov/lookingforassistance/low_income_home_energy_assistance_program/",
         "source": "https://housingnm.org/individuals-and-families/home-rehabilitation-and-weatherization/energymart-weatherization-assistance",
         "checked": null
@@ -2501,7 +2534,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "New Mexico Community Solar (30% low-income carve-out)",
-        "text": "Open to PNM, EPE and SPS renters and homeowners: ≥30% of every project is reserved for low-income households (≤80% AMI, or pre-qualified via LIHEAP, SNAP, Medicaid, or self-attestation), delivering monthly Solar Bill Credits (PNM 9.63¢/kWh, EPE 6.82¢, SPS 6.78¢) with subscriber discounts. Stacks with Budget Billing and LIHEAP.",
+        "text": "Open to PNM, EPE and SPS renters and homeowners: ≥30% of every project is reserved for low-income households (up to 80% of area median income, or pre-qualified via LIHEAP, SNAP, Medicaid, or self-attestation), delivering monthly Solar Bill Credits (PNM 9.63¢/kWh, EPE 6.82¢, SPS 6.78¢) with subscriber discounts. Stacks with Budget Billing and LIHEAP.",
         "url": "https://csnewmexico.com/customers/low-income-customers/",
         "source": "https://www.prc.nm.gov/utilities/community-solar/",
         "checked": null
@@ -2511,7 +2544,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "PNM Good Neighbor Fund (Seniors 60+ Priority) & EPE Bright Hearts",
-        "text": "PNM's Good Neighbor Fund (reopening January 4, 2027) gives annual electric bill grants to LIHEAP/SNAP households with a past-due bill—and seniors age 60+ qualify automatically for the maximum grant with no past-due balance required. El Paso Electric offers the Bright Hearts emergency fund and free EnergySaver upgrades (≤200% FPG).",
+        "text": "PNM's Good Neighbor Fund (reopening January 4, 2027) gives annual electric bill grants to LIHEAP/SNAP households with a past-due bill—and seniors age 60+ qualify automatically for the maximum grant with no past-due balance required. El Paso Electric offers the Bright Hearts emergency fund and free EnergySaver upgrades (up to 200% of the federal poverty level).",
         "url": "https://www.pnm.com/good-neighbor-fund",
         "source": "https://www.epelectric.com/customer-service/assistance-programs",
         "checked": null
@@ -2521,7 +2554,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Optional Time-of-Use, EV Charging & Budget Billing",
-        "text": "PNM's standard Rate 1A has steep summer usage tiers—switching to Time-of-Use (1B) or Whole Home EV (WHEV) can save if you shift usage out of evening peaks. Budget Billing is available at all three IOUs and stacks with Community Solar.",
+        "text": "PNM's standard Rate 1A has steep summer usage tiers—switching to Time-of-Use (1B) or Whole Home EV (WHEV) can save if you shift usage out of evening peaks. Budget Billing is available at all three investor-owned utilities and stacks with Community Solar.",
         "url": "https://www.pnm.com/budgetbilling",
         "source": "https://www.epelectric.com/customer-service/payment-options",
         "checked": null
@@ -2534,7 +2567,8 @@
         "text": "Under 17.5.410 NMAC, LIHEAP-qualified customers who are current on Nov 15 or on a payment agreement cannot be disconnected November 15 – March 15. Submitting Medical + Financial Certification forms for a seriously/chronically ill resident prohibits disconnection year-round (PNM also offers free LifeWatch outage alerts).",
         "url": "https://www.pnm.com/documents/d/pnm.com/7th-revised-rule-no-1-20",
         "source": "https://www.pnm.com/en/lifewatch",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "NC": [
@@ -2544,7 +2578,7 @@
         "confirmed": true,
         "name": "North Carolina LIEAP ($300–$500), Year-Round CIP Crisis & Weatherization",
         "short": "North Carolina LIEAP and CIP crisis assistance",
-        "text": "LIEAP pays $300–$400 (1–3 people) or $400–$500 (4+) directly to your heating provider for households ≤130% FPL (Jan–Mar) or ≤150% FPL priority in December for age 60+ or disabled. Year-round Crisis Intervention Program (CIP, ≤150% FPL, resource cap $3,000 or $4,500 if 60+/disabled) resolves shutoff emergencies; apply via ePASS. Free NC DEQ Weatherization & HARRP HVAC repairs serve households ≤200% FPL.",
+        "text": "LIEAP pays $300–$400 (1–3 people) or $400–$500 (4+) directly to your heating provider for households up to 130% of the federal poverty level (Jan–Mar) or up to 150% of the federal poverty level priority in December for age 60+ or disabled. Year-round Crisis Intervention Program (CIP, up to 150% of the federal poverty level, resource cap $3,000 or $4,500 if 60+/disabled) resolves shutoff emergencies; apply via ePASS. Free NC DEQ Weatherization & HARRP HVAC repairs serve households up to 200% of the federal poverty level.",
         "url": "https://epass.nc.gov/",
         "source": "https://www.ncdhhs.gov/divisions/social-services/energy-assistance/low-income-energy-assistance-lieap",
         "checked": null
@@ -2571,7 +2605,7 @@
           "dominion-nc"
         ],
         "name": "Dominion NC EnergyShare (up to $600, no income cap) & Free RLIB Upgrades",
-        "text": "EnergyShare Heating (Oct 1 – May 31, dial 2-1-1) provides up to $600 for heating crises with no income cap. Schedule RLIB provides free home energy assessments, insulation, duct sealing and heat-pump/appliance upgrades for households ≤200% FPL (or age 60+ at ≤250% FPL).",
+        "text": "EnergyShare Heating (Oct 1 – May 31, dial 2-1-1) provides up to $600 for heating crises with no income cap. Schedule RLIB provides free home energy assessments, insulation, duct sealing and heat-pump/appliance upgrades for households up to 200% of the federal poverty level (or age 60+ at or below 250% of the federal poverty level).",
         "url": "https://www.dominionenergy.com/north-carolina/paying-my-bill/energy-assistance",
         "source": "https://www.dominionenergy.com/north-carolina/rates-and-tariffs/residential-rates",
         "checked": null
@@ -2594,7 +2628,8 @@
         "text": "Under NCUC Rule R12-11, regulated utilities cannot disconnect DSS-certified elderly (65+) or handicapped households from November 1 to March 31 without express NCUC approval, and all residential customers have a right to a 6-month installment plan (NCUC Public Staff: 866-380-9816). Utilities also offer physician-certified medical-equipment registries.",
         "url": "https://www.ncuc.gov/ncrules/Chapter12.pdf",
         "source": "https://www.dominionenergy.com/north-carolina/start-stop-service/medical-conditions",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "ND": [
@@ -2602,9 +2637,9 @@
         "id": "nd-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "North Dakota LIHEAP (Year-Round, ≤60% SMI) & Weatherization (≤200% FPL)",
+        "name": "North Dakota LIHEAP (Year-Round, up to 60% of state median income) & Weatherization (up to 200% of the federal poverty level)",
         "short": "North Dakota LIHEAP and Weatherization",
-        "text": "ND HHS LIHEAP accepts applications year-round for households ≤60% SMI ($3,446/mo for 1 person, $6,628/mo for 4 in FFY27): pays a sliding-scale share of heating costs plus crisis aid, furnace repair/replacement, cooling devices, and electric-heat demand controllers. Free Weatherization serves ≤200% FPL (auto-eligible with LIHEAP). Apply via the ND Self-Service Portal.",
+        "text": "ND HHS LIHEAP accepts applications year-round for households up to 60% of state median income ($3,446/mo for 1 person, $6,628/mo for 4 in FFY27): pays a sliding-scale share of heating costs plus crisis aid, furnace repair/replacement, cooling devices, and electric-heat demand controllers. Free Weatherization serves up to 200% of the federal poverty level (auto-eligible with LIHEAP). Apply via the ND Self-Service Portal.",
         "url": "https://www.hhs.nd.gov/applyforhelp/liheap",
         "source": "https://www.commerce.nd.gov/community-services/low-income-programs/weatherization-assistance",
         "checked": null
@@ -2624,7 +2659,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Off-Peak Electric Heat, Load-Control Credits ($40–$96/yr) & Balanced Billing",
-        "text": "Otter Tail, Xcel and MDU offer discounted off-peak/interruptible electric heat and TOU tariffs plus Budget/Balanced Billing. Direct load-control credits pay $10/mo Jun–Sep ($40/yr) + $2/mo water heater at Xcel Saver's Switch, and $8.25/mo May–Oct ($49.50/yr) + $8/mo year-round water heater ($96/yr) at Otter Tail.",
+        "text": "Otter Tail, Xcel and MDU offer discounted off-peak/interruptible electric heat and time-of-use rates plus Budget/Balanced Billing. Direct load-control credits pay $10/mo Jun–Sep ($40/yr) + $2/mo water heater at Xcel Saver's Switch, and $8.25/mo May–Oct ($49.50/yr) + $8/mo year-round water heater ($96/yr) at Otter Tail.",
         "url": "https://www.otpco.com/pricing/north-dakota-pricing/residential-rate-summary-nd/",
         "source": "https://psc.nd.gov/webdocs/case/24-0376/112-010.pdf",
         "checked": null
@@ -2634,10 +2669,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "No Winter Shutoff Moratorium — Register for 30-Day Senior/Disabled/Medical Stay",
-        "text": "North Dakota does NOT have a winter disconnection moratorium (ND PSC confirms winter shutoffs are permitted). However, under NDAC §69-09-02-05.1, registered IOU customers age 65+, disabled, or with medical/life-support conditions get personal delivery of 10-day notices, up to a 30-day disconnect stay, no Friday/weekend/after-noon shutoffs, and installment agreement rights.",
+        "text": "North Dakota does NOT have a winter disconnection moratorium (ND PSC confirms winter shutoffs are permitted). However, under NDAC §69-09-02-05.1, registered investor-owned utility customers age 65+, disabled, or with medical/life-support conditions get personal delivery of 10-day notices, up to a 30-day disconnect stay, no Friday/weekend/after-noon shutoffs, and installment agreement rights.",
         "url": "https://www.psc.nd.gov/sites/www/files/documents/jurisdiction/electric_gas/con_info/PUD-E1-Protect-From-Disconnections.pdf",
         "source": "https://ndlegis.gov/information/acdata/pdf/69-09-02.pdf",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "OK": [
@@ -2650,7 +2686,7 @@
         ],
         "name": "OG&E Low-Income Assistance ($13/mo) & Silver Energy Senior Discount ($85/yr)",
         "short": "OG&E's $13/month LIAP credit",
-        "text": "OG&E LIAP automatically credits $13.00/month ($156/yr, 100% of the customer charge) for 24 months once certified for OKDHS LIHEAP (≤130% FPL). OG&E Silver Energy adds $10/mo (Jun–Oct) and $5/mo (Nov–May) ($85/yr) for account holders age 65+ on any SmartHours plan (no income limit; stacks with LIAP). Lend a Hand offers Salvation Army crisis aid.",
+        "text": "OG&E LIAP automatically credits $13.00/month ($156/yr, 100% of the customer charge) for 24 months once certified for OKDHS LIHEAP (up to 130% of the federal poverty level). OG&E Silver Energy adds $10/mo (Jun–Oct) and $5/mo (Nov–May) ($85/yr) for account holders age 65+ on any SmartHours plan (no income limit; stacks with LIAP). Lend a Hand offers Salvation Army crisis aid.",
         "url": "https://www.oge.com/web/portal/label_ord/customer-service/financial-assistance",
         "source": "https://www.oge.com/web/portal/label_ord/residential/silver-energy",
         "checked": null
@@ -2661,7 +2697,7 @@
         "confirmed": true,
         "name": "Oklahoma LIHEAP (Heating, Cooling & ECAP Crisis) + Free Weatherization",
         "short": "Oklahoma LIHEAP energy assistance",
-        "text": "OKDHS LIHEAP (≤130% FPL: $1,729/mo for 1 person, $3,575/mo for 4 eff. Oct 2026, $240/worker earned-income deduction, no asset test; apply online during seasonal windows at OKDHSLive, or 405-522-5050 year-round for life-threatening crises) pays Winter Heating, Summer Cooling, and ECAP crisis grants (up to $750/yr). Free OKDOC Weatherization serves ≤200% FPL (and PSO Home Weatherization serves PSO homes ≤$65,000/yr).",
+        "text": "OKDHS LIHEAP (up to 130% of the federal poverty level: $1,729/mo for 1 person, $3,575/mo for 4 eff. Oct 2026, $240/worker earned-income deduction, no asset test; apply online during seasonal windows at OKDHSLive, or 405-522-5050 year-round for life-threatening crises) pays Winter Heating, Summer Cooling, and ECAP crisis grants (up to $750/yr). Free OKDOC Weatherization serves up to 200% of the federal poverty level (and PSO Home Weatherization serves PSO homes ≤$65,000/yr).",
         "url": "https://oklahoma.gov/okdhs/services/liheap/utilityservicesliheapmain.html",
         "source": "https://www.okcommerce.gov/weatherization/",
         "checked": null
@@ -2684,7 +2720,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "OG&E SmartHours, PSO Time-of-Use, Thermostat Rewards & Budget Billing",
-        "text": "OG&E SmartHours and PSO optional TOU plans lower summer bills if you pre-cool and cut 2–7 p.m. peak use. Smart thermostat programs pay $15 (OG&E) or $50 sign-up + $25/summer (PSO Power Hours), and both utilities offer Average Monthly Billing.",
+        "text": "OG&E SmartHours and PSO optional time-of-use plans lower summer bills if you pre-cool and cut 2–7 p.m. peak use. Smart thermostat programs pay $15 (OG&E) or $50 sign-up + $25/summer (PSO Power Hours), and both utilities offer Average Monthly Billing.",
         "url": "https://www.oge.com/web/portal/label_ord/residential/pricing-options/smart-hours",
         "source": "https://powerforwardwithpso.com/programs/power-hours/",
         "checked": null
@@ -2697,7 +2733,8 @@
         "text": "Under OCC rule OAC 165:35-21-10, regulated utilities cannot disconnect when NWS 24-hour forecasts are <32°F or ≥101°F heat index, and must delay shutoff with a physician-signed Life-Threatening Medical Certificate (requires a payment arrangement; OCC Consumer Services: 405-521-2331).",
         "url": "https://oklahoma.gov/occ/divisions/public-utility/consumer-services.html",
         "source": "https://oklahoma.gov/occ/divisions/public-utility/consumer-services.html",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "OR": [
@@ -2705,9 +2742,9 @@
         "id": "or-hb2475",
         "kind": "help",
         "confirmed": true,
-        "name": "Oregon HB 2475 Monthly Bill Discounts (10%–80% off + Arrears Forgiveness)",
+        "name": "Oregon HB 2475 Monthly Bill Discounts (10%–80% off + Past-Due Debt Forgiveness)",
         "short": "Oregon's 10%–80% utility bill discount",
-        "text": "Self-attest household income ≤60% OR SMI ($40,326 for 1 person, $77,550 for 4 in Oct 2026; auto-enrolled via LIHEAP/OEAP, zero upfront paperwork): PGE IQBD cuts bills 15%–80% (5 tiers, +1 tier bump for Emergency Medical Certificate, +$500/yr arrears forgiveness for Tiers A–B); Pacific Power OLID cuts bills 20%/40%/80% (+$250–$500/yr arrears forgiveness + 24-mo payment plan); Idaho Power OR cuts bills 10%/25%/70% (+$500/yr AMP for Tier 1). Stacks with LIHEAP, OEAP and Community Solar.",
+        "text": "Self-attest household income up to 60% of state median income ($40,326 for 1 person, $77,550 for 4 in Oct 2026; auto-enrolled via LIHEAP/OEAP, zero upfront paperwork): PGE IQBD cuts bills 15%–80% (5 tiers, +1 tier bump for Emergency Medical Certificate, +$500/yr past-due debt forgiveness for Tiers A–B); Pacific Power OLID cuts bills 20%/40%/80% (+$250–$500/yr past-due debt forgiveness + 24-mo payment plan); Idaho Power OR cuts bills 10%/25%/70% (+$500/yr AMP for Tier 1). Stacks with LIHEAP, OEAP and Community Solar.",
         "url": "https://portlandgeneral.com/income-qualified-bill-discount",
         "source": "https://www.pacificpower.net/LID",
         "checked": null
@@ -2717,7 +2754,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Oregon Community Solar (≥20%–40% guaranteed low-income savings)",
-        "text": "Stackable on top of utility bill discounts and LIHEAP/OEAP: PGE, Pacific Power and Idaho Power renters and homeowners at ≤80% OR SMI ($53,768 for 1 person, $103,400 for 4 through Sep 2027) receive guaranteed ≥20% (Interim) or ≥40% (Second Offering) bill-credit savings with $0 upfront cost, $0 exit fees, and no late fees.",
+        "text": "Stackable on top of utility bill discounts and LIHEAP/OEAP: PGE, Pacific Power and Idaho Power renters and homeowners at or below 80% of state median income ($53,768 for 1 person, $103,400 for 4 through Sep 2027) receive guaranteed ≥20% (Interim) or ≥40% (Second Offering) bill-credit savings with $0 upfront cost, $0 exit fees, and no late fees.",
         "url": "https://www.oregoncsp.org/li/",
         "source": "https://www.oregoncsp.org/projectfinder/",
         "checked": null
@@ -2727,7 +2764,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Oregon LIHEAP, OEAP (up to $2,500 Crisis) & Free Weatherization",
-        "text": "For households ≤60% OR SMI (via local CAAs / 1-800-453-5511): regular heating/cooling grants (~$250–$750), LIHEAP Crisis (up to $1,000), and ratepayer-funded OEAP Crisis (up to $2,500 for PGE and Pacific Power customers)—which also auto-enrolls you in PGE/Pacific Power monthly bill discounts. Free OHCS Weatherization serves ≤200% FPL / ≤60% SMI, plus Energy Trust of Oregon rebates.",
+        "text": "For households up to 60% of state median income (via local CAAs / 1-800-453-5511): regular heating/cooling grants (~$250–$750), LIHEAP Crisis (up to $1,000), and ratepayer-funded OEAP Crisis (up to $2,500 for PGE and Pacific Power customers)—which also auto-enrolls you in PGE/Pacific Power monthly bill discounts. Free OHCS Weatherization serves up to 200% of the federal poverty level / up to 60% of state median income, plus Energy Trust of Oregon rebates.",
         "url": "https://www.oregon.gov/ohcs/energy-weatherization/Pages/utility-bill-payment-assistance.aspx",
         "source": "https://www.oregon.gov/ohcs/energy-weatherization/Pages/weatherization-services.aspx",
         "checked": null
@@ -2736,8 +2773,8 @@
         "id": "or-ptr",
         "kind": "rate",
         "confirmed": true,
-        "name": "PGE Peak Time Rebates ($1/kWh), Optional TOU & Equal Pay",
-        "text": "PGE Peak Time Rebates pays $1.00/kWh bill credits for reducing usage during 2–5 hour peak events with $0 cost and no penalties (stacks with IQBD). PGE and Pacific Power also offer optional TOU plans and Equal Pay, plus automatic BPA hydro bill credits (-1.112¢/kWh PGE, -1.331¢/kWh Pacific Power on first 2,000 kWh/mo).",
+        "name": "PGE Peak Time Rebates ($1/kWh), Optional Time-of-Use & Equal Pay",
+        "text": "PGE Peak Time Rebates pays $1.00/kWh bill credits for reducing usage during 2–5 hour peak events with $0 cost and no penalties (stacks with IQBD). PGE and Pacific Power also offer optional time-of-use plans and Equal Pay, plus automatic BPA hydro bill credits (-1.112¢/kWh PGE, -1.331¢/kWh Pacific Power on first 2,000 kWh/mo).",
         "url": "https://portlandgeneral.com/save-money/save-money-home/peak-time-rebates",
         "source": "https://portlandgeneral.com/equal-pay",
         "checked": null
@@ -2747,10 +2784,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Severe Weather, Wildfire Smoke (AQI ≥100) & Medical Shutoff Moratoriums",
-        "text": "Under OAR 860-021-0407, Oregon IOUs cannot disconnect residential service when forecasts are <32°F (Nov–Mar), during a Winter Storm Warning or Heat Advisory, or when local Air Quality Index (AQI) is ≥100. Emergency Medical Certificates halt shutoff up to 6+ months (OAR 860-021-0410) and bump PGE IQBD customers up one extra discount tier.",
+        "text": "Under OAR 860-021-0407, Oregon investor-owned utilities cannot disconnect residential service when forecasts are <32°F (Nov–Mar), during a Winter Storm Warning or Heat Advisory, or when local Air Quality Index (AQI) is ≥100. Emergency Medical Certificates halt shutoff up to 6+ months (OAR 860-021-0410) and bump PGE IQBD customers up one extra discount tier.",
         "url": "https://www.oregon.gov/ohcs/energy-weatherization/Pages/utility-bill-payment-assistance.aspx",
         "source": "https://portlandgeneral.com/income-qualified-bill-discount",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "SC": [
@@ -2760,7 +2798,7 @@
         "confirmed": true,
         "name": "South Carolina LIHEAP (Heating up to $1,000 / Cooling $850 / Crisis $800) & WAP",
         "short": "South Carolina LIHEAP energy assistance",
-        "text": "For households ≤60% SMI ($31,993 for 1 person, $61,525 for 4): $300 base benefit plus +$50 add-ons each for seniors (60+), disabled, child ≤5, and veterans (Heating up to $1,000 Oct–Apr; Cooling up to $850 May–Sep; year-round Crisis up to $800 via county CAAs). Free SC OEO Weatherization serves ≤200% FPL (or SSI).",
+        "text": "For households up to 60% of state median income ($31,993 for 1 person, $61,525 for 4): $300 base benefit plus +$50 add-ons each for seniors (60+), disabled, child ≤5, and veterans (Heating up to $1,000 Oct–Apr; Cooling up to $850 May–Sep; year-round Crisis up to $800 via county CAAs). Free SC OEO Weatherization serves up to 200% of the federal poverty level (or SSI).",
         "url": "https://oeo.sc.gov/managedsites/prd/oeo/liheap.html",
         "source": "https://oeo.sc.gov/managedsites/prd/oeo/weatherization.html",
         "checked": null
@@ -2772,8 +2810,8 @@
         "utilities": [
           "desc-sc"
         ],
-        "name": "Dominion Energy SC Community Solar Select ($0 fee, ≤200% FPL) & EnergyShare",
-        "text": "Agency-certified DESC customers ≤200% FPL who complete a free Home Energy Check-Up can enroll in Community Solar Select at $0 fee for a $0.01/kWh monthly solar credit (1 MW cap). DESC EnergyShare also provides direct bill grants through local CAAs.",
+        "name": "Dominion Energy SC Community Solar Select ($0 fee, up to 200% of the federal poverty level) & EnergyShare",
+        "text": "Agency-certified DESC customers up to 200% of the federal poverty level who complete a free Home Energy Check-Up can enroll in Community Solar Select at $0 fee for a $0.01/kWh monthly solar credit (1 MW cap). DESC EnergyShare also provides direct bill grants through local CAAs.",
         "url": "https://cdn-dominionenergy-prd-001.azureedge.net/-/media/content/paying-my-bill/billing-options/pdfs/south-carolina/community-solar-select-program.pdf",
         "source": "https://www.dominionenergy.com/south-carolina/paying-my-bill/energy-assistance",
         "checked": null
@@ -2796,7 +2834,7 @@
         "id": "sc-tou-demand",
         "kind": "rate",
         "confirmed": true,
-        "name": "Optional TOU, DESC Reward Hours ($100 Yr 1) & Santee Cooper Demand Charge Warning",
+        "name": "Optional Time-of-Use, DESC Reward Hours ($100 Yr 1) & Santee Cooper Demand Charge Warning",
         "text": "DESC Reward Hours pays $20–$30/yr (or $100 Year 1 + $25/yr for smart thermostats), and DESC/Duke/Santee Cooper all offer Budget Billing. Note: Santee Cooper residential plans include a mandatory peak demand charge ($8.00/kW rising to $8.75/kW)—staggering heavy appliances cuts bills.",
         "url": "https://www.dominionenergy.com/south-carolina/save-energy/reward-hours",
         "source": "https://www.santeecooper.com/residential/billing-options/",
@@ -2807,10 +2845,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Special Needs / Winter Medical Moratorium & 6-Month Deferred Payment Plans",
-        "text": "Under S.C. Code §58-27-2510 and SC PSC Reg. 103-352, IOUs must offer 6-month deferred payment plans, restrict shutoffs to Mon–Thu 8 a.m.–4 p.m., and honor 31-day winter medical shutoff stays (Dec 1 – Mar 31, renewable up to 3×) plus Special Needs / Alzheimer's protections. DESC also waives its $168 + $15/mo smart-meter opt-out fee with an MD RF-sensitivity certificate.",
+        "text": "Under S.C. Code §58-27-2510 and SC PSC Reg. 103-352, investor-owned utilities must offer 6-month deferred payment plans, restrict shutoffs to Mon–Thu 8 a.m.–4 p.m., and honor 31-day winter medical shutoff stays (Dec 1 – Mar 31, renewable up to 3×) plus Special Needs / Alzheimer's protections. DESC also waives its $168 + $15/mo smart-meter opt-out fee with an MD RF-sensitivity certificate.",
         "url": "https://www.scstatehouse.gov/code/t58c027.php",
         "source": "https://www.dominionenergy.com/south-carolina/paying-my-bill/energy-assistance",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "SD": [
@@ -2818,9 +2857,9 @@
         "id": "sd-lieap",
         "kind": "help",
         "confirmed": true,
-        "name": "South Dakota LIEAP (≤200% FPL), ECIP Crisis & Free Weatherization",
+        "name": "South Dakota LIEAP (up to 200% of the federal poverty level), ECIP Crisis & Free Weatherization",
         "short": "South Dakota LIEAP heating assistance",
-        "text": "Heating grants (Oct 1 – May 15 meter reads; no cooling program) and ECIP crisis shutoff aid for households ≤200% FPL ($7,825/3-mo for 1 person, $16,075/3-mo for 4; capped at 60% SMI for 7+; automatic if all members receive SNAP), plus free Weatherization via regional CAAs. Apply online at eaportal.sd.gov or call 1-800-233-8503 (6 SD tribes run direct Tribal LIEAP).",
+        "text": "Heating grants (Oct 1 – May 15 meter reads; no cooling program) and ECIP crisis shutoff aid for households up to 200% of the federal poverty level ($7,825/3-mo for 1 person, $16,075/3-mo for 4; capped at 60% of state median income for 7+; automatic if all members receive SNAP), plus free Weatherization via regional CAAs. Apply online at eaportal.sd.gov or call 1-800-233-8503 (6 SD tribes run direct Tribal LIEAP).",
         "url": "https://eaportal.sd.gov/",
         "source": "https://dss.sd.gov/economicassistance/energy_weatherization_assistance.aspx",
         "checked": null
@@ -2840,10 +2879,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "30-Day Winter Notice Extension (No Full Moratorium), Medical Hold & Budget Billing",
-        "text": "South Dakota does NOT have a full winter shutoff ban, but ARSD 20:10:20:10 extends the disconnection timeline by 30 extra days from November 1 to March 31 for PUC-regulated IOUs. Physician-certified medical emergencies receive a single 30-day stay (ARSD 20:10:20:11). All 6 SD IOUs offer 12-month Budget Billing.",
+        "text": "South Dakota does NOT have a full winter shutoff ban, but ARSD 20:10:20:10 extends the disconnection timeline by 30 extra days from November 1 to March 31 for PUC-regulated investor-owned utilities. Physician-certified medical emergencies receive a single 30-day stay (ARSD 20:10:20:11). All 6 SD investor-owned utilities offer 12-month Budget Billing.",
         "url": "https://sdlegislature.gov/Rules/Administrative/20:10:20:10",
         "source": "https://puc.sd.gov/consumer/help.aspx",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "TN": [
@@ -2851,9 +2891,9 @@
         "id": "tn-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "Tennessee LIHEAP (≤60% SMI) & THDA Weatherization (≤200% FPL)",
+        "name": "Tennessee LIHEAP (up to 60% of state median income) & THDA Weatherization (up to 200% of the federal poverty level)",
         "short": "Tennessee LIHEAP energy assistance",
-        "text": "One-time direct-to-utility regular and crisis energy grants for households ≤60% of Tennessee state median income (no asset limit) through THDA's 19 local agencies across all 95 counties. Free THDA Weatherization serves ≤200% FPL (or LIHEAP recipients).",
+        "text": "One-time direct-to-utility regular and crisis energy grants for households up to 60% of Tennessee state median income (no asset limit) through THDA's 19 local agencies across all 95 counties. Free THDA Weatherization serves up to 200% of the federal poverty level (or LIHEAP recipients).",
         "url": "https://www.thda.org/help-for-homeowners/liheap",
         "source": "https://thda.org/help-for-homeowners/energy-assistance-programs/weatherization-assistance-program",
         "checked": null
@@ -2886,7 +2926,8 @@
         "text": "Tennessee has no blanket statewide weather moratorium (TVA local power companies set their own rules): MLGW offers a Dec–Feb Winter Moratorium for qualifying seniors 60+ or disabled, a Life Support Registry (901-544-6549), and Net Due Dates; NES maintains a Critical Referral medical program; Kingsport Power (TPUC-regulated) must grant 30-day medical holds. MLGW, KUB and MTE all offer Budget/Levelized Billing.",
         "url": "https://www.mlgw.com/",
         "source": "https://mte.com/myenergyplan",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "UT": [
@@ -2896,7 +2937,7 @@
         "confirmed": true,
         "name": "Utah HEAT (LIHEAP) & RMP Schedule 3 HELP ($19/mo + $10/mo Life Support)",
         "short": "Utah HEAT and Rocky Mountain Power's HELP credit",
-        "text": "Utah HEAT (≤150% FPL: $1,995/mo for 1 person, $4,125/mo for 4; Oct 1 priority for age 60+, disabled, or child under 6; +$150 target-group add-on; call 866-205-4357) pays heating/crisis grants and auto-enrolls Rocky Mountain Power customers in Schedule 3 HELP: $19/month off electric bills (eff. Aug 2026), plus an extra $10/month (up to $29/mo total) with physician-verified life-support equipment, and $0 net cost/$0 exit fee on Schedule 100 Community Clean Energy.",
+        "text": "Utah HEAT (up to 150% of the federal poverty level: $1,995/mo for 1 person, $4,125/mo for 4; Oct 1 priority for age 60+, disabled, or child under 6; +$150 target-group add-on; call 866-205-4357) pays heating/crisis grants and auto-enrolls Rocky Mountain Power customers in Schedule 3 HELP: $19/month off electric bills (eff. Aug 2026), plus an extra $10/month (up to $29/mo total) with physician-verified life-support equipment, and $0 net cost/$0 exit fee on Schedule 100 Community Clean Energy.",
         "url": "https://jobs.utah.gov/community/scso/seal/heat.html",
         "source": "https://jobs.utah.gov/community/scso/seal/help.html",
         "checked": null
@@ -2906,7 +2947,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Utah Weatherization (avg ~$583/yr savings) & RMP Lend A Hand",
-        "text": "Utah DWS Weatherization (≤200% FPL or active HEAT; co-funded by RMP Schedule 118) delivers free efficiency upgrades averaging ~35% energy savings (~$583/year). RMP Lend A Hand (Salvation Army, 1-855-969-0526; priority for seniors and disabled) provides emergency bill grants matched dollar-for-dollar by RMP.",
+        "text": "Utah DWS Weatherization (up to 200% of the federal poverty level or active HEAT; co-funded by RMP Schedule 118) delivers free efficiency upgrades averaging ~35% energy savings (~$583/year). RMP Lend A Hand (Salvation Army, 1-855-969-0526; priority for seniors and disabled) provides emergency bill grants matched dollar-for-dollar by RMP.",
         "url": "https://jobs.utah.gov/community/scso/wap/index.html",
         "source": "https://www.rockymountainpower.net/my-account/payments/bill-payment-assistance.html",
         "checked": null
@@ -2919,7 +2960,7 @@
           "rmp-ut"
         ],
         "name": "RMP Time-of-Use, Cool Keeper ($30–$60/yr), Equal Pay & Schedule 100 Opt-Out",
-        "text": "RMP Schedule 1 TOU includes a first-year 10% bill-increase guarantee, Cool Keeper (Schedule 114) pays $30–$60/year for central A/C cycling on the Wasatch Front, and Equal Pay levels bills over 12 months. Note: customers in participating Utah Renewable Communities cities (Schedule 100) can opt out if not on Schedule 3 HELP.",
+        "text": "RMP Schedule 1 time-of-use includes a first-year 10% bill-increase guarantee, Cool Keeper (Schedule 114) pays $30–$60/year for central A/C cycling on the Wasatch Front, and Equal Pay levels bills over 12 months. Note: customers in participating Utah Renewable Communities cities (Schedule 100) can opt out if not on Schedule 3 HELP.",
         "url": "https://www.rockymountainpower.net/savings-energy-choices/home/cool-keeper.html",
         "source": "https://www.rockymountainpower.net/my-account/billing-options/equal-pay.html",
         "checked": null
@@ -2929,10 +2970,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Winter Moratorium (Nov 15 – Mar 15) & 30-Day Life-Support Notice (R746-200)",
-        "text": "Utah's Winter Shut-Off Moratorium (Nov 15 – Mar 15 for PSC-regulated utilities like RMP) is NOT automatic—households with a shutoff notice (≤150% FPL, medical emergency, job loss, or 50% income drop) must apply through their local DWS HEAT office and maintain good-faith payments. Physician-certified life-support accounts receive 30-day shutoff notice and expedited PSC hearing rights.",
+        "text": "Utah's Winter Shut-Off Moratorium (Nov 15 – Mar 15 for PSC-regulated utilities like RMP) is NOT automatic—households with a shutoff notice (up to 150% of the federal poverty level, medical emergency, job loss, or 50% income drop) must apply through their local DWS HEAT office and maintain good-faith payments. Physician-certified life-support accounts receive 30-day shutoff notice and expedited PSC hearing rights.",
         "url": "https://jobs.utah.gov/community/scso/seal/ump.html",
         "source": "https://www.rockymountainpower.net/my-account/payments/bill-payment-assistance/medical-certificate.html",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "VT": [
@@ -2940,9 +2982,9 @@
         "id": "vt-eap",
         "kind": "help",
         "confirmed": true,
-        "name": "Vermont Electric Assistance (25% off GMP + 2× Arrears Forgiveness / 12.5% off BED)",
+        "name": "Vermont Electric Assistance (25% off GMP + 2× Past-Due Debt Forgiveness / 12.5% off BED)",
         "short": "Vermont's Electric Assistance Program (EAP)",
-        "text": "For households ≤185% FPL ($2,461/mo for 1 person, $5,088/mo for 4): Green Mountain Power EAP gives 25% off Rate 1 or Rate 11 TOU (~$41/mo at 591 kWh) PLUS resets 100% of past-due balances to $0 up to twice (apply via VT DCF / 1-800-775-0516). Burlington Electric EAP gives 12.5% off Rate RS (auto-enrolled for Seasonal Fuel recipients; call 802-865-7300). VEC members ≤185% FPL can apply for ACRE ($45/mo credit for 5 years).",
+        "text": "For households up to 185% of the federal poverty level ($2,461/mo for 1 person, $5,088/mo for 4): Green Mountain Power EAP gives 25% off Rate 1 or Rate 11 time-of-use (~$41/mo at 591 kWh) PLUS resets 100% of past-due balances to $0 up to twice (apply via VT DCF / 1-800-775-0516). Burlington Electric EAP gives 12.5% off Rate RS (auto-enrolled for Seasonal Fuel recipients; call 802-865-7300). VEC members up to 185% of the federal poverty level can apply for ACRE ($45/mo credit for 5 years).",
         "url": "https://dcf.vermont.gov/benefits/eap",
         "source": "https://www.burlingtonelectric.com/help/",
         "checked": null
@@ -2952,7 +2994,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Seasonal & Crisis Fuel Assistance (LIHEAP), Free Weatherization & Veterans Aid",
-        "text": "VT Seasonal Fuel Assistance (≤185% FPL, covers primary electric heat) and winter Crisis Fuel Assistance (≤200% FPL, via local CAAs / 1-800-479-6151) pay direct heating/shutoff grants. Free VT Weatherization (≤200% FPL / ≤80% AMI, or Fuel/SSI/Reach Up) and Efficiency Vermont income-eligible appliances cut bills permanently. VT Veterans' Assistance Fund offers up to $500 emergency grants (802-828-3379).",
+        "text": "VT Seasonal Fuel Assistance (up to 185% of the federal poverty level, covers primary electric heat) and winter Crisis Fuel Assistance (up to 200% of the federal poverty level, via local CAAs / 1-800-479-6151) pay direct heating/shutoff grants. Free VT Weatherization (up to 200% of the federal poverty level / up to 80% of area median income, or Fuel/SSI/Reach Up) and Efficiency Vermont income-eligible appliances cut bills permanently. VT Veterans' Assistance Fund offers up to $500 emergency grants (802-828-3379).",
         "url": "https://dcf.vermont.gov/benefits/fuel-assistance",
         "source": "https://dcf.vermont.gov/benefits/weatherization",
         "checked": null
@@ -2964,8 +3006,8 @@
         "utilities": [
           "gmp-vt"
         ],
-        "name": "GMP Free Backup Battery Lease (ESAP, ≤120% AMI — Medical Priority)",
-        "text": "GMP's Energy Storage Access Program offers a $0/month, $0-upfront 10-year lease of two Tesla Powerwall batteries (saving $5,500–$6,600) for households ≤120% AMI, with priority for critical medical needs experiencing frequent outages (while grant funds last; call 1-888-835-4672).",
+        "name": "GMP Free Backup Battery Lease (ESAP, up to 120% of area median income — Medical Priority)",
+        "text": "GMP's Energy Storage Access Program offers a $0/month, $0-upfront 10-year lease of two Tesla Powerwall batteries (saving $5,500–$6,600) for households up to 120% of area median income, with priority for critical medical needs experiencing frequent outages (while grant funds last; call 1-888-835-4672).",
         "url": "https://greenmountainpower.com/rates/",
         "source": "https://static.greenmountainpower.com/tariffs/add-ons/Energy-Storage-Access-Program-Rider.pdf",
         "checked": null
@@ -2975,7 +3017,7 @@
         "kind": "rate",
         "confirmed": true,
         "name": "Optional Time-of-Use, EV Charging & Budget Billing",
-        "text": "Green Mountain Power (Rate 11 TOU—compatible with EAP—plus EV/battery incentives) and Burlington Electric (Rate RT TOU—note BED EAP requires Rate RS) offer strong off-peak savings. All Vermont utilities offer 12-month Budget Billing.",
+        "text": "Green Mountain Power (Rate 11 time-of-use—compatible with EAP—plus EV/battery incentives) and Burlington Electric (Rate RT time-of-use—note BED EAP requires Rate RS) offer strong off-peak savings. All Vermont utilities offer 12-month Budget Billing.",
         "url": "https://greenmountainpower.com/help/budget-billing/",
         "source": "https://www.burlingtonelectric.com/help/",
         "checked": null
@@ -2988,7 +3030,8 @@
         "text": "From November 1 to March 31, Vermont utilities cannot disconnect when the 48-hour forecast drops below 10°F (or below 32°F for registered households with anyone age 62+). Year-round Physician's Certificates halt shutoff for 30 days (up to 2 consecutive / 3 per year; VT DPS Consumer Affairs: 1-800-622-4496).",
         "url": "https://publicservice.vermont.gov/consumer-affairs",
         "source": "https://publicservice.vermont.gov/consumer-affairs",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "WA": [
@@ -2996,9 +3039,9 @@
         "id": "wa-discounts",
         "kind": "help",
         "confirmed": true,
-        "name": "Washington Tiered Utility Bill Discounts (up to 45%–95% off) & Arrears Forgiveness",
+        "name": "Washington Tiered Utility Bill Discounts (up to 45%–95% off) & Past-Due Debt Forgiveness",
         "short": "Washington's tiered utility bill discounts",
-        "text": "Self-certify income up to the higher of 200% FPL or 80% AMI (RCW 80.28.068): Seattle City Light UDP cuts electric bills 60% (~$732/yr; expanding to 60% AMI Jan 1, 2027, 206-684-0268); PSE BDR cuts bills 5%–45% (6 tiers) + PSE HELP grants; Avista MED cuts bills 10%–95% winter / 0%–90% non-winter + up to $900–$1,000/yr arrears forgiveness; Pacific Power LIBA cuts bills 14%–85% + $175–$425 hardship grants.",
+        "text": "Self-certify income up to the higher of 200% of the federal poverty level or 80% of area median income (RCW 80.28.068): Seattle City Light UDP cuts electric bills 60% (~$732/yr; expanding to 60% of area median income Jan 1, 2027, 206-684-0268); PSE BDR cuts bills 5%–45% (6 tiers) + PSE HELP grants; Avista MED cuts bills 10%–95% winter / 0%–90% non-winter + up to $900–$1,000/yr past-due debt forgiveness; Pacific Power LIBA cuts bills 14%–85% + $175–$425 hardship grants.",
         "url": "https://www.seattle.gov/human-services/services-and-programs/utility-discount-program",
         "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.28.068",
         "checked": null
@@ -3008,7 +3051,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Washington LIHEAP, Income-Eligible Community Solar & Veterans Relief",
-        "text": "WA Commerce LIHEAP pays heating/crisis grants and weatherization via county Community Action Agencies (stacks with all utility discounts). Households ≤80% AMI or ≤200% FPL can also apply for $0-cost PSE Income-Eligible Community Solar (Schedule 134) and WSU Community Solar credits. Indigent veterans can access County Veterans Relief Funds via WDVA.",
+        "text": "WA Commerce LIHEAP pays heating/crisis grants and weatherization via county Community Action Agencies (stacks with all utility discounts). Households up to 80% of area median income or up to 200% of the federal poverty level can also apply for $0-cost PSE Income-Eligible Community Solar (Schedule 134) and WSU Community Solar credits. Indigent veterans can access County Veterans Relief Funds via WDVA.",
         "url": "https://www.commerce.wa.gov/community-opportunities/liheap/",
         "source": "https://fortress.wa.gov/com/liheappublic/map.aspx",
         "checked": null
@@ -3022,7 +3065,7 @@
           "pse-wa"
         ],
         "name": "Optional Time-of-Use rates, Budget Billing & Automatic BPA Hydro Credit",
-        "text": "Seattle City Light and PSE offer optional Time-of-Use schedules with lower overnight rates for EV charging and load shifting, and all WA utilities offer 12-month Budget/Equal Pay billing. WA IOU bills also include an automatic BPA Residential Exchange hydro credit (e.g., -0.6648¢/kWh on PSE Schedule 194).",
+        "text": "Seattle City Light and PSE offer optional Time-of-Use schedules with lower overnight rates for EV charging and load shifting, and all WA utilities offer 12-month Budget/Equal Pay billing. WA investor-owned utility bills also include an automatic BPA Residential Exchange hydro credit (e.g., -0.6648¢/kWh on PSE Schedule 194).",
         "url": "https://www.pse.com/en/pages/assistance-programs",
         "source": "https://www.seattle.gov/human-services/services-and-programs/utility-discount-program",
         "checked": null
@@ -3032,10 +3075,11 @@
         "kind": "note",
         "confirmed": true,
         "name": "Heat-Alert Shutoff Ban (HB 1329), Winter 7% Cap & Medical Emergency Protections",
-        "text": "State law bars all WA utilities (IOUs, PUDs and munis) from disconnecting power during any NWS Heat Advisory, Watch, or Warning (with reconnection rights). From Nov 15 – Mar 15, low-income space-heating customers can cap winter payments at 7% of monthly income (RCW 80.28.010). Medical emergency notices give an immediate 5-business-day grace period extendable up to 60 days (WAC 480-100-128; UTC 1-888-333-9882).",
+        "text": "State law bars all WA utilities (investor-owned utilities, PUDs and city utilities) from disconnecting power during any NWS Heat Advisory, Watch, or Warning (with reconnection rights). From Nov 15 – Mar 15, low-income space-heating customers can cap winter payments at 7% of monthly income (RCW 80.28.010). Medical emergency notices give an immediate 5-business-day grace period extendable up to 60 days (WAC 480-100-128; UTC 1-888-333-9882).",
         "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.28.010",
         "source": "https://www.utc.wa.gov/consumers/energy",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "WV": [
@@ -3045,7 +3089,7 @@
         "confirmed": true,
         "name": "20% Winter Electric Discount (Special Reduced Residential Service Rate)",
         "short": "West Virginia's 20% winter electric discount",
-        "text": "Under W. Va. Code §24-2A-1, residential customers receiving SSI (18+), WV WORKS (TANF), or SNAP (age 60+) get a mandatory 20% discount on all electric tariff charges for November–March service (Dec–Apr bills; ~$28–$38/mo savings). Stacks with TOU, LIEAP, and Budget Billing. Applications are mailed by WV DoHS each October—or contact your county DoHS office.",
+        "text": "Under W. Va. Code §24-2A-1, residential customers receiving SSI (18+), WV WORKS (TANF), or SNAP (age 60+) get a mandatory 20% discount on all electric tariff charges for November–March service (Dec–Apr bills; ~$28–$38/mo savings). Stacks with time-of-use rates, LIEAP, and Budget Billing. Applications are mailed by WV DoHS each October—or contact your county DoHS office.",
         "url": "https://bfa.wv.gov/utility-assistancelieap",
         "source": "https://code.wvlegislature.gov/24-2A-1/",
         "checked": null
@@ -3055,7 +3099,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "West Virginia LIEAP (up to $2,000 — Social Security & VA Income Excluded) & WAP",
-        "text": "Regular and Emergency LIEAP pay up to $2,000/household for ≤60% SMI ($2,550/mo for 1 person, $4,904/mo for 4 in FFY27)—and Social Security and Veterans benefits are excluded from countable income! Also covers Repair & Replace for unsafe heating/cooling units (apply on WV PATH or 1-800-642-8589). Free WVCAD Weatherization serves ≤200% FPL (or SSI/TANF).",
+        "text": "Regular and Emergency LIEAP pay up to $2,000/household for up to 60% of state median income ($2,550/mo for 1 person, $4,904/mo for 4 in FFY27)—and Social Security and Veterans benefits are excluded from countable income! Also covers Repair & Replace for unsafe heating/cooling units (apply on WV PATH or 1-800-642-8589). Free WVCAD Weatherization serves up to 200% of the federal poverty level (or SSI/TANF).",
         "url": "https://www.wvpath.org/",
         "source": "https://wvcad.org/sustainability/weatherization-assistance-program",
         "checked": null
@@ -3065,7 +3109,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Dollar Energy Fund (Mon Power/PE), AEP Neighbor to Neighbor & Military Grants",
-        "text": "Dollar Energy Fund (Mon Power & Potomac Edison) and Neighbor to Neighbor (Appalachian Power & Wheeling Power) provide last-resort utility grants for households ≤150% FPL who applied for LIEAP (contact local WV CAAs or 2-1-1). Eligible military families can also access VFW Unmet Needs (up to $2,500) via WVDVA.",
+        "text": "Dollar Energy Fund (Mon Power & Potomac Edison) and Neighbor to Neighbor (Appalachian Power & Wheeling Power) provide last-resort utility grants for households up to 150% of the federal poverty level who applied for LIEAP (contact local WV CAAs or 2-1-1). Eligible military families can also access VFW Unmet Needs (up to $2,500) via WVDVA.",
         "url": "https://www.psc.state.wv.us/Directory/UtilityAssistanceDirectory.pdf",
         "source": "https://www.appalachianpower.com/community/caring/neighbor-to-neighbor",
         "checked": null
@@ -3091,7 +3135,8 @@
         "text": "Under WV PSC Rule 4.8 (150 CSR 3), utilities cannot disconnect on any day NWS forecasts ≤32°F, nor on Fridays/weekends/holidays, must make heightened Nov–Mar personal-contact attempts, and must offer Deferred Payment Agreements and medical-certification safeguards (PSC: 1-800-642-8544). FirstEnergy offers Bill Extender for retirement-check recipients, and select cities exempt seniors 65+/disabled from the 2% municipal excise tax.",
         "url": "https://www.psc.state.wv.us/",
         "source": "https://www.firstenergycorp.com/help/billingpayments/assistance_serviceprogram.html",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "WI": [
@@ -3101,7 +3146,7 @@
         "confirmed": true,
         "name": "Wisconsin Home Energy Assistance (WHEAP — LIHEAP + Public Benefits) & Weatherization",
         "short": "Wisconsin's WHEAP energy assistance",
-        "text": "Combines federal LIHEAP heating ($30–$2,784; $434 avg), state Public Benefits non-heating electric ($255 avg), and year-round Crisis Aid ($100–$1,600/yr, up to 2 payments) for households ≤60% SMI ($39,864 for 1 person, $76,661 for 4 in PY26–27; apply at energybenefit.wi.gov or 1-866-432-8947). Unlocks free Weatherization (≤60% SMI) and Alliant's $26.08/mo CAP Pilot in 5 designated census tracts.",
+        "text": "Combines federal LIHEAP heating ($30–$2,784; $434 avg), state Public Benefits non-heating electric ($255 avg), and year-round Crisis Aid ($100–$1,600/yr, up to 2 payments) for households up to 60% of state median income ($39,864 for 1 person, $76,661 for 4 in PY26–27; apply at energybenefit.wi.gov or 1-866-432-8947). Unlocks free Weatherization (up to 60% of state median income) and Alliant's $26.08/mo CAP Pilot in 5 designated census tracts.",
         "url": "https://energybenefit.wi.gov/",
         "source": "https://energyandhousing.wi.gov/Pages/AgencyResources/energy-assistance.aspx",
         "checked": null
@@ -3111,7 +3156,7 @@
         "kind": "help",
         "confirmed": true,
         "name": "Focus on Energy / IRA HEAR Rebates (up to $14,000), KWW/CF & Heat for Heroes",
-        "text": "Focus on Energy + Wisconsin IRA HEAR rebates cover up to 100% of qualifying electric upgrades (<80% AMI; 50% at 80%–150% AMI) up to $14,000/household for heat pumps, water heaters, wiring and insulation (1-800-762-7077; apply before installation). Keep Wisconsin Warm/Cool Fund and Heat for Heroes (veterans) provide emergency shutoff grants (1-800-891-9276).",
+        "text": "Focus on Energy + Wisconsin IRA HEAR rebates cover up to 100% of qualifying electric upgrades (under 80% of area median income; 50% at 80%–150% of area median income) up to $14,000/household for heat pumps, water heaters, wiring and insulation (1-800-762-7077; apply before installation). Keep Wisconsin Warm/Cool Fund and Heat for Heroes (veterans) provide emergency shutoff grants (1-800-891-9276).",
         "url": "https://focusonenergy.com/home-energy-rebates",
         "source": "https://kwwf.org/",
         "checked": null
@@ -3130,11 +3175,12 @@
         "id": "wi-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Winter Moratorium (Nov 1 – Apr 15), 21-Day Medical Hold & Late-Fee-Free DPAs",
-        "text": "Under Wis. Admin. Code §PSC 113.0304, utilities cannot disconnect occupied heat-affecting residential service from November 1 to April 15 unless gross quarterly income exceeds 250% FPL and health/safety is not endangered. Medical certificates halt shutoff up to 21 days (renewable), and compliant Deferred Payment Agreements waive 1%/month late fees (§PSC 113.0404; PSCW: 1-800-225-7729).",
+        "name": "Winter Moratorium (Nov 1 – Apr 15), 21-Day Medical Hold & Late-Fee-Free Payment Plans",
+        "text": "Under Wis. Admin. Code §PSC 113.0304, utilities cannot disconnect occupied heat-affecting residential service from November 1 to April 15 unless gross quarterly income exceeds 250% of the federal poverty level and health/safety is not endangered. Medical certificates halt shutoff up to 21 days (renewable), and compliant Deferred Payment Agreements waive 1%/month late fees (§PSC 113.0404; PSCW: 1-800-225-7729).",
         "url": "https://docs.legis.wisconsin.gov/code/admin_code/psc/113/iii/0304",
         "source": "https://psc.wi.gov/Pages/ForConsumers/AssistancePrograms.aspx",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ],
     "WY": [
@@ -3144,7 +3190,7 @@
         "confirmed": true,
         "name": "Wyoming LIEAP ($50–$2,252 Heating + $750 Crisis) & Free Weatherization",
         "short": "Wyoming LIEAP heating assistance",
-        "text": "Open October 1, 2026 – April 30, 2027 for households ≤60% SMI ($35,858 for 1 person, $68,959 for 4 in FY27; no asset test; no cooling program): heating grants of $50–$2,252 plus Winter Crisis Aid up to $750 (requires ≥1 utility payment in prior 60 days eff. Oct 2026; uncapped no-heat furnace repair). Apply at mylieapwyo.org or 800-246-4221—joint application also covers free WAP Weatherization (≤200% FPL).",
+        "text": "Open October 1, 2026 – April 30, 2027 for households up to 60% of state median income ($35,858 for 1 person, $68,959 for 4 in FY27; no asset test; no cooling program): heating grants of $50–$2,252 plus Winter Crisis Aid up to $750 (requires ≥1 utility payment in prior 60 days eff. Oct 2026; uncapped no-heat furnace repair). Apply at mylieapwyo.org or 800-246-4221—joint application also covers free WAP Weatherization (up to 200% of the federal poverty level).",
         "url": "https://mylieapwyo.org/",
         "source": "https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/low-income-energy-assistance-program-lieap/",
         "checked": null
@@ -3153,8 +3199,8 @@
         "id": "wy-hardship",
         "kind": "help",
         "confirmed": true,
-        "name": "Energy Share of Wyoming (up to $500, ≤225% FPL) & Black Hills Cares",
-        "text": "Wyoming has no ongoing low-income electric discount rate or PIPP, but Energy Share of Wyoming (via local Salvation Army offices) offers up to $500 in last-resort crisis aid for households ≤225% FPL (priority for seniors and disabled). Black Hills Cares offers emergency aid for CLFP/BHP customers (dial 2-1-1); veterans can contact WY Veterans Commission (800-833-5987).",
+        "name": "Energy Share of Wyoming (up to $500, up to 225% of the federal poverty level) & Black Hills Cares",
+        "text": "Wyoming has no ongoing low-income electric discount rate or PIPP, but Energy Share of Wyoming (via local Salvation Army offices) offers up to $500 in last-resort crisis aid for households up to 225% of the federal poverty level (priority for seniors and disabled). Black Hills Cares offers emergency aid for CLFP/BHP customers (dial 2-1-1); veterans can contact WY Veterans Commission (800-833-5987).",
         "url": "https://www.energyshareofwyoming.org/",
         "source": "https://www.blackhillsenergy.com/billing-and-payments/assistance-programs",
         "checked": null
@@ -3180,7 +3226,8 @@
         "text": "Wyoming has no blanket winter shutoff moratorium, but WY PSC rules require 7 days' notice, personal contact Nov 1 – Apr 30, and no shutoffs Dec 24 – Jan 2 or Thu 4 p.m.–Mon 8 a.m. Certified disability/serious illness adds +15 days, and doctor-certified life-support equipment adds +30 days with a Deferred Payment Agreement (WY PSC: 307-777-7427).",
         "url": "https://psc.wyo.gov/",
         "source": "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/rules/10_Disconnection_of_Service.pdf",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       }
     ]
   },

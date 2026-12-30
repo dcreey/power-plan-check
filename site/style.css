@@ -28,6 +28,15 @@ label { font-size: 14px; color: var(--muted); display: inline-flex; flex-directi
 select, input { max-width: 100%; }
 select, input[type=number] { font: 15px var(--sans); padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 input[type=number] { width: 9em; }
+details.shutoff { border: 1px solid var(--warn); border-radius: 10px; background: var(--soft); padding: 10px 14px; margin: 12px 0; }
+details.shutoff > summary { font-weight: 600; font-size: 17px; padding: 4px 0; }
+details.shutoff h3 { margin: 16px 0 4px; font-size: 16px; }
+details.shutoff li { margin: 10px 0; }
+details.shutoff a[href^="tel:"] { font-weight: 600; white-space: nowrap; }
+fieldset.bill { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px 10px; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+fieldset.bill legend { font-size: 14px; color: var(--muted); padding: 0 4px; }
+fieldset.bill input { width: 6em; }
+.bill-note { flex-basis: 100%; grid-column: 1 / -1; margin: 0; }
 .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 14px 0 6px; }
 .months input { width: 100%; }
 button { font: 600 14px var(--sans); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); cursor: pointer; }
@@ -109,7 +118,7 @@ label.inline { display: inline-flex; flex-direction: row; align-items: center; g
 .faq p, .faq ul { font-size: 15px; }
 h2 { margin-top: 28px; }
 [hidden] { display: none !important; }
-@media (max-width: 760px) { .answer { grid-template-columns: 1fr; } h1 { font-size: 22px; } .inputs label { flex: 1 1 45%; } .inputs select { max-width: none; width: 100%; } }
+@media (max-width: 760px) { .answer { grid-template-columns: 1fr; } h1 { font-size: 22px; } .inputs label { flex: 1 1 45%; } .inputs fieldset.bill { flex: 1 1 100%; } .inputs fieldset.bill label { flex: 1 1 40%; } .inputs select { max-width: none; width: 100%; } }
 .scroll-x { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* What can I change? */

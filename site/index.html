@@ -84,9 +84,14 @@
   <label>Delivery company (on your bill)
     <select id="area"></select>
   </label>
-  <label>Use per year (kWh)
+  <label>Electricity use per year (kWh)
     <input id="annual" type="number" min="1200" max="60000" step="100" value="12000" inputmode="numeric">
   </label>
+  <fieldset class="bill"><legend>Don't know your kWh? Enter a bill</legend>
+    <label>Amount ($)<input id="bill" type="number" min="1" max="5000" step="1" inputmode="decimal" autocomplete="off" aria-describedby="billNote"></label>
+    <label>That bill is for<select id="billMonth"><option value="">a usual month</option></select></label>
+  </fieldset>
+  <p class="note bill-note" id="billNote" role="status" aria-live="polite">A kWh (kilowatt-hour) is the unit electricity is sold in. Your bill says how many you used. The amount you type stays on this page.</p>
   <details class="months-box" id="monthsBox">
     <summary id="usageSummary">Typical home</summary>
     <p class="note">Type each month's kWh from your bills. In Texas, <a href="https://www.smartmetertexas.com/" rel="noopener noreferrer" target="_blank">Smart Meter Texas</a> has them for free. They stay in this browser and are never put in the page's address. <button type="button" class="ghost small" id="fillTypical">Back to a typical home</button></p>
@@ -94,6 +99,11 @@
   </details>
 </div>
 <p class="note" id="areaNote"></p>
+
+<details class="shutoff" id="shutoffBox">
+  <summary>I'm facing a shutoff</summary>
+  <div id="shutoffHelp"></div>
+</details>
 
 <section id="answer" aria-live="polite"></section>
 
@@ -150,6 +160,17 @@
     <p>A bill has two parts. <b>Supply</b> is the electricity itself: the only part a supplier sets, and the only part switching changes. <b>Delivery</b> is the delivery company's charge for the wires and meter: a monthly customer charge, per-kWh distribution and transmission charges, and add-ons for state programs such as energy efficiency. Taxes and fees come on top. Delivery, taxes and fees are the same whoever you buy from; no supplier can lower them.</p>
     <p>What households paid per kWh, all in (<a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_b" rel="noopener noreferrer" target="_blank">EIA, January to October 2026</a>): Massachusetts 30.33¢, Maryland 21.40¢, Pennsylvania 21.31¢, Illinois 19.28¢, Ohio 18.91¢, Texas 16.03¢. For most delivery companies the answer above adds up your whole month from the company's own tariff: supply + delivery + statewide taxes (Ohio's kWh tax, Maryland's franchise tax; Massachusetts and Texas tax none on a home's electricity). Local taxes vary and aren't included. For ComEd, Ameren Illinois and the small Pennsylvania companies it falls back to a rough estimate: take away your price to compare and the rest is roughly delivery, taxes and fees. A state average can be far off for one company: in Massachusetts it's well below what the big utilities' tariffs add up to. EIA's figure includes the utility's own taxes, and suppliers' customers. In Texas a plan's price includes delivery (the answer shows how much); taxes are on top.</p>
   </details>
+  <details><summary>What do these words mean?</summary>
+    <ul>
+      <li><b>kWh (kilowatt-hour):</b> the unit electricity is sold in. A 1,000-watt heater uses one in an hour. Your bill lists the kWh you used.</li>
+      <li><b>¢ per kWh:</b> the price of one kWh. At 15¢, using 1,000 kWh costs $150.</li>
+      <li><b>Delivery company (utility):</b> it owns the wires and meter. An investor-owned utility is an ordinary company, not a co-op or a city.</li>
+      <li><b>Tariff:</b> a utility's official price sheet, approved by the state. A <b>rider</b> is one extra line on it that adds or takes off money.</li>
+      <li><b>Time-of-use:</b> the price changes with the hour, usually dearest in the late afternoon and evening.</li>
+      <li><b>Federal poverty level, state median income:</b> yearly income figures that programs use for their limits. Pick your household size and the page shows them in dollars.</li>
+      <li><b>Past-due debt (arrears):</b> unpaid past bills.</li>
+      <li><b>Shutoff moratorium:</b> a time when a company may not cut off power for unpaid bills.</li>
+    </ul></details>
   <details><summary>What's a price to compare?</summary><p>Outside Texas, it's what your utility charges for the electricity itself (supply), per kWh, if you don't pick a supplier. It's on your bill. A supplier's offer saves you money only if it's below the price to compare, and it changes: in Massachusetts every six months, in Ohio monthly to yearly depending on the utility, elsewhere usually once or twice a year. Delivery charges aren't part of it.</p></details>
   <details><summary>What's a bill-credit trap?</summary><p>Many Texas plans give a bill credit (say $100) only in months you use at least 1,000 kWh. Power to Choose lists each plan's price at exactly 1,000 kWh, so those plans look cheapest. Use 999 kWh and you lose the whole credit, and the month can cost far more than a simple plan. This site prices each of your 12 months separately and says how many months a plan misses its credit.</p></details>
   <details><summary>Will switching cut my power or change my meter?</summary><p>No. The same delivery company keeps delivering over the same wires and meter, and still handles outages. Only who bills you for the electricity changes, usually from your next meter reading.</p></details>
