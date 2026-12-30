@@ -12,7 +12,12 @@ const averages = require('../data/state-averages.json');
 const delivery = require('../data/delivery-rates.json');
 const enf = require('../data/il-enforcement.json');
 
-const NOW = '2026-12-30T12:00:00';
+// The clock the page sees is set from the data, never from today or a fixed day, so a refresh can't break these tests.
+const FILES = { TX: 'texas-plans', OH: 'oh-offers', MA: 'ma-offers', DC: 'dc-offers', RI: 'ri-offers' };
+const updated = (st) => require(`../data/${FILES[st]}.json`).updated;
+const at = (iso, days = 0) => new Date(Date.parse(iso + 'T12:00:00Z') + days * 864e5).toISOString().slice(0, 10) + 'T12:00:00';
+const allDates = (x) => (x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => (['updated', 'checked', 'linkChecked'].includes(k) && typeof v === 'string' ? [v] : allDates(v))) : []);
+const NOW = at(['texas-plans', 'oh-offers', 'ma-offers', 'dc-offers', 'ri-offers', 'il-ptc-history', 'tdu-puct', 'options', 'default-rates', 'delivery-rates', 'state-averages', 'il-enforcement'].flatMap((f) => allDates(require(`../data/${f}.json`))).sort().pop());
 const TX = ['oncor', 'centerpoint', 'aep-central', 'aep-north', 'tnmp', 'lubbock'];
 const VIEWS = [...TX.map((a) => ['TX', a]), ...dflt.states.flatMap((s) => s.utilities.map((u) => [s.state, u.key]))];
 const OFFERS = { TX: 'oncor', OH: 'duke-ohio', MA: 'eversource-east', DC: 'pepco-dc', RI: 'rie' };
@@ -63,8 +68,9 @@ test('every entry shows its date', async () => {
       const price = asofs(r.answer).find((t) => /price (for|until|from) /.test(t));
       assert.ok(price && DATE.test(price), `${st} ${area}: the price's date and the period it's for`);
       // A period read on its own day has its own date; otherwise the utility's.
-      const p = u.periods.find((x) => (!x.from || x.from <= NOW.slice(0, 10)) && (!x.to || x.to >= NOW.slice(0, 10)));
-      assert.ok(p && price.startsWith(D.line(p.updated || p.checked ? p : u, null, new Date(NOW))), `${st} ${area}: ${price}`);
+      // Between periods the page shows the next or latest one, so any of them may be the one shown.
+      const now = u.periods.filter((x) => (!x.from || x.from <= NOW.slice(0, 10)) && (!x.to || x.to >= NOW.slice(0, 10)));
+      assert.ok((now.length ? now : u.periods).some((p) => price.startsWith(D.line(p.updated || p.checked ? p : u, null, new Date(NOW)))), `${st} ${area}: ${price}`);
     }
   }
   // "My utility isn't listed": the statewide programs.
@@ -75,7 +81,7 @@ test('every entry shows its date', async () => {
   }
   // Illinois: the price history, town programs and each Attorney General action.
   const il = (await render(url('IL', 'comed'), { now: NOW })).list;
-  assert.match(il, /historical prices to compare<\/a>, through December 2026\.<span class="asof">Updated Dec \d+, 2026/);
+  assert.match(il, /historical prices to compare<\/a>, through [A-Z][a-z]+ \d{4}\.<span class="asof">Updated [A-Z][a-z]{2} \d+, \d{4}/);
   for (const a of enf.actions) assert.ok(il.split('<li>').some((li) => li.includes(esc(a.name)) && asofs(li).includes(D.line(a, null, new Date(NOW)))), a.name);
 
   // One with no date in any file: every entry says so, and no date appears from anywhere else.
@@ -88,7 +94,7 @@ test('every entry shows its date', async () => {
 });
 
 test('the date line: three different phrases, and none for a missing, unreal or future date', () => {
-  const now = new Date(NOW);
+  const now = new Date('2026-12-30T12:00:00');
   assert.equal(D.line({ updated: '2026-12-23' }, null, now), 'Updated Dec 23, 2026');
   assert.equal(D.line({ checked: '2026-12-23' }, null, now), 'Checked Dec 23, 2026');
   assert.equal(D.line({ linkChecked: '2026-12-23' }, null, now), 'Link checked Dec 23, 2026');
@@ -100,10 +106,10 @@ test('the date line: three different phrases, and none for a missing, unreal or 
 
 test('old offers show a warning in every state with an offer list, and current ones don\'t', async () => {
   for (const [st, area] of Object.entries(OFFERS)) {
-    const old = await render(url(st, area), { now: '2027-01-09T12:00:00' });
-    assert.match(old.answer, /<p id="listDate" class="unk">(?:Supplier offers: )?Updated Dec \d+, 2026 \(\d+ days ago\)\. <b>This list is \d+ days old\./, st);
-    assert.match(old.copy, /This list is \d+ days old/, st);
-    const fresh = await render(url(st, area), { now: NOW });
+    const old = await render(url(st, area), { now: at(updated(st), 8) });
+    assert.match(old.answer, /<p id="listDate" class="unk">(?:Supplier offers: )?Updated [A-Z][a-z]{2} \d+, \d{4} \(8 days ago\)\. <b>This list is 8 days old\./, st);
+    assert.match(old.copy, /This list is 8 days old/, st);
+    const fresh = await render(url(st, area), { now: at(updated(st), 7) });
     assert.match(fresh.answer, /<p id="listDate" class="note">(?:Supplier offers: )?Updated/, st);
     assert.doesNotMatch(fresh.answer + fresh.copy, /days old/, st);
     const none = await render(url(st, area), { now: NOW, change: (f, j) => { delete j.updated; } });
@@ -121,4 +127,12 @@ test('the data uses one set of names for dates: updated, checked, linkChecked', 
   for (const [k, c] of Object.entries(delivery.companies)) assert.ok(real(c.checked), k);
   for (const [k, s] of Object.entries(averages.states)) assert.ok('checked' in s, k);
   for (const s of dflt.states) for (const u of s.utilities) if ((u.periods || []).length) assert.ok('updated' in u || 'checked' in u, `${s.state} ${u.key}`);
+});
+
+test('the Texas data build writes the day each area\'s delivery charges were downloaded', () => {
+  const { currentCharges } = require('../tools/build-data.js');
+  const c = currentCharges({ oncor: { monthly: 1, perKwh: 2, newestEfl: '2026-12-01' }, lubbock: { monthly: 3, perKwh: 4, newestEfl: '2026-12-02' } }, { updated: '2027-01-03', tdu: { oncor: { monthly: 5, perKwh: 6, asOf: 'January 1, 2027' } } }, '2027-01-04');
+  assert.equal(c.oncor.updated, '2027-01-03');
+  assert.equal(c.lubbock.updated, '2027-01-04');
+  for (const [k, t] of Object.entries(require('../data/texas-plans.json').tdu)) assert.notEqual(D.line(t, null, new Date(NOW)), D.NONE, k);
 });

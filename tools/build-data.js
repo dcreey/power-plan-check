@@ -49,6 +49,17 @@ function textFor(url) {
   return { text: t, note };
 }
 
+// Each area's delivery charges and the day they were downloaded (updated): the PUCT reports' own download, or the
+// plan list's for charges read off the labels.
+function currentCharges(fromEfls, puct, csvDate) {
+  const out = {};
+  for (const k of new Set([...Object.keys(fromEfls), ...Object.keys(puct.tdu)])) {
+    const q = puct.tdu[k], e = fromEfls[k];
+    out[k] = q ? { monthly: q.monthly, perKwh: q.perKwh, source: 'PUCT monthly report', asOf: q.asOf, updated: puct.updated } : { monthly: e.monthly, perKwh: e.perKwh, source: 'newest EFLs', asOf: e.newestEfl, updated: csvDate };
+  }
+  return out;
+}
+
 // Octopus Energy's EFL pages carry the terms as JSON (__NEXT_DATA__). Standing rate is in cents.
 function octopus(html) {
   const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
@@ -133,11 +144,7 @@ function main() {
   const eflTduTable = tduTable;
   const puctFile = path.join(OUT, 'tdu-puct.json');
   const puct = fs.existsSync(puctFile) ? JSON.parse(fs.readFileSync(puctFile, 'utf8')) : { tdu: {} };
-  const currentTdu = {};
-  for (const k of new Set([...Object.keys(eflTduTable), ...Object.keys(puct.tdu)])) {
-    const q = puct.tdu[k];
-    currentTdu[k] = q ? { monthly: q.monthly, perKwh: q.perKwh, source: 'PUCT monthly report', asOf: q.asOf } : { monthly: eflTduTable[k].monthly, perKwh: eflTduTable[k].perKwh, source: 'newest EFLs', asOf: eflTduTable[k].newestEfl };
-  }
+  const currentTdu = currentCharges(eflTduTable, puct, csvDate);
 
   // Pass 2: retry failures with the shared delivery charges (some EFLs don't print them).
   for (const w of work) {
@@ -254,4 +261,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { octopus, TDU_KEYS };
+module.exports = { octopus, currentCharges, TDU_KEYS };
