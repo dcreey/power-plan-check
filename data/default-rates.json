@@ -327,12 +327,17 @@
      "periods": [
       {
        "from": "2026-10-01",
-       "to": "2027-05-31",
+       "to": "2026-12-31",
        "cents": 10.103
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-05-31",
+       "cents": 10.158
       }
      ],
      "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html",
-     "note": "Supply 8.413¢ + transmission 1.69¢. ComEd also adds or credits a Purchased Electricity Adjustment each month, set after the fact; it averaged +1.03¢ over 2026 (from -1.55¢ to +8.17¢). It isn't included in future months."
+     "note": "From January 2027 it includes a 1.687¢ transmission charge. ComEd also adds or credits a Purchased Electricity Adjustment each month, set after the fact; it averaged +1.03¢ over 2026 (from -1.55¢ to +8.17¢). It isn't included in future months."
     },
     {
      "key": "ameren-il",
@@ -340,7 +345,7 @@
      "periods": [
       {
        "from": "2026-10-01",
-       "to": "2027-05-31",
+       "to": "2026-12-31",
        "tiers": [
         {
          "from": 0,
@@ -351,6 +356,22 @@
          "from": 800,
          "to": null,
          "cents": 8.262
+        }
+       ]
+      },
+      {
+       "from": "2027-01-01",
+       "to": "2027-05-31",
+       "tiers": [
+        {
+         "from": 0,
+         "to": 800,
+         "cents": 10.582
+        },
+        {
+         "from": 800,
+         "to": null,
+         "cents": 8.403
         }
        ]
       }
