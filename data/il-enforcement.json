@@ -1,6 +1,5 @@
 {
  "about": "Illinois Attorney General actions against alternative retail electric suppliers (ARES) and their marketing vendors, from the Attorney General's own press releases. Only what each release states is recorded. Settlements and consent judgments resolve allegations; a lawsuit is allegations not yet decided. These are Illinois cases about the named Illinois companies; they say nothing about affiliates in other states.",
- "checked": "2026-12-23",
  "actions": [
   {
    "name": "Rushmore Energy",
@@ -14,7 +13,8 @@
    "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-settlement-with-alternative-retail-electric-supplier-rushmore-energy-over-deceptive-and-unfair-business-practices",
    "match": [
     "rushmore"
-   ]
+   ],
+   "checked": "2026-12-23"
   },
   {
    "name": "Clearview Electric Inc.",
@@ -29,7 +29,8 @@
    "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-84-million-settlement-with-alternative-retail-electric-supplier-over-deceptive-and-unfair-business-practices",
    "match": [
     "clearview"
-   ]
+   ],
+   "checked": "2026-12-23"
   },
   {
    "name": "Direct Energy Services LLC",
@@ -45,7 +46,8 @@
    "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-12-million-settlement-with-alternative-retail-electric-supplier-over-deceptive-and-unfair-business-practices-4-17-25",
    "match": [
     "direct energy"
-   ]
+   ],
+   "checked": "2026-12-23"
   },
   {
    "name": "Spark Energy LLC and Spark Energy Gas",
@@ -59,7 +61,8 @@
    "source": "https://www.illinoisattorneygeneral.gov/news/story/attorney-general-raoul-sues-alternative-retail-electric-supplier-for-deceptive-and-unfair-business-practices",
    "match": [
     "spark energy"
-   ]
+   ],
+   "checked": "2026-12-23"
   },
   {
    "name": "Palmco Power IL",
@@ -76,7 +79,8 @@
    "match": [
     "palmco",
     "indra"
-   ]
+   ],
+   "checked": "2026-12-23"
   },
   {
    "name": "Teleperformance Colombia SAS, TPUSA Inc. and Teleperformance SE",
@@ -87,7 +91,8 @@
    "ban": "No marketing on behalf of any ARES in Illinois through July 31, 2026",
    "banUntil": "2026-07-31",
    "summary": "The Attorney General alleged deceptive marketing on behalf of suppliers.",
-   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-reaches-10-million-settlement-agreement-with-alternative-retail-electric-supplier-vendor-over-alleged-deceptive-marketing-practices"
+   "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-reaches-10-million-settlement-agreement-with-alternative-retail-electric-supplier-vendor-over-alleged-deceptive-marketing-practices",
+   "checked": "2026-12-23"
   },
   {
    "name": "Residents Energy LLC",
@@ -101,7 +106,8 @@
    "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-sues-alternative-retail-electric-supplier-for-deceptive-and-unfair-marketing-practices",
    "match": [
     "residents energy"
-   ]
+   ],
+   "checked": "2026-12-23"
   }
  ],
  "earlierSettled": {
@@ -142,11 +148,13 @@
    "Mega Energy of Illinois": [
     "mega energy"
    ]
-  }
+  },
+  "checked": "2026-12-23"
  },
  "total": {
   "text": "The Attorney General's office says it has recovered more than $25 million through litigation over ARES practices since Attorney General Raoul took office (June 4, 2026).",
-  "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-settlement-with-alternative-retail-electric-supplier-rushmore-energy-over-deceptive-and-unfair-business-practices"
+  "source": "https://illinoisattorneygeneral.gov/news/story/attorney-general-raoul-announces-settlement-with-alternative-retail-electric-supplier-rushmore-energy-over-deceptive-and-unfair-business-practices",
+  "checked": "2026-12-23"
  },
  "matchNote": "Matching a name typed on this site to these cases is by words in the name only; check the release."
 }

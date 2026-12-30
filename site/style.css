@@ -33,6 +33,7 @@ input[type=number] { width: 9em; }
 button { font: 600 14px var(--sans); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); cursor: pointer; }
 button.ghost { background: transparent; color: var(--accent); }
 .note { font-size: 13px; color: var(--muted); }
+.asof { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .summary { border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 4px 16px; margin: 8px 0 14px; }
 .callout { border-left: 3px solid var(--warn); padding: 4px 12px; background: var(--soft); }
 .filters { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 6px 0; }

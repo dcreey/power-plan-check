@@ -1,6 +1,6 @@
 {
  "source": "https://www.ri.gov/app/dpuc/empowerri/rate_card (Rhode Island Division of Public Utilities and Carriers, Empower RI)",
- "fetched": "2026-12-24",
+ "updated": "2026-12-24",
  "asOf": "December 24, 2026",
  "note": "Empower RI lists fixed offers of 3 months or longer and no monthly fees (its monthly cost is price x usage). Rhode Island law caps a residential cancellation fee at $50 or twice an average month's bill, whichever is less, and bans automatic renewal (R.I. Gen. Laws §§39-26.7-6, 39-26.7-5(m)). A fee is shown only when the supplier's note states it.",
  "utilities": [

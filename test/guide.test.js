@@ -103,11 +103,11 @@ test('Texas: best plan vs month-to-month, the rollover, and "I don\'t need a fix
   assert.match(un.text, /^Pick A · Simple 12: about \$1,800 a year with a fixed price\. M · Monthly \(month to month\) costs about \$150 a year less now, but its price can change any month/);
 });
 
-test('options data: every shown entry has an official https source and a checked date; unconfirmed ones never show', () => {
+test('options data: every shown entry has an official https source and a checked date or null; unconfirmed ones never show', () => {
   for (const [st, list] of Object.entries(opts.states)) {
     for (const e of list) {
       assert.ok(/^https:\/\//.test(e.source) && /^https:\/\//.test(e.url), `${e.id} source`);
-      assert.match(e.checked, /^\d{4}-\d{2}-\d{2}$/, e.id);
+      assert.ok('checked' in e && (e.checked === null || /^\d{4}-\d{2}-\d{2}$/.test(e.checked)), `${e.id}: a real date, or null (never checked)`);
       assert.ok(['help', 'aggregation', 'rate', 'note'].includes(e.kind), e.id);
     }
     assert.ok(G.entries(opts, st, null).every((e) => e.confirmed));

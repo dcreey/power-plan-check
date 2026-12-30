@@ -60,7 +60,7 @@ test('Attorney General actions: primary sources, real dates, known types, lawsui
   for (const a of [...enf.actions, enf.earlierSettled, enf.total]) assert.match(a.source, /^https:\/\/(www\.)?illinoisattorneygeneral\.gov\//);
   for (const a of enf.actions) {
     assert.ok(['settlement', 'consent judgment', 'lawsuit'].includes(a.type), a.type);
-    assert.ok(!Number.isNaN(Date.parse(a.date)) && a.date <= enf.checked, a.date);
+    assert.ok(!Number.isNaN(Date.parse(a.date)) && a.date <= a.checked, a.date);
     assert.ok(a.banUntil == null || a.banUntil === 'permanent' || !Number.isNaN(Date.parse(a.banUntil)));
     if (a.type === 'lawsuit') { assert.match(a.summary, /alleg/i); assert.equal(a.amount, null); }
   }

@@ -1,6 +1,6 @@
 {
  "source": "https://search.dcpowerconnect.com/search-offers (DC Public Service Commission, JSON at edocket.dcpsc.org/apis/api/retail-choice)",
- "fetched": "2026-12-24",
+ "updated": "2026-12-24",
  "note": "renewablePct is as the PSC lists it, in percent; one supplier lists 1.00, which may mean 100%. Cancellation fees come from each offer's fee list; \"not listed\" when it couldn't be read.",
  "utilities": [
   {
@@ -285,7 +285,8 @@
      "etfUnknown": false,
      "renewablePct": 5,
      "validTo": "2027-01-14",
-     "offerId": 3376
+     "offerId": 3376,
+     "checked": "2026-12-30"
     },
     {
      "supplier": "WGL Energy Services",

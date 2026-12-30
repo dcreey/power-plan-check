@@ -84,7 +84,7 @@ test('the verdict counts a per-month fee at its most, and says when a fee is not
 
 test('the list\'s date in plain words, with a warning once it is over 7 days old', () => {
   const at = (d) => O.listAge('2026-12-23', new Date(2026, 11, d, 9));
-  assert.match(at(23).text, /listed on December 23, 2026 \(today\)/);
+  assert.match(at(23).text, /^Updated Dec 23, 2026 \(today\)/);
   assert.equal(at(30).old, false);
   assert.equal(at(30).warning, '');
   assert.equal(at(31).old, true);
@@ -96,8 +96,8 @@ test('the page reads fees and the date only through lib/offers.js', () => {
   const app = read('site/app.js');
   assert.doesNotMatch(app, /\+\s*[\w.]+\.cancelFee\b/, 'no bare number conversion of a fee');
   const card = app.slice(app.indexOf("'Your selection')}<p class=\"big\"><b>${esc(p.rep)}"), app.indexOf("kicker('Other good options')}<ul"));
-  assert.match(card, /id="listDate"/, 'the date is in the answer card, not only in the list');
-  assert.match(card, /age\.warning/);
+  assert.match(card, /\$\{ageHtml\(age\)\}/, 'the date is in the answer card, not only in the list');
+  assert.match(app, /const ageHtml = .*id="listDate".*age\.warning/);
 });
 
 test('the weekly job names the branch for its pull request (it pushes to a URL, so gh cannot tell)', () => {

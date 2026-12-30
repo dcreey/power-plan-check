@@ -1,6 +1,6 @@
 {
  "about": "Each utility's default supply rate (\"price to compare\", basic service, standard offer) for residential customers, from official sources. Supply only: delivery charges are the same whoever supplies you. A period with no known rate is left out; it is never filled in by extending the current price. Check your own bill: most print the price to compare.",
- "collected": "2026-12-28",
+ "reviewed": "2026-12-28",
  "states": [
   {
    "state": "MA",
@@ -28,7 +28,8 @@
        "cents": 15.576
       }
      ],
-     "source": "https://www.energyswitchma.gov/"
+     "source": "https://www.energyswitchma.gov/",
+     "updated": "2026-12-23"
     },
     {
      "key": "eversource-west",
@@ -45,7 +46,8 @@
        "cents": 14.854
       }
      ],
-     "source": "https://www.energyswitchma.gov/"
+     "source": "https://www.energyswitchma.gov/",
+     "updated": "2026-12-23"
     },
     {
      "key": "national-grid",
@@ -63,7 +65,8 @@
       }
      ],
      "source": "https://www.energyswitchma.gov/",
-     "note": "Fixed basic service option, as energyswitchma.gov lists it. National Grid also offers a monthly variable option."
+     "note": "Fixed basic service option, as energyswitchma.gov lists it. National Grid also offers a monthly variable option.",
+     "updated": "2026-12-23"
     },
     {
      "key": "national-grid-nantucket",
@@ -80,7 +83,8 @@
        "cents": 16.077
       }
      ],
-     "source": "https://www.energyswitchma.gov/"
+     "source": "https://www.energyswitchma.gov/",
+     "updated": "2026-12-23"
     },
     {
      "key": "unitil",
@@ -97,7 +101,8 @@
        "cents": 14.464
       }
      ],
-     "source": "https://www.energyswitchma.gov/"
+     "source": "https://www.energyswitchma.gov/",
+     "updated": "2026-12-23"
     }
    ]
   },
@@ -115,7 +120,8 @@
        "to": "2027-05-31",
        "cents": 14.783
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "duquesne",
@@ -126,7 +132,8 @@
        "to": "2027-05-31",
        "cents": 14.56
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "met-ed",
@@ -137,7 +144,8 @@
        "to": "2027-05-31",
        "cents": 14.442
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "penelec",
@@ -148,7 +156,8 @@
        "to": "2027-05-31",
        "cents": 13.564
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "penn-power",
@@ -159,7 +168,8 @@
        "to": "2027-05-31",
        "cents": 13.893
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "peco",
@@ -170,7 +180,8 @@
        "to": "2027-05-31",
        "cents": 12.965
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "pike",
@@ -181,7 +192,8 @@
        "to": "2027-05-31",
        "cents": 14.63
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "ppl",
@@ -192,7 +204,8 @@
        "to": "2027-05-31",
        "cents": 14.428
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "ugi",
@@ -203,7 +216,8 @@
        "to": "2027-05-31",
        "cents": 12.4
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "wellsboro",
@@ -214,7 +228,8 @@
        "to": "2027-05-31",
        "cents": 13.898
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     },
     {
      "key": "west-penn",
@@ -225,7 +240,8 @@
        "to": "2027-05-31",
        "cents": 12.386
       }
-     ]
+     ],
+     "checked": "2026-12-30"
     }
    ],
    "source": "https://www.puc.pa.gov/press-release/2026/consumer-reminder-december-1-electric-price-changes-puc-urges-customers-to-review-bills-and-assistance-options",
@@ -246,7 +262,8 @@
        "cents": 10.86
       }
      ],
-     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=9&RateCode=1"
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=9&RateCode=1",
+     "checked": "2026-12-30"
     },
     {
      "key": "duke-ohio",
@@ -258,7 +275,8 @@
        "cents": 10.49
       }
      ],
-     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=4&RateCode=1"
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=4&RateCode=1",
+     "checked": "2026-12-30"
     },
     {
      "key": "ohio-edison",
@@ -270,7 +288,8 @@
        "cents": 11.07
       }
      ],
-     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=7&RateCode=1"
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=7&RateCode=1",
+     "checked": "2026-12-30"
     },
     {
      "key": "illuminating",
@@ -282,7 +301,8 @@
        "cents": 11.24
       }
      ],
-     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=6&RateCode=1"
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=6&RateCode=1",
+     "checked": "2026-12-30"
     },
     {
      "key": "toledo-edison",
@@ -294,7 +314,8 @@
        "cents": 11.26
       }
      ],
-     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=3&RateCode=1"
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=3&RateCode=1",
+     "checked": "2026-12-30"
     },
     {
      "key": "aep-ohio",
@@ -306,7 +327,8 @@
        "cents": 10.19
       }
      ],
-     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=2&RateCode=1"
+     "source": "https://energychoice.ohio.gov/ApplesToApplesComparision.aspx?Category=Electric&TerritoryId=2&RateCode=1",
+     "checked": "2026-12-30"
     }
    ],
    "note": "PUCO's Apples to Apples charts, read December 22, 2026. Several periods end December 31, 2026; the January rates weren't posted yet. The supplier offers below come from the same charts, which are read again every week."
@@ -328,16 +350,19 @@
       {
        "from": "2026-10-01",
        "to": "2026-12-31",
-       "cents": 10.103
+       "cents": 10.103,
+       "updated": "2026-12-23"
       },
       {
        "from": "2027-01-01",
        "to": "2027-05-31",
-       "cents": 10.158
+       "cents": 10.158,
+       "checked": "2026-12-30"
       }
      ],
      "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-comed.html",
-     "note": "From January 2027 it includes a 1.687¢ transmission charge. ComEd also adds or credits a Purchased Electricity Adjustment each month, set after the fact; it averaged +1.03¢ over 2026 (from -1.55¢ to +8.17¢). It isn't included in future months."
+     "note": "From January 2027 it includes a 1.687¢ transmission charge. ComEd also adds or credits a Purchased Electricity Adjustment each month, set after the fact; it averaged +1.03¢ over 2026 (from -1.55¢ to +8.17¢). It isn't included in future months.",
+     "checked": "2026-12-30"
     },
     {
      "key": "ameren-il",
@@ -357,7 +382,8 @@
          "to": null,
          "cents": 8.262
         }
-       ]
+       ],
+       "updated": "2026-12-23"
       },
       {
        "from": "2027-01-01",
@@ -373,11 +399,13 @@
          "to": null,
          "cents": 8.403
         }
-       ]
+       ],
+       "checked": "2026-12-30"
       }
      ],
      "source": "https://plugin.illinois.gov/understanding-the-price-to-compare/price-to-compare-ameren-illinois.html",
-     "note": "Non-summer rate, tiered by monthly use. The page's components don't add up to its totals; the totals are used. Ameren's monthly Purchased Electricity Adjustment averaged -0.17¢ over 2026; it isn't included in future months."
+     "note": "Non-summer rate, tiered by monthly use. The page's components don't add up to its totals; the totals are used. Ameren's monthly Purchased Electricity Adjustment averaged -0.17¢ over 2026; it isn't included in future months.",
+     "checked": "2026-12-30"
     }
    ],
    "historyFile": "il-ptc-history.json",
@@ -394,7 +422,8 @@
       "url": "https://www.citizensutilityboard.org/blog/2026/08/26/cub-analysis-dont-assume-your-towns-municipal-aggregation-deal-will-save-you-money/"
      }
     ],
-    "list": "https://plugin.illinois.gov/municipal-aggregation/municipal-aggregation-list.html"
+    "list": "https://plugin.illinois.gov/municipal-aggregation/municipal-aggregation-list.html",
+    "checked": "2026-12-30"
    }
   },
   {
@@ -413,7 +442,8 @@
       }
      ],
      "source": "https://www.firstenergycorp.com/customer_choice/maryland.html",
-     "note": "The utility's current SOS price; the price from June 2027 is set in January 2027."
+     "note": "The utility's current SOS price; the price from June 2027 is set in January 2027.",
+     "checked": "2026-12-30"
     }
    ],
    "note": "BGE, Pepco, Delmarva and SMECO not collected yet: their standard offer rates are on each utility's site and the Office of People's Counsel's rate pages."
@@ -445,7 +475,8 @@
       }
      ],
      "source": "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf",
-     "note": "Pepco's Rider SOS for Schedule R, winter (November 2026 to May 2027): generation $4.57 a month for the first 30 kWh, then 14.795¢ + 0.440¢ administrative charge per kWh; transmission $0.12 for the first 30 kWh, then 1.924¢ (a supplier replaces both). Shown as 15.633¢ for the first 30 kWh and 17.159¢ after. Not included: the Procurement Cost Adjustment, a true-up added to SOS bills (0.316¢ in the PSC's bill calculator; Pepco proposed 0.638¢ from August 2026, D.C. Register July 17, 2026; the approved figure wasn't found). The price resets every June 1."
+     "note": "Pepco's Rider SOS for Schedule R, winter (November 2026 to May 2027): generation $4.57 a month for the first 30 kWh, then 14.795¢ + 0.440¢ administrative charge per kWh; transmission $0.12 for the first 30 kWh, then 1.924¢ (a supplier replaces both). Shown as 15.633¢ for the first 30 kWh and 17.159¢ after. Not included: the Procurement Cost Adjustment, a true-up added to SOS bills (0.316¢ in the PSC's bill calculator; Pepco proposed 0.638¢ from August 2026, D.C. Register July 17, 2026; the approved figure wasn't found). The price resets every June 1.",
+     "checked": "2026-12-30"
     }
    ],
    "source": "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=243515&guidFileName=d0b8b55c-6de8-4346-a7f8-8bfcf7b1daef.pdf",
@@ -472,7 +503,8 @@
       }
      ],
      "source": "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf",
-     "note": "Residential Last Resort Service (rates A-16 and A-60), October 2026 to March 2027: 14.725¢ base + 0.350¢ adjustment + 0.350¢ administrative cost + 1.604¢ renewable energy standard = 17.029¢. It resets every April 1 and October 1; April's isn't posted yet."
+     "note": "Residential Last Resort Service (rates A-16 and A-60), October 2026 to March 2027: 14.725¢ base + 0.350¢ adjustment + 0.350¢ administrative cost + 1.604¢ renewable energy standard = 17.029¢. It resets every April 1 and October 1; April's isn't posted yet.",
+     "checked": "2026-12-30"
     }
    ],
    "source": "https://www.rienergy.com/site/-/media/rie-jss-app/home/ways-to-save/rates-and-shopping/service-rates/2026-10-1-Summary-of-Rates-2096.pdf",
@@ -531,7 +563,8 @@
       }
      ],
      "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/cmp",
-     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids."
+     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids.",
+     "checked": "2026-12-24"
     },
     {
      "key": "versant-bhd",
@@ -549,7 +582,8 @@
       }
      ],
      "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/bhd",
-     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids."
+     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids.",
+     "checked": "2026-12-24"
     },
     {
      "key": "versant-mpd",
@@ -567,7 +601,8 @@
       }
      ],
      "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates/mpd-small",
-     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids."
+     "note": "The Maine PUC sets the residential Standard Offer once a year, for January to December, from bids.",
+     "checked": "2026-12-24"
     }
    ],
    "source": "https://www.maine.gov/mpuc/regulated-utilities/electricity/standard-offer-rates",
@@ -622,7 +657,8 @@
       }
      ],
      "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
-     "note": "Standard Service changes January 1 and July 1. The Office of Consumer Counsel publishes it to two decimals."
+     "note": "Standard Service changes January 1 and July 1. The Office of Consumer Counsel publishes it to two decimals.",
+     "checked": "2026-12-30"
     },
     {
      "key": "ui",
@@ -641,7 +677,8 @@
       }
      ],
      "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
-     "note": "Standard Service changes January 1 and July 1. The Office of Consumer Counsel publishes it to two decimals."
+     "note": "Standard Service changes January 1 and July 1. The Office of Consumer Counsel publishes it to two decimals.",
+     "checked": "2026-12-30"
     }
    ],
    "source": "https://portal.ct.gov/-/media/occ/11182026-consumer-alert-standard-service-rate-increase.pdf",
@@ -665,7 +702,8 @@
       }
      ],
      "source": "https://nj.pseg.com/-/media/pseg/public-site/documents/current-electric-tariff/electric-ptc-website--2026-10-01.ashx",
-     "note": "Rate RS winter (October to May), all kWh: BGS energy 12.9120¢ + transmission 6.8806¢, both including 6.625% sales tax; the BGS reconciliation charge (0 through February 2027) is excluded. Summer (June to September) prices come from February 2027's auction."
+     "note": "Rate RS winter (October to May), all kWh: BGS energy 12.9120¢ + transmission 6.8806¢, both including 6.625% sales tax; the BGS reconciliation charge (0 through February 2027) is excluded. Summer (June to September) prices come from February 2027's auction.",
+     "checked": "2026-12-30"
     },
     {
      "key": "jcpl",
@@ -678,7 +716,8 @@
       }
      ],
      "source": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/New%20Jersey/PriceToCompare.pdf",
-     "note": "Rate RS winter, all kWh: BGS energy 14.1185¢ + transmission 2.1303¢ + reconciliation 0, including sales tax."
+     "note": "Rate RS winter, all kWh: BGS energy 14.1185¢ + transmission 2.1303¢ + reconciliation 0, including sales tax.",
+     "checked": "2026-12-30"
     }
    ],
    "source": "https://www.nj.gov/bpu/assistance/programs/",
@@ -702,7 +741,8 @@
       }
      ],
      "source": "https://www.delmarva.com/my-account/my-service/customer-choice-de/price-to-compare-residential",
-     "note": "Residential Rate R winter Price to Compare (Oct 2026 to May 2027): 10.91¢ SOS + 0.50¢ PCA + 2.30¢ average transmission estimate (a supplier replaces generation and transmission). Summer (Jun–Sep 2026) was 13.41¢; resets annually June 1."
+     "note": "Residential Rate R winter Price to Compare (Oct 2026 to May 2027): 10.91¢ SOS + 0.50¢ PCA + 2.30¢ average transmission estimate (a supplier replaces generation and transmission). Summer (Jun–Sep 2026) was 13.41¢; resets annually June 1.",
+     "checked": null
     }
    ],
    "source": "https://depsc.delaware.gov/customer-electric-choice/",
@@ -726,7 +766,8 @@
       }
      ],
      "source": "https://www.puc.nh.gov/energy-rates/electric-rates",
-     "note": "Energy Service (Rate R), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-017). Supply only; transmission is in delivery. Resets Feb 1 and Aug 1; Feb 2027 rate pending final order."
+     "note": "Energy Service (Rate R), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-017). Supply only; transmission is in delivery. Resets Feb 1 and Aug 1; Feb 2027 rate pending final order.",
+     "checked": null
     },
     {
      "key": "liberty-nh",
@@ -739,7 +780,8 @@
       }
      ],
      "source": "https://new-hampshire.libertyutilities.com/uploads/2026-09%20Summary%20of%20Rates%20for%20Electricity%20Delivery%20Service.pdf",
-     "note": "Energy Service (Rate D), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-023, Order 28,231). Supply only; resets Feb 1 and Aug 1."
+     "note": "Energy Service (Rate D), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-023, Order 28,231). Supply only; resets Feb 1 and Aug 1.",
+     "checked": "2026-12-30"
     },
     {
      "key": "unitil-nh",
@@ -752,7 +794,8 @@
       }
      ],
      "source": "https://www.puc.nh.gov/energy-rates/electric-rates",
-     "note": "Default Service fixed 6-month rate (Schedule D / Rate R), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-024). Supply only; resets Feb 1 and Aug 1."
+     "note": "Default Service fixed 6-month rate (Schedule D / Rate R), Aug 1, 2026 to Jan 31, 2027 (NHPUC DE 26-024). Supply only; resets Feb 1 and Aug 1.",
+     "checked": null
     },
     {
      "key": "nhec",
@@ -765,7 +808,8 @@
       }
      ],
      "source": "https://www.nhec.com/wp-content/uploads/2026/06/Schedule_of_Rates_202608.pdf",
-     "note": "Co-op Power Charge (Rate B), eff. Aug 1, 2026. NHEC is a member-owned co-op open to retail choice under RSA 374-F:4, XII."
+     "note": "Co-op Power Charge (Rate B), eff. Aug 1, 2026. NHEC is a member-owned co-op open to retail choice under RSA 374-F:4, XII.",
+     "checked": "2026-12-30"
     }
    ],
    "source": "https://www.energy.nh.gov/engyapps/ceps/shop.aspx",

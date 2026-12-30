@@ -60,7 +60,7 @@ async function main() {
   offers.sort((a, b) => a.cents - b.cents);
   const out = {
     source: 'https://search.dcpowerconnect.com/search-offers (DC Public Service Commission, JSON at edocket.dcpsc.org/apis/api/retail-choice)',
-    fetched: today,
+    updated: today,
     note: 'renewablePct is as the PSC lists it, in percent; one supplier lists 1.00, which may mean 100%. Cancellation fees come from each offer\'s fee list; "not listed" when it couldn\'t be read.',
     utilities: [{ utility: 'pepco-dc', name: 'Pepco', offers }],
   };

@@ -52,6 +52,6 @@ async function main() {
     await sleep(3000);
   }
   const file = path.join(__dirname, '..', 'data', 'ma-offers.json');
-  fs.writeFileSync(file, JSON.stringify({ source: 'https://www.energyswitchma.gov/ (POST /consumers/compare, as the site itself does)', fetched: new Date().toISOString().slice(0, 10), utilities: out }, null, 1) + '\n');
+  fs.writeFileSync(file, JSON.stringify({ source: 'https://www.energyswitchma.gov/ (POST /consumers/compare, as the site itself does)', updated: new Date().toISOString().slice(0, 10), utilities: out }, null, 1) + '\n');
 }
 main().catch((e) => { console.error(e); process.exit(1); });

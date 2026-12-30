@@ -62,7 +62,7 @@ async function main() {
   if (!p.lrs || !p.offers.length) throw new Error('Empower RI page not understood: no Last Resort Service row or no offers');
   const out = {
     source: URL + ' (Rhode Island Division of Public Utilities and Carriers, Empower RI)',
-    fetched: new Date().toISOString().slice(0, 10),
+    updated: new Date().toISOString().slice(0, 10),
     asOf: p.asOf,
     note: 'Empower RI lists fixed offers of 3 months or longer and no monthly fees (its monthly cost is price x usage). Rhode Island law caps a residential cancellation fee at $50 or twice an average month\'s bill, whichever is less, and bans automatic renewal (R.I. Gen. Laws §§39-26.7-6, 39-26.7-5(m)). A fee is shown only when the supplier\'s note states it.',
     utilities: [{ utility: 'rie', name: 'Rhode Island Energy', lastResortCents: p.lrs.cents, lastResortNote: p.lrs.note, offers: p.offers }],

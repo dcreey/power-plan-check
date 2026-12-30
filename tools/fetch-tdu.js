@@ -66,7 +66,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 2000));
   }
   console.log(tdu);
-  fs.writeFileSync(path.join(__dirname, '..', 'data', 'tdu-puct.json'), JSON.stringify({ source: 'https://www.puc.texas.gov/industry/electric/rates/tdr.aspx', fetched: new Date().toISOString().slice(0, 10), tdu }, null, 1) + '\n');
+  fs.writeFileSync(path.join(__dirname, '..', 'data', 'tdu-puct.json'), JSON.stringify({ source: 'https://www.puc.texas.gov/industry/electric/rates/tdr.aspx', updated: new Date().toISOString().slice(0, 10), tdu }, null, 1) + '\n');
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 module.exports = { parseReport, fit };

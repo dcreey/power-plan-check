@@ -1,6 +1,6 @@
 {
  "source": "https://www.energyswitchma.gov/ (POST /consumers/compare, as the site itself does)",
- "fetched": "2026-12-23",
+ "updated": "2026-12-23",
  "utilities": [
   {
    "utility": "eversource-east",

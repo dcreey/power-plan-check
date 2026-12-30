@@ -40,7 +40,7 @@ test('DC offers: the PSC\'s JSON mapped to the Massachusetts shape, cents from $
   const y = offer(o, null);
   assert.ok(y.etfUnknown && y.earlyTermination === 'not listed', 'unknown fees are never shown as none');
   const d = require('../data/dc-offers.json');
-  assert.ok(d.utilities[0].offers.length > 5 && d.utilities[0].offers.every((z) => z.cents > 5 && z.cents < 60 && z.validTo >= d.fetched));
+  assert.ok(d.utilities[0].offers.length > 5 && d.utilities[0].offers.every((z) => z.cents > 5 && z.cents < 60 && z.validTo >= d.updated));
 });
 
 test('percentage taxes: on supply + delivery, or only on the kWh above a threshold', () => {

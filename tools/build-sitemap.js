@@ -1,5 +1,5 @@
 // Writes sitemap.xml: the home page and one address per state the page supports (lab rule 23).
-// States come from the CHOICE table in site/app.js; lastmod is the newest checked/fetched date in data/*.json
+// States come from the CHOICE table in site/app.js; lastmod is the newest checked/updated date in data/*.json
 // (the build date if none). Run by build.sh: node tools/build-sitemap.js <output file>.
 'use strict';
 const fs = require('fs');
@@ -22,7 +22,7 @@ function lastmod() {
   let newest = '';
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) {
     const head = fs.readFileSync(path.join(dir, f), 'utf8');
-    for (const m of head.matchAll(/"(?:checked|fetched)"\s*:\s*"(\d{4}-\d{2}-\d{2})"/g)) if (m[1] > newest) newest = m[1];
+    for (const m of head.matchAll(/"(?:checked|updated)"\s*:\s*"(\d{4}-\d{2}-\d{2})"/g)) if (m[1] > newest) newest = m[1];
   }
   return newest || new Date().toISOString().slice(0, 10);
 }

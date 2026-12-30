@@ -52,7 +52,7 @@ async function main() {
     if (!cached) await sleep(3000);
   }
   const file = path.join(ROOT, 'data', 'oh-offers.json');
-  fs.writeFileSync(file, JSON.stringify({ source: 'https://energychoice.ohio.gov/ApplesToApplesCategory.aspx?Category=Electric (PUCO Apples to Apples charts, residential)', fetched: today(), utilities: out }) + '\n');
+  fs.writeFileSync(file, JSON.stringify({ source: 'https://energychoice.ohio.gov/ApplesToApplesCategory.aspx?Category=Electric (PUCO Apples to Apples charts, residential)', updated: today(), utilities: out }) + '\n');
 }
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 module.exports = { TERRITORIES };

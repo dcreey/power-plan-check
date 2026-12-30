@@ -239,7 +239,7 @@ function main() {
   counts.parsedShareOfFetched = +(good / (counts.plans - counts.fetchFailed - counts.noText)).toFixed(3);
   counts.withWeakShare = +((good + counts.weak) / counts.plans).toFixed(3);
   fs.mkdirSync(OUT, { recursive: true });
-  const meta = { source: 'https://www.powertochoose.org/en-us/Plan/ExportToCsv', fetched: csvDate, built: new Date().toISOString().slice(0, 10) };
+  const meta = { source: 'https://www.powertochoose.org/en-us/Plan/ExportToCsv', updated: csvDate, built: new Date().toISOString().slice(0, 10) };
   fs.writeFileSync(path.join(OUT, 'texas-plans.json'), JSON.stringify({ ...meta, tdu: currentTdu, plans }));
   fs.writeFileSync(path.join(OUT, 'tdu.json'), JSON.stringify({ ...meta, note: 'current: what every plan is priced with (PUCT monthly report; newest EFLs for Lubbock). onEfls: every delivery-charge pair seen on EFLs that parsed with their own numbers.', current: currentTdu, onEfls: eflTduTable }, null, 1) + '\n');
   const hosts = Object.entries(byHost).map(([h, v]) => ({ host: h, ...v, failed: v.plans - v.ok })).sort((a, b) => b.failed - a.failed);

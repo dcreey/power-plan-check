@@ -32,7 +32,7 @@ async function main() {
   const h = parseHistory(txt);
   for (const k of ['comed', 'ameren']) if (h[k].length < 60) throw new Error(`${k}: only ${h[k].length} months read`);
   const updated = (txt.match(/Updated through ([A-Za-z]+ \d{4})/) || [])[1] || null;
-  fs.writeFileSync(path.join(ROOT, 'data', 'il-ptc-history.json'), JSON.stringify({ source: URL, updatedThrough: updated, fetched: today(), note: 'Cents per kWh. cents: residential non-space-heat price to compare (supply + transmission); above800: Ameren\'s rate for usage above 800 kWh in non-summer months; pea: Purchased Electricity Adjustment that month (a charge when positive, a credit when negative).', ...h }) + '\n');
+  fs.writeFileSync(path.join(ROOT, 'data', 'il-ptc-history.json'), JSON.stringify({ source: URL, updatedThrough: updated, updated: today(), note: 'Cents per kWh. cents: residential non-space-heat price to compare (supply + transmission); above800: Ameren\'s rate for usage above 800 kWh in non-summer months; pea: Purchased Electricity Adjustment that month (a charge when positive, a credit when negative).', ...h }) + '\n');
   // Warn (not fail) when the latest month disagrees with the hand-entered table.
   const rates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'default-rates.json'), 'utf8')).states.find((s) => s.state === 'IL');
   for (const [k, key] of [['comed', 'comed'], ['ameren', 'ameren-il']]) {

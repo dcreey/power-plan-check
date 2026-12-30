@@ -29,10 +29,9 @@ test('all 50 states + DC are covered in index.html, app.js, options.json, defaul
   const dfltCodes = ['TX', ...dflt.states.map((s) => s.state)].sort();
   assert.deepEqual(dfltCodes, ALL_51, 'data/default-rates.json covers all 50 non-TX jurisdictions');
 
-  const allInLine = app.match(/const ALL_IN = \{[\s\S]*?cents: \{([^}]+)\}/)[1];
-  const allInCodes = [...allInLine.matchAll(/([A-Z]{2}):\s*([\d.]+)/g)];
-  assert.deepEqual(allInCodes.map((m) => m[1]).sort(), ALL_51, 'ALL_IN EIA prices cover all 51 jurisdictions');
-  for (const [, code, cents] of allInCodes) {
+  const averages = require('../data/state-averages.json').states;
+  assert.deepEqual(Object.keys(averages).sort(), ALL_51, 'EIA prices cover all 51 jurisdictions');
+  for (const [code, { cents }] of Object.entries(averages)) {
     assert.ok(+cents > 10 && +cents < 60, `${code} EIA average ${cents}¢ in sane range`);
   }
 

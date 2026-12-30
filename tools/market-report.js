@@ -34,7 +34,7 @@ for (const p of pick) out.push(`- [ ] ${p.rep}, ${p.product} (${p.tdu}): ${JSON.
 
 // Ohio: each chart's price to compare, and how many offers cost more at household A's usage.
 const oh = require(path.join(__dirname, '..', 'data', 'oh-offers.json'));
-out.push('', `**Ohio (PUCO charts, ${oh.fetched}):**`, '', '| Utility | Price to compare | Offers | More than it for A | Price lasts under a year |', '| --- | --- | --- | --- | --- |');
+out.push('', `**Ohio (PUCO charts, ${oh.updated}):**`, '', '| Utility | Price to compare | Offers | More than it for A | Price lasts under a year |', '| --- | --- | --- | --- | --- |');
 for (const u of oh.utilities) {
   const p = u.priceToCompare;
   const cs = u.offers.map((x) => O.compare(x, A, Array(12).fill(null), p)).filter(Boolean);
