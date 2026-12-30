@@ -68,9 +68,12 @@ test('every entry shows its date', async () => {
       const price = asofs(r.answer).find((t) => /price (for|until|from) /.test(t));
       assert.ok(price && DATE.test(price), `${st} ${area}: the price's date and the period it's for`);
       // A period read on its own day has its own date; otherwise the utility's.
-      // Between periods the page shows the next or latest one, so any of them may be the one shown.
-      const now = u.periods.filter((x) => (!x.from || x.from <= NOW.slice(0, 10)) && (!x.to || x.to >= NOW.slice(0, 10)));
-      assert.ok((now.length ? now : u.periods).some((p) => price.startsWith(D.line(p.updated || p.checked ? p : u, null, new Date(NOW)))), `${st} ${area}: ${price}`);
+      // The card shows the price for the months ahead (from next month), so its date line is that price's, not today's.
+      const next = new Date(NOW); next.setDate(1);
+      const ahead = Array.from({ length: 12 }, (_, i) => new Date(next.getFullYear(), next.getMonth() + 1 + i, 15).toISOString().slice(0, 10));
+      const first = ahead.map((d) => u.periods.find((x) => (!x.from || x.from <= d) && (!x.to || x.to >= d))).find(Boolean);
+      for (const p of first ? [first] : []) assert.ok(price.startsWith(D.line(p.updated || p.checked ? p : u, null, new Date(NOW))) && price.includes(D.validity(p)), `${st} ${area}: ${price}`);
+      if (!first) assert.ok(u.periods.some((p) => price.startsWith(D.line(p.updated || p.checked ? p : u, null, new Date(NOW)))), `${st} ${area}: ${price}`);
     }
   }
   // "My utility isn't listed": the statewide programs.

@@ -1154,7 +1154,7 @@
       ? `${esc(util.name)}'s ${esc(term)}: ${esc(ratesByRun(rates))}. At your usage, about <b>${money(ptcTotal)}</b> for supply over the ${knownN === 12 ? '12 months ahead' : `${knownN} months with a posted price`}${ptcCentsKnown ? ` (${ptcCentsKnown.toFixed(2)}¢ per kWh)` : ''}.`
       : latest ? `${esc(util.name)}'s latest posted ${esc(term)} is <b>${esc(rateText(latest))}</b>, for ${esc(periodText(latest))}. The price for the months ahead isn't posted yet.` : 'No price to compare collected.';
     // The standard price's date and its own validity period: the period in force now, else the next or latest posted one.
-    const shownRate = rateFor(util, new Date()) || rates.find(Boolean) || latest || null;
+    const shownRate = rates.find(Boolean) || latest || null; // the price the card shows: the months ahead, else the latest
     const rateDate = [D.line(shownRate && (shownRate.updated || shownRate.checked) ? shownRate : util), D.validity(shownRate)].filter(Boolean).join(' · ');
     let list = '';
     if (s.losses) list += `<p class="callout">${esc(s.losses.text)} ${ext(s.losses.source, esc(s.losses.by))}</p>`;
