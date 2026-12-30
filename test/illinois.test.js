@@ -29,9 +29,13 @@ test('Illinois history in data/ matches default-rates.json for the current perio
   const il = JSON.parse(read('data', 'default-rates.json')).states.find((s) => s.state === 'IL');
   for (const [k, key] of [['comed', 'comed'], ['ameren', 'ameren-il']]) {
     assert.ok(h[k].length >= 100, `${k}: ${h[k].length} months`);
-    const p = il.utilities.find((u) => u.key === key).periods[0];
-    const row = h[k].find((r) => r.month === p.from.slice(0, 7));
-    if (p.tiers) { assert.equal(row.cents, p.tiers[0].cents); assert.equal(row.above800, p.tiers[1].cents); } else assert.equal(row.cents, p.cents);
+    const ps = il.utilities.find((u) => u.key === key).periods;
+    assert.ok(h[k].some((r) => r.month === ps[0].from.slice(0, 7)));
+    for (const p of ps) {
+      const row = h[k].find((r) => r.month === p.from.slice(0, 7));
+      if (!row) continue; // posted on the price page before the history lists it
+      if (p.tiers) { assert.equal(row.cents, p.tiers[0].cents); assert.equal(row.above800, p.tiers[1].cents); } else assert.equal(row.cents, p.cents);
+    }
   }
   // The ComEd note's 2026 average adjustment.
   assert.equal(averagePea(h.comed.filter((r) => r.month.startsWith('2026')), 12).toFixed(2), '1.03');
@@ -74,4 +78,18 @@ test('Attorney General actions: matching a typed supplier name', () => {
   assert.deepEqual(O.matchActions('Sparkle Power', enf), []);
   assert.deepEqual(O.matchActions('MC Squared Energy Services', enf), []);
   assert.deepEqual(O.matchActions('ab', enf), []);
+});
+
+test('what customers "actually paid" leaves out months that haven\'t started, even when their price is posted', async () => {
+  const { render } = require('./helpers/page.js');
+  for (const [now, from, to] of [['2026-12-30', 'Jan 2026', 'Dec 2026'], ['2027-01-04', 'Feb 2026', 'Jan 2027']]) {
+    for (const area of ['comed', 'ameren-il']) {
+      const change = (f, j) => { if (f === 'il-ptc-history.json') for (const k of ['comed', 'ameren']) { j[k] = j[k].filter((r) => r.month < '2027-01'); j[k].push({ month: '2027-01', cents: 10, pea: 1 }, { month: '2027-02', cents: 77.777, pea: 1 }); } };
+      const r = await render(`?st=IL&area=${area}`, { now: now + 'T12:00:00', change });
+      assert.match(r.list, new RegExp(`actually paid, ${from} to ${to}<`), `${area} ${now}`);
+      assert.match(r.list, new RegExp(`, through ${to}\\.`));
+      assert.match(r.copy, new RegExp(`actually paid, ${from} to ${to} `));
+      assert.doesNotMatch(r.list + r.copy, /77\.777/);
+    }
+  }
 });

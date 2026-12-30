@@ -1055,12 +1055,12 @@
   const fmtMonth = (m) => `${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
   async function illinoisContext(util, s, byCal) {
     const [hist, enf] = await Promise.all([getJson(s.historyFile), getJson(s.enforcementFile)]);
-    const rows = hist[util.key === 'comed' ? 'comed' : 'ameren'];
+    const rows = O.monthsSoFar(hist[util.key === 'comed' ? 'comed' : 'ameren'], new Date());
     const past = O.pastCompare(rows, byCal, { cents: 0 }, 12);
     const lastRows = rows.slice(-12);
     const pastCents = past.kwh ? (past.utility * 100) / past.kwh : 0;
     let h = `<h3>What ${esc(util.name)}'s customers actually paid, ${fmtMonth(past.from)} to ${fmtMonth(past.to)}</h3>
-      <p class="note">The price to compare plus each month's Purchased Electricity Adjustment, which the utility sets after the fact (a charge when positive, a credit when negative). From Plug In Illinois's ${ext(hist.source, 'historical prices to compare')}, through ${esc(hist.updatedThrough)}.${asof(D.line(hist))}</p>
+      <p class="note">The price to compare plus each month's Purchased Electricity Adjustment, which the utility sets after the fact (a charge when positive, a credit when negative). From Plug In Illinois's ${ext(hist.source, 'historical prices to compare')}, through ${esc(fmtMonth(past.to))}.${asof(D.line(hist))}</p>
       <div class="scroll-x"><table class="mini"><tr><th></th>${lastRows.map((r) => `<th>${MONTHS[+r.month.slice(5, 7) - 1]}</th>`).join('')}</tr>
       <tr><td>Price</td>${lastRows.map((r) => `<td>${r.cents}${r.above800 != null ? `/${r.above800}` : ''}</td>`).join('')}</tr>
       <tr><td>Adj.</td>${lastRows.map((r) => `<td>${r.pea > 0 ? '+' : ''}${r.pea}</td>`).join('')}</tr></table></div>`;
