@@ -195,7 +195,8 @@
         "text": "Once per winter season (October 12, 2026 to April 16, 2027), any residential customer of a PUCO-regulated electric utility—regardless of income—can keep service on or reconnect by paying at most $175 plus up to $36 toward reconnection fees and entering a payment plan.",
         "url": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
         "source": "https://puco.ohio.gov/utilities/electricity/resources/utility-assistance-programs",
-        "checked": null
+        "checked": null,
+        "shutoff": true
       },
       {
         "id": "oh-aggregation",
@@ -219,6 +220,17 @@
       }
     ],
     "PA": [
+      {
+        "id": "pa-protections",
+        "kind": "note",
+        "confirmed": true,
+        "name": "No winter shutoff (December 1 to March 31) for lower-income homes",
+        "text": "From December 1 to March 31, a regulated electric or gas utility can't cut off a household with income at or below 250% of the federal poverty level without the state commission's permission. Philadelphia's city gas company has a looser rule. Tell the utility your income and how many people live with you: it decides from what it has on record (52 Pa. Code §56.100). Problems: Public Utility Commission, 1-800-692-7380.",
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter56/s56.100.html",
+        "source": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter56/s56.100.html",
+        "checked": "2026-12-30",
+        "shutoff": true
+      },
       {
         "id": "pa-cap",
         "kind": "help",
@@ -251,30 +263,30 @@
         ],
         "name": "Your utility's Customer Assistance Program (CAP)",
         "short": "your utility's Customer Assistance Program (CAP)",
-        "text": "A lower monthly bill based on household income (generally at or below 150% of federal poverty guidelines) plus past-due debt forgiveness. Call your utility to apply and confirm supplier rules.",
+        "text": "A lower monthly bill based on your income, and it may reduce or remove what you already owe. The 2026 limit is 150% of federal poverty guidelines: $1,995 a month for 1 person, $4,125 for 4. Call your utility to apply, and ask whether you can use a supplier.",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "pa-liheap",
         "kind": "help",
         "confirmed": true,
         "name": "LIHEAP (Cash and Crisis grants)",
-        "text": "Open November 2, 2026 to April 23, 2027 for households at or below 150% of federal poverty guidelines ($23,940 for 1 person, $49,500 for 4): Cash grants of $200–$1,000 and Crisis grants up to $1,000. Winter shutoff moratorium runs December 1 through March 31 for households up to 250% of the federal poverty level (52 Pa. Code §56.100).",
+        "text": "Apply from November 2, 2026 to April 23, 2027. Cash grants of $200 to $1,000 toward your heating bill, for renters and owners, with income up to $23,940 for 1 person or $49,500 for 4. If you have a heating emergency, ask for a crisis grant as well.",
         "url": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
         "source": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "pa-hardship",
         "kind": "help",
         "confirmed": true,
-        "name": "Utility hardship funds and free weatherization (LIURP)",
-        "text": "Hardship grants (PECO MEAF, PPL Operation HELP, Duquesne Light and FirstEnergy Dollar Energy Fund, generally up to 200% of the federal poverty level) plus free low-income weatherization (LIURP) and Pennsylvania Veterans Temporary Assistance (up to $1,600 per 12 months for eligible veterans).",
+        "name": "Utility hardship funds, and help to use less energy (LIURP)",
+        "text": "Your utility's hardship fund gives grants that pay your bill directly when other programs haven't been enough. The Low Income Usage Reduction Program (LIURP) may put energy-saving features in your home so you use less. Income limits may be a little higher than the 150% of federal poverty guidelines used for bill discounts. Call the number on your bill.",
         "url": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
         "source": "https://www.puc.pa.gov/about-the-puc/consumer-education/utility-assistance-programs/",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "pa-standard-offer",
@@ -918,11 +930,11 @@
         "id": "va-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Extreme-weather, Medical & 60-day past-due shutoff protections + Budget Billing",
-        "text": "Utilities cannot disconnect power when forecasts are ≤32°F or ≥92°F, on Fridays/weekends/holidays, or until an account is 60 days past due (Va. Code §56-245.1:3, §56-245.1:4). A Serious Medical Condition Certification (20VAC5-330-40) delays shutoff 30 days (usable twice/year, or reconnects within 14 days without upfront payment). Protected Budget Billing caps payment increases to once per 12 months with 60 days' notice (§56-247.2).",
+        "name": "No shutoff in extreme weather, on Fridays or weekends, or before a bill is 60 days late",
+        "text": "A regulated electric company can't cut off a home for unpaid bills when the forecast for the next 24 hours is 32°F or colder, or 92°F or hotter, or on a Friday, a weekend, a state holiday or the day before one (Va. Code §56-245.1:3). It can't until the account is 60 days past due and it has tried to offer help or a payment plan (§56-245.1:4). A serious medical condition form signed by a doctor delays a shutoff by 30 days, twice in 12 months; if you were cut off within the last 14 days, the company must turn the power back on without asking for payment first (20VAC5-330-40).",
         "url": "https://law.lis.virginia.gov/admincode/title20/agency5/chapter330/section40/",
         "source": "https://law.lis.virginia.gov/vacode/title56/chapter10/section56-245.1:3/",
-        "checked": null,
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -987,20 +999,20 @@
         "confirmed": true,
         "name": "Universal Service Fund (USF) & Fresh Start Arrearage Forgiveness",
         "short": "New Jersey's Universal Service Fund (USF)",
-        "text": "Monthly bill credits of $20 to $200/month ($240–$2,400/year combined electric and gas) capping energy burden at 2% electric / 2% gas / 4% all-electric for regulated utility customers up to 60% of state median income ($51,273 for 1 person, $98,602 for 4 in FY27; no SSN required). Newly enrolled USF customers owing $60+ are auto-enrolled in Fresh Start, forgiving 100% of debt from before USF at 1/12th per on-time monthly payment. Works with competitive suppliers; apply year-round at DCAid or call 1-800-510-3102.",
+        "text": "A monthly credit on electric and gas bills, from $20 up to $200 for both together, based on how much of your income goes to energy. Income limits: $51,273 for 1 person, $98,602 for 4. If you owe $60 or more when you join, the utility adds you to Fresh Start, which forgives that older debt. Apply online or call 800-510-3102.",
         "url": "https://dcaid.dca.nj.gov/en-US/",
-        "source": "https://www.nj.gov/dca/dhcr/offices/usf.shtml",
-        "checked": null
+        "source": "https://www.nj.gov/bpu/assistance/programs/",
+        "checked": "2026-12-30"
       },
       {
         "id": "nj-liheap",
         "kind": "help",
         "confirmed": true,
         "name": "LIHEAP (Heating, Medically Necessary Cooling & Emergency Aid)",
-        "text": "Seasonal heating, medically necessary cooling, and March 16 – June 30 shutoff-aversion grants for households at or below 60% of state median income ($51,273 for 1 person, $98,602 for 4 in FY27; shares application with USF). Open October 1 – June 30 at DCAid or 1-800-510-3102. Works with competitive suppliers.",
+        "text": "Help with heating costs, cooling you need for medical reasons, and energy emergencies, even if heat is part of your rent. Income limits: $51,273 for 1 person, $98,602 for 4. Apply from October 1 to June 30 while money lasts; one application covers USF too. Call 800-510-3102.",
         "url": "https://dcaid.dca.nj.gov/en-US/",
         "source": "https://www.nj.gov/bpu/assistance/programs/",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "nj-community-solar",
@@ -1046,11 +1058,11 @@
         "id": "nj-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Winter Termination Program (Nov 15 – Mar 15) & Reconnection Rule",
-        "text": "Under N.J.A.C. 14:3-3A.5, households on USF, LIHEAP, Lifeline, PAAD, SSI, TANF, or General Assistance—or self-certifying inability to pay due to unemployment, illness, or hardship—cannot be shut off November 15 through March 15. Disconnected customers can also request reconnection once per year with proof of assistance application and up to 25% down. Call your utility or NJBPU at 1-800-624-0241.",
+        "name": "No winter shutoffs (November 15 to March 15) for homes on aid or in hardship",
+        "text": "From November 15 to March 15, the utility can't cut off your electricity if you get Lifeline, LIHEAP, USF, TANF, SSI, PAAD or General Assistance. It also can't if you can't pay because of something outside your control, such as losing a job, illness, medical costs or a death in the family; you can state this yourself. Call the utility and ask for the Winter Termination Program. If you were already cut off, you can ask once a year to be reconnected with proof that you applied for aid and a down payment of up to 25% of what you owe. The same groups are also protected from June 15 to August 31. Problems: Board of Public Utilities, 800-624-0241.",
         "url": "https://www.nj.gov/bpu/assistance/programs/",
-        "source": "https://www.nj.gov/bpu/assistance/complaints/",
-        "checked": null,
+        "source": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-14-3-3A-5",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -1122,11 +1134,11 @@
         "id": "de-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Extreme-weather, Holiday & 120-day Medical shutoff protections + Budget Billing",
-        "text": "Under 26 Del. C. §117 (Delmarva Power and DEC), disconnections are barred when the 8 a.m. NWS temperature is ≤35°F, when the Heat Index forecast is ≥95°F, and from December 21 through January 1. A signed physician/PA/APRN medical certificate blocks shutoff for 120 days (renewable). Budget billing averages bills over 12 months.",
-        "url": "https://www.delmarva.com/my-account/customer-support/assistance-programs-de",
-        "source": "https://depsc.delaware.gov/consumer-information/",
-        "checked": null,
+        "name": "No shutoff in cold, heat, the winter holidays, or when someone is ill",
+        "text": "An electric company can't cut off a home for unpaid bills on a day when it's 35°F or colder at 8 a.m., when the heat index is forecast to reach 95°F, or from December 21 to January 1. If a doctor, physician associate or nurse practitioner signs that a shutoff would harm someone's health, it must wait 120 days; you can renew this if you make a real effort to pay (26 Del. C. §117).",
+        "url": "https://delcode.delaware.gov/title26/c001/sc01/index.html",
+        "source": "https://delcode.delaware.gov/title26/c001/sc01/index.html",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -1248,11 +1260,11 @@
         "id": "ny-hefpa",
         "kind": "note",
         "confirmed": true,
-        "name": "HEFPA Shutoff Protections, Deferred Payment Agreements & CCA Status",
-        "text": "Under NY's HEFPA (PSL §§30–53), any customer in financial hardship has a right to a written Deferred Payment Agreement (down to $10/month if unable to pay), 30+ day Medical Emergency holds, continuous Life-Support protection, and extra steps before a shutoff when everyone in the home is 62 or older, 18 or younger, blind or disabled (DPS Helpline: 1-800-342-3355). Winter isn't a ban on shutoffs: from Nov 1 to Apr 15, if the service heats your home or runs its heating, the utility must try to reach you at least 72 hours before a shutoff to ask whether losing it would seriously harm anyone's health or safety. If it likely would, the utility must refer you to social services and keep the service on while they look into it; if it hears nothing within 15 business days, it may decide for itself (16 NYCRR 11.5). Tell the utility about any illness, disability or age that puts someone at risk. Active NY municipal CCA programs fell to zero by 2026 (state case 14-M-0224).",
+        "name": "Payment plans, and shutoff rules for illness, age and winter (HEFPA)",
+        "text": "If your utility says it will cut you off within 48 or 72 hours, call the state's shutoff hotline: 800-342-3355, weekdays 7:30 a.m. to 7:30 p.m. If you show you can't afford more, the utility must offer a payment plan with no down payment and as little as $10 a month on top of new bills (16 NYCRR 11.10). A doctor's certificate of a medical emergency stops a shutoff for 30 days and can be renewed; for equipment that keeps someone alive, it lasts as long as you can show you're unable to pay. There are extra steps when everyone at home is 62 or older, 18 or younger, blind or disabled. Winter isn't a ban on shutoffs: from November 1 to April 15, if the service heats your home, the utility must try to reach you at least 72 hours before and ask whether losing it would seriously harm anyone's health or safety. If it likely would, it must refer you to social services and keep the service on; if it hears nothing within 15 business days, it may decide for itself (16 NYCRR 11.5).",
         "url": "https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5",
         "source": "https://www.law.cornell.edu/regulations/new-york/16-NYCRR-11.5",
-        "checked": null,
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -1263,30 +1275,30 @@
         "confirmed": true,
         "name": "CARE (30%–35% off electric bills)",
         "short": "the CARE 30%–35% discount",
-        "text": "30%–35% off electric bills (plus a $6.00/month Tier 1 Base Services Charge instead of $24.15, and 20% off gas) for households at or below 200% of federal poverty guidelines ($43,280 for 1–2 people, $66,000 for 4 in 2026–27) or on Medi-Cal, CalFresh/SNAP, SSI, WIC, LIHEAP, CalWORKs, or NSLP. Full discount applies automatically on CCA bills too.",
+        "text": "30% to 35% off electric bills at the large companies, and 20% off gas. The fixed monthly charge is $6 instead of $24.15. For households up to 200% of federal poverty guidelines: $43,280 for 1 or 2 people, $66,000 for 4 (June 1, 2026 to May 31, 2027). You may also qualify through Medi-Cal, SNAP (food stamps), WIC, SSI, LIHEAP, TANF or free school lunch. Smaller companies give 20% off. Ask your utility to sign you up: PG&E 866-743-2273, Edison 866-675-6623, SDG&E 800-411-7343.",
         "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
         "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "ca-fera",
         "kind": "help",
         "confirmed": true,
         "name": "FERA (18% off electric bills — now open to 1–2 person homes)",
-        "text": "18% off electric bills (plus a $12.08/month Tier 2 Base Services Charge instead of $24.15) for PG&E, SCE and SDG&E households between 200% and 250% of federal poverty guidelines ($43,281–$54,100 for 1–2 people under SB 1130; $66,001–$82,500 for 4). Full discount applies on CCA bills too.",
+        "text": "18% off electric bills at PG&E, SCE and SDG&E, and a fixed monthly charge of about $12 instead of $24.15. For households that earn a little too much for CARE, up to 250% of federal poverty guidelines: $43,281 to $54,100 for 1 or 2 people, $66,001 to $82,500 for 4 (June 1, 2026 to May 31, 2027). Ask your utility to sign you up.",
         "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
         "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "ca-amp",
         "kind": "help",
         "confirmed": true,
-        "name": "Arrearage Management Plan (AMP — up to $8,000 debt forgiveness)",
-        "text": "For CARE or FERA customers who owe at least $500 that is 90+ days past due: each on-time monthly bill payment forgives 1/12th of eligible debt, up to $8,000 over 12 months, with shutoff protection while enrolled. Works with participating CCAs.",
+        "name": "Debt forgiveness for past-due bills (Arrearage Management Plan, PG&E)",
+        "text": "At PG&E, if you're on CARE or FERA, owe $500 or more and are more than 90 days late, each full payment made on time takes off part of what you owe: up to $8,000 over 12 months. You must have been a customer for at least 6 months and made at least one payment on time. With another company, ask if it has a similar plan.",
         "url": "https://www.pge.com/amp",
-        "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/infrastructure/disconnection",
-        "checked": null
+        "source": "https://www.pge.com/amp",
+        "checked": "2026-12-30"
       },
       {
         "id": "ca-dac-gt",
@@ -1332,10 +1344,20 @@
         "id": "ca-climate-credit",
         "kind": "note",
         "confirmed": true,
-        "name": "Automatic California Climate Credit ($72–$99/year in 2026) & Shutoff Protections",
-        "text": "Every PG&E ($72.36), SCE ($72.00) and SDG&E ($98.72) household automatically receives two electric Climate Credits a year (Aug & Sep in 2026; no income limit, works with CCAs). CPUC D.20-06-003 also permanently bans shutoffs above 100°F or below 32°F and guarantees 12-month payment plans before disconnection.",
+        "name": "Automatic California Climate Credit ($72 to $99 in 2026)",
+        "text": "A credit taken off home electric bills automatically: the state sets it, and you don't apply. In 2026 it came in two parts: $36.18 each at PG&E, $36.00 at SCE and $49.36 at SDG&E.",
         "url": "https://www.cpuc.ca.gov/climatecredit",
-        "source": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/infrastructure/disconnection",
+        "source": "https://www.cpuc.ca.gov/climatecredit",
+        "checked": "2026-12-30"
+      },
+      {
+        "id": "ca-protections",
+        "kind": "note",
+        "confirmed": true,
+        "name": "No shutoff above 100°F or below 32°F, and 12-month payment plans",
+        "text": "State decision D.20-06-003 bans shutoffs above 100°F or below 32°F and guarantees a 12-month payment plan before disconnection.",
+        "url": "https://www.cpuc.ca.gov/consumer-support/late-bill-assistance",
+        "source": "https://www.cpuc.ca.gov/consumer-support/late-bill-assistance",
         "checked": null,
         "shutoff": true
       }
@@ -1562,11 +1584,11 @@
         "id": "az-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Summer Heat & Extreme-Weather Shutoff Moratoriums",
-        "text": "ACC rules (A.A.C. R14-2-211) ban investor-owned utility disconnections June 1 – October 15 or when NWS forecasts >95°F / <32°F (APS enforces both, with no late fees during the summer hold). SRP bans all residential disconnections in July–August and during any NWS Extreme Heat Warning (including M-Power prepay).",
+        "name": "No summer shutoffs, and none in extreme heat or cold (APS and SRP)",
+        "text": "APS doesn't cut off homes for unpaid bills from June 1 to October 15, and charges no late fees then. The rest of the year it pauses shutoffs when 95°F or hotter is forecast for the next day, or when it's below 32°F. SRP doesn't cut off any home in July or August, or during an Extreme Heat Warning at any time, including prepaid M-Power customers. State rules make each regulated utility choose either a June 1 to October 15 ban or a ban on days forecast at 32°F or below or above 95°F (A.A.C. R14-2-211). You still owe the bills, so ask for a payment plan.",
         "url": "https://www.aps.com/en/Residential/Save-Money-and-Energy/Disconnections",
         "source": "https://www.srpnet.com/price-plans/residential-electric/m-power/heat-warnings",
-        "checked": null,
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -1702,11 +1724,11 @@
         "id": "co-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "90-Day Medical Shutoff Delay & Cold-Weather Ban (≤32°F)",
-        "text": "Under 4 CCR 723-3 Rule 3407, COPUC-regulated utilities must postpone disconnection for 90 days (once per 12 months, no income cap) with licensed medical certification and cannot disconnect on any day NWS forecasts ≤32°F within 24 hours. Colorado Springs Utilities customers facing hardship can also apply for Project COPE (719-448-4800).",
-        "url": "https://www.csu.org/customer-assistance/",
-        "source": "https://www.blackhillsenergy.com/billing-and-payments/energy-assistance-programs/colorado-medical-exemption-program",
-        "checked": null,
+        "name": "90-day medical delay, and no shutoff at 32°F or below or 95°F or above",
+        "text": "A regulated utility must put off a shutoff for 90 days if a licensed medical professional certifies that it would make a medical emergency worse. You can use this once in 12 months, and it can't demand a payment first. It also must wait on any day when the forecast for the next 24 hours is 32°F or colder, or 95°F or hotter (4 CCR 723-3, Rule 3407). City utilities and co-ops may have their own rules: ask yours.",
+        "url": "https://www.law.cornell.edu/regulations/colorado/4-CCR-723-3-3407",
+        "source": "https://www.law.cornell.edu/regulations/colorado/4-CCR-723-3-3407",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -1756,10 +1778,10 @@
           "teco"
         ],
         "name": "TECO Share (Emergency Hardship Grants)",
-        "text": "One-time emergency bill-payment grants for Tampa Electric customers facing unexpected financial hardship (shareholders match donations up to $500,000/year; 100% goes to customer aid).",
+        "text": "Share helps Tampa Electric customers keep their power on when they can't pay. It's funded by donations, which the company's shareholders match up to $500,000 a year, and all of it goes to customers. The page linked here is for donors: call Tampa Electric to ask how to apply.",
         "url": "https://www.tampaelectric.com/residential/payment-assistance/share/donatetoshare/",
         "source": "https://www.tampaelectric.com/residential/payment-assistance/share/donatetoshare/",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "fl-budget",
@@ -1775,11 +1797,11 @@
         "id": "fl-medical",
         "kind": "note",
         "confirmed": true,
-        "name": "Medically Essential Service protections (Fla. Stat. §366.15)",
-        "text": "Customers certified annually by a FL physician as dependent on electric life-support equipment receive no extra security deposit, ≥24-hour phone/in-person notice before shutoff, scheduled-outage alerts, and agency funding referrals (note: not a bill discount and does not guarantee uninterrupted power during storms).",
+        "name": "Extra notice before a shutoff if someone depends on medical equipment",
+        "text": "If a doctor certifies that someone at home needs electric medical equipment to stay alive or out of the hospital, the company can't ask for an extra deposit to keep the power on. It must try to reach you by phone, or send someone to your home, no later than 24 hours before a shutoff, and tell you about agencies that can help you pay. Renew the certificate every 12 months. This is notice, not a ban: the company can still cut off power for unpaid bills on the date it gave (Florida Statutes §366.15).",
         "url": "https://www.flsenate.gov/Laws/Statutes/2025/0366.15",
-        "source": "https://www.fpl.com/support/medically-essential-service.html",
-        "checked": null,
+        "source": "https://www.flsenate.gov/Laws/Statutes/2025/0366.15",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -1793,21 +1815,21 @@
         ],
         "name": "Georgia Power Income-Qualified Discount ($33.50/month, Schedule IQD-1)",
         "short": "Georgia Power's $33.50/month discount",
-        "text": "Up to $33.50/month ($402/year pre-tax, ~$36.50–$37.60/mo after MFF and tax) plus waived reconnection fees for Georgia Power customers age 65+ at or below 200% of the federal poverty level, OR receiving SSI, SSDI, or HUD Section 8 housing vouchers (works with all Georgia Power rate plans, but cannot combine with Community Solar IQCS).",
+        "text": "$33.50 a month off for Georgia Power customers with household income at or below 200% of the federal poverty level who are 65 or older, get SSI or Social Security Disability Insurance, or have a Section 8 housing voucher. It works with the main home rate plans, including prepaid, FlatBill and time-of-use.",
         "url": "https://www.georgiapower.com/residential/assistance/income-qualified-discount.html",
         "source": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/iqd.pdf",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "ga-liheap",
         "kind": "help",
         "confirmed": true,
-        "name": "Georgia LIHEAP (Heating $400–$810 & Cooling $400–$500) + Crisis Aid",
+        "name": "Georgia LIHEAP energy assistance (heating, cooling and crisis)",
         "short": "Georgia LIHEAP energy assistance",
-        "text": "For households at or below 60% of Georgia state median income (all utilities, EMCs and city utilities): one-time grants of $400–$810 for Heating AND $400–$500 for Cooling (seniors 65+ and homebound residents get a 1-month priority window in Dec/Apr), plus 18-hour life-threatening crisis aid. Apply via county CAA or 1-877-423-4746.",
+        "text": "Help with energy bills for households at or below 60% of state median income. Heating help opens on the first workday of December for people 65 or older or medically homebound, and the first workday of January for everyone else; cooling help opens in April and May. It's first come, first served, so apply early at your county's agency. There's also crisis help when losing heating or cooling is life threatening. Call 877-423-4746.",
         "url": "https://dfcs.georgia.gov/services/low-income-home-energy-assistance-program-liheap",
         "source": "https://dfcs.georgia.gov/services/low-income-home-energy-assistance-program-liheap",
-        "checked": null
+        "checked": "2026-12-30"
       },
       {
         "id": "ga-ease-share",
@@ -2033,11 +2055,11 @@
         "id": "ia-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "20°F Cold Rule, 30-Day Medical Hold, Military Deployment & 12-Month Payment Plans",
-        "text": "Iowa bars all residential shutoffs when temperatures or 24-hour forecasts are ≤20°F (199 IAC 20.4/27.4), delays shutoff 30 days for certified health hazards (or reconnects within 14 days), and bans shutoff for deployed military service members during deployment plus 90 days after at investor-owned utilities (Iowa Code §476.20). investor-owned utilities must also offer an initial ≥12-month payment plan.",
-        "url": "https://www.legis.iowa.gov/docs/iac/rule/199.20.4.pdf",
-        "source": "https://www.midamericanenergy.com/life-support-equipment",
-        "checked": null,
+        "name": "No shutoff at 20°F or colder, or in winter if you qualify for energy aid",
+        "text": "A utility won't shut off your service when 20°F or colder is forecast for the next 24 hours. If you've been approved for low-income energy assistance, it can't from November 1 to April 1, though you still owe for what you use. It must also offer a payment plan of at least 12 months the first time you can't pay it all. If a doctor or public health official says a shutoff would be a special danger to someone's health, it waits 30 days; if you were already cut off, you have 14 days to send that statement and get 30 days of service (199 IAC 20.4).",
+        "url": "https://www.law.cornell.edu/regulations/iowa/Iowa-Admin-Code-r-199-20-4",
+        "source": "https://www.law.cornell.edu/regulations/iowa/Iowa-Admin-Code-r-199-20-4",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2114,11 +2136,21 @@
         "id": "ky-domicile-tax",
         "kind": "note",
         "confirmed": true,
-        "name": "6% Primary-Residence Sales Tax Exemption (Form 51A380) & Winter Hardship Reconnect",
-        "text": "Under KRS 139.470(7), electricity at your primary domicile is exempt from Kentucky's 6% sales tax—verify Form 51A380 is on file with your utility so you aren't taxed 6%. From Nov 1 – Mar 31, disconnected PSC-regulated utility customers with a CHFS/CAA Certificate of Need (up to 130% of the federal poverty level or LIHEAP-eligible) must be reconnected with no new deposit by paying the lesser of 1/3 of past-due debt or $200 (807 KAR 5:006 §16); medical certificates delay shutoff up to 30 days.",
+        "name": "6% Primary-Residence Sales Tax Exemption (Form 51A380)",
+        "text": "Under KRS 139.470(7), electricity at your primary domicile is exempt from Kentucky's 6% sales tax—verify Form 51A380 is on file with your utility so you aren't taxed 6%.",
         "url": "https://apps.legislature.ky.gov/law/kar/titles/807/005/006/",
         "source": "https://www.capky.org/network/",
-        "checked": null,
+        "checked": null
+      },
+      {
+        "id": "ky-protections",
+        "kind": "note",
+        "confirmed": true,
+        "name": "Winter reconnection, and 30-day medical and low-income delays",
+        "text": "If you were cut off for unpaid bills, a regulated electric or gas company must reconnect you between November 1 and March 31 if you bring a certificate of need from the state's social services cabinet or its local agency, pay one-third of the bill or $200, whichever is less, and agree to pay off the rest by October 15. A shutoff waits 30 days if a doctor, registered nurse or public health officer certifies that it would make an illness worse. It also waits 30 days if you get a shutoff notice between November 1 and March 31 and bring a certificate that you qualify for energy aid or have income up to 130% of the federal poverty level (807 KAR 5:006).",
+        "url": "https://www.law.cornell.edu/regulations/kentucky/807-KAR-5-006",
+        "source": "https://www.law.cornell.edu/regulations/kentucky/807-KAR-5-006",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2227,11 +2259,11 @@
         "id": "mn-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Cold Weather Rule (10% Income Cap), 6–12 Mo Medical & Military Shutoff Protections",
-        "text": "From October 1 to April 30, Minnesota's Cold Weather Rule bars heating-related shutoffs (including electricity needed to run a gas furnace) and caps investor-owned utility payment plans at 10% of household income for homes up to 50% of state median income (§216B.096). Medical/life-support certifications protect service 6–12 months (§216B.098, no income cap), and active-duty/deployed/PCS military households under 100% of state median income get shutoff protection capped at 10% of income (§325E.028). Mandatory Budget Billing is also available.",
+        "name": "Cold Weather Rule (October 1 to April 30), heat, medical and military protections",
+        "text": "From October 1 to April 30, make and keep a payment plan and your heating can't be shut off, including electricity that runs it. If your household income is at or below 50% of state median income, the plan can't ask for more than 10% of your income (§216B.096). Your electricity also can't be shut off on a day with an excessive heat watch, heat advisory or excessive heat warning. If someone has a medical emergency or needs equipment to stay alive, a medical professional's certificate keeps the power on for up to 6 months at a time, with a payment plan (§216B.098). Households with someone called to active duty, deployed or moved to a new duty station have their own payment-plan protection (§325E.028). Problems: Public Utilities Commission, 1-800-657-3782.",
         "url": "https://mn.gov/puc/consumers/shut-off-protection/",
         "source": "https://www.revisor.mn.gov/statutes/cite/216B.096",
-        "checked": null,
+        "checked": "2026-12-30",
         "shutoff": true
       },
       {
@@ -2348,11 +2380,11 @@
         "id": "mo-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "72-Hour Cold & Hot Weather Shutoff Rules (SB 4) & Medical Protections",
-        "text": "Expanded in August 2025 (RSMo §§393.108–393.109), Missouri PSC-regulated investor-owned utilities cannot disconnect residential power when the 72-hour NWS forecast predicts <32°F (Nov 1 – Mar 31) or >95°F / >105°F heat index (Jun 1 – Sep 30), and must offer 12-month Cold Weather payment plans (enhanced terms for elderly 65+ and disabled). Medical protections (e.g., Liberty's 30-day CMNP hold) also apply.",
+        "name": "No shutoff in freezing or very hot weather",
+        "text": "From November 1 to March 31, a gas or electric company can't cut off a home for unpaid bills when the forecast for the next 72 hours goes below 32°F, if gas or electricity heats the home or runs its heating (RSMo §393.109). From June 1 to September 30 it can't when the forecast for the next 72 hours goes above 95°F, or the heat index above 105°F, if it runs the home's cooling (§393.108). You still owe the bills, so ask for a payment plan.",
         "url": "https://revisor.mo.gov/main/OneSection.aspx?section=393.109",
         "source": "https://revisor.mo.gov/main/OneSection.aspx?section=393.108",
-        "checked": null,
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2509,11 +2541,11 @@
         "id": "nv-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Extreme-Heat/Cold Bans, Green Cross Life-Support & Senior (62+) Protections",
-        "text": "Under NAC 704.375, NV Energy cannot disconnect for balances on a smart meter of ≤$100, on weekends/holidays, or during extreme heat (≥100°F–105°F South; ≥95°F–105°F North) or cold (≤20°F elderly/disabled; ≤15°F all). Life-support households cannot be disconnected (register via Green Cross), medical certificates delay shutoff 30 days (renewable +30 days), and seniors 62+/disabled get 48-hr in-person notice.",
-        "url": "https://www.nvenergy.com/account-services/assistance-programs/green-cross",
-        "source": "https://www.nvenergy.com/account-services/assistance-programs/senior-disabled",
-        "checked": null,
+        "name": "No shutoff in extreme heat or cold, on weekends, or for small balances",
+        "text": "NV Energy can't cut off a home on a weekend, a holiday or the day before one, or for owing $50 or less ($100 or less if you have a smart meter). It must wait when 105°F or hotter, or 15°F or colder, is forecast in the next 24 hours; the limits are stricter for customers covered by a separate state rule (NAC 704.390): 95°F in the north, 103°F in the south (100°F in a mobile home built before 2000), and 20°F. If someone who can't leave home would be likely to die without a life support device that needs power, tell NV Energy: it can't cut off that home (NAC 704.375).",
+        "url": "https://www.law.cornell.edu/regulations/nevada/NAC-704-375",
+        "source": "https://www.law.cornell.edu/regulations/nevada/NAC-704-375",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2624,11 +2656,11 @@
         "id": "nc-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Elderly/Disabled Winter Moratorium (Nov 1 – Mar 31), 6-Month Plans & Medical Alerts",
-        "text": "Under NCUC Rule R12-11, regulated utilities cannot disconnect DSS-certified elderly (65+) or handicapped households from November 1 to March 31 without express NCUC approval, and all residential customers have a right to a 6-month installment plan (NCUC Public Staff: 866-380-9816). Utilities also offer physician-certified medical-equipment registries.",
+        "name": "Winter shutoff limits for homes with someone 65 or older or disabled, and 6-month payment plans",
+        "text": "From November 1 to March 31, a regulated utility can't cut off your power without the state commission's approval if you show all three: someone at home is 65 or older or disabled, you can't pay the bill in full or in installments, and the local social services office certifies that you qualify for energy aid. At any time of year, the utility's notice must offer a payment plan of up to 6 months, and it must try to reach you at least 24 hours before a shutoff (Rule R12-11). Problems: the state's Public Staff, 866-380-9816.",
         "url": "https://www.ncuc.gov/ncrules/Chapter12.pdf",
-        "source": "https://www.dominionenergy.com/north-carolina/start-stop-service/medical-conditions",
-        "checked": null,
+        "source": "https://www.ncuc.gov/ncrules/Chapter12.pdf",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2729,11 +2761,11 @@
         "id": "ok-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Extreme-Weather (<32°F / ≥101°F) & Life-Threatening Medical Protections",
-        "text": "Under OCC rule OAC 165:35-21-10, regulated utilities cannot disconnect when NWS 24-hour forecasts are <32°F or ≥101°F heat index, and must delay shutoff with a physician-signed Life-Threatening Medical Certificate (requires a payment arrangement; OCC Consumer Services: 405-521-2331).",
-        "url": "https://oklahoma.gov/occ/divisions/public-utility/consumer-services.html",
-        "source": "https://oklahoma.gov/occ/divisions/public-utility/consumer-services.html",
-        "checked": null,
+        "name": "No shutoff in freezing cold or a heat index of 101°F, and a 30-day medical delay",
+        "text": "A regulated utility must hold off a shutoff when the forecast for the next 24 hours is below 32°F and electricity heats the home, or when the heat index is forecast to reach 101°F that day and electricity cools it. If someone at home depends on electric equipment prescribed by a doctor to stay alive, tell the utility and send its medical form within 30 days: the shutoff waits 30 days while you pay or set up a plan (OAC 165:35-21-10).",
+        "url": "https://www.law.cornell.edu/regulations/oklahoma/OAC-165-35-21-10",
+        "source": "https://www.law.cornell.edu/regulations/oklahoma/OAC-165-35-21-10",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2844,11 +2876,11 @@
         "id": "sc-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Special Needs / Winter Medical Moratorium & 6-Month Deferred Payment Plans",
-        "text": "Under S.C. Code §58-27-2510 and SC PSC Reg. 103-352, investor-owned utilities must offer 6-month deferred payment plans, restrict shutoffs to Mon–Thu 8 a.m.–4 p.m., and honor 31-day winter medical shutoff stays (Dec 1 – Mar 31, renewable up to 3×) plus Special Needs / Alzheimer's protections. DESC also waives its $168 + $15/mo smart-meter opt-out fee with an MD RF-sensitivity certificate.",
-        "url": "https://www.scstatehouse.gov/code/t58c027.php",
-        "source": "https://www.dominionenergy.com/south-carolina/paying-my-bill/energy-assistance",
-        "checked": null,
+        "name": "Winter medical protection, and payment plans of up to 6 months",
+        "text": "From December through March, a regulated electric company can't cut you off if you give it a doctor's certificate that losing power would be especially dangerous to someone at home, and state that you can't pay in installments. It lasts 31 days and can be renewed up to 3 times. The company must offer a payment plan first: keep up with new bills and pay one-sixth of what you owe each month. Shutoffs happen only Monday to Thursday, 8 a.m. to 4 p.m., unless someone can take a payment and reconnect you (S.C. Reg. 103-352).",
+        "url": "https://www.law.cornell.edu/regulations/south-carolina/R-103-352",
+        "source": "https://www.law.cornell.edu/regulations/south-carolina/R-103-352",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -2969,11 +3001,11 @@
         "id": "ut-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Winter Moratorium (Nov 15 – Mar 15) & 30-Day Life-Support Notice (R746-200)",
-        "text": "Utah's Winter Shut-Off Moratorium (Nov 15 – Mar 15 for PSC-regulated utilities like RMP) is NOT automatic—households with a shutoff notice (up to 150% of the federal poverty level, medical emergency, job loss, or 50% income drop) must apply through their local DWS HEAT office and maintain good-faith payments. Physician-certified life-support accounts receive 30-day shutoff notice and expedited PSC hearing rights.",
+        "name": "Winter protection you must apply for (November 15 to March 15), and medical delays",
+        "text": "From November 15 to March 15, eligible households are protected from a shutoff, but you must apply at your local HEAT office. You need a shutoff notice, a payment plan and steady payments, plus one of these: income low enough for HEAT aid, a medical or other emergency, a lost job, or a 50% drop in income, this month or last. It covers utilities the state regulates. At any time, a medical provider's statement of a serious illness keeps the service on for up to a month, twice a year (R746-200-7).",
         "url": "https://jobs.utah.gov/community/scso/seal/ump.html",
-        "source": "https://www.rockymountainpower.net/my-account/payments/bill-payment-assistance/medical-certificate.html",
-        "checked": null,
+        "source": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R746-200-7",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -3074,11 +3106,11 @@
         "id": "wa-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Heat-Alert Shutoff Ban (HB 1329), Winter 7% Cap & Medical Emergency Protections",
-        "text": "State law bars all WA utilities (investor-owned utilities, PUDs and city utilities) from disconnecting power during any NWS Heat Advisory, Watch, or Warning (with reconnection rights). From Nov 15 – Mar 15, low-income space-heating customers can cap winter payments at 7% of monthly income (RCW 80.28.010). Medical emergency notices give an immediate 5-business-day grace period extendable up to 60 days (WAC 480-100-128; UTC 1-888-333-9882).",
+        "name": "No shutoff during heat alerts, winter payment plans, and medical delays",
+        "text": "An electric company can't cut off power for unpaid bills on a day when the National Weather Service has issued, or says it will issue, a heat alert for your area. If you were already cut off, you can ask to be reconnected that day. From November 15 to March 15, your home's heating can't be cut off if you tell the utility within 5 business days of an overdue notice that you can't pay, show that your income is low enough, apply for aid and keep to a plan. The plan can't ask for more than 7% of your monthly income plus one-twelfth of what you already owe (RCW 80.28.010). At companies the state regulates, telling them about a medical condition that needs power delays a shutoff 5 business days, and up to 60 days with a medical professional's note and a payment plan (WAC 480-100-128). Public utility districts and city utilities come under other laws: ask yours.",
         "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.28.010",
-        "source": "https://www.utc.wa.gov/consumers/energy",
-        "checked": null,
+        "source": "https://app.leg.wa.gov/WAC/default.aspx?cite=480-100-128",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],
@@ -3175,11 +3207,11 @@
         "id": "wi-protections",
         "kind": "note",
         "confirmed": true,
-        "name": "Winter Moratorium (Nov 1 – Apr 15), 21-Day Medical Hold & Late-Fee-Free Payment Plans",
-        "text": "Under Wis. Admin. Code §PSC 113.0304, utilities cannot disconnect occupied heat-affecting residential service from November 1 to April 15 unless gross quarterly income exceeds 250% of the federal poverty level and health/safety is not endangered. Medical certificates halt shutoff up to 21 days (renewable), and compliant Deferred Payment Agreements waive 1%/month late fees (§PSC 113.0404; PSCW: 1-800-225-7729).",
-        "url": "https://docs.legis.wisconsin.gov/code/admin_code/psc/113/iii/0304",
-        "source": "https://psc.wi.gov/Pages/ForConsumers/AssistancePrograms.aspx",
-        "checked": null,
+        "name": "Winter shutoff limits (November 1 to April 15), heat alerts and a 21-day medical delay",
+        "text": "From November 1 to April 15, a utility can cut off service that heats an occupied home only if the household's income is above 250% of the federal poverty level and losing it wouldn't endanger anyone because of age, disability or similar frailty (PSC 113.0304). It can't cut off power while a heat advisory or warning is in effect for the county. At any time, a doctor's statement, or a notice from a health, social services or police official, delays a shutoff for up to 21 days (PSC 113.0301).",
+        "url": "https://www.law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-PSC-113-0304",
+        "source": "https://www.law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-PSC-113-0301",
+        "checked": "2026-12-30",
         "shutoff": true
       }
     ],

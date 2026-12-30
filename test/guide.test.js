@@ -220,3 +220,17 @@ test('no unexplained initials in any entry, and the harder words that stay get a
   }
   assert.deepEqual(G.words('Free help with your bill.'), []);
 });
+
+test('facing a shutoff: a state rule comes first, urgent programs next, and phone numbers only from those entries', () => {
+  for (const [st, u] of [['CA', 'pge'], ['TX', 'oncor'], ['FL', 'fpl'], ['NY', 'coned'], ['PA', 'peco'], ['IL', 'comed'], ['OH', 'duke-ohio'], ['GA', 'georgia-power'], ['NC', 'duke-nc'], ['MI', 'dte']]) {
+    const h = G.shutoffHelp(opts, st, u);
+    assert.ok(h.rules.length, `${st}: a rule`);
+    assert.ok(h.help.length, `${st}: a program`);
+    assert.ok(!h.help.some((e) => h.rules.includes(e)), `${st}: nothing twice`);
+    for (const p of h.phones) assert.ok(p.e.text.includes(p.number) || p.number === '2-1-1', `${st} ${p.number}`);
+  }
+  assert.equal(G.shutoffHelp(opts, 'TX', 'oncor').rules[0].id, 'tx-shutoff-bans');
+  assert.match(G.shutoffHelp(opts, 'NY', 'coned').phones[0].number, /800-342-3355/);
+  const none = G.shutoffHelp({ states: { ZZ: [] } }, 'ZZ', null);
+  assert.deepEqual([none.rules, none.help, none.phones, none.more], [[], [], [], 0]);
+});
