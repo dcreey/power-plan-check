@@ -100,6 +100,15 @@ test('the page reads fees and the date only through lib/offers.js', () => {
   assert.match(app, /const ageHtml = .*id="listDate".*age\.warning/);
 });
 
-test('the weekly job names the branch for its pull request (it pushes to a URL, so gh cannot tell)', () => {
-  assert.match(read('.github/workflows/update.yml'), /gh pr create --head "\$branch"/);
+test('the weekly job pushes only its own data branch and links to its pull request (it may not open one)', () => {
+  const y = read('.github/workflows/update.yml');
+  assert.doesNotMatch(y, /gh pr create/, 'this repository refuses pull requests from workflows, so the job would fail');
+  assert.doesNotMatch(y, /pull-requests:/, 'no permission it doesn\'t use');
+  assert.match(y, /^permissions: \{\}$/m);
+  assert.match(y, /branch="data\/\$\(date -u \+%Y-%m-%d\)-/);
+  const pushes = y.split('\n').filter((l) => /git push/.test(l));
+  assert.equal(pushes.length, 1);
+  assert.match(pushes[0], /"HEAD:refs\/heads\/\$branch"$/);
+  assert.match(y, /compare\/main\.\.\.\$\{branch\}\?expand=1/);
+  assert.match(y, /GITHUB_STEP_SUMMARY/);
 });

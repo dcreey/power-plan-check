@@ -1,4 +1,4 @@
-// A short report on the current data for the weekly pull request: how the market looks for two test
+// A short report on the current data for the weekly job's summary: how the market looks for two test
 // households, and a random sample of plans for a person to check against their facts labels before merging.
 //   node tools/market-report.js        prints Markdown
 // These are observations about the market, not tests: they can change from week to week.

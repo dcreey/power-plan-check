@@ -67,7 +67,7 @@ Every entry on the page shows its own date (lab rule 38). The fields are the sam
 
 ## Cost
 
-Nothing to run. The site is static files, and the data is rebuilt by a free weekly GitHub Actions job (`.github/workflows/update.yml`) that proposes a pull request. No paid AI or paid APIs anywhere. Your usage stays in your browser: it's never in the page's address, and the Ask links never carry it (with "Include my numbers" ticked, the data is copied for you to paste).
+Nothing to run. The site is static files, and the data is rebuilt by a free weekly GitHub Actions job (`.github/workflows/update.yml`) that pushes the new data to a branch and links to its pull request in the run's summary; a person opens, checks and merges it. No paid AI or paid APIs anywhere. Your usage stays in your browser: it's never in the page's address, and the Ask links never carry it (with "Include my numbers" ticked, the data is copied for you to paste).
 
 ## License
 

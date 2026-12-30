@@ -3,12 +3,12 @@
 # Massachusetts, Ohio, Illinois, DC and Rhode Island offers by itself, but a person reviews and merges its pull request.
 
 - id: weekly-data-pr
-  what: "Review and merge the \"Weekly data\" pull request"
-  why_manual: "The weekly workflow proposes a pull request; nothing reaches the site until a person checks a sample and merges it"
+  what: "Open, review and merge the \"Weekly data\" pull request"
+  why_manual: "The weekly workflow pushes a data/... branch and links to its pull request in the run's summary; nothing reaches the site until a person checks a sample and merges it"
   schedule: { every_days: 10 }
   lead_days: 0
   who: owner+agent
-  agent_prompt: "In ~/dev/power-plan-check, open the newest 'Weekly data' pull request (gh pr list). Check out its branch, run npm test, and compare a sample of five changed Texas plans and any changed out-of-state offers with their sources (EFL, energyswitchma.gov, PUCO, DC Power Connect, Empower RI). Report the warnings in the workflow log (a fetch that failed, a delivery charge that no longer matches its tariff) and whether it is safe to merge. Don't merge: the owner merges."
+  agent_prompt: "In ~/dev/power-plan-check, fetch, and check out the newest data/... branch the weekly workflow pushed (its run summary on the repo's Actions tab links to the pull request to open). Run npm test, and compare a sample of five changed Texas plans and any changed out-of-state offers with their sources (EFL, energyswitchma.gov, PUCO, DC Power Connect, Empower RI). Report the warnings in the workflow log (a fetch that failed, a delivery charge that no longer matches its tariff) and whether it is safe to merge. Don't merge: the owner merges."
   done_when: { path: data/texas-plans.json }
   est_time: 15m
   est_cost: $0

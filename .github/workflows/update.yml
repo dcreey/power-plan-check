@@ -1,6 +1,7 @@
 # Weekly data refresh (free GitHub Actions minutes, no paid services): downloads the Power to Choose list,
-# new EFLs, the PUCT delivery charges and the Massachusetts and Ohio offers, rebuilds data/, runs the tests, and proposes
-# the result as a pull request. Nothing reaches the site until a person checks a sample and merges it.
+# new EFLs, the PUCT delivery charges and the other states' offers, rebuilds data/, runs the tests, and pushes the
+# result to a branch of its own (data/...), never to main. This repository doesn't let workflows open pull requests, so
+# the run's summary has the link to open one. Nothing reaches the site until a person checks a sample and merges it.
 name: Weekly data
 on:
   schedule:
@@ -15,8 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
-      contents: write
-      pull-requests: write
+      contents: write # to push the data branch
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,17 +40,24 @@ jobs:
           node tools/build-data.js
           node tools/check-delivery.js || echo "::warning::A delivery charge in data/delivery-rates.json no longer matches its tariff; read the new sheet and update the file"
           npm test
-      - name: Propose a pull request
+      - name: Push the data branch and say where to open its pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data/; then echo "No changes"; exit 0; fi
-          branch="data/$(date -u +%Y-%m-%d)"
+          if git diff --quiet -- data/; then echo "No changes this week: nothing to review." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          branch="data/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add data/
           git commit -m "Weekly data $(date -u +%Y-%m-%d)"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
-          node tools/market-report.js > "$RUNNER_TEMP/body.md"
-          gh pr create --head "$branch" --title "Weekly data $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$branch"
+          link="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+          {
+            echo "## New data is ready to review"
+            echo
+            echo "**[Open the pull request]($link)** (branch \`$branch\`). The site doesn't change until you merge it."
+            echo
+            node tools/market-report.js || echo "The market report failed; the data is still on the branch."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=New data to review::Open the pull request: $link"
