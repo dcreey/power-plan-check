@@ -1,7 +1,7 @@
 {
  "source": "https://www.ri.gov/app/dpuc/empowerri/rate_card (Rhode Island Division of Public Utilities and Carriers, Empower RI)",
- "updated": "2026-12-30",
- "asOf": "December 30, 2026",
+ "updated": "2026-12-31",
+ "asOf": "December 31, 2026",
  "note": "Empower RI lists fixed offers of 3 months or longer and no monthly fees (its monthly cost is price x usage). Rhode Island law caps a residential cancellation fee at $50 or twice an average month's bill, whichever is less, and bans automatic renewal (R.I. Gen. Laws §§39-26.7-6, 39-26.7-5(m)). A fee is shown only when the supplier's note states it.",
  "utilities": [
   {
@@ -10,6 +10,30 @@
    "lastResortCents": 17.029,
    "lastResortNote": "Price to Compare: RI Energy's Residential rate is effective October 1 2026 - March 31, 2027. To see historical rates: https://ripuc.ri.gov/utility-information/electric/national-grid-last-resort-service.",
    "offers": [
+    {
+     "supplier": "CleanChoice Energy",
+     "cents": 12.7,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "12 months",
+     "newCustomerOnly": true,
+     "earlyTermination": "not listed",
+     "etfUnknown": true,
+     "renewablePct": 100,
+     "note": "This web-exclusive pricing is available for new customers only for a limited time at https://mycleanchoice.com/rishopperbh2. Get 100% clean, pollution-free wind & solar with CleanChoice Energy. Sign up today!"
+    },
+    {
+     "supplier": "Major Energy Electric Services",
+     "cents": 13.65,
+     "monthlyFee": 0,
+     "structure": "Fixed",
+     "term": "9 months",
+     "newCustomerOnly": false,
+     "earlyTermination": "none",
+     "etfUnknown": false,
+     "renewablePct": 0,
+     "note": "A great choice for new customers to lock in a fixed rate. Enjoy peace of mind with a consistent rate for 9 months. With this energy plan, there is no monthly service fee and no early termination fee."
+    },
     {
      "supplier": "Think Energy",
      "cents": 14,

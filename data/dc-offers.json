@@ -1,6 +1,6 @@
 {
  "source": "https://search.dcpowerconnect.com/search-offers (DC Public Service Commission, JSON at edocket.dcpsc.org/apis/api/retail-choice)",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "renewablePct is as the PSC lists it, in percent; one supplier lists 1.00, which may mean 100%. Cancellation fees come from each offer's fee list; \"not listed\" when it couldn't be read.",
  "utilities": [
   {
@@ -258,48 +258,6 @@
      "renewablePct": 100,
      "validTo": "2027-12-31",
      "offerId": 3368
-    },
-    {
-     "supplier": "WGL Energy Services",
-     "plan": "Pepco Residential 1 Yr. 5% Wind.",
-     "cents": 26.5,
-     "monthlyFee": 0,
-     "structure": "Fixed",
-     "term": "12 months",
-     "newCustomerOnly": false,
-     "earlyTermination": "none",
-     "etfUnknown": false,
-     "renewablePct": 5,
-     "validTo": "2027-01-14",
-     "offerId": 3375
-    },
-    {
-     "supplier": "WGL Energy Services",
-     "plan": "Pepco Residential. 1 Yr. 100% Wind.",
-     "cents": 26.87,
-     "monthlyFee": 0,
-     "structure": "Fixed",
-     "term": "12 months",
-     "newCustomerOnly": false,
-     "earlyTermination": "$200.00",
-     "etfUnknown": false,
-     "renewablePct": 100,
-     "validTo": "2027-01-14",
-     "offerId": 3369
-    },
-    {
-     "supplier": "WGL Energy Services",
-     "plan": "Pepco Residential. 2 Yr. 100% Wind.",
-     "cents": 27.14,
-     "monthlyFee": 0,
-     "structure": "Fixed",
-     "term": "24 months",
-     "newCustomerOnly": false,
-     "earlyTermination": "$200.00",
-     "etfUnknown": false,
-     "renewablePct": 100,
-     "validTo": "2027-01-14",
-     "offerId": 3370
     }
    ]
   }

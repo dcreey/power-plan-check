@@ -1,26 +1,33 @@
 {
  "source": "https://www.powertochoose.org/en-us/Plan/ExportToCsv",
- "updated": "2026-12-30",
- "built": "2026-12-30",
+ "updated": "2026-12-31",
+ "built": "2026-12-31",
  "counts": {
   "plans": 881,
-  "direct": 752,
+  "direct": 702,
   "resolved": 73,
   "weak": 0,
   "failed": 14,
-  "fetchFailed": 7,
+  "fetchFailed": 57,
   "noText": 35,
-  "parsedShare": 0.936,
-  "parsedShareOfFetched": 0.983,
-  "withWeakShare": 0.936
+  "parsedShare": 0.88,
+  "parsedShareOfFetched": 0.982,
+  "withWeakShare": 0.88
  },
  "reasons": {
-  "HTTP 403": 7,
+  "HTTP 403": 55,
   "no energy charge found": 4,
   "page built by JavaScript, no text": 35,
-  "no average prices found": 10
+  "no average prices found": 10,
+  "HTTP 429": 2
  },
  "hosts": [
+  {
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "plans": 48,
+   "ok": 0,
+   "failed": 48
+  },
   {
    "host": "shopping.myexpressenergy.com",
    "plans": 20,
@@ -58,6 +65,12 @@
    "failed": 4
   },
   {
+   "host": "artemis-api.apge.com",
+   "plans": 30,
+   "ok": 28,
+   "failed": 2
+  },
+  {
    "host": "www.cirroenergy.com",
    "plans": 30,
    "ok": 30,
@@ -79,12 +92,6 @@
    "host": "api.paylesspower.com",
    "plans": 25,
    "ok": 25,
-   "failed": 0
-  },
-  {
-   "host": "artemis-api.apge.com",
-   "plans": 30,
-   "ok": 30,
    "failed": 0
   },
   {
@@ -232,12 +239,6 @@
    "failed": 0
   },
   {
-   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
-   "plans": 48,
-   "ok": 48,
-   "failed": 0
-  },
-  {
    "host": "signup.varsityenergy.com",
    "plans": 4,
    "ok": 4,
@@ -252,7 +253,7 @@
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "aep-central",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-AEP-TCC.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-1-27-RESIDENTIAL-AEP-TCC.pdf"
   },
   {
    "id": "18540",
@@ -345,6 +346,150 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=TCEXFLASHCC18AA&tdsp=AEPTCC&lang=en&custClass=Residential"
   },
   {
+   "id": "40003",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 24",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62B161C901C05018E06382F2000A3079/view"
+  },
+  {
+   "id": "40005",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 36",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62B1671E4BEC1773E06382F2000AAA0B/view"
+  },
+  {
+   "id": "40245",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 3",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EED37DB102EFE06382F2000A70A2"
+  },
+  {
+   "id": "40247",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 12",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EECE389902FBE06382F2000AACE8"
+  },
+  {
+   "id": "40249",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 12",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EECE4F830288E06382F2000A82A3"
+  },
+  {
+   "id": "40251",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 24",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4F988F4FF2707E06382F2000AB531"
+  },
+  {
+   "id": "40253",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 36",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EECE51BD0278E06382F2000A852F"
+  },
+  {
+   "id": "40305",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 12",
+   "tdu": "aep-central",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/63B99DC27509587CE06382F2000A1DDC/view"
+  },
+  {
+   "id": "40255",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 3",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B500B23B3DB9F9E06382F2000AF729"
+  },
+  {
+   "id": "40257",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 12",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5038BEE9ABA21E06382F2000A59B8"
+  },
+  {
+   "id": "40259",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 12",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B501CC36DBBF0BE06382F2000AA233"
+  },
+  {
+   "id": "40261",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 24",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B50DF0811D0270E06382F2000A98E9"
+  },
+  {
+   "id": "40263",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 36",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EECE4FCB0288E06382F2000A82A3"
+  },
+  {
+   "id": "39924",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 12",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/6263FB3344CE804CE06382F2000A4B30/view"
+  },
+  {
+   "id": "40093",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 24",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/632F40B0C68AB38AE06382F2000A01EB/view"
+  },
+  {
+   "id": "40095",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 36",
+   "tdu": "aep-north",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/632F285D8AA1F974E06382F2000A2384/view"
+  },
+  {
    "id": "39586",
    "host": "shopping.myexpressenergy.com",
    "rep": "Express Energy",
@@ -432,7 +577,7 @@
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "aep-north",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-AEP-North.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-1-27-RESIDENTIAL-AEP-North.pdf"
   },
   {
    "id": "619",
@@ -441,7 +586,7 @@
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "centerpoint",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-Centerpoint.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-1-27-RESIDENTIAL-Centerpoint.pdf"
   },
   {
    "id": "10615",
@@ -534,13 +679,85 @@
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=CPEXFLASHCC18AA&tdsp=CENTERP&lang=en&custClass=Residential"
   },
   {
+   "id": "40085",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 24",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/632EE0D5E71AC466E06382F2000A8B07/view"
+  },
+  {
+   "id": "40265",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 3",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EECE4FE50288E06382F2000A82A3"
+  },
+  {
+   "id": "40267",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 12",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B519048ACB02ABE06382F2000A8045"
+  },
+  {
+   "id": "40269",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 12",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EECE50410288E06382F2000A82A3"
+  },
+  {
+   "id": "40271",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 24",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4F988F57B2707E06382F2000AB531"
+  },
+  {
+   "id": "40273",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 36",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4EED194531CF8E06382F2000A571D"
+  },
+  {
+   "id": "40312",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 12",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/63DD714F3D9D7D68E06382F2000ADA94/view"
+  },
+  {
+   "id": "40314",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 36",
+   "tdu": "centerpoint",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/63DD602452C90C42E06382F2000AE002/view"
+  },
+  {
    "id": "33663",
    "host": "neccoopenergy.com",
    "rep": "NEC Co-op Energy",
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "lubbock",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-LUBBOCK.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-1-27-RESIDENTIAL-LUBBOCK.pdf"
   },
   {
    "id": "32969",
@@ -552,13 +769,157 @@
    "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN6176&state=TX&language=EN"
   },
   {
+   "id": "40019",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 12",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62DB5A499CB69B80E06382F2000AA491/view"
+  },
+  {
+   "id": "40275",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 3",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B4FFF9D5AB270BE06382F2000AA449"
+  },
+  {
+   "id": "40277",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 12",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B526822BDBC5FAE06382F2000AABC2"
+  },
+  {
+   "id": "40279",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 12",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B528910027E60CE06382F2000A519E"
+  },
+  {
+   "id": "40281",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 24",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B52B9E1837E631E06382F2000A34B7"
+  },
+  {
+   "id": "40283",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 36",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B525CB783ACB29E06382F2000ADE88"
+  },
+  {
+   "id": "39807",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 24",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/6223AC978E8A13B4E06382F2000AA157/view"
+  },
+  {
+   "id": "39809",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 36",
+   "tdu": "lubbock",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/6223AC05C01934DCE06382F2000A8137/view"
+  },
+  {
    "id": "12090",
    "host": "neccoopenergy.com",
    "rep": "NEC Co-op Energy",
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "nueces",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-NEC-Wires-Area.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-01-27-RESIDENTIAL-NEC-Wires-Area.pdf"
+  },
+  {
+   "id": "40316",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 24",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/63E04ADC21702F7CE06382F2000A48DD/view"
+  },
+  {
+   "id": "40318",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 36",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/63E05CC04BD7CA64E06382F2000A3948/view"
+  },
+  {
+   "id": "40239",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 12",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/6356C94F1D9FA611E06382F2000A844B/view"
+  },
+  {
+   "id": "40285",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 3",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5357D8DE712A2E06382F2000A0D70"
+  },
+  {
+   "id": "40287",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 12",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5320DFBD512A0E06382F2000AD01F"
+  },
+  {
+   "id": "40289",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 12",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5359F073D1470E06382F2000A5B4D"
+  },
+  {
+   "id": "40291",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 24",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5320CF59114A7E06382F2000A13EC"
+  },
+  {
+   "id": "40293",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 36",
+   "tdu": "oncor",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5359FA2FB13A1E06382F2000AB16E"
   },
   {
    "id": "39519",
@@ -624,6 +985,15 @@
    "efl": "https://pronto-gridlink.smartgridcis.net//Documents/Download.aspx?ProductDocumentID=1088"
   },
   {
+   "id": "33364",
+   "host": "artemis-api.apge.com",
+   "rep": "AP GAS & ELECTRIC (TX) LLC",
+   "product": "SimpleSaver 12",
+   "tdu": "oncor",
+   "error": "HTTP 429",
+   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBBUC_ONC_NA_NA_RES_F125M_SD0_T12_NEW"
+  },
+  {
    "id": "31494",
    "host": "shopping.trieagleenergy.com",
    "rep": "TRIEAGLE ENERGY LP",
@@ -639,7 +1009,7 @@
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "oncor",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-Oncor.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-1-27-RESIDENTIAL-Oncor.pdf"
   },
   {
    "id": "21211",
@@ -657,7 +1027,7 @@
    "product": "Residential Electricity... Plain and simple.",
    "tdu": "tnmp",
    "error": "HTTP 403",
-   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/11/EFL-12-1-26-RESIDENTIAL-TNMP.pdf"
+   "efl": "https://neccoopenergy.com/wp-content/uploads/2026/12/EFL-01-1-27-RESIDENTIAL-TNMP.pdf"
   },
   {
    "id": "18542",
@@ -667,6 +1037,15 @@
    "tdu": "tnmp",
    "error": "no energy charge found",
    "efl": "https://docs.championenergyservices.com/ExternalDocs?planname=PN2437&state=TX&language=EN"
+  },
+  {
+   "id": "20526",
+   "host": "artemis-api.apge.com",
+   "rep": "AP GAS & ELECTRIC (TX) LLC",
+   "product": "True Classic 14",
+   "tdu": "tnmp",
+   "error": "HTTP 429",
+   "efl": "https://artemis-api.apge.com/api/v1/document?documentId=73&offerCode=SRBTX_TNM_NA_NA_RES_FPR_SD0_T14_NEW"
   },
   {
    "id": "31492",
@@ -748,6 +1127,78 @@
    "tdu": "tnmp",
    "error": "page built by JavaScript, no text",
    "efl": "https://shopping.myexpressenergy.com/PDFGenerator?formType=EnergyFactsLabel&comProdId=NMEXFLASHCC18AA&tdsp=TNMPOWER&lang=en&custClass=Residential"
+  },
+  {
+   "id": "39997",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 24",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62A0FC4019AA0E1FE06382F2000A4AE9/view"
+  },
+  {
+   "id": "39999",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 36",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62A0F11C31A1B421E06382F2000A79EE/view"
+  },
+  {
+   "id": "40295",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 3",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5359FEF2F1490E06382F2000A61F8"
+  },
+  {
+   "id": "40297",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Confident Renter 12",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B54C9EC71DFFE9E06382F2000A8050"
+  },
+  {
+   "id": "40299",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 12",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B54C9EC72FFFE9E06382F2000A8050"
+  },
+  {
+   "id": "40301",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 24",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B5501AFD692272E06382F2000A626A"
+  },
+  {
+   "id": "40303",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "Abundance Energy",
+   "product": "Straight Forward 36",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63B552F0DF1E2A56E06382F2000A06C4"
+  },
+  {
+   "id": "40243",
+   "host": "gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com",
+   "rep": "TRUE POWER",
+   "product": "True Value 12",
+   "tdu": "tnmp",
+   "error": "HTTP 403",
+   "efl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/6356F0E45CC6CE2DE06382F2000A455F/view"
   }
  ]
 }
