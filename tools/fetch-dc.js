@@ -1,10 +1,4 @@
-// District of Columbia: reads DC Power Connect's offer list, the Public Service Commission's own public JSON service
-// (edocket.dcpsc.org/apis/api/retail-choice), the same way search.dcpowerconnect.com does: one list request for every
-// residential offer, then one request per offer for its fees (the list leaves fees out). No robots.txt is served
-// (the address returns the web app), and the site's disclaimer calls it public information. 2 seconds between requests.
-//   node tools/fetch-dc.js
-// Writes data/dc-offers.json in the shape of data/ma-offers.json. Offers whose validToDate has passed are dropped; offers
-// marked for homes and businesses both (isRetail and isCommercial) are kept, as the residential search shows them.
+// Fetches DC Power Connect residential offers into data/dc-offers.json.
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -19,7 +13,6 @@ async function get(url) {
   return r.json();
 }
 
-// One offer, in the ma-offers.json shape. d: the detail answer (with fees), or null if it couldn't be read.
 function offer(o, d) {
   const fees = d && Array.isArray(d.fees) ? d.fees : null;
   const etf = fees ? fees.filter((f) => /termination|cancel/i.test(`${f.feeTypeName} ${f.feeDescription}`)) : [];
@@ -34,24 +27,21 @@ function offer(o, d) {
     newCustomerOnly: false,
     earlyTermination: !fees ? 'not listed' : etf.length ? etf.map((f) => `$${f.feeAmt.toFixed(2)}${/remaining months|month(?:s)? (?:remaining|left)|(?:per|each) (?:remaining )?month/i.test(f.feeDescription || '') ? ' for each month left' : ''}`).join(' + ') : 'none',
     etfUnknown: !fees,
-    renewablePct: o.renewablePct == null ? 0 : o.renewablePct,
+    renewablePct: o.renewablePct ?? 0,
     validTo: o.validToDate.slice(0, 10),
     offerId: o.supplierOfferingId,
   };
 }
 
 async function main() {
-  const today = new Date().toISOString().slice(0, 10);
-  const rows = [];
+  const today = new Date().toISOString().slice(0, 10), rows = [], offers = [];
   for (let page = 1; page < 10; page++) {
     const j = await get(LIST + page);
     rows.push(...j.data);
     if (rows.length >= j.count || !j.data.length) break;
     await sleep(2000);
   }
-  const live = rows.filter((o) => o.isRetail && o.validToDate.slice(0, 10) >= today && o.rateAmt > 0);
-  const offers = [];
-  for (const o of live) {
+  for (const o of rows.filter((x) => x.isRetail && x.validToDate.slice(0, 10) >= today && x.rateAmt > 0)) {
     await sleep(2000);
     let d = null;
     try { d = await get(`${API}/offers/${o.supplierOfferingId}`); } catch (e) { console.log(o.supplierOfferingId, e.message); }
